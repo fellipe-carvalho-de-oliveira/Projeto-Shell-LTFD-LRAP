@@ -1,0 +1,289 @@
+\chapter{Geração dos chutes iniciais do solver reativo}
+\label{ch:initialGuess}
+
+Este capítulo descreve uma única estratégia consolidada de geração de
+chutes iniciais (aplicável tanto ao LMA quanto ao GEM), evitando duplicações. A filosofia é: (i) realizar um pré-flash não reativo no subsistema volátil
+\(\{\ce{H2O},\ce{CO2}\}\) em duas fases para obter um estado físico plausível;
+(ii) construir uma especiação inicial do sistema carbonato na fase líquida a
+partir de aproximações aquosas idealizadas; e (iii) inicializar as moles das
+espécies iônicas e moleculares dissolvidas impondo pisos numéricos e preparando
+as verificações de conservação e eletroneutralidade.
+
+\section{Pré-flash não reativo (apenas \ce{H2O} e \ce{CO2})}
+\label{sec:preflash-nr}
+
+O processo inicia com um problema de minimização da energia livre de Gibbs
+considerando apenas as espécies voláteis \(\{\ce{H2O},\ce{CO2}\}\) em duas fases
+(líquida e vapor). A variável de decisão é o vetor de moles na fase líquida
+\(\nvec^{L} = (n^L_{\ce{H2O}}, n^L_{\ce{CO2}})\). As moles da fase vapor são
+obtidas do balanço global:
+
+\begin{equation}
+n^V_i = N_i^{\text{tot}} - n^L_i, \quad i \in \{\ce{H2O},\ce{CO2}\}.
+\end{equation}
+
+O funcional objetivo é o Gibbs total do sistema:
+
+\begin{equation}
+G = \sum_i n^L_i \mu^L_i + \sum_i n^V_i \mu^V_i,
+\end{equation}
+
+em que os potenciais químicos \(\mu\) são calculados via PC-SAFT. O pré-flash
+usa limites inferiores \(n^L_i \ge 10^{-12}\) e limites superiores
+\(n^L_i \le N_i^{\text{tot}}\). Um chute inicial simples é:
+
+\begin{equation}
+n^L_{\ce{H2O}} = 0.99\,N^{\text{tot}}_{\ce{H2O}},\qquad
+n^L_{\ce{CO2}} = 0.01\,N^{\text{tot}}_{\ce{CO2}}.
+\end{equation}
+
+Ao final obtêm-se \(n^L_i\), \(n^V_i\), bem como \(x_i^L\) e \(y_i^V\), os quais
+alimentam a especiação inicial do carbonato no líquido.
+
+\section{Especiação inicial do carbonato na fase líquida}
+\label{sec:speciacao-inicial-carbonato_chutes}
+
+Para incorporar \ce{H+}, \ce{OH-}, \ce{HCO3-}, \ce{CO3^2-} e \ce{CO2(aq)} na fase
+líquida, utiliza-se uma heurística baseada em equilíbrio aquoso idealizado,
+com constantes \(K_1\), \(K_2\) e \(K_w\) calculadas por \texttt{compute\_lnK}:
+
+\begin{equation}
+K_1 = e^{\ln K_1},\quad K_2 = e^{\ln K_2},\quad K_w = e^{\ln K_w}.
+\end{equation}
+
+As reações consideradas (em termos das espécies do solver) são:
+
+\begin{equation}
+\ce{CO2(aq) + H2O <=> H+ + HCO3-},
+\end{equation}
+
+\begin{equation}
+K_1
+= \frac{a_{\ce{H+}}\,a_{\ce{HCO3-}}}{a_{\ce{CO2(aq)}}\,a_{\ce{H2O}}},
+\end{equation}
+
+\begin{equation}
+\ce{HCO3- <=> H+ + CO3^2-},
+\end{equation}
+
+\begin{equation}
+K_2
+= \frac{a_{\ce{H+}}\,a_{\ce{CO3^2-}}}{a_{\ce{HCO3-}}},
+\end{equation}
+
+\begin{equation}
+\ce{H2O <=> H+ + OH-},
+\end{equation}
+
+\begin{equation}
+K_w
+= \frac{a_{\ce{H+}}\,a_{\ce{OH-}}}{a_{\ce{H2O}}}.
+\end{equation}
+
+Na etapa de chute inicial adota-se aproximação idealizada: \(a_{\ce{H2O}}\approx 1\)
+e coeficientes de atividade unitários para os solutos, isto é, \(a_i \approx [i]\)
+em base molar (mol/L). Assim:
+
+\begin{equation}
+K_1 \approx \frac{[\ce{H+}]\,[\ce{HCO3-}]}{[\ce{CO2(aq)}]},
+\end{equation}
+
+\begin{equation}
+K_2 \approx \frac{[\ce{H+}]\,[\ce{CO3^2-}]}{[\ce{HCO3-}]},
+\end{equation}
+
+\begin{equation}
+K_w \approx [\ce{H+}]\,[\ce{OH-}].
+\end{equation}
+
+Define-se o carbono inorgânico total dissolvido:
+
+\begin{equation}
+C_T \equiv [\ce{CO2(aq)}] + [\ce{HCO3-}] + [\ce{CO3^2-}].
+\end{equation}
+
+\section{Frações \(\alpha_0,\alpha_1,\alpha_2\) e estimativa inicial de \([\ce{H+}]\)}
+\label{sec:alpha-e-Hini}
+
+As frações \(\alpha_0,\alpha_1,\alpha_2\) são definidas por:
+
+\begin{equation}
+\alpha_0 \equiv \frac{[\ce{CO2(aq)}]}{C_T},\quad
+\alpha_1 \equiv \frac{[\ce{HCO3-}]}{C_T},\quad
+\alpha_2 \equiv \frac{[\ce{CO3^2-}]}{C_T}.
+\end{equation}
+
+Usando as relações de equilíbrio sob aproximação idealizada, obtém-se:
+
+\begin{equation}
+[\ce{HCO3-}] = \frac{K_1}{[\ce{H+}]}\,[\ce{CO2(aq)}],
+\end{equation}
+
+\begin{equation}
+[\ce{CO3^2-}] = \frac{K_2}{[\ce{H+}]}\,[\ce{HCO3-}]
+= \frac{K_1K_2}{[\ce{H+}]^2}\,[\ce{CO2(aq)}].
+\end{equation}
+
+Substituindo em \(C_T\):
+
+\begin{equation}
+C_T
+= [\ce{CO2(aq)}]\left(1+\frac{K_1}{[\ce{H+}]}
++\frac{K_1K_2}{[\ce{H+}]^2}\right).
+\end{equation}
+
+Definindo:
+
+\begin{equation}
+D \equiv [\ce{H+}]^2 + K_1[\ce{H+}] + K_1K_2,
+\end{equation}
+
+segue que:
+
+\begin{equation}
+\alpha_0 = \frac{[\ce{H+}]^2}{D},\quad
+\alpha_1 = \frac{K_1[\ce{H+}]}{D},\quad
+\alpha_2 = \frac{K_1K_2}{D}.
+\end{equation}
+
+Para a estimativa inicial de \([\ce{H+}]\), combina-se um regime ácido dominado
+pela primeira dissociação e a autoprotólise da água. Em regime ácido, com
+\([\ce{CO2(aq)}]\approx C_T\) e \([\ce{HCO3-}] \approx [\ce{H+}]\), tem-se:
+
+\begin{equation}
+K_1 \approx \frac{[\ce{H+}]^2}{C_T}
+\quad\Longrightarrow\quad
+[\ce{H+}] \approx \sqrt{K_1 C_T}.
+\end{equation}
+
+A autoprotólise fornece:
+
+\begin{equation}
+[\ce{H+}] = \sqrt{K_w}.
+\end{equation}
+
+Assim, a estimativa usada é:
+
+\begin{equation}
+[\ce{H+}]_{\text{ini}} = \sqrt{\max(K_1\,[C_T],\;K_w)}.
+\end{equation}
+
+A concentração inicial de \([\ce{OH-}]\) é:
+
+\begin{equation}
+[\ce{OH-}]_{\text{ini}} = \frac{K_w}{[\ce{H+}]_{\text{ini}}}.
+\end{equation}
+
+\section{Conversão concentração \(\rightarrow\) moles e pisos numéricos}
+\label{sec:conc-para-moles}
+
+O volume líquido é aproximado pela concentração molar da água pura (55.508 mol/L):
+
+\begin{equation}
+V_L \approx \frac{n^L_{\ce{H2O}}}{55.508} \quad [\mathrm{L}].
+\end{equation}
+
+No chute inicial, toma-se \(C_T \equiv n^L_{\ce{CO2}}\) do pré-flash e converte-se
+para concentração:
+
+\begin{equation}
+C_T = n^L_{\ce{CO2}},\qquad [C_T] = \frac{C_T}{V_L} \quad [\mathrm{mol/L}].
+\end{equation}
+
+As concentrações iniciais do sistema carbonato são:
+
+\begin{equation}
+[\ce{CO2(aq)}]_{\text{ini}} = \alpha_0 [C_T],\quad
+[\ce{HCO3-}]_{\text{ini}} = \alpha_1 [C_T],\quad
+[\ce{CO3^2-}]_{\text{ini}} = \alpha_2 [C_T].
+\end{equation}
+
+A conversão para moles:
+
+\begin{equation}
+n_{\ce{CO2(aq)},\text{ini}} = [\ce{CO2(aq)}]_{\text{ini}}\,V_L,\quad
+n_{\ce{HCO3-},\text{ini}} = [\ce{HCO3-}]_{\text{ini}}\,V_L,\quad
+n_{\ce{CO3^2-},\text{ini}} = [\ce{CO3^2-}]_{\text{ini}}\,V_L,
+\end{equation}
+
+\begin{equation}
+n_{\ce{H+},\text{ini}} = [\ce{H+}]_{\text{ini}}\,V_L,\quad
+n_{\ce{OH-},\text{ini}} = [\ce{OH-}]_{\text{ini}}\,V_L.
+\end{equation}
+
+Por robustez numérica, aplica-se um piso para evitar inicializações nulas:
+
+\begin{equation}
+n_i \ge 10^{-16}.
+\end{equation}
+
+\section{Correções finais de fechamento de balanços e eletroneutralidade}
+\label{sec:correcoes_finais_chute}
+
+Após a construção heurística via \(\alpha_0,\alpha_1,\alpha_2\) e a conversão para moles,
+aplica-se um pós-ajuste para que o \emph{chute inicial} satisfaça, já de partida:
+(i) conservação de carbono; (ii) conservação de oxigênio; (iii) conservação de hidrogênio; e
+(iv) eletroneutralidade.
+
+\subsection{Ajuste de carbono}
+Definindo o carbono inorgânico total no chute
+\begin{equation}
+C_g = n_{\ce{CO2(aq)}}+n_{\ce{HCO3-}}+n_{\ce{CO3^{2-}}},
+\end{equation}
+impõe-se \(C_g \to n_{\ce{CO2},L}^{\text{pré-flash}}\) por um fator de escala aplicado às espécies carbonatadas
+(ou, alternativamente, por correção aditiva na espécie majoritária).
+
+\subsection{Ajuste de oxigênio (reservatório: água)}
+Definindo o total de oxigênio no chute
+\begin{equation}
+O_g = n_{\ce{H2O}}+2n_{\ce{CO2(aq)}}+3n_{\ce{HCO3-}}+3n_{\ce{CO3^{2-}}}+n_{\ce{OH-}},
+\end{equation}
+corrige-se água para fechar oxigênio:
+\begin{equation}
+\Delta O = O_{\mathrm{tot}}-O_g,
+\qquad
+n_{\ce{H2O}}\leftarrow n_{\ce{H2O}}+\Delta O.
+\end{equation}
+
+\subsection{Ajuste conjunto de H e carga via \texorpdfstring{\(\ce{H+}/\ce{OH-}\)}{H+/OH-}}
+Definindo a carga líquida no chute
+\begin{equation}
+Q_g = n_{\ce{H+}}-n_{\ce{OH-}}-n_{\ce{HCO3-}}-2n_{\ce{CO3^{2-}}},
+\end{equation}
+e o total de hidrogênio no chute \(H_g\), impõem-se as correções
+\begin{equation}
+\Delta H = H_{\mathrm{tot}}-H_g,
+\qquad
+\Delta Q = -Q_g.
+\end{equation}
+Assumindo que apenas \(\ce{H+}\) e \(\ce{OH-}\) serão ajustados, resolve-se o sistema
+\begin{equation}
+\Delta n_{\ce{H+}}+\Delta n_{\ce{OH-}}=\Delta H,
+\qquad
+\Delta n_{\ce{H+}}-\Delta n_{\ce{OH-}}=\Delta Q,
+\end{equation}
+resultando em
+\begin{equation}
+\Delta n_{\ce{H+}}=\frac{\Delta H+\Delta Q}{2},
+\qquad
+\Delta n_{\ce{OH-}}=\frac{\Delta H-\Delta Q}{2}.
+\end{equation}
+Então:
+\begin{equation}
+n_{\ce{H+}}\leftarrow n_{\ce{H+}}+\Delta n_{\ce{H+}},
+\qquad
+n_{\ce{OH-}}\leftarrow n_{\ce{OH-}}+\Delta n_{\ce{OH-}}.
+\end{equation}
+
+\subsection{Aritmética estendida}
+Esses ajustes são feitos em \texttt{long double} (aritmética estendida) para reduzir cancelamentos e erro de fechamento
+antes do início do solver principal.
+
+\section{Observação sobre verificações e detalhes de implementação}
+\label{sec:obs-verificacoes}
+
+As verificações de conservação (elementos) e eletroneutralidade, bem como
+detalhes de implementação (ordem de chamadas, tratamentos de falha,
+estratégias de \emph{fallback} e eventuais perturbações do chute) permanecem
+centralizados no texto de infraestrutura/solvers e nos trechos de código
+documentados ao longo do trabalho.
