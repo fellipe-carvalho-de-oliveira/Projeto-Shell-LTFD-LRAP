@@ -44,12 +44,14 @@ def logk(exe, root):
             raise ValueError(f"reaction {i+1}: reconstruction differs at printed precision")
     # The current C++ labels encode charge as sign then magnitude; the
     # historical report used a caret and magnitude then sign. Restrict aliases
-    # to the seven verified species; preserve the phase and charge identity.
+    # to the eleven verified species; preserve the phase and charge identity.
     aliases = {
         "H+(aq)": "H^+(aq)", "OH-(aq)": "OH^-(aq)",
         "CO3-2(aq)": "CO3^2-(aq)", "SO4-2(aq)": "SO4^2-(aq)",
         "Mg+2(aq)": "Mg^2+(aq)", "H2SiO4-2(aq)": "H2SiO4^2-(aq)",
-        "Ca+2(aq)": "Ca^2+(aq)",
+        "Ca+2(aq)": "Ca^2+(aq)", "HCO3-(aq)": "HCO3^-(aq)",
+        "HSO4-(aq)": "HSO4^-(aq)", "MgOH+(aq)": "MgOH^+(aq)",
+        "H3SiO4-(aq)": "H3SiO4^-(aq)",
     }
     mu = {}
     for name, value in re.findall(r"^\s*(\S+)\s+:\s+(\S+)\s*$", right, re.M):
