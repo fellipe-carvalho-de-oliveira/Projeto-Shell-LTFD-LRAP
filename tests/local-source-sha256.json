@@ -370,6 +370,11 @@
     "original": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7",
     "transferred": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7"
   },
+  "databases/pcsaft/standardProps.yaml": {
+    "edits": [],
+    "original": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877",
+    "transferred": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877"
+  },
   "documentation/Chemical and Phase Equilibria - One salt/chapters/01_contexto_escopo.tex": {
     "edits": [],
     "original": "e346c92986522dd6366c2fa6ceef9f239103e89746f8280834cebc0487a53abe",
@@ -680,6 +685,46 @@
     "edits": [],
     "original": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6",
     "transferred": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6"
+  },
+  "tests/fixtures/gibbs/ca_cl2/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "5684f41c840d2e1a766105fbdd796c0aea59721413bce2091bd0a7255c1a1bbd",
+    "transferred": "5684f41c840d2e1a766105fbdd796c0aea59721413bce2091bd0a7255c1a1bbd"
+  },
+  "tests/fixtures/gibbs/k_cl/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "6e026e83f4c37ffc0a6e28c992d70d0a93349e43434df5cd9a9d12943d0e5b89",
+    "transferred": "6e026e83f4c37ffc0a6e28c992d70d0a93349e43434df5cd9a9d12943d0e5b89"
+  },
+  "tests/fixtures/gibbs/k_no3/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "4efc1bfb8b61c7448a88001f57980ac81357ce35257e45466b6bd98e80a8b821",
+    "transferred": "4efc1bfb8b61c7448a88001f57980ac81357ce35257e45466b6bd98e80a8b821"
+  },
+  "tests/fixtures/gibbs/mg_cl2/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "6b62da736c0f36d17016f0bef54ae52dd5955973dc4cf133c65a714deace4d8c",
+    "transferred": "6b62da736c0f36d17016f0bef54ae52dd5955973dc4cf133c65a714deace4d8c"
+  },
+  "tests/fixtures/gibbs/mg_no3/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "c438990b122dd7c336f4fa77c2f02342e93da1c87440e45f6291ed3b099feb0f",
+    "transferred": "c438990b122dd7c336f4fa77c2f02342e93da1c87440e45f6291ed3b099feb0f"
+  },
+  "tests/fixtures/gibbs/na_cl/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "1bdf972d74f779f697d3e63259dd2ffe57ec0a0fb2c20c5c56187cb053d02f8a",
+    "transferred": "1bdf972d74f779f697d3e63259dd2ffe57ec0a0fb2c20c5c56187cb053d02f8a"
+  },
+  "tests/fixtures/gibbs/na_hco3/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "5713d436f8c145d2f92e04268e7d6bafa21af994f15e0b7f4d5e456bc2544f6a",
+    "transferred": "5713d436f8c145d2f92e04268e7d6bafa21af994f15e0b7f4d5e456bc2544f6a"
+  },
+  "tests/fixtures/gibbs/na_no3/molFracEquilibrium.dat": {
+    "edits": [],
+    "original": "76a23486e8307caf9d313d8e691a04007218eebaf5ea424820385226d47eee63",
+    "transferred": "76a23486e8307caf9d313d8e691a04007218eebaf5ea424820385226d47eee63"
   },
   "tests/references/gibbs_ca_cl2.historical.json": {
     "edits": [],
