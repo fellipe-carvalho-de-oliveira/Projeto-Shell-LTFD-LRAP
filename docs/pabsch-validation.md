@@ -107,3 +107,24 @@ O resultado remoto [46969360554](https://github.com/fellipe-carvalho-de-oliveira
 ### Experimento de admissão do passo Newton na raiz de pressão
 
 A análise de math_algorithms.cpp identifica que bissection usa rho_tol=dbl_epsilon*max(1,abs(rho_c)), onde dbl_epsilon=sqrt(2.22e-16). Um passo Newton representável e dentro do intervalo pode ser rejeitado por ser menor que aproximadamente 1.49e-8 relativo, forçando bisseção; além disso, newton_bissection testa o incremento relativo contra dbl_epsilon²*1000 (aproximadamente 2.22e-13). A discrepância entre estas escalas e as tolerâncias externas não prova, isoladamente, que cause as falhas Pabsch. Em 89a793b e ed88d28 foi preparado experimento descartável [46969924268](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46969924268): guard-only permite passo representável estritamente no bracket contraído e retorna se o ponto inicial satisfizer o critério original, mantendo tolerância de pressão e limite de 50 iterações; guard-refined testa também tolerância interna de pressão 1e-13 e piso de passo epsilon de double. A função compartilhada bissection e os solvers de raízes de PD/PDD permanecem intactos. Ambos preservam a rotina escalar Pabsch e a tolerância externa de cada série, comparador histórico e diagnóstico de fugacidades. Resultado ainda não confirmado. Não modificar a implementação principal em função dessa hipótese.
+
+### Reconciliação de 46970152932 — 2026-12-02
+
+Na retomada, main estava em b1488b4b3da9310eec03300ef748a5ff9341ff63. A execução [46970152932](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46970152932) concluiu os dois jobs com falha de CTest (exit 8), após verificação de hashes, preparação do checkout e compilação bem-sucedidas. Não houve falha operacional. Ambos avaliaram 84 pontos e 504 frações.
+
+| Variante | Sistema | Pontos acima de tol² | Maior err² | Maior abs(ln fL/fV) | Maior diferença absoluta de composição |
+| --- | --- | ---: | ---: | ---: | ---: |
+| guard-only | NaCl | 9/47 | 3.00980e-22 | 6.434113831999e-11 | 1.300000107562e-10 |
+| guard-only | KCl | 13/37 | 4.86159e-22 | 8.888257577860e-11 | 4.287203508868e-10 |
+| guard-refined | NaCl | 7/47 | 2.11337e-22 | 5.125399497180e-11 | 1.300000107562e-10 |
+| guard-refined | KCl | 12/37 | 2.09455e-22 | 3.360489751053e-11 | 4.296966671369e-10 |
+
+Pontos reprovados (índices de base 1):
+- guard-only NaCl: 8,9,10,11,12,14,15,16,17; KCl: 10,11,12,13,14,15,16,17,18,20,21,22,29.
+- guard-refined NaCl: 9,10,11,12,13,14,16; KCl: 10,11,12,13,14,17,18,19,20,21,22,33.
+
+Os quatro testes atingiram seus respectivos limites originais de 100 ou 300 avaliações em pelo menos um ponto. Máximo erro de normalização 3.33e-16; equações de molalidade reportadas com erro zero. Comparações de tabela dentro das tolerâncias históricas; os critérios externos de 1e-28/1e-30 permanecem reprovados. A alteração isolada do guard não é candidata à promoção. O modo refinado não reduz o total de 19 reprovações em relação ao legado e redistribui os pontos problemáticos.
+
+Rastreabilidade: jobs 143782204593 (guard-only) e 143782205388 (guard-refined). Os logs registram PC normalized table SHA-256 NaCl a7a7a6e126fadf52fa3024f49c1458da21a5b177873ea2fad15ba42b414f1157 e KCl ef502188c9999bd87f2a464d9cc0c9bb77c428dc7480aab6825b78dbcde97bc8. Este último diverge do hash normalizado KCl citado na tabela de auditoria acima (53682639...); reconciliar a definição/arquivo antes de atribuir identidade de hash. Não se alterou referência alguma. Hashes de saída NaCl/KCl: guard-only 6c0f18b0e3808f8a859651c286a8d1328084b9aeeb739557ead927cc96175766 / 529dc53f5d6ee9e634728744d9be7492cf330fa3b83ae1934e50cfd078bcee26; guard-refined ddb74889248f933f71562073aa05fa96091ed03f7e24435b2996e969f24e36d3 / 04416446a80383eacd25825c4f9c52aef6fb97153ecd0eae40858d6094fef5d6.
+
+Próxima hipótese: distinguir o ruído de raiz de pressão/EOS do erro de iteração escalar. Medir a evolução de normalização da fase líquida, mudanças de K e resíduo de pressão em ambas as fases no estado de entrada de cada iteração. A rotina escalar aplica a derivada parcial em xH2O, embora simultaneamente atualize as demais frações e K de vapor; o Newton acoplado global já foi rejeitado. Não substituir a iteração por outro solver antes de testar um diagnóstico localizado na trajetória original, com critérios originais e referência independente.
