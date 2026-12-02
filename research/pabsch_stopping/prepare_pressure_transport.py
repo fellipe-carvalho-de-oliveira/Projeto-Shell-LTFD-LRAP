@@ -60,7 +60,8 @@ static int pabsch_roots[2];
   }
   if (calc_DlnFug)
 """)
-    source = source[:start]+declarations+fn+source[end:]
+    # The scalar solver precedes the fugacity helper definition in this file.
+    source = declarations+source[:start]+fn+source[end:]
     start = source.index("auto equilibrium_H2O_otherVolatileComponent_and_electrolytes3(")
     end = source.index("auto equilibrium_H2O_otherVolatileComponent_and_electrolytes2(", start)
     fn = source[start:end]
