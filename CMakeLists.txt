@@ -147,6 +147,16 @@ if(BUILD_TESTING)
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG"
         TIMEOUT 1800 LABELS investigation)
 
+    # Preserve the salted Gibbs variant and its own strict local reference.
+    add_executable(water_co2_NaHCO3_minG "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp")
+    target_link_libraries(water_co2_NaHCO3_minG PRIVATE equilibrium)
+    add_test(NAME water_co2_NaHCO3_minG COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3_minG "$<TARGET_FILE:water_co2_NaHCO3_minG>")
+    set_tests_properties(water_co2_NaHCO3_minG PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG"
+        TIMEOUT 3600 LABELS investigation
+        ENVIRONMENT "CASE_START=0;CASE_COUNT=29;ENABLE_THERMO_DEBUG=0;Z_CO2_OVERALL=0.1")
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

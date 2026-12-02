@@ -18,6 +18,7 @@ CASE_CONFIG = {
     "water_co2_NaCl": ("NaCl", [1.0, 3.0, 5.0]),
     "water_co2_KCl": ("KCl", [2.0, 4.0]),
     "water_co2_NaHCO3": ("NaHCO3", [0, .01, .1, 1, .01, .1, 1, 0, .01, .1, 1] + [.01, .1, 1] * 6),
+    "water_co2_NaHCO3_minG": ("NaHCO3", [0, .01, .1, 1, .01, .1, 1, 0, .01, .1, 1] + [.01, .1, 1] * 6),
 }
 METRICS = {
     "temperature_K": r"^  T = (\S+) K",
@@ -36,6 +37,17 @@ BICARBONATE_METRICS = {
 }
 
 
+# Preserve the original summary key norm_equations, which in this variant
+# stores the Gibbs objective (not a residual norm).
+BICARBONATE_GIBBS_METRICS = {
+    "norm_equations": r"^Valor da funcao objetivo G: (\S+)",
+    "liquid_charge_solver": r"^Carga liquida na solucao final: (\S+)",
+    "max_abs_constraint": r"^Max \|restricao\|: (\S+)",
+    "nlopt_numevals": r"^Numero de avaliacoes: (\S+)",
+    "nlopt_status": r"^Status NLopt: (\S+)",
+}
+
+
 # Reject incomplete runs even when the original executable returns zero.
 def parse_report(report, case_name):
     salt, molalities = CASE_CONFIG[case_name]
@@ -46,8 +58,11 @@ def parse_report(report, case_name):
     quality_errors = []
     bicarbonate = salt == "NaHCO3"
     patterns = METRICS | (BICARBONATE_METRICS if bicarbonate else {})
-    gibbs = case_name == "water_co2_minG"
-    if gibbs:
+    gibbs = case_name in ("water_co2_minG", "water_co2_NaHCO3_minG")
+    salted_gibbs = gibbs and bicarbonate
+    if salted_gibbs:
+        patterns = patterns | BICARBONATE_GIBBS_METRICS
+    elif gibbs:
         # The original Gibbs summary does not contain a Newton residual norm.
         patterns = {key: value for key, value in patterns.items() if key != "norm_equations"}
     reaction_max = 0.0
@@ -90,7 +105,9 @@ def parse_report(report, case_name):
         if gibbs:
             residuals = re.findall(r"^[ \t]*Reação \d+: (\S+)$", block, re.M)
             fugacity = re.findall(r"^ln\(fug_Liq/fug_Vap\) para (?:H2O|CO2): (\S+)$", block, re.M)
-            energy = re.findall(r"^G final \(J\): (\S+)$", block, re.M)
+            energy_pattern = (BICARBONATE_GIBBS_METRICS["norm_equations"]
+                              if salted_gibbs else r"^G final \(J\): (\S+)$")
+            energy = re.findall(energy_pattern, block, re.M)
             if len(residuals) != 3 or len(fugacity) != 2 or len(energy) != 1:
                 raise ValueError(f"case {case}: incomplete Gibbs consistency diagnostics")
             if not all(math.isfinite(float(x)) for x in residuals + fugacity + energy):
@@ -105,7 +122,13 @@ def parse_report(report, case_name):
             metrics[key] = float(matches[0])
             if not math.isfinite(metrics[key]):
                 raise ValueError(f"case {case}: non-finite {key}")
+        # A negative optimizer status is not a successful termination even if
+        # the legacy report prints "Convergencia: Sim".
+        if salted_gibbs and metrics["nlopt_status"] <= 0:
+            quality_errors.append(f"case {case}: non-success NLopt status {metrics['nlopt_status']:.0f}")
         cases[case] = metrics
+    if salted_gibbs:
+        print("Reference field norm_equations denotes the Gibbs objective, not a norm.")
     if gibbs:
         print(f"Gibbs consistency diagnostics: max |lnQ-lnK|={reaction_max}; max |ln(fL/fV)|={fugacity_max}")
         print("Gibbs pH regression is not a certification of thermodynamic consistency.")
@@ -139,7 +162,7 @@ def compare(report, reference, case_name):
 
 # Monitor the original output file while it runs without editing the solver.
 def run_monitored(executable, case_name):
-    deadline = time.monotonic() + (3500 if case_name == "water_co2" else 1700)
+    deadline = time.monotonic() + (3500 if case_name in ("water_co2", "water_co2_NaHCO3_minG") else 1700)
     before = set(Path.cwd().glob("otimizacao_*.txt"))
     last_progress = None
     # Use inherited stdout/stderr; never buffer the entire run until termination.

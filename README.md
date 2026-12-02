@@ -37,7 +37,7 @@ ctest --test-dir build -L '^investigation$' --no-tests=error --output-on-failure
 ```
 
 
-The investigations currently include Born, NaHCO3 and the water–CO2 Gibbs variant. They are not marked expected-fail, skipped or allowed to fail silently. New tests without remote approval evidence remain in the investigation category. Promotion requires documented evidence under the original acceptance criteria and resolution of relevant scientific issues.
+The investigations currently include Born, NaHCO3 and both reactive Gibbs variants. They are not marked expected-fail, skipped or allowed to fail silently. New tests without remote approval evidence remain in the investigation category. Promotion requires documented evidence under the original acceptance criteria and resolution of relevant scientific issues.
 
 ## Third-party components
 
@@ -56,6 +56,8 @@ The checkout may be located in any directory, including a path containing spaces
 The original salt-free case uses the published 37-point series from Ascani et al. (2022), supporting information, Table 7, pp. 12–14, with experimental data attributed to Peng et al. (2013), Journal of Supercritical Fluids 82, 129–137. The reaction JSON cites Duan (2008). NaCl and KCl follow Tables 9 and 10, with experimental data attributed to Li et al. and Mutailipu et al., respectively. All 42 points passed the original local regression tolerances in Actions run 46915575473.
 
 The NaHCO3 series follows Table 8. All 29 points reproduce the saved PC metrics within the original tolerances, but case 23 fails the original electroneutrality check both locally and remotely. The Gibbs-minimization variant uses its own 37-point PC reference; its pH regression and thermodynamic consistency remain unresolved (Actions run 46919239402). Neither is a scientific approval.
+
+The salted Gibbs variant uses the same 29 published points with its own PC reference. Its reference field norm_equations stores the objective G, not a residual norm. The saved run reported convergence and electroneutrality for all points, but point 20 returned NLopt status -4 and chemical equilibrium residuals were substantial. The strict investigation checks the original metrics and rejects a non-success optimizer status. This does not establish thermodynamic validity.
 
 Run an individual case:
 

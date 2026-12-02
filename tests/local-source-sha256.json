@@ -340,6 +340,16 @@
     "original": "04d59c84dfccb7d1af7b7d95d537326ac7c8d4e8b3d278be6f0990b22dc146a1",
     "transferred": "04d59c84dfccb7d1af7b7d95d537326ac7c8d4e8b3d278be6f0990b22dc146a1"
   },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/WaterCo2Equilibrium.json": {
+    "edits": [],
+    "original": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f",
+    "transferred": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f"
+  },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp": {
+    "edits": [],
+    "original": "5ab41ac0d942e5322031574a7201f6cf7c31bec9c63efb94a86d4fb2f0aca48f",
+    "transferred": "5ab41ac0d942e5322031574a7201f6cf7c31bec9c63efb94a86d4fb2f0aca48f"
+  },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/WaterCo2Equilibrium.json": {
     "edits": [],
     "original": "255c81817b154ff1e00562c2fecf6008ed423b460a87e91de8cdd00a40e6cd3b",
@@ -395,6 +405,11 @@
     "edits": [],
     "original": "238d5830d7e32311dc8bfaa541737e4845b1b32a1d208a0e9cfa156f44a2e4a0",
     "transferred": "238d5830d7e32311dc8bfaa541737e4845b1b32a1d208a0e9cfa156f44a2e4a0"
+  },
+  "tests/references/water_co2_NaHCO3_minG.current.json": {
+    "edits": [],
+    "original": "90ea9c48fffbf7331db3f88fc7415272c501710c361c251f22e42aac93c3fd8a",
+    "transferred": "90ea9c48fffbf7331db3f88fc7415272c501710c361c251f22e42aac93c3fd8a"
   },
   "tests/references/water_co2_minG.current.json": {
     "edits": [],

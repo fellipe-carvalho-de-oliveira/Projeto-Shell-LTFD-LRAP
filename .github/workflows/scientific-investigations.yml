@@ -17,6 +17,8 @@ on:
       - 'tests/local-source-sha256.json'
       - 'tests/references/water_co2_NaHCO3.current.json'
       - 'tests/references/water_co2_minG.current.json'
+      - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/**'
+      - 'tests/references/water_co2_NaHCO3_minG.current.json'
       - 'CMakeLists.txt'
       - '.github/workflows/scientific-investigations.yml'
   workflow_dispatch:
@@ -28,7 +30,7 @@ jobs:
   scientific:
     name: Scientific investigations - strict tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 210
     defaults:
       run:
         working-directory: portable checkout
