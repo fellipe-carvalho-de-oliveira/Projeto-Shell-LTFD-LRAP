@@ -360,6 +360,13 @@
     "original": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed",
     "transferred": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed"
   },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "d8244c99b39d38788916ca94d908a44767589c9d7472bdd97b4b8d4562814c44",
+    "transferred": "659234a5b12c7b11dc8880fd101598c7dabb7095f8be47ec7aaeadf8c0c44b9c"
+  },
   "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp": {
     "edits": [
       "converted three absolute includes and one database path to project-relative paths"
@@ -453,6 +460,11 @@
     "edits": [],
     "original": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb",
     "transferred": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb"
+  },
+  "tests/references/pabsch_co2_solubility.current.json": {
+    "edits": [],
+    "original": "fc1fc1d32255b8a2c7b6ba90c5c2b22c590d50c55fa6d01f4000af816b614c45",
+    "transferred": "fc1fc1d32255b8a2c7b6ba90c5c2b22c590d50c55fa6d01f4000af816b614c45"
   },
   "tests/references/pabsch_water_co2_ca_cl2.current.json": {
     "edits": [],

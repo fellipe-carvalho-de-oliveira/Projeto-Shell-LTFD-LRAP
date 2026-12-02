@@ -22,6 +22,7 @@ on:
       - 'examples/pcsaft/cpp/electrolytes_pabsch_et_al/**'
       - 'tests/references/pabsch_*.current.json'
       - 'tests/check_pabsch_nacl.py'
+      - 'tests/check_pabsch_solubility.py'
       - 'examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/**'
       - 'tests/check_gibbs_kno3.py'
       - 'tests/references/gibbs_*.historical.json'

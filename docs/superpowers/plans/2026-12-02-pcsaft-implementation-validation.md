@@ -54,7 +54,7 @@ O [manifesto da inspeção](../../import-manifest.json) lista os 127 arquivos ca
 
 ## Inventário dos executáveis
 
-Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 19 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
+Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 20 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
 
 ### Equilíbrio químico e de fases
 
@@ -72,7 +72,7 @@ Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem
 
 | Executável | Referência e situação |
 | --- | --- |
-| `electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp` | Importado: 20 pontos de pressão, stdout auditado; investigação remota pendente. |
 | `electrolytes_pabsch_et_al/water_co2/main.cpp` | Referência própria a verificar. |
 | `electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp` | 8 pontos reproduzidos; convergência declarada aprovada, condição dy0 pendente. |
 | `electrolytes_pabsch_et_al/water_co2_k+_cl-/main.cpp` | 37 pontos reproduzidos, 11 não convergidos pelo critério original. |

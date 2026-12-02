@@ -176,6 +176,14 @@ if(BUILD_TESTING)
     add_pabsch_case(pabsch_water_co2_mg_no3 "water_co2_mg+2_no3-")
     add_pabsch_case(pabsch_water_co2_na_hco3 "water_co2_na+_HCO3-")
 
+    # The original pressure sweep reports its table on stdout, not output.dat.
+    add_executable(pabsch_co2_solubility "examples/pcsaft/cpp/electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp")
+    target_link_libraries(pabsch_co2_solubility PRIVATE equilibrium)
+    add_test(NAME pabsch_co2_solubility COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_pabsch_solubility.py" "$<TARGET_FILE:pabsch_co2_solubility>")
+    set_tests_properties(pabsch_co2_solubility PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 1800 LABELS investigation)
+
     # Generate the Gibbs feed with the actual KNO3 producer in a disposable tree.
     add_executable(gibbs_k_no3 "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp")
     target_link_libraries(gibbs_k_no3 PRIVATE equilibrium)

@@ -144,10 +144,14 @@ Auditoria dos oito pares Gibbs: T/P/molalidade e ordem iguais aos produtores, ma
 
 Piloto KNO3: 3 pontos, 24/24 métricas do relatório bruto e 18/18 frações históricas verificadas. Todos os 3 não atingiram a comparação original 1e-12. O fonte e o resumo foram incorporados; removeram-se somente seis declarações/leituras redundantes do standardProps.yaml (vetores carregados nunca utilizados), com comentário explicativo; G padrão continua zero. Novo teste integrado produz a entrada com o flash real, em árvore temporária, e não substitui o cálculo por valores históricos. O modo de auditoria histórica exige os dois arquivos originais e seus hashes. Compilação e execução remota pendentes.
 
+## Série de solubilidade Pabsch — 2026-12-02
+
+A pasta legada CO2 solubility in function of molality contém na realidade uma varredura de pressão a 400 K e 5 mol/kg NaCl, 20 pontos de 5 a 400 bar. O fonte abre output.dat, mas nunca grava nele; a referência declara source=stdout. O relatório bruto de 3722 bytes tem SHA-256 1c80d14469cbe648394e572abe5c0006eee318c14d766a6232fc5171d26ed8df, idêntico ao hash normalizado, e as 40 métricas coincidem exatamente com o resumo. O PC declarou convergência nos 20 pontos (11–12 iterações), sob a ressalva dy0 existente. O fonte teve somente quatro prefixos de caminho convertidos, e o resumo foi preservado. O novo teste isolado verifica tabela, pressão, condições, frações finitas e convergência declarada; compilação e execução remotas pendentes. O caso binário water_co2 não tem pasta regression nem relatório salvo no diretório de origem: requer triagem antes de declarar regressão. README corrigido no commit 410d107.
+
 ## Retomada
 
-1. Conferir a nova execução de engenharia/regressões e as 13 investigações, especialmente gibbs_k_no3_integrated; não promover apenas por reprodução de tabela.
-2. Auditar as duas séries Pabsch restantes (binário e CO2 solubility in function of molality), com referência específica. O output.dat corrente do segundo caso está vazio na origem; investigar seu resumo e formato. 
+1. Conferir a nova execução de engenharia/regressões e as 14 investigações, especialmente gibbs_k_no3_integrated; não promover apenas por reprodução de tabela.
+2. Conferir o novo teste pabsch_co2_solubility e buscar referência própria para o binário Pabsch, sem confundir dados de literatura com regressão do PC. 
 3. Generalizar o piloto aos sete pares Gibbs/Pabsch restantes em árvores temporárias com as frações geradas pelo produtor, ordem e T/P/molalidade verificados. Não usar uma tabela de referência como substituto de execução do produtor; não declarar convergência se o produtor não atingir critério original. Registrar explicitamente se a entrada é apenas uma investigação.
 4. Investigar Born, eletroneutralidade NaHCO3 caso 23, as duas variantes reativas Gibbs e os critérios Pabsch (variação quadrática e condição dy0). Não alterar algoritmos ou tolerâncias sem autorização. Triar saídas antigas do mainCo2reservoir.cpp para referência própria; standardProps.yaml e dados de terceiros pendentes.
 5. Ampliar o recorte incluindo derivadas de flash/bolha, demais Gibbs, CCE e diagnósticos com referências próprias. Quando o login do coordenador for fornecido, conceder acesso de escrita e verificar o convite. Licença pública pendente.
