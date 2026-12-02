@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'research/pabsch_stopping/**'
+      - 'research/pabsch_stopping/prepare_experiment.py'
       - '.github/workflows/pabsch-stopping-comparison.yml'
   workflow_dispatch:
 
