@@ -2,6 +2,8 @@
 
 Atualizado em 2026-12-02. Este arquivo guarda o ponto de retomada do trabalho. O projeto reúne o núcleo C++ de PC-SAFT/ePC-SAFT e exemplos de equilíbrio de fases e químico para água, CO₂ e sais.
 
+O [plano de implementação e validação](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) contém a lista de executáveis, os critérios de comparação com o PC e as condições de inclusão.
+
 ## Decisões em vigor
 
 - O destino é o repositório privado pessoal `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP`. Trabalhar em `main` com commits normais. O bloqueio de force-push foi adiado.

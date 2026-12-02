@@ -1,0 +1,115 @@
+# Plano de implementação e validação PC-SAFT e ePC-SAFT
+
+**Objetivo** — disponibilizar a biblioteca C++ e os exemplos aprovados e comprovar, no GitHub Actions, a correspondência com os arquivos e resultados do PC.
+
+**Execução** — manter o repositório na conta pessoal e trabalhar em `main` com commits de avanço normal. Preparar o envio em memória. Ler a árvore de origem sem modificá-la. Compilar e executar os casos em um runner limpo do GitHub.
+
+**Ferramentas** — CMake, CTest, GitHub Actions, C++20, NLopt e Python 3. O runner atual é Ubuntu 24.04 com GCC 13. Confirmar o uso de Fortran, Eigen e Gnuplot a partir dos alvos que precisarem deles.
+
+**Decisões e estado** — [PROJECT_STATE.md](../../../PROJECT_STATE.md).
+
+## Escopo de implementação
+
+- Núcleo PC-SAFT/ePC-SAFT e derivadas analíticas em `PCSAFT/`; leitura e bancos selecionados em `databases/pcsaft/`.
+- Equilíbrio de fases, reações, saturação, CCE, propriedades padrão e análise estatística. A inclusão dos fontes de DIRECT, ODRPACK e quadratura depende da necessidade e dos termos de redistribuição da cópia usada.
+- Casos da lista abaixo, documentação própria de métodos e implementação e referências verificadas. Manter o README em inglês, refletindo apenas o que o repositório oferece.
+- Preservar as exclusões de `PROJECT_STATE.md`. Para inclusões de origem incerta, registrar a pendência e pedir decisão antes do envio. Mudanças de portabilidade aprovadas ficam na cópia enviada. Mudanças nos cálculos e alterações de tolerância exigem autorização.
+
+## Tarefas e evidências
+
+### 1. Fechar a seleção de arquivos e entradas
+
+- [ ] Vincular cada executável às bibliotecas, arquivos de entrada e licenças que ele realmente usa. Conferir as rotinas de Paulo Lage, os termos do ODRPACK e a proveniência dos bancos e tabelas embutidas. Preservar avisos de terceiros aplicáveis.
+- [ ] Registrar em `tests/local-source-sha256.json` o SHA-256 do arquivo original e o do conteúdo enviado, com a descrição de cada ajuste de caminho. Verificar o destino pessoal, a visibilidade privada, o manifesto aprovado e o SHA remoto.
+- [ ] Para os oito casos salinos de Gibbs, preparar `molFracEquilibrium.dat` no runner a partir do `output.dat` do caso correspondente de Pabsch. Foram conferidas as mesmas sequências locais de temperatura, pressão e molalidade para os oito pares. Validar a ordem das frações e uma linha por ponto antes de executar Gibbs.
+- [ ] Para CCE, identificar a origem do ponto de bolha usado em `Implementation_tests/Bubble P/Bubble_P_met_isob.dat` e comparar a execução com o `cce.out` local compatível. Documentar qualquer mudança aprovada no insumo.
+
+### 2. Compilar e executar no GitHub Actions
+
+- [ ] Em `CMakeLists.txt`, registrar um alvo e um teste CTest por fonte com ponto de entrada aprovado. Dar alvos separados a `main.cpp` e `mainCo2reservoir.cpp`. Compilar as dependências comuns com avisos habilitados e registrar o perfil de compilação de cada caso.
+- [ ] Executar cada caso na sua pasta de trabalho no runner, com entradas verificadas. Rodar o produtor de frações de equilíbrio antes do caso Gibbs que as consome. Registrar separadamente falha de configuração, compilação, execução ou regressão.
+- [ ] Em `.github/workflows/validate.yml`, checar os hashes do envio, configurar e compilar via CMake e executar o conjunto via CTest. Associar o SHA da execução à lista de arquivos validada. Manter saídas e logs de execução fora do Git.
+- [ ] Em `tests/local-results.json`, registrar as referências locais verificadas e seus critérios. Usar `tests/check_diagnostic.py` para comparar a saída remota. Um caso só recebe o status de equivalência após a comparação com referência local correspondente. Registrar referência ausente ou incompatível como pendência.
+
+### 3. Aplicar os critérios por família
+
+| Família | O que validar |
+| --- | --- |
+| Equilíbrio químico e de fases | Cobertura dos pontos, convergência reportada, pH e frações molares finitos, e balanços de matéria e carga onde aplicáveis. Comparar as grandezas disponíveis com o resumo local, usando as tolerâncias existentes. |
+| Série de Pabsch | Cobertura das condições de temperatura, pressão e molalidade, conclusão do flash e frações de fase ou solubilidade para cada condição. Comparar tabelas com as referências locais e verificar as frações usadas como entrada pelos casos de Gibbs. |
+| Minimização de Gibbs | Relatórios de otimização, resultado de convergência, composições, molalidades e grandezas de Gibbs ou isofugacidade registradas pelo caso. Para as variantes de propriedades padrão e derivadas, usar as grandezas de saída do diagnóstico correspondente. |
+| CCE | Pressão de bolha e série completa de frações, volume relativo, volume molar e densidade em função da pressão. Comparar com a saída local de um caso com a mesma entrada. |
+| Diagnósticos | Usar o SHA-256 normalizado já utilizado no projeto para `kij(T)` e derivadas eletrolíticas. Para Born, comparar número de verificações, máximos e suas grandezas com as tolerâncias locais. Para `sigma(T)` e log K, identificar primeiro uma referência correspondente ao executável. |
+
+- [ ] Investigar a divergência em Born comparando a versão dos fontes e o perfil de compilação que geraram a referência. A tentativa com `-O2` já reproduziu o perfil original e preservou a diferença. Manter a regressão explícita até fechar a comparação.
+- [ ] Registrar, por executável, fonte, referência utilizada, compilação, saída, métricas e resultado no Actions. Os limiares já existentes vêm dos resumos locais. Onde faltarem referência ou tolerância, registrar a lacuna antes de afirmar equivalência.
+
+### 4. Fechar a entrega
+
+- [ ] Atualizar `README.md` com dependências confirmadas, comandos, autoria e referências. Manter pendentes as decisões de licença do código próprio e as condições para eventual abertura pública.
+- [ ] Registrar a URL privada, SHA publicado, inventário enviado e excluído, resultado de cada executável e pendências. Com o login do coordenador, conceder escrita e verificar se o convite está pendente ou o acesso está ativo.
+- [ ] Atualizar [PROJECT_STATE.md](../../../PROJECT_STATE.md) com a última execução verificada e o próximo ponto de retomada.
+
+## Inventário dos executáveis
+
+Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. Três diagnósticos já estão no GitHub.
+
+### Equilíbrio químico e de fases
+
+| Executável | Referência e situação |
+| --- | --- |
+| `Chemical_and_Phase_Equilibrium/water_co2/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `Chemical_and_Phase_Equilibrium/water_co2_KCl/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaCl/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/mainCo2reservoir.cpp` | Referência própria a verificar. |
+
+### Série de Pabsch
+
+| Executável | Referência e situação |
+| --- | --- |
+| `electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2/main.cpp` | Referência própria a verificar. |
+| `electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_k+_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_k+_no3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_mg+2_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_mg+2_no3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_na+_HCO3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_na+_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_na+_no3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+
+### Minimização de Gibbs
+
+| Executável | Referência e situação |
+| --- | --- |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_G_standard_at_T_and_P/main.cpp` | Referência própria a verificar. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_minimization/main.cpp` | Referência própria a verificar. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp` | Referência própria a verificar. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/teste_derivatives_of_chemical_potencial/main.cpp` | Referência própria a verificar. |
+
+### Diagnósticos e CCE
+
+| Executável | Referência e situação |
+| --- | --- |
+| `Chemical_potencial_from_logK/main.cpp` | Referência própria a verificar. |
+| `teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp` | Validado. SHA-256 igual ao do PC. |
+| `teste_sigma_as_T_func/main.cpp` | Referência própria a verificar. |
+| `testes_derivadas_termo_eletrolitico/water_co2_na+_cl-/main.cpp` | Validado. SHA-256 igual ao do PC. |
+| `verificacaoTermoBorn/main.cpp` | Comparado com o PC. Divergência em Born. |
+| `Implementation_tests/CCE/cce.cpp` | Referência própria a verificar. |
+
+### Casos adiados por dados de terceiros
+
+- `Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/main.cpp`. O YAML obrigatório com linhas de amarração fica pendente até confirmação de redistribuição.
+- `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/main.cpp`. A variante traz medições experimentais embutidas e depende da verificação da origem e das condições de redistribuição.
