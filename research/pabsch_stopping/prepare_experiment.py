@@ -43,7 +43,7 @@ def main():
   double diagnostic_dx = 0.0, diagnostic_dy = 0.0;
   int diagnostic_evaluations = 0;""")
     stop_new = stop if args.backend == "legacy" else stop.replace("(std::fabs(dy0))", "(std::fabs(dy0) < tol)")
-    block = replace_once(block, stop, """// Capture the actual last changes without modifying the iterates.
+    block = replace_once(block, stop + "   ", """// Capture the actual last changes without modifying the iterates.
     diagnostic_dx = std::fabs(dx0);
     diagnostic_dy = std::fabs(dy0);
     ++diagnostic_evaluations;
