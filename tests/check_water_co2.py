@@ -14,6 +14,7 @@ from check_diagnostic import normalized_hash
 # Salt concentrations follow the verified local report and published input order.
 CASE_CONFIG = {
     "water_co2": (None, []),
+    "water_co2_minG": (None, []),
     "water_co2_NaCl": ("NaCl", [1.0, 3.0, 5.0]),
     "water_co2_KCl": ("KCl", [2.0, 4.0]),
     "water_co2_NaHCO3": ("NaHCO3", [0, .01, .1, 1, .01, .1, 1, 0, .01, .1, 1] + [.01, .1, 1] * 6),
@@ -45,6 +46,12 @@ def parse_report(report, case_name):
     quality_errors = []
     bicarbonate = salt == "NaHCO3"
     patterns = METRICS | (BICARBONATE_METRICS if bicarbonate else {})
+    gibbs = case_name == "water_co2_minG"
+    if gibbs:
+        # The original Gibbs summary does not contain a Newton residual norm.
+        patterns = {key: value for key, value in patterns.items() if key != "norm_equations"}
+    reaction_max = 0.0
+    fugacity_max = 0.0
     # The bicarbonate report records salt molality in its final table, not in each header.
     if bicarbonate:
         table = report.split("COMPARAÇÃO FINAL DE TODOS OS pH", 1)[1]
@@ -79,6 +86,17 @@ def parse_report(report, case_name):
                             fractions[1].split("==========", 1)[0], re.M)
         if len(values) != (9 if bicarbonate else 10 if salt else 8) or not all(math.isfinite(float(x)) for x in values):
             raise ValueError(f"case {case}: invalid phase fractions")
+        # Record thermodynamic consistency separately from the saved pH regression.
+        if gibbs:
+            residuals = re.findall(r"^[ \t]*Reação \d+: (\S+)$", block, re.M)
+            fugacity = re.findall(r"^ln\(fug_Liq/fug_Vap\) para (?:H2O|CO2): (\S+)$", block, re.M)
+            energy = re.findall(r"^G final \(J\): (\S+)$", block, re.M)
+            if len(residuals) != 3 or len(fugacity) != 2 or len(energy) != 1:
+                raise ValueError(f"case {case}: incomplete Gibbs consistency diagnostics")
+            if not all(math.isfinite(float(x)) for x in residuals + fugacity + energy):
+                raise ValueError(f"case {case}: non-finite Gibbs diagnostics")
+            reaction_max = max(reaction_max, *(abs(float(x)) for x in residuals))
+            fugacity_max = max(fugacity_max, *(abs(float(x)) for x in fugacity))
         metrics = {}
         for key, pattern in patterns.items():
             matches = re.findall(pattern, block, re.M)
@@ -88,6 +106,9 @@ def parse_report(report, case_name):
             if not math.isfinite(metrics[key]):
                 raise ValueError(f"case {case}: non-finite {key}")
         cases[case] = metrics
+    if gibbs:
+        print(f"Gibbs consistency diagnostics: max |lnQ-lnK|={reaction_max}; max |ln(fL/fV)|={fugacity_max}")
+        print("Gibbs pH regression is not a certification of thermodynamic consistency.")
     return cases, quality_errors
 
 

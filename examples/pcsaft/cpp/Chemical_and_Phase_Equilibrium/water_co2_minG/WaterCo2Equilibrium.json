@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "title": "H2O-CO2(aq) reactive set",
+    "units": { "charge": "elementary charge", "stoich": "moles" },
+    "notes": "Sistema reativo água + CO2."
+  },
+  "reactions": [
+    {
+      "id": 1,
+      "equation": "CO2(aq) + H2O(l) <=> HCO3-(aq) + H+(aq)",
+      "reactants": [
+        { "species": "CO2", "phase": "aq", "charge": 0,  "nu": 1.0, "elements": { "C": 1, "O": 2 } },
+        { "species": "H2O","phase": "l",  "charge": 0,  "nu": 1.0, "elements": { "H": 2, "O": 1 } }
+      ],
+      "products": [
+        { "species": "HCO3","phase": "aq", "charge": -1, "nu": 1.0, "elements": { "H": 1, "C": 1, "O": 3 } },
+        { "species": "H",   "phase": "aq", "charge": 1,  "nu": 1.0, "elements": { "H": 1 } }
+      ]
+    },
+    {
+      "id": 2,
+      "equation": "HCO3-(aq) <=> CO3-2(aq) + H+(aq)",
+      "reactants": [
+        { "species": "HCO3", "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "H": 1, "C": 1, "O": 3 } }
+      ],
+      "products": [
+        { "species": "CO3",  "phase": "aq", "charge": -2, "nu": 1.0, "elements": { "C": 1, "O": 3 } },
+        { "species": "H",    "phase": "aq", "charge": 1,  "nu": 1.0, "elements": { "H": 1 } }
+      ]
+    },
+    {
+      "id": 3,
+      "equation": "H2O(l) <=> H+(aq) + OH-(aq)",
+      "reactants": [
+        { "species": "H2O", "phase": "l",  "charge": 0,  "nu": 1.0, "elements": { "H": 2, "O": 1 } }
+      ],
+      "products": [
+        { "species": "H",   "phase": "aq", "charge": 1,  "nu": 1.0, "elements": { "H": 1 } },
+        { "species": "OH",  "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "O": 1, "H": 1 } }
+      ]
+    }
+  ]
+}

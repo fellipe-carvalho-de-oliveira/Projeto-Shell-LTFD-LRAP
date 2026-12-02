@@ -340,6 +340,16 @@
     "original": "04d59c84dfccb7d1af7b7d95d537326ac7c8d4e8b3d278be6f0990b22dc146a1",
     "transferred": "04d59c84dfccb7d1af7b7d95d537326ac7c8d4e8b3d278be6f0990b22dc146a1"
   },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/WaterCo2Equilibrium.json": {
+    "edits": [],
+    "original": "255c81817b154ff1e00562c2fecf6008ed423b460a87e91de8cdd00a40e6cd3b",
+    "transferred": "255c81817b154ff1e00562c2fecf6008ed423b460a87e91de8cdd00a40e6cd3b"
+  },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp": {
+    "edits": [],
+    "original": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed",
+    "transferred": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed"
+  },
   "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp": {
     "edits": [
       "made three include and database paths relative"
@@ -385,5 +395,10 @@
     "edits": [],
     "original": "238d5830d7e32311dc8bfaa541737e4845b1b32a1d208a0e9cfa156f44a2e4a0",
     "transferred": "238d5830d7e32311dc8bfaa541737e4845b1b32a1d208a0e9cfa156f44a2e4a0"
+  },
+  "tests/references/water_co2_minG.current.json": {
+    "edits": [],
+    "original": "7df6538d53697da995b38e6e5e0881074cc970eb1fe233a03c73802f34df4b02",
+    "transferred": "7df6538d53697da995b38e6e5e0881074cc970eb1fe233a03c73802f34df4b02"
   }
 }

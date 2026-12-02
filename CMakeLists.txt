@@ -138,6 +138,15 @@ if(BUILD_TESTING)
         TIMEOUT 1800 LABELS regression
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;USE_NUMERICAL_JACOBIAN=0;COMPARE_JACOBIANS=0;ENABLE_THERMO_DEBUG=0;MAX_OUTER_ITER=100;MAX_INNER_ITER=100;Z_CO2_OVERALL=0.1")
 
+    # Compare the Gibbs-minimization variant against its own saved reference.
+    add_executable(water_co2_minG "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp")
+    target_link_libraries(water_co2_minG PRIVATE equilibrium)
+    add_test(NAME water_co2_minG COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_minG "$<TARGET_FILE:water_co2_minG>")
+    set_tests_properties(water_co2_minG PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG"
+        TIMEOUT 1800 LABELS regression)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

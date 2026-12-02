@@ -53,6 +53,8 @@ All rights reserved until release.
 
 The NaHCO3 series follows Table 8 of the same supporting information. The saved PC run converged at all 29 points, but case 23 failed its original electroneutrality check. Numerical agreement with that reference does not waive this scientific failure.
 
+The Gibbs-minimization variant uses its own 37-point PC pH reference. Its local report also contains substantial chemical and phase equilibrium residuals, so a passing pH regression is not a thermodynamic certification.
+
 ## Project handoff
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists the planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
