@@ -1,4 +1,4 @@
-"""Run the original standard-property examples using a user-supplied external database."""
+"""Run the original standard-property examples using the bundled original database."""
 import argparse
 import hashlib
 import json
@@ -18,12 +18,13 @@ REF = json.loads((ROOT / "tests/references/gibbs_binary.partial.json").read_text
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", choices=["standard", "binary"], required=True)
-    parser.add_argument("--database", type=Path, required=True)
+    parser.add_argument("--database", type=Path, default=ROOT / "databases/pcsaft/standardProps.yaml")
     parser.add_argument("executable", type=Path)
     args = parser.parse_args()
     digest = hashlib.sha256(args.database.read_bytes()).hexdigest()
-    print("External database SHA-256:", digest)
-    print("Original database hash match:", digest == REF["database_original_sha256"])
+    print("Bundled database SHA-256:", digest)
+    if digest != REF["database_original_sha256"]:
+        raise ValueError("standard-property database hash differs from original")
     directory = "CO2_H2O_G_standard_at_T_and_P" if args.case == "standard" else "CO2_H2O_minimization"
     with tempfile.TemporaryDirectory(prefix="standard properties ") as tmp:
         root = Path(tmp)
@@ -60,7 +61,7 @@ def main():
             print("Historical max absolute differences per column:",
                   [max(abs(row[i]-old[i]) for row, old in zip(rows, REF["rows"])) for i in range(8)])
             print("Source version of historical output and acceptance tolerances not established.")
-        print("Structural investigation only; no scientific validation of the external database.")
+        print("Structural investigation only; no scientific validation of the bundled database.")
 
 
 if __name__ == "__main__":
