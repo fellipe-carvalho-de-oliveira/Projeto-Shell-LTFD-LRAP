@@ -14,6 +14,8 @@ on:
       - 'tests/check_water_co2.py'
       - 'tests/check_co2_reservoir.py'
       - 'tests/check_cce_logk.py'
+      - 'tests/check_external_standard_props.py'
+      - 'tests/references/gibbs_binary.partial.json'
       - 'tests/references/cce_logk.partial.json'
       - 'examples/pcsaft/cpp/Chemical_potencial_from_logK/**'
       - 'examples/pcsaft/cpp/Implementation_tests/CCE/**'

@@ -86,6 +86,18 @@ The two Gibbs/chemical-potential derivative diagnostics are included as structur
 
 The methanol/isobutane CCE example reads a single calculated bubble-point input, extracted from the source model output (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The historical values may be decimal logarithms, whereas the routine expects natural logarithms; their physical convention and provenance remain open. Both tests are structural investigations, not scientific approvals.
 
+## Optional external standard-property database
+
+Both legacy standard-property examples are compiled without shipping the original database. To enable their two isolated execution tests, supply an authorized external file:
+
+```sh
+cmake -S . -B build -DPCSAFT_STANDARD_PROPS_FILE=path/to/standardProps.yaml
+cmake --build build --parallel 2
+ctest --test-dir build -R 'gibbs_(standard_tp|binary)_external' --output-on-failure
+```
+
+The path is configurable; no machine-specific path is stored in the source. The runner logs the database hash, and does not certify the provenance or physical accuracy of the supplied values. The binary case has an 18-row partial historical output with no confirmed source revision or acceptance tolerance. The standard Gibbs calculation has no saved output. Without the external file, the two execution tests are explicitly not registered; their source compilation remains part of the build.
+
 ## Project handoff
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
