@@ -1,6 +1,6 @@
 # Projeto Shell LTFD LRAP
 
-A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state. This initial repository contains the thermodynamic core, parameter readers, and diagnostics for temperature-dependent binary interactions and electrolyte derivatives. The water–CO₂ reactive equilibrium examples (salt-free, NaCl and KCl) are included with saved PC regressions; other phase and chemical equilibrium cases remain pending.
+A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state. This initial repository contains the thermodynamic core, parameter readers, and diagnostics for temperature-dependent binary interactions and electrolyte derivatives. The water–CO₂ reactive equilibrium examples (salt-free, NaCl, KCl and NaHCO3) are included with saved PC regressions; other phase and chemical equilibrium cases remain pending.
 
 Developed at UFRJ's Laboratory for Advanced Oil Recovery (LRAP). Project documentation credits Fellipe Carvalho de Oliveira.
 
@@ -49,6 +49,9 @@ Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and worki
 
 All rights reserved until release.
  --output-on-failure`. The comparator uses the original local summary and tolerances; successful compilation alone does not establish regression equivalence.
+
+
+The NaHCO3 series follows Table 8 of the same supporting information. The saved PC run converged at all 29 points, but case 23 failed its original electroneutrality check. Numerical agreement with that reference does not waive this scientific failure.
 
 ## Project handoff
 

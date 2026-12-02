@@ -1,0 +1,346 @@
+{
+  "case_name": "chemical_phase_equilibrium.water_co2_NaHCO3",
+  "case_path": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 29,
+    "cases": {
+      "1": {
+        "liquid_charge_solver": 9.138847225092e-21,
+        "m_co2_liq": 0.2050425223996,
+        "norm_equations": 5.668491459959e-09,
+        "ph_final": 3.504283459194,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.003680262151908,
+        "y_co2_vap": 0.9938441971213
+      },
+      "10": {
+        "liquid_charge_solver": -8.931657496936e-16,
+        "m_co2_liq": 1.35182026768,
+        "norm_equations": 3.693644819477e-10,
+        "ph_final": 5.08218741715,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.02369099670297,
+        "y_co2_vap": 0.9867833083119
+      },
+      "11": {
+        "liquid_charge_solver": -7.297613902058e-12,
+        "m_co2_liq": 1.444888956157,
+        "norm_equations": 7.971949186555e-09,
+        "ph_final": 5.956073148965,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.024508213263,
+        "y_co2_vap": 0.9873147924084
+      },
+      "12": {
+        "liquid_charge_solver": -1.866570591667e-14,
+        "m_co2_liq": 0.1640658825345,
+        "norm_equations": 2.530098446129e-10,
+        "ph_final": 5.032152210043,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.002945921529504,
+        "y_co2_vap": 0.9868758505371
+      },
+      "13": {
+        "liquid_charge_solver": -6.604959634782e-16,
+        "m_co2_liq": 0.165010671076,
+        "norm_equations": 3.407823703749e-10,
+        "ph_final": 5.9509301406,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.00295327868022,
+        "y_co2_vap": 0.9869149687197
+      },
+      "14": {
+        "liquid_charge_solver": -9.677907780725e-12,
+        "m_co2_liq": 0.1758268623778,
+        "norm_equations": 1.321836326805e-10,
+        "ph_final": 6.822211789477,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.003048074541136,
+        "y_co2_vap": 0.9872918253684
+      },
+      "15": {
+        "liquid_charge_solver": -8.965321974391e-15,
+        "m_co2_liq": 0.6580247324609,
+        "norm_equations": 1.860862666294e-10,
+        "ph_final": 4.448726079027,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.01171142924405,
+        "y_co2_vap": 0.9959880765776
+      },
+      "16": {
+        "liquid_charge_solver": -2.168404344971e-19,
+        "m_co2_liq": 0.6618698921878,
+        "norm_equations": 1.200251301101e-12,
+        "ph_final": 5.365985729413,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.01174144559116,
+        "y_co2_vap": 0.996000077794
+      },
+      "17": {
+        "liquid_charge_solver": -2.203098814491e-14,
+        "m_co2_liq": 0.7068365648159,
+        "norm_equations": 8.145617268185e-13,
+        "ph_final": 6.237537578414,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.01214173265419,
+        "y_co2_vap": 0.9961157188238
+      },
+      "18": {
+        "liquid_charge_solver": -8.58333044397e-15,
+        "m_co2_liq": 1.281592922928,
+        "norm_equations": 1.675246028485e-10,
+        "ph_final": 4.154729456211,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.02255920698356,
+        "y_co2_vap": 0.9875787098234
+      },
+      "19": {
+        "liquid_charge_solver": -1.62977270568e-15,
+        "m_co2_liq": 1.289215509571,
+        "norm_equations": 4.770051075602e-10,
+        "ph_final": 5.06991360015,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.02261865325237,
+        "y_co2_vap": 0.987628010925
+      },
+      "2": {
+        "liquid_charge_solver": -1.779552525304e-14,
+        "m_co2_liq": 0.2051622074733,
+        "norm_equations": 2.37877278482e-10,
+        "ph_final": 4.96792877479,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.003681120219787,
+        "y_co2_vap": 0.9938462872796
+      },
+      "20": {
+        "liquid_charge_solver": 0.0,
+        "m_co2_liq": 1.379988385247,
+        "norm_equations": 4.16411797946e-13,
+        "ph_final": 5.939967271345,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 323.0,
+        "x_co2_liq": 0.02343323017701,
+        "y_co2_vap": 0.9880976292103
+      },
+      "21": {
+        "liquid_charge_solver": -1.230493571619e-14,
+        "m_co2_liq": 0.112776834813,
+        "norm_equations": 2.25253145506e-10,
+        "ph_final": 5.22912647532,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.002026853320834,
+        "y_co2_vap": 0.9501513859878
+      },
+      "22": {
+        "liquid_charge_solver": -1.871311265667e-14,
+        "m_co2_liq": 0.1134520456343,
+        "norm_equations": 1.991598979639e-09,
+        "ph_final": 6.141839541468,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.002032352772662,
+        "y_co2_vap": 0.9503005461809
+      },
+      "23": {
+        "liquid_charge_solver": -4.354996988032e-10,
+        "m_co2_liq": 0.1210755392042,
+        "norm_equations": 5.352891409158e-09,
+        "ph_final": 7.00075652932,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.002100712830269,
+        "y_co2_vap": 0.9517266377351
+      },
+      "24": {
+        "liquid_charge_solver": -4.060429293143e-14,
+        "m_co2_liq": 0.4703433784193,
+        "norm_equations": 4.131322984337e-10,
+        "ph_final": 4.618218197175,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.008399159800802,
+        "y_co2_vap": 0.9858852615795
+      },
+      "25": {
+        "liquid_charge_solver": -9.974659986867e-17,
+        "m_co2_liq": 0.4731299171012,
+        "norm_equations": 1.43786652518e-10,
+        "ph_final": 5.530089359961,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.008421400086584,
+        "y_co2_vap": 0.9859276090249
+      },
+      "26": {
+        "liquid_charge_solver": -8.091294995127e-12,
+        "m_co2_liq": 0.5055553824175,
+        "norm_equations": 9.84431029915e-11,
+        "ph_final": 6.391772063317,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.008714122533828,
+        "y_co2_vap": 0.9863331783437
+      },
+      "27": {
+        "liquid_charge_solver": 0.0,
+        "m_co2_liq": 1.146267667203,
+        "norm_equations": 1.177690408927e-12,
+        "ph_final": 4.230112632339,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.02022533185362,
+        "y_co2_vap": 0.9866955680147
+      },
+      "28": {
+        "liquid_charge_solver": -5.028529675988e-16,
+        "m_co2_liq": 1.153129109242,
+        "norm_equations": 3.043101887877e-10,
+        "ph_final": 5.139807144665,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.0202794959345,
+        "y_co2_vap": 0.9867411581817
+      },
+      "29": {
+        "liquid_charge_solver": -4.995656666118e-14,
+        "m_co2_liq": 1.234784598971,
+        "norm_equations": 4.675167850944e-12,
+        "ph_final": 6.000297519973,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 353.0,
+        "x_co2_liq": 0.02101936591404,
+        "y_co2_vap": 0.9871755009239
+      },
+      "3": {
+        "liquid_charge_solver": -8.586881206085e-17,
+        "m_co2_liq": 0.2063073500487,
+        "norm_equations": 1.216026239887e-10,
+        "ph_final": 5.888915070809,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.003689668865082,
+        "y_co2_vap": 0.9938646154878
+      },
+      "4": {
+        "liquid_charge_solver": -8.895280345644e-13,
+        "m_co2_liq": 0.2195085756412,
+        "norm_equations": 1.247344430975e-11,
+        "ph_final": 6.76475046288,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.003802492441781,
+        "y_co2_vap": 0.9940417767027
+      },
+      "5": {
+        "liquid_charge_solver": -7.806797742982e-16,
+        "m_co2_liq": 0.8164841150289,
+        "norm_equations": 4.672400017828e-11,
+        "ph_final": 4.394769386209,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.01449079782049,
+        "y_co2_vap": 0.9980062684747
+      },
+      "6": {
+        "liquid_charge_solver": -2.057815723377e-16,
+        "m_co2_liq": 0.8211454968829,
+        "norm_equations": 3.308430092509e-10,
+        "ph_final": 5.313964297717,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.01452593123149,
+        "y_co2_vap": 0.9980122261319
+      },
+      "7": {
+        "liquid_charge_solver": -3.584834512571e-11,
+        "m_co2_liq": 0.8760267350179,
+        "norm_equations": 3.168580171931e-09,
+        "ph_final": 6.189192898662,
+        "pressure_Pa": 4320000.0,
+        "pressure_bar": 43.2,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.01500445474155,
+        "y_co2_vap": 0.9980697913636
+      },
+      "8": {
+        "liquid_charge_solver": -4.775904050062e-18,
+        "m_co2_liq": 1.343225451584,
+        "norm_equations": 5.353226988091e-09,
+        "ph_final": 3.084347785307,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.02362620283903,
+        "y_co2_vap": 0.9867214274838
+      },
+      "9": {
+        "liquid_charge_solver": -4.032044880267e-14,
+        "m_co2_liq": 1.344036181987,
+        "norm_equations": 3.588531903418e-10,
+        "ph_final": 4.164699610174,
+        "pressure_Pa": 15350000.0,
+        "pressure_bar": 153.5,
+        "temperature_K": 308.3,
+        "x_co2_liq": 0.02363238873178,
+        "y_co2_vap": 0.9867275355265
+      }
+    }
+  },
+  "normalized_log_sha256": "a5696360733d30c70ca196aa181a8b6a3ff6d4aef46e13479963419f163202c7",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_16-27-03.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

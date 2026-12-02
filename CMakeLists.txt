@@ -128,6 +128,16 @@ if(BUILD_TESTING)
             TIMEOUT 1800 LABELS regression)
     endforeach()
 
+    # Compare the full published bicarbonate series using the original analytical solver.
+    add_executable(water_co2_NaHCO3 "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp")
+    target_link_libraries(water_co2_NaHCO3 PRIVATE equilibrium)
+    add_test(NAME water_co2_NaHCO3 COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3 "$<TARGET_FILE:water_co2_NaHCO3>")
+    set_tests_properties(water_co2_NaHCO3 PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3"
+        TIMEOUT 1800 LABELS regression
+        ENVIRONMENT "CASE_START=0;CASE_COUNT=29;USE_NUMERICAL_JACOBIAN=0;COMPARE_JACOBIANS=0;ENABLE_THERMO_DEBUG=0;MAX_OUTER_ITER=100;MAX_INNER_ITER=100;Z_CO2_OVERALL=0.1")
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.
