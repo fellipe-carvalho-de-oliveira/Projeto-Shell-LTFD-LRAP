@@ -53,3 +53,28 @@ Aplicar os critérios físicos ao estado atual do iterado, com raízes e fugacid
 O protótipo `research/pabsch_stopping/prepare_physical_policy.py` usa o overlay de auditoria corrected previamente validado. O controle instrumenta sem alterar o critério de parada (exceto a correção dy0 já experimental); o candidato físico usa a EOS recém avaliada no estado corrente, antes de atualizar as frações, com o mesmo algoritmo de atualização e teto original de iterações. O candidato não usa transporte de fugacidade. A norma legada continua reportada; a aprovação experimental é independente do erro de passo. O comparador histórico no repositório permanece intacto. O teste final reavalia as fugacidades com cópias do estado e dos parâmetros; a rotina captura pressão calculada, densidade e derivada PD da raiz efetivamente selecionada, e o comparador cruza o resultado C++ com os resíduos impressos em precisão completa. A estabilidade mecânica local não equivale a TPD ou estabilidade global. O teste usa 231 pontos (8 sais + varredura), não modifica o binário. O backend physical exige parada explicitamente física antes do teto de iterações. Uma falha de raiz ou de qualquer critério físico não é substituída por aprovação histórica.
 
 Commits ab6e9cc, fdc9790 (protótipo e verificação cruzada), fe00568, 05c10ce (workflow e correção de expressão YAML/CTest), 29a0171 (remoção do espaço final herdado no overlay). Runs 46976706343 e 46976734207 interrompidos antes dos cálculos (respectivamente YAML e git diff --check); não são resultados científicos. Nova execução [46976917235](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46976917235) em andamento na leitura. Não houve alteração de fontes ou referências de produção.
+
+## Resultado da execução 46976917235
+
+Ambos os jobs (controle 143806882154, físico 143806882603) verificaram hashes, compilaram e executaram todos os 231 pontos. A leitura usa os registros PABSCH_PHYS e PABSCH_FUG, contando pontos, não mensagens de erro duplicadas. A coluna físico requer estado final conforme e parada explícita antes do teto. A estabilidade global continua não testada.
+
+| Série | Controle conforme / N | Físico conforme / N | Máx. abs(ln fL/fV) físico | Máx. abs(Pcalc/P-1) físico |
+| --- | ---: | ---: | ---: | ---: |
+| NaCl | 46/47 | 46/47 | 9.75468e-11 | 2.82193e-9 |
+| KCl | 35/37 | 35/37 | 9.83671e-11 | 1.52407e-9 |
+| MgCl2 | 4/4 | 4/4 | 9.15573e-11 | 7.54708e-10 |
+| CaCl2 | 8/8 | 8/8 | 7.90310e-11 | 9.58322e-10 |
+| NaNO3 | 7/24 | 24/24 | 6.08266e-11 | 6.39165e-10 |
+| KNO3 | 3/3 | 3/3 | 9.34907e-11 | 5.42498e-10 |
+| Mg(NO3)2 | 6/8 | 8/8 | 7.44186e-11 | 4.63558e-10 |
+| NaHCO3 | 11/80 | 70/80 | 1.22637e-10 | 5.68429e-9 |
+| Varredura NaCl | 4/20 | 20/20 | 9.96483e-11 | 7.55192e-10 |
+| Total | 124/231 | 218/231 | | |
+
+Controle 3/9 CTests; candidato 6/9 CTests. Nenhuma mudança de critérios. A diferença de 94 pontos satisfazendo critérios locais é evidência de benefício de parada física, não certificação global. As falhas remanescentes são NaCl ponto 13, KCl 15/16 e NaHCO3 62/63/65/67/68/69/70/76/78/79 (base 1). Todos excedem pressão líquida 1e-9, embora PD seja positivo e a pressão do vapor satisfaça o limite. Somente NaHCO3 ponto 65 também excede isofugacidade (1.22637e-10); os outros 12 satisfazem isofugacidade. Em NaCl 13 e KCl 16, as fugacidades são iguais até cerca de 1e-16, mas a pressão líquida não satisfaz a meta. O teto é alcançado nessas 13 condições; não se pode declará-las convergidas. A varredura reproduz os 40 valores históricos exatamente no candidato.
+
+### Próximos experimentos publicados
+
+- Commit 2334319: prepare_root_polish.py, refinamento local somente se o erro da raiz selecionada exceder 1e-9. Usa delta=(P-Pcalc)/PD analítico, até oito passos dentro de 1e-5 da densidade original, exige PD>0, restaura o melhor estado efetivamente calculado. A região de confiança e o teto de oito passos são escolhas experimentais de segurança, não tolerâncias físicas novas. Não usa transporte de fugacidade, não arredonda nem altera a seleção de fase. Commit cc8a713: workflow compara local-polish com guard-refined anterior sob a mesma política física, [run 46986627782](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46986627782). Os dois jobs já verificaram fontes e overlays e compilarão/testarão as nove séries; resultado ainda pendente.
+- Commit eee135a: prepare_binary_policy.py. O flash binário original interrompe a iteração de Rachford-Rice com base em mudança de beta antes de aplicar beta_new, e interrompe o loop externo antes de atualizar fugacidades. O experimento usa residual RR <=1e-13 (meta interna mais estrita, escolhida para o balanço 1e-12), Newton com bracket [0,1], conserva os tetos de 50 iterações e atualiza o estado antes da aceitação. Critério externo de isofugacidade, balanço, normalização e pressão idêntico à política já aprovada. O comparador histórico do xCO2 é preservado. Reavalia ambas as raízes e fugacidades no retorno; mantém também o diagnóstico anterior não polido no main, que em modo physical-polish serve apenas como contraste com a raiz polida. A referência histórica de beta/status permanece ausente. Workflow fc0873d teve erro de expressão YAML/CTest (run 46986844177, sem ciência); corrigido em 3e7b483, [run 46986867111](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46986867111) compara control, physical, physical-polish nos 18 casos. Resultados pendentes.
+Nenhuma alteração de fontes ou referências de produção. Não promover sem verificar logs, comparadores e estabilidade global.
