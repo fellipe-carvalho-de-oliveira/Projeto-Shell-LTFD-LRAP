@@ -1,0 +1,325 @@
+\chapter{Equilíbrio químico e de fases por Lei de ação das massas}
+\label{ch:lma}
+
+\section{Visão geral}
+
+Este capítulo descreve a formulação e implementação do solver baseado em Lei de
+Ação das Massas (LMA) para o sistema \ce{H2O-CO2}. O contexto comum ao sistema,
+às espécies, ao banco reativo, às propriedades auxiliares e às convenções
+termodinâmicas é dado no Capítulo~\ref{ch:infra_comum}. Aqui, descrevem-se
+apenas os elementos \emph{específicos} da abordagem LMA: o sistema de equações
+não lineares, o método de Newton e a construção da Jacobiana.
+
+\subsection{Dependências-chave usadas diretamente}
+\begin{itemize}
+  \item PC-SAFT (e leitura de parâmetros via bancos YAML) para cálculo de
+        fugacidades/atividades e suas derivadas, conforme convenções do
+        Capítulo~\ref{ch:infra_comum}.
+  \item Banco reativo \texttt{WaterCo2Equilibrium.json} para construção de
+        \(\boldsymbol{\nu}\) e leitura de cargas, conforme
+        Seção~\ref{sec:infra_banco}.
+  \item \texttt{solve\_water\_co2\_phase\_chemical\_equilibrium} (Newton com
+        Jacobiana analítica/numérica) em \texttt{Utilities/equilibrium/equilibrium.cpp},
+        que resolve simultaneamente balanços de espécies, isofugacidade e
+        equilíbrio químico.
+\end{itemize}
+
+\section{Resumo do código}
+
+\subsection{Hipóteses do modelo}
+As hipóteses e convenções comuns (fases, espécies, reações, \(\ln K(T,P)\),
+definição de atividades e pH, chutes iniciais e checagens) estão no
+Capítulo~\ref{ch:infra_comum}. No LMA, assume-se adicionalmente:
+\begin{itemize}
+  \item O equilíbrio global é obtido como raiz de um sistema não linear que
+        impõe (i) balanços de espécies, (ii) isofugacidade das espécies voláteis
+        \ce{H2O} e \ce{CO2}, e (iii) lei de ação das massas para as reações aquosas.
+  \item O sistema é resolvido via método de Newton, com opção de Jacobiana
+        analítica (padrão) ou numérica.
+\end{itemize}
+
+\subsection{Formulação por Lei de Ação das Massas (LMA)}
+\label{subsec:lma}
+
+A reação \(m\) pode ser escrita genericamente como
+\begin{equation}
+0 \rightleftharpoons \sum_{i=1}^{N}\nu_{mi}\,\alpha_i,
+\end{equation}
+onde \(\alpha_i\) denota a espécie \(i\).
+A lei de ação das massas, na forma logarítmica, fornece \(M\) equações:
+\begin{equation}
+\ln K_m \;=\; \sum_{i=1}^{N}\nu_{mi}\,\ln a_i,
+\qquad m=1,\dots,M,
+\label{eq:lma}
+\end{equation}
+em que \(a_i\) são as atividades compatíveis com o estado padrão escolhido em cada fase.
+
+Para fechar o problema de composição, impõem-se os balanços elementares:
+\begin{equation}
+\sum_{i=1}^{N} A_{e i}\,n_i \;=\; b_e,
+\qquad e=1,\dots,E,
+\label{eq:balanco_elementar_geral}
+\end{equation}
+e a viabilidade física \(n_i\ge 0\).
+
+\subsection{Variáveis independentes}
+No nível do solver reativo multifásico, as variáveis independentes são:
+\begin{itemize}
+  \item Estado termodinâmico imposto: temperatura \(T\) e pressão \(P\).
+  \item Totais globais do sistema fixados a partir da alimentação global
+        (\(z_{\ce{H2O}}\), \(z_{\ce{CO2}}\)).
+  \item Constantes de equilíbrio \(\ln K(T,P)\) para as três reações, obtidas por
+        \texttt{compute\_lnK} (Seção~\ref{sec:infra_lnK}).
+  \item Matriz estequiométrica \(\boldsymbol{\nu}\) construída a partir do banco
+        reativo (Seção~\ref{sec:infra_banco}).
+\end{itemize}
+
+\subsection{Variáveis dependentes}
+As variáveis dependentes (solucionadas pelo sistema) são:
+\begin{itemize}
+  \item Moles em cada fase:
+  \begin{itemize}
+    \item Líquido: \(n_{\mathrm{liq}} =
+      [n_{\ce{H2O}}, n_{\ce{CO2(aq)}}, n_{\ce{H+}}, n_{\ce{OH-}}, n_{\ce{HCO3-}}, n_{\ce{CO3^2-}}]\)
+    \item Vapor: \(n_{\mathrm{vap}} = [n_{\ce{H2O}}, n_{\ce{CO2}}]\)
+  \end{itemize}
+  (total de \(6+2\) quantidades extensivas).
+  \item Coordenadas de reação \(\boldsymbol{\xi}\in\mathbb{R}^3\), uma por reação
+        aquosa, usadas para satisfazer os balanços de espécies via
+        \(\boldsymbol{\nu}\cdot\boldsymbol{\xi}\).
+  \item Frações molares \(x_{\mathrm{liq}}\) e \(y_{\mathrm{vap}}\), bem como
+        atividades/fugacidades calculadas por PC-SAFT durante as iterações.
+  \item pH final computado como \(\mathrm{pH}=-\log_{10}(a_{\ce{H+}}^L)\)
+        (Seção~\ref{sec:infra_ph}).
+\end{itemize}
+
+\subsection{Sistema de equações a ser resolvido}
+\label{sec:lma_sistema_eq}
+
+O solver \texttt{solve\_water\_co2\_phase\_chemical\_equilibrium} resolve um
+sistema não linear com 11 equações para 11 incógnitas (6 moles líquidos + 2
+moles vapor + 3 coordenadas de reação).
+
+\subsubsection{(a) Balanço de espécies (6 equações)}
+Para cada espécie líquida \(i\), impõe-se:
+\[
+\text{total}_i + \sum_{r}\nu_{r,i}\,\xi_r = n_{\mathrm{liq},i} + (n_{\mathrm{vap},i}\;\text{se volátil})
+\]
+onde \(\boldsymbol{\nu}\) é a matriz estequiométrica e \(\boldsymbol{\xi}\) são
+as coordenadas de reação.
+
+\subsubsection{(b) Isofugacidade de \ce{H2O} e \ce{CO2} (2 equações)}
+Para água e \ce{CO2}:
+\[
+\ln x_i + \ln \phi_i^{\mathrm{liq}} = \ln y_i + \ln \phi_i^{\mathrm{vap}},
+\qquad i \in \{\ce{H2O}, \ce{CO2}\}.
+\]
+
+\subsubsection{(c) Equilíbrio químico (3 equações)}
+Para cada reação \(r\):
+\[
+\ln K_r(T,P) - \sum_i \nu_{r,i}\,\ln a_i = 0,
+\]
+onde \(a_i\) são atividades líquidas definidas conforme
+Seção~\ref{sec:infra_atividades}.
+
+\section{Diagrama do sistema de equações}
+
+\subsection{Entradas principais}
+\begin{itemize}
+  \item \(T\), \(P\) do caso.
+  \item \(\ln K(T,P)\) para \(K_1\), \(K_2\) e \(K_w\) (Seção~\ref{sec:infra_lnK}).
+  \item \(\boldsymbol{\nu}\) do banco reativo (Seção~\ref{sec:infra_banco}).
+\end{itemize}
+
+\subsection{Saídas buscadas pelo solver}
+\begin{itemize}
+  \item \(n_{\mathrm{liq}}\), \(n_{\mathrm{vap}}\), \(\boldsymbol{\xi}\),
+        \(x_{\mathrm{liq}}\), \(y_{\mathrm{vap}}\).
+  \item pH final e checagens (Capítulo~\ref{ch:infra_comum},
+        Seções~\ref{sec:infra_ph} e \ref{sec:infra_checagens}).
+\end{itemize}
+
+\subsection{Fluxograma}
+\begin{verbatim}
+[T,P, lnK(T,P), nu, totais]
+        |
+        v
+Chute inicial (Cap. Infra + Apêndice ch:initialGuess)
+        |
+        v
+PC-SAFT -> fugacidades (liq/vap) + atividades (liq)
+        |
+        v
+Monta resíduos:
+ - Balanço de espécies (6)
+ - Isofugacidade H2O, CO2 (2)
+ - Equilíbrio químico (3)
+        |
+        v
+Newton interno: resolve J * dX = -F
+        |
+        v
+Atualiza estado e repete até convergência
+\end{verbatim}
+
+\section{Método de Newton usado e a Jacobiana}
+
+\subsection{Vetor de incógnitas}
+O solver resolve o vetor de estado:
+\[
+\mathbf{X} = [n_{liq,1..6},\; n_{vap,1..2},\; \xi_{1..3}].
+\]
+
+\subsection{Vetor de resíduos \(F(X)\)}
+São 11 equações, organizadas como em \ref{sec:lma_sistema_eq}.
+
+\subsection{Jacobiana \(J = \partial F/\partial X\) (forma analítica implementada)}
+\label{sec:lma_jacobiana}
+
+Quando \texttt{use\_numerical\_jacobian = false}, o código monta a Jacobiana
+analítica (\(11\times 11\)). O bloco de balanços é linear; os blocos de
+isofugacidade e equilíbrio químico envolvem derivadas das frações molares e das
+atividades.
+
+
+
+\paragraph{Estratégia de linearização com propriedades termodinâmicas congeladas.}
+No solver LMA, a resolução é organizada em dois níveis iterativos. No laço externo,
+atualizam-se fugacidades e atividades com o modelo termodinâmico (PC-SAFT/ePC-SAFT)
+para o estado corrente. No laço interno de Newton, esses termos termodinâmicos são
+mantidos congelados durante a montagem da Jacobiana e da correção de Newton.
+
+Assim, nas equações de isofugacidade, a Jacobiana interna considera apenas as derivadas
+de composição explícitas, isto é, os termos de \(\ln x_i\) e \(\ln y_i\), enquanto as
+derivadas de \(\ln\phi_i\) em relação às variáveis de estado não são incluídas nesse
+subpasso interno. Em notação compacta, para \(i\in\{\ce{H2O},\ce{CO2}\}\):
+\begin{equation}
+R_i^{\mathrm{iso}} = \ln x_i + \ln\phi_i^L - \ln y_i - \ln\phi_i^V,
+\end{equation}
+e, no Newton interno,
+\begin{equation}
+\frac{\partial R_i^{\mathrm{iso}}}{\partial n_j}
+\approx
+\frac{\partial (\ln x_i)}{\partial n_j}
+-
+\frac{\partial (\ln y_i)}{\partial n_j},
+\end{equation}
+com \(\ln\phi_i^L\) e \(\ln\phi_i^V\) atualizados no laço externo.
+
+\subsubsection{Jacobiana dos balanços de espécie}
+Para cada espécie \(sp\):
+\begin{itemize}
+  \item \(\partial F_{sp}/\partial n_{liq,sp}=-1\);
+  \item \(\partial F_{sp}/\partial n_{vap,sp}=-1\) para \(sp \in \{\ce{H2O},\ce{CO2}\}\);
+  \item \(\partial F_{sp}/\partial \xi_r=\nu_{r,sp}\).
+\end{itemize}
+
+\subsubsection{Jacobiana das isofugacidades (\ce{H2O} e \ce{CO2})}
+No loop interno do Newton, as fugacidades são tratadas como ``congeladas''
+(ver Seção~\ref{sec:lma_jacobiana}) e derivam-se apenas os termos de fração molar:
+\[
+\frac{\partial \ln x_k}{\partial n_{liq,j}}
+= \left(\delta_{kj}\frac{1}{n_{liq,k}} - \frac{1}{n_{\mathrm{tot,liq}}}\right),
+\qquad
+\frac{\partial \ln y_k}{\partial n_{vap,j}}
+= \left(\delta_{kj}\frac{1}{n_{vap,k}} - \frac{1}{n_{\mathrm{tot,vap}}}\right).
+\]
+
+\subsubsection{Jacobiana do equilíbrio químico}
+Para cada reação \(r\) e espécie líquida \(j\):
+\[
+\frac{\partial F_{\mathrm{rxn}}}{\partial n_{liq,j}}
+= - \sum_{sp} \nu_{r,sp}\,\frac{\partial \ln a_{sp}}{\partial n_{liq,j}}.
+\]
+As derivadas \(\partial \ln a_{sp}/\partial n_{liq,j}\) são fornecidas pelas
+rotinas PC-SAFT de atividades (conforme convenções do
+Capítulo~\ref{ch:infra_comum}).
+
+\subsection{Regularização de pivôs quase singulares na etapa linear}
+\label{sec:lma_regularizacao_pivo}
+
+No passo de Newton, resolve-se o sistema linear
+\begin{equation}
+J(\mathbf{X}^{k})\,\Delta\mathbf{X}^{k}=-\mathbf{F}(\mathbf{X}^{k}).
+\end{equation}
+Na implementação, a fatoração é feita por eliminação com pivotamento parcial.
+Quando, em uma etapa \(k\) da fatoração, o maior pivô candidato na coluna satisfaz
+\begin{equation}
+\max_{i\ge k}\left|A_{ik}\right| < \varepsilon_{\mathrm{pivot}},
+\qquad \varepsilon_{\mathrm{pivot}}\approx 10^{-20},
+\end{equation}
+o sistema é tratado como localmente quase singular naquela etapa. Para evitar divisões por
+valores submáquina, aplica-se uma regularização diagonal local:
+\begin{equation}
+A_{kk}\leftarrow \operatorname{sign}(A_{kk})\,\varepsilon_{\mathrm{reg}},
+\qquad \varepsilon_{\mathrm{reg}}\approx 10^{-12}.
+\end{equation}
+
+\paragraph{Impacto prático.}
+Esse artifício não substitui boa escala/modelagem, mas reduz abortos numéricos em iterações
+intermediárias (por exemplo, quando há espécies traço e acoplamentos fortes), permitindo que o método
+prossiga até que a atualização termodinâmica (laço externo) reposicione o problema em uma região melhor condicionada.
+
+\subsection{Método de Newton (iterativo)}
+\paragraph{Nota de implementação.}
+Quando se menciona ``Jacobiana analítica'' neste trabalho, refere-se à Jacobiana
+analítica do problema com fugacidades/atividades congeladas no Newton interno;
+as propriedades termodinâmicas completas são reavaliadas no laço externo.
+
+\begin{enumerate}
+  \item Loop externo: recalcula fugacidades (líquido/vapor) e atividades (líquido) via PC-SAFT.
+  \item Loop interno: monta \(F(X)\), \(J\) e resolve \(J\Delta X=-F\) mantendo os termos termodinâmicos
+        (fugacidades/atividades) ``congelados'' neste passo.
+  \item Aplica \emph{line search} e limites físicos (moles \(\ge 10^{-20}\)).
+  \item Convergência: normas de equações e de variáveis abaixo da tolerância global do solver
+        (\(10^{-8}\), conforme configurado no executável).
+\end{enumerate}
+
+\subsection{Globalização do passo de Newton: escalonamento, backtracking e clipping físico}
+\label{sec:lma_globalizacao_newton}
+
+A atualização do estado no Newton interno segue
+\begin{equation}
+\mathbf{X}^{k+1}=\mathbf{X}^{k}+\alpha_k\,\Delta\mathbf{X}^{k},
+\qquad
+J(\mathbf{X}^{k})\,\Delta\mathbf{X}^{k}=-\mathbf{F}(\mathbf{X}^{k}),
+\end{equation}
+em que \(\alpha_k\in(0,1]\) é determinado por uma estratégia de globalização (line-search).
+
+\subsubsection{Pré-escalonamento por variação relativa}
+Define-se a maior variação relativa do passo tentativo:
+\begin{equation}
+\eta_k \equiv \max_j\frac{\left|\Delta X_j^k\right|}{\max\left(\left|X_j^k\right|,1\right)}.
+\end{equation}
+Se \(\eta_k>1\), aplica-se um escalonamento inicial conservativo:
+\begin{equation}
+\alpha_k^{(0)}=\min\left(1,\frac{0.5}{\eta_k}\right).
+\end{equation}
+
+\subsubsection{Clipping físico de variáveis extensivas}
+Para cada variável extensiva do tipo mole (por exemplo, \(n_i\)), impõe-se o piso físico:
+\begin{equation}
+n_i^{k+1}\leftarrow \max\!\left(n_i^{k}+\alpha\,\Delta n_i^k,\,n_{\min}\right),
+\qquad n_{\min}=10^{-20}.
+\end{equation}
+As variáveis não extensivas (por exemplo, coordenadas de reação) não recebem esse clipping inferior.
+
+\subsubsection{Backtracking com critério de redução do resíduo}
+Com a norma Euclidiana \(\|\mathbf{F}\|_2\), aceita-se o passo se
+\begin{equation}
+\left\|\mathbf{F}(\mathbf{X}^{k+1})\right\|_2 \le 0.9\,\left\|\mathbf{F}(\mathbf{X}^{k})\right\|_2,
+\end{equation}
+ou, por salvaguarda, se \(\alpha<10^{-6}\). Caso contrário, aplica-se backtracking geométrico:
+\begin{equation}
+\alpha \leftarrow \frac{\alpha}{2},
+\end{equation}
+até um número máximo de tentativas (tipicamente 12).
+
+\subsubsection{Estado ``melhor disponível''}
+Quando nenhum \(\alpha\) satisfaz a aceitação estrita, mantém-se o estado de menor norma de resíduo dentre os testados
+(\emph{best-so-far}), evitando o descarte completo da iteração.
+
+
+No executável, o número máximo de iterações é fixado em
+\(100\) iterações no loop externo (atualização termodinâmica) e \(100\) iterações no loop interno (Newton).
