@@ -1,0 +1,56 @@
+name: Experimental Pabsch transport refinement
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/pabsch_stopping/prepare_transport_refinement.py'
+      - '.github/workflows/pabsch-transport-refinement.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    name: NaCl and KCl / ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [transport-only, transport-stable, refined-transport, refined-stable]
+    defaults:
+      run:
+        working-directory: portable checkout
+    env:
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 gfortran libnlopt-cxx-dev python3
+      - name: Verify original source hashes
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Prepare disposable refinement experiment
+        run: |
+          python3 research/pabsch_stopping/prepare_isofugacity.py --backend legacy --apply-to-disposable-checkout
+          python3 research/pabsch_stopping/prepare_pressure_transport.py --mode pressure-transport --apply
+          if [[ "$MODE" == refined-* ]]; then
+            python3 research/pabsch_stopping/prepare_pressure_guard.py --mode guard-refined
+          fi
+          SCALAR=unchanged
+          if [[ "$MODE" == *-stable ]]; then SCALAR=stable-scalar; fi
+          python3 research/pabsch_stopping/prepare_transport_refinement.py --mode "$SCALAR"
+          git diff --check
+          git diff --stat
+      - name: Compile both selected cases
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake --build build --parallel 2 --target pabsch_water_co2_na_cl pabsch_water_co2_k_cl
+      - name: Run original convergence criteria and final-state audit
+        run: ctest --test-dir build -R '^pabsch_water_co2_(na_cl|k_cl)$' --no-tests=error --verbose
