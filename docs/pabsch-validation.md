@@ -37,3 +37,49 @@ if ((std::fabs(dx0) < tol) && (std::fabs(dy0)) && (norm(diffElec,0) < tol)) brea
 ```
 
 The middle condition tests nonzero dy0 rather than comparison to tol; it can accept a vapor change above tolerance and reject exact zero. This is a source-level finding, not proof of the magnitude of error in any specific result. Do not silently modify the solver or claim a reported success establishes numerical convergence. The wrapper checks the original reported success and iteration limit and the saved composition table independently. All eight cases remain in investigation pending remote evidence and resolution of relevant convergence issues. Future independent isofugacity and derivative diagnostics must use the original thermodynamic formulation. No new numerical tolerance has been substituted for any solver tolerance.
+
+
+## Experimentos A/B e avaliação independente do estado final — 2026-12-02
+
+### Critério de parada de substituição sucessiva
+
+[Actions 46966282157](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46966282157), commit 50b617d: as duas variantes foram compiladas e executadas com os critérios históricos inalterados, apenas em checkout descartável. Os seis casos de substituição sucessiva somam 127 pontos, e não 164 (164 inclui os 37 pontos KCl do método distinto). O teste temporário mede as três mudanças no ponto de saída com 17 dígitos. O controle declarado convergente violou a condição completa em oito pontos. O candidato altera apenas fabs(dy0) para fabs(dy0)<tol.
+
+| Sistema | Pontos | Violações legado | Pontos com violação | Maior mudança/tol legado | Maior mudança/tol corrigido | Violações corrigido |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| MgCl2 | 4 | 4 | 1–4 | 9.707513 | 0.246331 | 0 |
+| CaCl2 | 8 | 3 | 2, 4, 5 | 135.762929 | 0.999201 | 0 |
+| NaNO3 | 24 | 0 | — | 0.998737 | 0.998737 | 0 |
+| KNO3 | 3 | 0 | — | 0.374538 | 0.374538 | 0 |
+| Mg(NO3)2 | 8 | 0 | — | 0.874118 | 0.874118 | 0 |
+| NaHCO3 | 80 | 1 | 53 | 2.449794 | 0.775719 | 0 |
+| Total | 127 | 8 | | | | 0 |
+
+Controle 3/6 testes aprovados; candidato 6/6, incluindo as 762 frações históricas dentro das tolerâncias originais. Nenhum aumento dos limites de iteração. Máximo real de avaliações por caso (legado/corrigido): MgCl2 17/23, CaCl2 23/33, NaNO3 19/19, KNO3 10/10, Mg(NO3)2 11/11, NaHCO3 8/8.
+
+### Verificação das fugacidades a partir das composições finais
+
+[Actions 46967896634](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46967896634), commit 9b72941: 211 pontos por backend, com cópias de x, y e parâmetros e nova avaliação dos coeficientes de fugacidade PC-SAFT, sem usar K da iteração anterior. Resíduo por espécie volátil r_i=ln(x_i)+ln(phi_i^L)-ln(y_i)-ln(phi_i^V). Ambos os backends retornaram raízes e valores finitos em todos os pontos. A verificação usa a mesma EOS e seleção de raízes; não é validação independente da EOS ou da estabilidade global. O flag de densidade confirma existência de raiz, não precisão de pressão. Não existe critério histórico próprio para esses resíduos; magnitudes relatadas separadamente.
+
+| Sistema | Máximo abs(r_i) legado | Máximo abs(r_i) corrigido |
+| --- | ---: | ---: |
+| NaCl | 7.03167975235619e-11 | 7.03167975235619e-11 |
+| KCl | 7.296111631527324e-11 | 7.296111631527324e-11 |
+| MgCl2 | 1.2212453270876722e-13 | 1.982303210468217e-13 |
+| CaCl2 | 2.5437429940211587e-12 | 9.756639940405876e-13 |
+| NaNO3 | 3.3913249986028404e-10 | 3.3913249986028404e-10 |
+| KNO3 | 4.901952975477908e-11 | 4.901952975477908e-11 |
+| Mg(NO3)2 | 1.5789614841305033e-10 | 1.5789614841305033e-10 |
+| NaHCO3 | 3.50645890642709e-7 | 1.0945357037384085e-8 |
+
+Máximos absolutos de normalização 2.220446049250313e-16, de equação de molalidade 2.7755575615628914e-17. Ambos jobs 6/8 nos comparadores históricos (NaCl/KCl reprovados pelo critério quadrático). O job de auditoria de fugacidade não reaplica a medição de dx/dy do primeiro experimento; portanto não confundir seu 6/8 com a aprovação do controle na condição completa. A correção reduziu o máximo de NaHCO3 em cerca de 32 vezes; MgCl2 apresenta aumento pequeno de resíduo absoluto, que não é prova de degradação significativa. Não promover ciência por comparação apenas de norma de passo.
+
+### Outros dois executáveis Pabsch
+
+[Actions 46968427800](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46968427800), commit a0c1609: ambos jobs 2/2 aprovados. Varredura de pressão NaCl (20 pontos, 400 K, 5 mol/kg): os 40 valores históricos foram reproduzidos exatamente em ambas as variantes. Máximo de abs(ln fL/fV) 2.471452775765215e-8 no legado e 6.226046789237216e-9 no corrigido, cerca de quatro vezes menor. Normalização e molalidades em precisão de máquina. O flash binário (18 pontos) reproduziu exatamente os xCO2 históricos, com 18/18 estados finitos, beta físico, índices de iteração externa de 7 a 13 (limite 50), máximo de abs(ln fL/fV) 1.963009621519518e-8 e máximo de balanço material 3.188994901481834e-11. Não há referência histórica de beta, status ou tolerância própria de isofugacidade; a nova evidência não inventa baseline histórico. A rotina binária usa tolerância de mudança 1e-9, mas o resíduo de fugacidade não é a mesma grandeza.
+
+Total da família Pabsch auditada no estado final: 249 pontos por variante (211 salinos, 20 de varredura e 18 binários), 8/10 comparadores históricos aprovados, duas reprovações reais NaCl/KCl. Os fontes importados permanecem intactos. O experimento de parada está aprovado para os seis casos; sua promoção e os critérios físicos definitivos aguardam decisão de mudança numérica.
+
+### Investigação separada NaCl/KCl
+
+O método equilibrium_H2O_otherVolatileComponent_and_electrolytes3 usa deslocamento de Newton escalar e atualização de K de ambas fases. NaCl: 8/47 pontos violam err2<=1e-28, máximo 3.00604e-22, limite 100 avaliações; KCl: 11/37 violam err2<=1e-30, máximo 1.33778e-22, limite 300 avaliações. As composições e fugacidades são próximas do equilíbrio, mas não passam a condição original. A função newton_bissection em PCSAFT/math_algorithms.cpp usa |Pcalc/P-1|<1e-9, potencial fonte de ruído nas composições com tolerância externa 1e-14 ou 1e-15. A diferença de escala é uma hipótese de causa, não conclusão. O workflow [46968169059](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46968169059), commit 1005b70, testa apenas a tolerância interna de raiz de pressão (1e-9, 1e-12, 1e-14), sem alterar raiz de derivadas, equações, perfis, limites ou critério externo. Resultados mais estritos ainda pendentes no instante deste registro; comparar número de falhas, resíduo, composição e custo antes de qualquer decisão. Não substituir tolerâncias originais no código de produção.
