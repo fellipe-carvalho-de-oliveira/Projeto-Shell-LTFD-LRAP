@@ -23,6 +23,8 @@ on:
       - 'tests/references/pabsch_*.current.json'
       - 'tests/check_pabsch_nacl.py'
       - 'tests/check_pabsch_solubility.py'
+      - 'tests/check_pabsch_binary.py'
+      - 'tests/references/pabsch_water_co2.partial.json'
       - 'examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/**'
       - 'tests/check_gibbs_kno3.py'
       - 'tests/references/gibbs_*.historical.json'

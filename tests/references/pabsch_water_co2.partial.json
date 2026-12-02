@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "case_path": "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2",
+  "reference_kind": "partial historical model output; not a complete PC regression",
+  "provenance": {
+    "source_filename": "Comparação - Exp x Modelo (pabsch et al).ods",
+    "sha256": "14d8d8873c3dbb2afb0c472c1bc7965330eda2c8f9364a8304f9b337c1ae058a",
+    "sheet": "CO2 + H2O",
+    "cells": "B2:B19, C2:C19, H2:H19",
+    "note": "Original numeric cell values, not rounded display. No beta values, no raw log, no verified source version, no case-specific tolerance. Only the researcher's own modeled output and matching source conditions are extracted."
+  },
+  "columns": [
+    "pressure_Pa",
+    "temperature_K",
+    "xCO2_model"
+  ],
+  "rows": [
+    [
+      4370000,
+      328.15,
+      0.011074296
+    ],
+    [
+      6110000,
+      328.15,
+      0.014567204
+    ],
+    [
+      8480000,
+      328.15,
+      0.018216799
+    ],
+    [
+      9990000,
+      328.15,
+      0.019771494
+    ],
+    [
+      12200000,
+      328.15,
+      0.021053284
+    ],
+    [
+      13190000,
+      328.15,
+      0.0214481
+    ],
+    [
+      15230000,
+      328.15,
+      0.022139906
+    ],
+    [
+      4110000,
+      323.15,
+      0.011193745
+    ],
+    [
+      6120000,
+      323.15,
+      0.015488362
+    ],
+    [
+      8100000,
+      323.15,
+      0.018690128
+    ],
+    [
+      10100000,
+      323.15,
+      0.02062281
+    ],
+    [
+      12040000,
+      323.15,
+      0.021495561
+    ],
+    [
+      15990000,
+      323.15,
+      0.02272047
+    ],
+    [
+      7210000,
+      374.41,
+      0.011005219
+    ],
+    [
+      14440000,
+      374.18,
+      0.017983713
+    ],
+    [
+      18860000,
+      374.91,
+      0.020480516
+    ],
+    [
+      22340000,
+      374.15,
+      0.022036193
+    ],
+    [
+      27260000,
+      374.99,
+      0.02377593
+    ]
+  ]
+}

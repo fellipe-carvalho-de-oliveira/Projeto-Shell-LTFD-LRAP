@@ -184,6 +184,14 @@ if(BUILD_TESTING)
     set_tests_properties(pabsch_co2_solubility PROPERTIES
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 1800 LABELS investigation)
 
+    # The binary flash has a partial historical worksheet, not a full regression.
+    add_executable(pabsch_water_co2 "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2/main.cpp")
+    target_link_libraries(pabsch_water_co2 PRIVATE equilibrium)
+    add_test(NAME pabsch_water_co2 COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_pabsch_binary.py" "$<TARGET_FILE:pabsch_water_co2>")
+    set_tests_properties(pabsch_water_co2 PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 1800 LABELS investigation)
+
     # Generate the Gibbs feed with the actual KNO3 producer in a disposable tree.
     add_executable(gibbs_k_no3 "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp")
     target_link_libraries(gibbs_k_no3 PRIVATE equilibrium)
