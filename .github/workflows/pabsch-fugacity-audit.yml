@@ -1,0 +1,49 @@
+name: Experimental Pabsch final fugacity audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/pabsch_stopping/prepare_isofugacity.py'
+      - '.github/workflows/pabsch-fugacity-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Pabsch final fugacities / ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [legacy, corrected]
+    defaults:
+      run:
+        working-directory: portable checkout
+    env:
+      BACKEND: ${{ matrix.backend }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install identical toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 gfortran libnlopt-cxx-dev python3
+      - name: Verify original sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Prepare disposable final-state audit
+        run: |
+          python3 research/pabsch_stopping/prepare_isofugacity.py --backend "$BACKEND" --apply-to-disposable-checkout
+          git diff --check
+          git diff --stat
+      - name: Compile all eight salted cases
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake --build build --parallel 2 --target pabsch_water_co2_na_cl pabsch_water_co2_k_cl pabsch_water_co2_mg_cl2 pabsch_water_co2_ca_cl2 pabsch_water_co2_na_no3 pabsch_water_co2_k_no3 pabsch_water_co2_mg_no3 pabsch_water_co2_na_hco3
+      - name: Strict regressions and independent final-state residuals
+        run: ctest --test-dir build -R '^pabsch_water_co2_(na_cl|k_cl|mg_cl2|ca_cl2|na_no3|k_no3|mg_no3|na_hco3)$' --no-tests=error --verbose
