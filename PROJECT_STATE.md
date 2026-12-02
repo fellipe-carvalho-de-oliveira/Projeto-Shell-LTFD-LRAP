@@ -223,6 +223,14 @@ Em 4e5f94a foi criado o workflow [Experimental Gibbs SVD A-B comparison](https:/
 
 A norma de mínimos quadrados reduzida não garante melhoria de equilíbrio; os potenciais podem diferir por componentes no espaço nulo da estequiometria. Diferenças em G absoluto podem representar mudança de referência, mas somente se as restrições e os estados padrão forem consistentes. Avaliar pH, eletroneutralidade, balanços, lnQ-lnK, isofugacidade e status NLopt antes de interpretar o efeito. Manter os critérios originais de comparação e registrar separadamente a hipótese de referência de energia. Não promover a alternativa para a biblioteca principal sem análise dos resultados e decisão explícita de mudança numérica.
 
+## Experimento isolado do critério de parada Pabsch — 2026-12-02
+
+Confirmado em Utilities/equilibrium/equilibrium.cpp:2652 (blob 9cb904950ec472416c6241133e5e14049af04fbc): fabs(dy0) é usado como booleano, não como comparação com tol. Isso aceita variação de vapor não nula acima de tol e rejeita dy0=0. A dimensão do efeito nos seis casos de substituição sucessiva não estava medida. norm(diffElec,0) é a norma máxima.
+
+Em c920f4a e 50b617d foi preparado research/pabsch_stopping/prepare_experiment.py, que verifica blobs do fonte e comparador, exige checkout limpo e instrumenta exclusivamente o laço relevante em checkout descartável. Mede os últimos |dx0|, |dy0|, norma máxima das variações eletrolíticas, tol, número real de avaliações e status declarado, usando precisão de 17 dígitos. O controle mantém a condição legada; o candidato muda apenas fabs(dy0) para fabs(dy0)<tol. Ambos conservam as tolerâncias, as equações, os limites, dados, referências e comparadores existentes; o comparador temporário acrescenta rejeição de convergência declarada que viola a condição completa de mudança. Não se promove aprovação de isofugacidade a partir dessas diferenças.
+
+Workflow experimental em 3b434ce, revisão de whitespace em 50b617d. Executa MgCl2, CaCl2, NaNO3, KNO3, Mg(NO3)2, NaHCO3 para cada backend (164 pontos por backend). NaCl e KCl usam algoritmo distinto, portanto ficam fora deste experimento. Consultar os Actions da revisão 50b617d; compilação e resultados ainda não confirmados. Nenhum fonte importado nem comparador ordinário foi modificado na branch main. Próximo: analisar comparações por ponto, verificar isofugacidade independente no estado final e investigar separadamente o critério quadrático de NaCl/KCl.
+
 ## Retomada
 
 1. Conferir os quatro jobs experimentais de 4e5f94a (benchmarks 02bd2ca e d7d7723 aprovados) e as execuções dos commits e5cf08f e d2a797a, em especial o diagnóstico logK corrigido; os resultados de 0432543 estão reconciliados acima. Manter a investigação científica aberta; não promover apenas por reprodução de tabela.
