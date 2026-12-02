@@ -12,11 +12,15 @@ jobs:
   linux:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: portable checkout
     steps:
       # Check out the commit under test without leaving Git credentials in the clone.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          path: portable checkout
       - name: Install toolchain
         run: |
           sudo apt-get update

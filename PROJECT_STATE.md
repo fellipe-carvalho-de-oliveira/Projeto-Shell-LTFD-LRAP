@@ -34,6 +34,12 @@ O comparador foi preparado para imprimir o relatório completo de Born e a saíd
 
 A causa continua aberta: sensibilidade das diferenças finitas, diferenças de ambiente e correspondência entre versão dos fontes e referência local são hipóteses a testar. Para concluir, obter o relatório local completo correspondente, os hashes dos fontes e o perfil de compilação original; comparar estado base, valores analíticos, diferenças finitas e varreduras de passo por grandeza. Não substituir a referência nem flexibilizar tolerâncias.
 
+## Portabilidade e diagnóstico sigma(T) — 2026-12-02
+
+O Actions [46907359484](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46907359484) verificou os 27 hashes, mas a nova checagem de caminhos teve falso positivo em URL científica de definitions.hpp:7 (antes de compilar). Foi ajustada para excluir URLs e delimitar letras de unidade, sem liberar caminhos absolutos fixos. O workflow passa a usar uma pasta de checkout com espaço no nome, para testar a portabilidade efetivamente.
+
+O fonte original de `teste_sigma_as_T_func/main.cpp` foi localizado no Google Drive e copiado com três ajustes de caminhos relativos, registrados no manifesto. As seções de diferenças finitas e avaliação de propriedades estão comentadas na origem; o código ativo inicializa parâmetros e retorna. Incluído como `sigma_temperature_smoke`, sem declarar equivalência científica nem inventar referência. Compilação e execução remotas ainda devem ser verificadas. A origem, o núcleo C++ e tolerâncias de Born permanecem inalterados.
+
 ## Retomada
 
 1. Confirmar o direito de redistribuir as rotinas de quadratura de Paulo Lage, exigidas pelos casos reativos. Verificar também os termos do ODRPACK e a proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.

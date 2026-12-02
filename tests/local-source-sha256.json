@@ -128,6 +128,13 @@
     "original": "2e5719c39d615fefad164034dee2d6a43d686ab87b5d37bbdd59acec894de574",
     "transferred": "fd628ff54e7562d6f1633dd74e61e6325011fbd763d66016ef5d9047cf0474ef"
   },
+  "examples/pcsaft/cpp/teste_sigma_as_T_func/main.cpp": {
+    "edits": [
+      "made three include and database paths relative"
+    ],
+    "original": "9f027e48187be26652ec578f2946e1a56675743db71dc7a2a193c359443ee21b",
+    "transferred": "cc67920120acb329f597627740d141a88fe0c637f5c686d4a170f6e846ec16c5"
+  },
   "examples/pcsaft/cpp/testes_derivadas_termo_eletrolitico/water_co2_na+_cl-/main.cpp": {
     "edits": [
       "made three include and database paths relative"

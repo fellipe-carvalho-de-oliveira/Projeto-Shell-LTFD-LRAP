@@ -23,6 +23,8 @@ Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-te
 
 ## Portability
 
+The `sigma_temperature_smoke` test only exercises the original input initialization; the numerical derivative blocks in that source are commented out, and a corresponding numerical reference is not yet verified. It is not a regression approval.
+
 The checkout may be located in any directory, including a path containing spaces. Do not hardcode machine-specific absolute paths, usernames, or installation locations in source files, build scripts, data references, or examples. Use paths relative to the project or case directory, CMake dependency discovery, and configurable inputs. CMake and runtime code may resolve absolute paths dynamically from the current checkout. Run the diagnostics with CTest so their working directories are set correctly.
 
 ## Project handoff

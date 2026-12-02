@@ -63,4 +63,13 @@ if(BUILD_TESTING)
     add_diagnostic(kij_temperature "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp")
     add_diagnostic(electrolyte_derivatives "examples/pcsaft/cpp/testes_derivadas_termo_eletrolitico/water_co2_na+_cl-/main.cpp")
     add_diagnostic(born_term "examples/pcsaft/cpp/verificacaoTermoBorn/main.cpp")
+
+    # The original sigma case only initializes inputs; keep it a smoke test, not a regression.
+    add_executable(sigma_temperature "examples/pcsaft/cpp/teste_sigma_as_T_func/main.cpp")
+    target_link_libraries(sigma_temperature PRIVATE pcsaft)
+    add_test(NAME sigma_temperature_smoke COMMAND $<TARGET_FILE:sigma_temperature>)
+    set_tests_properties(sigma_temperature_smoke PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/teste_sigma_as_T_func"
+        TIMEOUT 120 LABELS smoke
+    )
 endif()
