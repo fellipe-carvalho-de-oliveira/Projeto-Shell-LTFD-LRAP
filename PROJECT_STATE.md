@@ -1,0 +1,31 @@
+# Estado do Projeto Shell LTFD LRAP
+
+Atualizado em 2026-12-02. Este arquivo guarda o ponto de retomada do trabalho. O projeto reúne o núcleo C++ de PC-SAFT/ePC-SAFT e exemplos de equilíbrio de fases e químico para água, CO₂ e sais.
+
+## Decisões em vigor
+
+- O destino é o repositório privado pessoal `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP`. Trabalhar em `main` com commits normais. O bloqueio de force-push foi adiado.
+- A árvore `Programas_posdoc` é a fonte original. Os exemplos ficam em `examples/pcsaft/cpp`, e os módulos e bancos ficam na raiz do projeto. Consultar a árvore local somente para leitura. A preparação do envio ocorre em memória, e o GitHub Actions compila e executa os casos.
+- Conferir os arquivos enviados com a origem local. Para cada caso incluído, comparar os resultados remotos com a referência local verificável, usando os critérios e tolerâncias do projeto. Ajustes nos fontes da cópia estão limitados à portabilidade aprovada. Alterações nos cálculos exigem autorização.
+- Manter fora `paper/`, petróleo, frações pesadas, PVT, dados de laboratório, PDFs, credenciais, caminhos pessoais, binários e saídas geradas. Tratar a aprovação do recorte como condicionada à verificação da origem e redistribuição. A licença do código próprio está pendente.
+
+## Último estado verificado
+
+O commit de código `b0e939581fa5a9a7fd68b340601977f60a651a94` contém o núcleo e três diagnósticos. Dos 27 arquivos vindos da origem, 24 mantêm os mesmos bytes e três têm ajustes documentados de caminho. O [registro dos hashes](tests/local-source-sha256.json) e as [referências de regressão](tests/local-results.json) ficam em `tests/`.
+
+| Diagnóstico | Resultado no GitHub Actions |
+| --- | --- |
+| `kij(T)` | Compilou, executou e reproduziu o SHA-256 da saída normalizada do PC. |
+| Derivadas eletrolíticas | Compilaram, executaram e reproduziram o SHA-256 da saída normalizada do PC. |
+| Termo de Born | Compilou e executou. Foram 66 comparações em ambos. Maior erro absoluto no PC de 0,38064742391 em `Px[0]` e no GitHub de 0,3085677623749 em `Px[1]`. A diferença persistiu com o perfil `-O2` do Makefile original. |
+
+A checagem de Born mantém a falha de regressão e as tolerâncias originais. A compilação registrou avisos nos fontes existentes. [Última execução verificada](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46897343527)
+
+## Retomada
+
+1. Confirmar o direito de redistribuir as rotinas de quadratura de Paulo Lage, exigidas pelos casos reativos. Verificar também os termos do ODRPACK e a proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.
+2. Identificar uma referência de Born com a versão do fonte correspondente para explicar a diferença. Localizar referências para `sigma(T)` e outros executáveis ainda pendentes. Manter os resultados verificados e os casos pendentes explícitos.
+3. Ampliar o recorte à medida que as dependências e entradas forem liberadas. Compilar e executar cada executável incluído no GitHub Actions e registrar a comparação com o PC.
+4. Quando o login do coordenador for fornecido, conceder acesso de escrita ao repositório privado e verificar o estado do convite. Registrar as decisões de licença antes de uma eventual abertura ao público.
+
+Ao retomar, conferir a ponta atual de `main` e a execução mais recente no GitHub Actions. Atualizar esta memória após cada decisão que mude o recorte, uma autorização ou o estado da validação.
