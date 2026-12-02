@@ -1,6 +1,6 @@
 """Replay a migrated Gibbs executable with its exact original input.
 
-The original feed is supplied externally and verified by SHA-256.
+The original feed is bundled and verified by SHA-256.
 Report regression equivalence separately from the existing scientific checks.
 Do not change solver settings, historical references or acceptance tolerances.
 """
@@ -50,7 +50,8 @@ def main():
     configs = json.loads(CONFIG.read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", required=True, choices=configs)
-    parser.add_argument("--historical-input", required=True, type=Path)
+    parser.add_argument("--historical-input", type=Path,
+                        help="optional exact original input; defaults to the bundled fixture")
     parser.add_argument("gibbs", type=Path)
     args = parser.parse_args()
     config = configs[args.case]
@@ -59,7 +60,8 @@ def main():
     if path.is_absolute() or ".." in path.parts:
         raise ValueError("invalid case path")
     conditions = input_conditions((ROOT / path / "main.cpp").read_text())
-    raw = args.historical_input.read_bytes()
+    input_path = args.historical_input or ROOT / "tests/fixtures/gibbs" / args.case / "molFracEquilibrium.dat"
+    raw = input_path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if digest != config["input_sha256"]:
         raise ValueError("historical input hash mismatch")
