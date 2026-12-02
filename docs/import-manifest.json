@@ -1,0 +1,167 @@
+{
+  "source_root": "Programas_posdoc",
+  "candidate_status": "Recorte inicial aprovado sob condição de verificar proveniência, redistribuição, dependências e referências de validação de cada caso.",
+  "selection_rule": "Arquivos candidatos e casos adiados ficam sujeitos aos critérios do plano. O conteúdo publicado é identificado pelo Git e pelos hashes verificados em tests/local-source-sha256.json.",
+  "candidate_file_count": 127,
+  "source_files_by_group": {
+    "PCSAFT": [
+      "PCSAFT/PCSAFT.hpp",
+      "PCSAFT/definitions.hpp",
+      "PCSAFT/density.cpp",
+      "PCSAFT/density.hpp",
+      "PCSAFT/density_parameter_derivatives.cpp",
+      "PCSAFT/density_parameter_derivatives.hpp",
+      "PCSAFT/fugacity_parameter_derivatives.cpp",
+      "PCSAFT/fugacity_parameter_derivatives.hpp",
+      "PCSAFT/includes.hpp",
+      "PCSAFT/math_algorithms.cpp",
+      "PCSAFT/math_algorithms.hpp",
+      "PCSAFT/parameter_gradients.cpp",
+      "PCSAFT/parameter_gradients.hpp",
+      "PCSAFT/pcsaft_association.cpp",
+      "PCSAFT/pcsaft_association.hpp",
+      "PCSAFT/pressure_parameter_derivatives.cpp",
+      "PCSAFT/pressure_parameter_derivatives.hpp",
+      "PCSAFT/thermo_properties.cpp",
+      "PCSAFT/thermo_properties.hpp"
+    ],
+    "cce/equil/saturação/standard/stat": [
+      "Utilities/cce/cce.cpp",
+      "Utilities/cce/cce.hpp",
+      "Utilities/cce/relative_volume_parameter_derivatives.cpp",
+      "Utilities/cce/relative_volume_parameter_derivatives.hpp",
+      "Utilities/equilibrium/bubble_parameter_derivatives.cpp",
+      "Utilities/equilibrium/bubble_parameter_derivatives.hpp",
+      "Utilities/equilibrium/equilibrium.cpp",
+      "Utilities/equilibrium/equilibrium.hpp",
+      "Utilities/equilibrium/flash_parameter_derivatives.cpp",
+      "Utilities/equilibrium/flash_parameter_derivatives.hpp",
+      "Utilities/equilibrium/reaction.cpp",
+      "Utilities/equilibrium/reaction.hpp",
+      "Utilities/saturation/saturation.cpp",
+      "Utilities/saturation/saturation.hpp",
+      "Utilities/standardProperties/standardProp.cpp",
+      "Utilities/standardProperties/standardProp.hpp",
+      "Utilities/statistical_analysis/statistical_analysis.cpp",
+      "Utilities/statistical_analysis/statistical_analysis.hpp"
+    ],
+    "Bancos & leitores": [
+      "databases/pcsaft/pabsch_et_al.yml",
+      "databases/pcsaft/params-pcsaft.yml",
+      "databases/pcsaft/reading.cpp",
+      "databases/pcsaft/reading.hpp",
+      "databases/pcsaft/standardProps.yaml"
+    ],
+    "DIRECT": [
+      "Utilities/direct/AUTHORS",
+      "Utilities/direct/COPYING",
+      "Utilities/direct/README.md",
+      "Utilities/direct/src/DIRect.c",
+      "Utilities/direct/src/DIRserial.c",
+      "Utilities/direct/src/DIRsubrout.c",
+      "Utilities/direct/src/direct-internal.h",
+      "Utilities/direct/src/direct.h",
+      "Utilities/direct/src/direct_wrap.c"
+    ],
+    "ODRPACK": [
+      "Utilities/odrpack/d_lpkbls.f",
+      "Utilities/odrpack/d_mprec.f",
+      "Utilities/odrpack/d_odr.f",
+      "Utilities/odrpack/odrfit.f",
+      "Utilities/odrpack/odrpack.cpp",
+      "Utilities/odrpack/odrpack.hpp",
+      "Utilities/odrpack/odrpack_user_jacobian.cpp",
+      "Utilities/odrpack/odrpack_user_jacobian.hpp"
+    ],
+    "Quadratura": [
+      "Utilities/ortho_poly_routines/ErrMsg.f",
+      "Utilities/ortho_poly_routines/Gauss-Christoffel.c",
+      "Utilities/ortho_poly_routines/Gauss-Christoffel.h",
+      "Utilities/ortho_poly_routines/KDFs.c",
+      "Utilities/ortho_poly_routines/KDFs.h",
+      "Utilities/ortho_poly_routines/autoquad.c",
+      "Utilities/ortho_poly_routines/autoquad.h",
+      "Utilities/ortho_poly_routines/autoquadWrapperC++.hpp",
+      "Utilities/ortho_poly_routines/d1mach.f",
+      "Utilities/ortho_poly_routines/dcheb.f",
+      "Utilities/ortho_poly_routines/dgauss.f",
+      "Utilities/ortho_poly_routines/drecur.f",
+      "Utilities/ortho_poly_routines/imtql2.for",
+      "Utilities/ortho_poly_routines/quad.c"
+    ],
+    "Químico/fases": [
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2/WaterCo2Equilibrium.json",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2/main.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_KCl/main.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaCl/main.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/WaterCo2Equilibrium.json",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/mainCo2reservoir.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/WaterCo2Equilibrium.json",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/WaterCo2Equilibrium.json",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp"
+    ],
+    "Pabsch": [
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_k+_cl-/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_k+_no3-/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_mg+2_cl-/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_mg+2_no3-/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_HCO3-/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_cl-/main.cpp",
+      "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_no3-/main.cpp"
+    ],
+    "Gibbs": [
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_G_standard_at_T_and_P/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_minimization/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp",
+      "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/teste_derivatives_of_chemical_potencial/main.cpp"
+    ],
+    "Auxiliares": [
+      "examples/pcsaft/cpp/Chemical_potencial_from_logK/main.cpp",
+      "examples/pcsaft/cpp/Chemical_potencial_from_logK/reactions_ex3.json",
+      "examples/pcsaft/cpp/Implementation_tests/CCE/cce.cpp",
+      "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp",
+      "examples/pcsaft/cpp/teste_sigma_as_T_func/main.cpp",
+      "examples/pcsaft/cpp/testes_derivadas_termo_eletrolitico/water_co2_na+_cl-/main.cpp",
+      "examples/pcsaft/cpp/verificacaoTermoBorn/main.cpp"
+    ],
+    "Documentação": [
+      "AGENTS.md",
+      "documentation/Chemical and Phase Equilibria - One salt/chapters/01_contexto_escopo.tex",
+      "documentation/Chemical and Phase Equilibria - One salt/chapters/02_implementacao.tex",
+      "documentation/Chemical and Phase Equilibria - One salt/referencias.bib",
+      "documentation/Chemical and Phase Equilibria/chapters/01_intro.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/02A_listas.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/02_notacao.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/03_infraestrutura_comum.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/04_LMA.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/05_GEM.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/06_chutes_iniciais.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/07_conservacao.tex",
+      "documentation/Chemical and Phase Equilibria/chapters/08_gibbs_duhem_consistencia.tex",
+      "documentation/Chemical and Phase Equilibria/referencias.bib"
+    ]
+  },
+  "deferred_cases": [
+    {
+      "source": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/main.cpp",
+      "reason": "Redistribuição do YAML de linhas de amarração pendente."
+    },
+    {
+      "source": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/main.cpp",
+      "reason": "Origem e redistribuição das medições experimentais embutidas pendentes."
+    }
+  ]
+}

@@ -21,6 +21,10 @@ Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-te
 - `examples/pcsaft/cpp/` contains the diagnostic executables.
 - `tests/` contains the diagnostic output checks.
 
+## Project handoff
+
+Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists the planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
+
 ## References
 
 - Gross and Sadowski (2001), [10.1021/ie0003887](https://doi.org/10.1021/ie0003887)

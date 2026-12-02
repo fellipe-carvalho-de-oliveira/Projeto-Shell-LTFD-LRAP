@@ -10,6 +10,8 @@
 
 ## Escopo de implementação
 
+O [manifesto da inspeção](../../import-manifest.json) lista os 127 arquivos candidatos pelo caminho relativo à árvore de origem. A aprovação do recorte é condicionada às verificações de inclusão. O registro de hashes em `tests/local-source-sha256.json` identifica os arquivos que já vieram da origem.
+
 - Núcleo PC-SAFT/ePC-SAFT e derivadas analíticas em `PCSAFT/`. Leitura e bancos selecionados em `databases/pcsaft/`.
 - Equilíbrio de fases, reações, saturação, CCE, propriedades padrão e análise estatística. A inclusão dos fontes de DIRECT, ODRPACK e quadratura depende da necessidade e dos termos de redistribuição da cópia usada.
 - Casos da lista abaixo, documentação própria de métodos e implementação e referências verificadas. Manter o README em inglês, refletindo apenas o que o repositório oferece.
