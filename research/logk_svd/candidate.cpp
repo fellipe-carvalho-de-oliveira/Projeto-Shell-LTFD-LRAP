@@ -87,5 +87,29 @@ int main() {
         std::cout<<"residual norm="<<norm(ax)<<"\nsingular values:";
         for(double v:r.s) std::cout<<' '<<v;
         std::cout<<"\n8 synthetic tests and stoichiometric case passed\n";
+        // Leal, Kulik and Saar (2016), DOI 10.1016/j.chemgeo.2016.05.029:
+        // Table 2 contains decimal log K; Table 1 reports apparent mu in kJ/mol.
+        // The original lnK experiment above remains unchanged for comparison.
+        for (double& v:b) v*=std::log(10.0);
+        const auto physical=solve(a,b);
+        require(physical.rank==9,"published case rank mismatch");
+        close(mul(a,physical.x),b);
+        const Vec published={-15.997,40.731,23.154,13.201,-5.084,15.447,
+            -14.718,14.718,-2.388,8.289,-5.901,-21.734,-6.347,28.081,-17.663,17.663};
+        double max_difference=0;
+        for(size_t i=0;i<published.size();++i) {
+            const double delta=std::abs(physical.x[i]-1000.0*published[i]);
+            max_difference=std::max(max_difference,delta);
+            // Half of the last published decimal in kJ/mol, not a legacy tolerance.
+            require(delta<=0.5,"published apparent potential outside rounding interval");
+        }
+        auto reconstructed=mul(a,physical.x);
+        double max_log10_error=0;
+        for(size_t i=0;i<b.size();++i)
+            max_log10_error=std::max(max_log10_error,
+                std::abs(reconstructed[i]-b[i])/(8.314462618*298.15*std::log(10.0)));
+        std::cout<<"Published Table 1: 16/16 apparent potentials within rounding interval; max error J/mol="
+                 <<max_difference<<" norm J/mol="<<norm(physical.x)
+                 <<" max reconstructed log10K error="<<max_log10_error<<'\n';
     } catch(const std::exception& e) { std::cerr<<e.what()<<'\n'; return 1; }
 }
