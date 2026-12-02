@@ -18,5 +18,3 @@ __pycache__/
 otimizacao_*.txt
 nlopt_log_otimizacao_*.txt
 
-# User-supplied standard-properties data: provenance pending.
-/databases/pcsaft/standardProps.yaml

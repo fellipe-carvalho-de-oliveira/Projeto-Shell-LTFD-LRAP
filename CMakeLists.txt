@@ -274,32 +274,44 @@ if(BUILD_TESTING)
     set_tests_properties(chemical_potential_from_logk PROPERTIES WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
 
 
-    # Compile both original standard-property examples, but do not redistribute the database.
+    # Build and run both original standard-property examples with the bundled database.
     add_executable(gibbs_standard_tp "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_G_standard_at_T_and_P/main.cpp")
     target_link_libraries(gibbs_standard_tp PRIVATE equilibrium)
     add_executable(gibbs_binary "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_minimization/main.cpp")
     target_link_libraries(gibbs_binary PRIVATE equilibrium)
-    set(PCSAFT_STANDARD_PROPS_FILE "" CACHE FILEPATH "User-supplied standard properties database; not shipped")
-    if(PCSAFT_STANDARD_PROPS_FILE)
-        if(NOT EXISTS "${PCSAFT_STANDARD_PROPS_FILE}" OR IS_DIRECTORY "${PCSAFT_STANDARD_PROPS_FILE}")
-            message(FATAL_ERROR "PCSAFT_STANDARD_PROPS_FILE must be an existing file")
-        endif()
-        get_filename_component(standard_props_file "${PCSAFT_STANDARD_PROPS_FILE}" ABSOLUTE)
-        foreach(case IN ITEMS standard binary)
-            if(case STREQUAL "standard")
-                set(target gibbs_standard_tp)
-            else()
-                set(target gibbs_binary)
-            endif()
-            add_test(NAME ${target}_external COMMAND "${Python3_EXECUTABLE}"
-                "${PROJECT_SOURCE_DIR}/tests/check_external_standard_props.py"
-                --case "${case}" --database "${standard_props_file}" "$<TARGET_FILE:${target}>")
-            set_tests_properties(${target}_external PROPERTIES
-                WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 3600 LABELS investigation)
-        endforeach()
-    else()
-        message(STATUS "Standard-property examples compile; two external-database tests are not registered")
+    set(standard_props_file "${PROJECT_SOURCE_DIR}/databases/pcsaft/standardProps.yaml")
+    if(NOT EXISTS "${standard_props_file}")
+        message(FATAL_ERROR "Missing bundled standardProps.yaml")
     endif()
+    foreach(case IN ITEMS standard binary)
+        if(case STREQUAL "standard")
+            set(target gibbs_standard_tp)
+        else()
+            set(target gibbs_binary)
+        endif()
+        add_test(NAME ${target}_bundled COMMAND "${Python3_EXECUTABLE}"
+            "${PROJECT_SOURCE_DIR}/tests/check_external_standard_props.py"
+            --case "${case}" "$<TARGET_FILE:${target}>")
+        set_tests_properties(${target}_bundled PROPERTIES
+            WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 3600 LABELS investigation)
+    endforeach()
+
+    # Replay each consumer independently using the exact bundled historical feed.
+    function(add_historical_replay salt timeout)
+        add_test(NAME gibbs_${salt}_historical COMMAND "${Python3_EXECUTABLE}"
+            "${PROJECT_SOURCE_DIR}/tests/replay_gibbs_historical.py"
+            --case "${salt}" "$<TARGET_FILE:gibbs_${salt}>")
+        set_tests_properties(gibbs_${salt}_historical PROPERTIES
+            WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT ${timeout} LABELS investigation)
+    endfunction()
+    add_historical_replay(k_no3 1800)
+    add_historical_replay(na_cl 2300)
+    add_historical_replay(k_cl 2000)
+    add_historical_replay(mg_cl2 1800)
+    add_historical_replay(ca_cl2 1800)
+    add_historical_replay(na_no3 1800)
+    add_historical_replay(mg_no3 1800)
+    add_historical_replay(na_hco3 4500)
 
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")

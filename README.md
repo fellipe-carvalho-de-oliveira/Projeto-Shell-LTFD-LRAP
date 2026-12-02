@@ -86,17 +86,16 @@ The two Gibbs/chemical-potential derivative diagnostics are included as structur
 
 The methanol/isobutane CCE example reads a single calculated bubble-point input, extracted from the source model output (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The historical values may be decimal logarithms, whereas the routine expects natural logarithms; their physical convention and provenance remain open. Both tests are structural investigations, not scientific approvals.
 
-## Optional external standard-property database
+## Bundled standard-property database and historical replay
 
-Both legacy standard-property examples are compiled without shipping the original database. To enable their two isolated execution tests, supply an authorized external file:
+The original database is included at `databases/pcsaft/standardProps.yaml` (SHA-256 checked against the historical reference). Both standard-property examples are registered by default; neither requires a file from another machine. The original file was recovered from the authorized source tree, but its coefficient-level bibliographic provenance and public redistribution license remain unconfirmed. These tests are structural investigations, not scientific validation.
 
 ```sh
-cmake -S . -B build -DPCSAFT_STANDARD_PROPS_FILE=path/to/standardProps.yaml
-cmake --build build --parallel 2
-ctest --test-dir build -R 'gibbs_(standard_tp|binary)_external' --output-on-failure
+ctest --test-dir build -R 'gibbs_(standard_tp|binary)_bundled' --output-on-failure
+ctest --test-dir build -R '^gibbs_.*_historical$' --output-on-failure
 ```
 
-The path is configurable; no machine-specific path is stored in the source. The runner logs the database hash, and does not certify the provenance or physical accuracy of the supplied values. The binary case has an 18-row partial historical output with no confirmed source revision or acceptance tolerance. The standard Gibbs calculation has no saved output. Without the external file, the two execution tests are explicitly not registered; their source compilation remains part of the build.
+The eight original Gibbs input tables are included in `tests/fixtures/gibbs/` and verified against their historical SHA-256 hashes. The historical replay compares the same-input results and original scientific criteria separately. It does not replace the integrated tests with fresh flash outputs. No raw historical reports are necessary for executing these tests. The separate optional raw-report audit still requires the archival report.
 
 ## Project handoff
 

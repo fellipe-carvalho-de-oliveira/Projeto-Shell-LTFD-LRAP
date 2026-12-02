@@ -72,3 +72,7 @@ python3 tests/replay_gibbs_historical.py --case k_no3 \
 ```
 
 A nonzero result is retained when either regression or scientific criteria fail; the two statuses distinguish the failure classes. Paths in the example are user-supplied, not hard-coded in the software. No new global stability investigation is required for the original migration scope.
+
+## Bundled historical inputs — 2026-12-02
+
+The researcher required a self-contained repository. The eight exact historical input files are now under tests/fixtures/gibbs/<case>/molFracEquilibrium.dat, with SHA-256 values unchanged from tests/gibbs_case_config.json. These are calculated model inputs, not laboratory data. The replay wrapper defaults to these files; the original scientific failure exit behavior and metric comparisons are unchanged. CTest registers eight historical tests separately from the eight integrated cases. The raw report archive remains external and is not required by the replay. CI results pending.

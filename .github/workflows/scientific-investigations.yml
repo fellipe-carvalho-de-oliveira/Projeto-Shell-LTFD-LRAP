@@ -34,6 +34,8 @@ on:
       - 'tests/references/pabsch_water_co2.partial.json'
       - 'examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/**'
       - 'tests/check_gibbs_kno3.py'
+      - 'tests/replay_gibbs_historical.py'
+      - 'tests/fixtures/gibbs/**'
       - 'tests/check_gibbs_derivatives.py'
       - 'tests/gibbs_case_config.json'
       - 'tests/references/gibbs_*.historical.json'
@@ -53,8 +55,94 @@ jobs:
         include:
           - group: core and flash
             selector: '-E'
+            pattern: '^gibbs_.*_(integrated|historical)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: portable checkout
+    steps:
+      # Use the same portable checkout and pinned checkout action as the original CI.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 libnlopt-cxx-dev python3 gfortran
+      - name: Verify transferred sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Verify complete and disjoint test categories
+        run: python3 tests/check_ci_partitions.py build
+      - name: Build diagnostics
+        run: cmake --build build --parallel 2 -- --keep-going
+      # These are real failures, not expected-success tests; do not suppress exit codes.
+      - name: Run all unresolved scientific tests
+        run: ctest --test-dir build -L '^investigation$' ${{ matrix.selector }} '${{ matrix.pattern }}' --no-tests=error --verbose
+
           - group: integrated Gibbs
             selector: '-R'
+            pattern: '^gibbs_.*_integrated
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: portable checkout
+    steps:
+      # Use the same portable checkout and pinned checkout action as the original CI.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 libnlopt-cxx-dev python3 gfortran
+      - name: Verify transferred sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Verify complete and disjoint test categories
+        run: python3 tests/check_ci_partitions.py build
+      - name: Build diagnostics
+        run: cmake --build build --parallel 2 -- --keep-going
+      # These are real failures, not expected-success tests; do not suppress exit codes.
+      - name: Run all unresolved scientific tests
+        run: ctest --test-dir build -L '^investigation$' ${{ matrix.selector }} '^gibbs_.*_integrated$' --no-tests=error --verbose
+
+          - group: historical Gibbs
+            selector: '-R'
+            pattern: '^gibbs_.*_historical
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: portable checkout
+    steps:
+      # Use the same portable checkout and pinned checkout action as the original CI.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 libnlopt-cxx-dev python3 gfortran
+      - name: Verify transferred sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Verify complete and disjoint test categories
+        run: python3 tests/check_ci_partitions.py build
+      - name: Build diagnostics
+        run: cmake --build build --parallel 2 -- --keep-going
+      # These are real failures, not expected-success tests; do not suppress exit codes.
+      - name: Run all unresolved scientific tests
+        run: ctest --test-dir build -L '^investigation$' ${{ matrix.selector }} '^gibbs_.*_integrated$' --no-tests=error --verbose
+
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     defaults:
