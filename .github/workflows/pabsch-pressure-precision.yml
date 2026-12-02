@@ -1,0 +1,50 @@
+name: Experimental Pabsch pressure precision
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/pabsch_stopping/prepare_pressure_sensitivity.py'
+      - '.github/workflows/pabsch-pressure-precision.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sensitivity:
+    name: NaCl and KCl / pressure tolerance ${{ matrix.pressure }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        pressure: ['1e-9', '1e-12', '1e-14']
+    defaults:
+      run:
+        working-directory: portable checkout
+    env:
+      PRESSURE_TOL: ${{ matrix.pressure }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install identical toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 gfortran libnlopt-cxx-dev python3
+      - name: Verify original sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Apply disposable diagnostic and pressure-root precision
+        run: |
+          python3 research/pabsch_stopping/prepare_isofugacity.py --backend legacy --apply-to-disposable-checkout
+          python3 research/pabsch_stopping/prepare_pressure_sensitivity.py --pressure-tolerance "$PRESSURE_TOL" --apply-to-disposable-checkout
+          git diff --check
+          git diff -- PCSAFT/math_algorithms.cpp
+      - name: Compile NaCl and KCl
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake --build build --parallel 2 --target pabsch_water_co2_na_cl pabsch_water_co2_k_cl
+      - name: Run unchanged outer criteria and independent fugacity diagnostics
+        run: ctest --test-dir build -R '^pabsch_water_co2_(na_cl|k_cl)$' --no-tests=error --verbose
