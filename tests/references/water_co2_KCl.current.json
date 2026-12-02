@@ -1,0 +1,41 @@
+{
+  "case_name": "chemical_phase_equilibrium.water_co2_KCl",
+  "case_path": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_KCl",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 2,
+    "cases": {
+      "1": {
+        "norm_equations": 2.321731443688e-11,
+        "ph_final": 3.314712496918,
+        "pressure_Pa": 900000.0,
+        "pressure_bar": 9.0,
+        "temperature_K": 298.0
+      },
+      "2": {
+        "norm_equations": 6.022332928273e-11,
+        "ph_final": 3.151821007857,
+        "pressure_Pa": 900000.0,
+        "pressure_bar": 9.0,
+        "temperature_K": 298.0
+      }
+    }
+  },
+  "normalized_log_sha256": "032cd9337f0be2c988956eac2e3a45051ba64d90a937945b51d0441eb5118189",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_17-19-06.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

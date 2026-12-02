@@ -80,6 +80,10 @@ O caso water_co2 foi recuperado da origem, com main.cpp e WaterCo2Equilibrium.js
 
 A referência corrente local foi conferida contra o relatório bruto de 20/03/2026, SHA-256 9989cdb6c90cc2f44e41bb07d310e9c058279388bd1674132bc841a85be1e53a. Os 37 registros coincidem exatamente com o resumo, todos convergiram e registraram eletroneutralidade OK; o SHA-256 normalizado reproduz 1701b778447b2578dcd6f7cad9df5f1218a7e950ef370f6258eb42273af829f2. Só o resumo verificado, não o relatório bruto, foi transferido para tests/references/water_co2.current.json. O teste exige relatório novo e completo, 37 casos em ordem, convergência, registros de conservação e eletroneutralidade, frações finitas e compara todas as métricas do resumo com as tolerâncias locais (1e-8 absoluta, 1e-6 relativa escalada). A execução remota ainda precisa ser verificada; não se declara equivalência antes dela.
 
+## Casos salinos NaCl e KCl — 2026-12-02
+
+Incluídos os fontes originais water_co2_NaCl e water_co2_KCl e respectivos resumos correntes, todos byte a byte. Proveniência: Tabelas 9 e 10 do suplemento de Ascani et al. (2022), p. 15, com dados de Li et al. (2018) e Mutailipu et al. (2018), respectivamente; conferidos os três pontos NaCl (343 K, 10 bar, 1/3/5 mol/kg) e os dois KCl (298 K, 9 bar, 2/4 mol/kg). Os dois relatórios brutos locais, SHA-256 1c71bd6488c6302ac6e6bc114c74ddc9936b125b2e361711e839bd3d258adb71 e 8077fa6b39a604b9e4bf7a910dc286e84cfd4a5ada67c444f575509db8748f90, reproduzem integralmente os resumos e hashes normalizados; todos os cinco pontos convergiram e registraram eletroneutralidade OK. Os relatórios brutos ficam na origem. O comparador comum foi ampliado para verificar molalidades e frações de dez espécies, sem mudar a regra de regressão nem tolerâncias. A validação remota desses dois executáveis ainda precisa ser conferida.
+
 ## Retomada
 
 1. Integrar a quadratura e ODRPACK, cuja inclusão privada foi autorizada pelo pesquisador. Preservar avisos e rastreabilidade; conferir proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.

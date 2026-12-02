@@ -1,0 +1,48 @@
+{
+  "case_name": "chemical_phase_equilibrium.water_co2_NaCl",
+  "case_path": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaCl",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 3,
+    "cases": {
+      "1": {
+        "norm_equations": 1.214342155512e-12,
+        "ph_final": 3.522061540915,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 343.0
+      },
+      "2": {
+        "norm_equations": 8.234589139712e-10,
+        "ph_final": 3.389186376324,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 343.0
+      },
+      "3": {
+        "norm_equations": 3.362052537232e-13,
+        "ph_final": 3.276172088152,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 343.0
+      }
+    }
+  },
+  "normalized_log_sha256": "96b1b92fa765b09a844c7051ac34a2c53431fad13291134fcf0c469d13da5b73",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_17-10-02.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

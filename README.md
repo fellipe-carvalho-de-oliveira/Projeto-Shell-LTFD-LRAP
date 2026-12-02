@@ -1,6 +1,6 @@
 # Projeto Shell LTFD LRAP
 
-A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state. This initial repository contains the thermodynamic core, parameter readers, and diagnostics for temperature-dependent binary interactions and electrolyte derivatives. The water–CO₂ reactive equilibrium example is included with a saved PC regression; other phase and chemical equilibrium cases remain pending.
+A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state. This initial repository contains the thermodynamic core, parameter readers, and diagnostics for temperature-dependent binary interactions and electrolyte derivatives. The water–CO₂ reactive equilibrium examples (salt-free, NaCl and KCl) are included with saved PC regressions; other phase and chemical equilibrium cases remain pending.
 
 Developed at UFRJ's Laboratory for Advanced Oil Recovery (LRAP). Project documentation credits Fellipe Carvalho de Oliveira.
 
@@ -35,7 +35,7 @@ The checkout may be located in any directory, including a path containing spaces
 
 ## Water–CO₂ reactive equilibrium
 
-The original case uses the published 37-point data series from Ascani et al. (2022), supporting information, Table 7, pp. 12–14, with experimental data attributed to Peng et al. (2013), *Journal of Supercritical Fluids* 82, 129–137. The reaction JSON cites Duan (2008). Run it with `ctest --test-dir build -R '^water_co2
+The original case uses the published 37-point data series from Ascani et al. (2022), supporting information, Table 7, pp. 12–14, with experimental data attributed to Peng et al. (2013), *Journal of Supercritical Fluids* 82, 129–137. The reaction JSON cites Duan (2008). The NaCl and KCl cases follow Tables 9 and 10 of the same supporting information, with experimental data attributed to Li et al. and Mutailipu et al., respectively. Run it with `ctest --test-dir build -R '^water_co2
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists the planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
 

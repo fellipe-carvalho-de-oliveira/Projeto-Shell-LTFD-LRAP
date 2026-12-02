@@ -115,6 +115,19 @@ if(BUILD_TESTING)
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2"
         TIMEOUT 600 LABELS regression)
 
+    # Reuse the reactive-equilibrium comparator for the published salt cases.
+    foreach(salt IN ITEMS NaCl KCl)
+        set(case_name "water_co2_${salt}")
+        set(case_dir "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/${case_name}")
+        add_executable(${case_name} "${case_dir}/main.cpp")
+        target_link_libraries(${case_name} PRIVATE equilibrium)
+        add_test(NAME ${case_name} COMMAND "${Python3_EXECUTABLE}"
+            "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case "${case_name}" "$<TARGET_FILE:${case_name}>")
+        set_tests_properties(${case_name} PROPERTIES
+            WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/${case_dir}"
+            TIMEOUT 600 LABELS regression)
+    endforeach()
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

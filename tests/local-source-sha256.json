@@ -320,6 +320,16 @@
     "original": "53d4c264791506e4077ae57511395974516e71be9977c2c09ad6257ea61c81cc",
     "transferred": "53d4c264791506e4077ae57511395974516e71be9977c2c09ad6257ea61c81cc"
   },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_KCl/main.cpp": {
+    "edits": [],
+    "original": "b9edbf964ec7dd5690ad472c4c8e92564206f54a453de1abfbe67ff2387ea123",
+    "transferred": "b9edbf964ec7dd5690ad472c4c8e92564206f54a453de1abfbe67ff2387ea123"
+  },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaCl/main.cpp": {
+    "edits": [],
+    "original": "12fa7aee9a68354716f5ad35d9be7e84e60f375a82e0aba6b2b46e2689c4be35",
+    "transferred": "12fa7aee9a68354716f5ad35d9be7e84e60f375a82e0aba6b2b46e2689c4be35"
+  },
   "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp": {
     "edits": [
       "made three include and database paths relative"
@@ -350,5 +360,15 @@
     "edits": [],
     "original": "8e4df047397d9ff2a41bb7b430d6b1eefe03cd91554b004eaa4864f7989ff494",
     "transferred": "8e4df047397d9ff2a41bb7b430d6b1eefe03cd91554b004eaa4864f7989ff494"
+  },
+  "tests/references/water_co2_KCl.current.json": {
+    "edits": [],
+    "original": "35f5e6b549e3f30fd45d048392ce431fb13dfb30d9c9a81fc3695e97bc94c161",
+    "transferred": "35f5e6b549e3f30fd45d048392ce431fb13dfb30d9c9a81fc3695e97bc94c161"
+  },
+  "tests/references/water_co2_NaCl.current.json": {
+    "edits": [],
+    "original": "b4f8b11b03f9d4d1464a213a68c4a0471415b059a19aa17db5a6ae217fb82574",
+    "transferred": "b4f8b11b03f9d4d1464a213a68c4a0471415b059a19aa17db5a6ae217fb82574"
   }
 }
