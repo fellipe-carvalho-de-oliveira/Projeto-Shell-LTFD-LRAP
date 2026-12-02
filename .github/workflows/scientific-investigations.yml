@@ -27,6 +27,7 @@ on:
       - 'tests/references/pabsch_water_co2.partial.json'
       - 'examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/**'
       - 'tests/check_gibbs_kno3.py'
+      - 'tests/check_gibbs_derivatives.py'
       - 'tests/gibbs_case_config.json'
       - 'tests/references/gibbs_*.historical.json'
       - 'CMakeLists.txt'

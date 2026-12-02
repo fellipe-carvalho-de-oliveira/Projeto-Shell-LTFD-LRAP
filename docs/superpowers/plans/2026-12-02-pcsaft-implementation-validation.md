@@ -54,7 +54,7 @@ O [manifesto da inspeção](../../import-manifest.json) lista os 127 arquivos ca
 
 ## Inventário dos executáveis
 
-Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 28 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
+Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 30 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
 
 ### Equilíbrio químico e de fases
 
@@ -97,8 +97,8 @@ Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp` | Importado: 80 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_G_standard_at_T_and_P/main.cpp` | Referência própria a verificar. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_minimization/main.cpp` | Referência própria a verificar. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp` | Referência própria a verificar. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/teste_derivatives_of_chemical_potencial/main.cpp` | Referência própria a verificar. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp` | Importado: quatro comparações analítica/numérica; sem referência histórica numérica ou tolerância própria. Investigação estrutural remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/teste_derivatives_of_chemical_potencial/main.cpp` | Importado: quatro comparações analítica/numérica; sem referência histórica numérica ou tolerância própria. Investigação estrutural remota pendente. |
 
 ### Diagnósticos e CCE
 

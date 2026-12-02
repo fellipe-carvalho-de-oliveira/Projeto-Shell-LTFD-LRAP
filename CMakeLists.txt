@@ -220,6 +220,21 @@ if(BUILD_TESTING)
     add_gibbs_case(mg_no3 "7-Mg(NO3)2_CO2_H2O_minimization" 3500)
     add_gibbs_case(na_hco3 "8-NaHNO3_CO2_H2O_minimization" 6200)
 
+    # Diagnostics without historical numeric baselines; structural checks only.
+    add_executable(gibbs_total_derivatives "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp")
+    target_link_libraries(gibbs_total_derivatives PRIVATE equilibrium)
+    add_test(NAME gibbs_total_derivatives COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_gibbs_derivatives.py" --case gibbs_total_derivatives "$<TARGET_FILE:gibbs_total_derivatives>")
+    set_tests_properties(gibbs_total_derivatives PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
+
+    add_executable(chemical_potential_derivatives "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/teste_derivatives_of_chemical_potencial/main.cpp")
+    target_link_libraries(chemical_potential_derivatives PRIVATE equilibrium)
+    add_test(NAME chemical_potential_derivatives COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_gibbs_derivatives.py" --case chemical_potential_derivatives "$<TARGET_FILE:chemical_potential_derivatives>")
+    set_tests_properties(chemical_potential_derivatives PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

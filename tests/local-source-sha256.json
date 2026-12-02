@@ -486,6 +486,18 @@
     "original": "1bf5595ff5865da4cdcd02602d6a616d4753fb841e808ba2ea919cdeedadece3",
     "transferred": "904a48ac459be473b7e396083c410e37a7eeb2bc7066c53a1e22c795dbc8d0e9"
   },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp": {
+    "edits": [
+      "Removed seven unused standard-property declarations/reads and updated their comment; original zero standard Gibbs vectors and finite-difference step preserved"
+    ],
+    "original": "54728675ed046537acf0ae2e4e51c93d0f95b7f158be1a07ab957bd4dfd36bbd",
+    "transferred": "b419fe6a606c0a7e0f00f472ab9c961b26475bd05195a4c5aff3845f02efed29"
+  },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/teste_derivatives_of_chemical_potencial/main.cpp": {
+    "edits": [],
+    "original": "d4a09eb23d389ae70e49f5ce58c46cd5404c637e4f948c720bfb805484ac10ab",
+    "transferred": "d4a09eb23d389ae70e49f5ce58c46cd5404c637e4f948c720bfb805484ac10ab"
+  },
   "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp": {
     "edits": [
       "made three include and database paths relative"

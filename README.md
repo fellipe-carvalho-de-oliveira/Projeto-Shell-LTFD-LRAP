@@ -78,6 +78,8 @@ All eight salted Gibbs consumers use actual fresh flash outputs in isolated runt
 
 Run an individual case with `ctest --test-dir build -R '^gibbs_k_no3_integrated$' --output-on-failure`. To audit the historical files without executing the solver, run `python3 tests/check_gibbs_kno3.py --case k_no3 --historical-report PATH_TO_ORIGINAL_REPORT --historical-input PATH_TO_ORIGINAL_INPUT`. This checks exact file hashes and historical metrics, and returns failure for the original scientific discrepancy. Other salts are selected using the keys in `tests/gibbs_case_config.json`. Remote execution of the new cases is pending.
 
+The two Gibbs/chemical-potential derivative diagnostics are included as structural investigations. They print four analytic-versus-numeric comparisons each, but no corresponding saved numerical baseline or original error threshold is established. Passing the structural check does not establish derivative accuracy.
+
 ## Project handoff
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
