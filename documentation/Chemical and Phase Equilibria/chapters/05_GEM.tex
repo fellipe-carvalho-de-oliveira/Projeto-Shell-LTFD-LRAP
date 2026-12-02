@@ -1,0 +1,380 @@
+\chapter{Equilíbrio químico e de fases por minimização da energia livre de Gibbs}
+\label{ch:gem}
+
+\section{Visão geral}
+
+Este capítulo descreve a formulação e a implementação do solver por minimização
+da energia livre de Gibbs (GEM) para o sistema \ce{H2O-CO2}. Os elementos comuns
+ao sistema (fases, espécies, reações, banco reativo, \(\ln K(T,P)\),
+propriedades auxiliares da água, convenções de atividades/pH, chutes iniciais e
+checagens) estão no Capítulo~\ref{ch:infra_comum}. Aqui, descrevem-se apenas os
+elementos específicos do GEM: (i) a incorporação de \(\ln\mathbf{K}\) via
+potenciais padrão aparentes \(\hat{\boldsymbol{\mu}}^\circ\), (ii) a formulação
+do problema de minimização com restrições, e (iii) os detalhes do otimizador.
+
+\subsection{Dependências-chave usadas diretamente}
+\begin{itemize}
+  \item PC-SAFT para fugacidades e potenciais químicos:
+        \texttt{calculate\_fugCoeff\_from\_moles},
+        \texttt{calculate\_absolute\_chemical\_potentials},
+        \texttt{compute\_pure\_water\_ln\_fugacity},
+        \texttt{compute\_infinite\_dilution\_ln\_fugacities}.
+  \item Banco reativo \texttt{WaterCo2Equilibrium.json} para \(\boldsymbol{\nu}\) e cargas
+        (Capítulo~\ref{ch:infra_comum}, Seção~\ref{sec:infra_banco}).
+  \item \(\ln K \rightarrow \hat{\mu}^{\circ}\):
+        \texttt{compute\_apparent\_mu\_from\_lnK} resolve
+        \(\boldsymbol{\nu}\,\hat{\boldsymbol{\mu}}^{\circ} = -RT\,\ln\mathbf{K}\)
+        por solução única de norma mínima (pseudoinversa via SVD),
+        conforme \citet{Leal2016}; ver a
+        Seção~\ref{sec:mu_aparente_leal}.
+  \item NLopt para minimização com restrições:
+        algoritmo local \texttt{NLOPT\_LD\_SLSQP}.
+\end{itemize}
+
+\section{Metodologia para usar constantes de equilíbrio em minimização de Gibbs}
+\label{sec:mu_aparente_leal}
+
+Esta seção descreve como incorporar \(\ln \mathbf{K}(T,P)\) em um solver GEM por
+meio da construção de potenciais padrão aparentes
+\(\hat{\boldsymbol{\mu}}^\circ\), seguindo \citet{Leal2016}, de modo que:
+\begin{itemize}
+  \item os mesmos \(\ln K\) sejam respeitados no equilíbrio químico;
+  \item a formulação GEM seja equivalente à LMA em termos de restrições termodinâmicas;
+  \item a reconstrução \(\ln\mathbf{K}\rightarrow \hat{\boldsymbol{\mu}}^\circ\) seja única e robusta.
+\end{itemize}
+
+\subsection{Formulação por minimização de Gibbs (GEM)}
+\label{subsec:gem_form}
+
+Na formulação GEM, obtém-se o equilíbrio por
+\begin{equation}
+\min_{\nvec\ge \mathbf{0}}\; G(\nvec) \;=\; \sum_{i=1}^{N} n_i\,\mu_i,
+\label{eq:gem}
+\end{equation}
+sujeito aos balanços \(\A\nvec=\mathbf{b}\) (e demais restrições, como eletroneutralidade, quando aplicável).
+
+Em cada fase \(\alpha\), o potencial químico é escrito como
+\begin{equation}
+\mu_i^{\alpha} \;=\; \mu_i^{\circ,\alpha} + RT\ln a_i^{\alpha},
+\label{eq:mu_geral}
+\end{equation}
+com atividades definidas conforme o Capítulo~\ref{ch:infra_comum}
+(Seção~\ref{sec:infra_atividades}).
+
+\subsection{Relação entre \(\ln \mathbf{K}\) e potenciais padrão}
+\label{subsec:def_mu_aparente}
+
+A partir de termodinâmica química, a constante de equilíbrio da reação \(m\) pode ser escrita como
+\begin{equation}
+\ln K_m \;=\; -\frac{1}{RT}\sum_{i=1}^{N}\nu_{mi}\,\mu_i^\circ,
+\qquad m=1,\dots,M.
+\label{eq:lnK_mu0}
+\end{equation}
+
+Empilhando \(\ln K_m\) em um vetor \(\ln\mathbf{K}\in\mathbb{R}^M\), obtém-se a forma matricial:
+\begin{equation}
+\boldsymbol{\nu}\,\boldsymbol{\mu}^\circ \;=\; -RT\,\ln\mathbf{K}.
+\label{eq:sistema_mu0}
+\end{equation}
+
+Como tipicamente \(M<N\), \eqref{eq:sistema_mu0} é subdeterminado e possui infinitas soluções.
+Define-se então um vetor \(\hat{\boldsymbol{\mu}}^\circ\) de potenciais padrão aparentes como
+qualquer solução de \eqref{eq:sistema_mu0}. Essa construção é suficiente para usar \(\ln\mathbf{K}\)
+em GEM: desde que \(\hat{\boldsymbol{\mu}}^\circ\) satisfaça \eqref{eq:sistema_mu0}, o solver GEM
+``enxerga'' as mesmas restrições termodinâmicas impostas por \(\ln\mathbf{K}\) na formulação LMA.
+
+\subsection{Escolha única por norma mínima e solução via SVD \citep{Leal2016}}
+\label{subsec:min_norm_svd}
+
+Para tornar \(\hat{\boldsymbol{\mu}}^\circ\) único e numericamente robusto,
+\citet{Leal2016} propõem escolher a solução de \eqref{eq:sistema_mu0}
+com norma Euclidiana mínima:
+\begin{equation}
+\min_{\hat{\boldsymbol{\mu}}^\circ}\;\|\hat{\boldsymbol{\mu}}^\circ\|_2
+\quad \text{sujeito a}\quad
+\boldsymbol{\nu}\,\hat{\boldsymbol{\mu}}^\circ = -RT\,\ln\mathbf{K}.
+\label{eq:min_norm}
+\end{equation}
+
+A solução corresponde à pseudoinversa de \(\boldsymbol{\nu}\):
+\begin{equation}
+\hat{\boldsymbol{\mu}}^\circ \;=\; -RT\,\boldsymbol{\nu}^{+}\,\ln\mathbf{K},
+\label{eq:pseudoinversa}
+\end{equation}
+computada no código por SVD em \texttt{compute\_apparent\_mu\_from\_lnK}.
+
+\subsection{Integração com o solver minG do sistema \ce{H2O-CO2}}
+\label{subsec:integracao_minG}
+
+No código, a conversão \(\ln\mathbf{K}\rightarrow \hat{\boldsymbol{\mu}}^\circ\) ocorre entre:
+\begin{enumerate}
+  \item o cálculo das constantes \(\ln K_1(T,P)\), \(\ln K_2(T,P)\), \(\ln K_w(T,P)\)
+        (Capítulo~\ref{ch:infra_comum}, Seção~\ref{sec:infra_lnK}); e
+  \item a avaliação do Gibbs e de seus gradientes dentro do otimizador.
+\end{enumerate}
+
+\subsection{Checagens associadas ao uso de \(\hat{\boldsymbol{\mu}}^\circ\)}
+\label{subsec:checagens_mu_hat}
+
+Reconstrói-se \(\ln \hat{K}_m\) a partir de \(\hat{\boldsymbol{\mu}}^\circ\):
+\begin{equation}
+\ln \hat{K}_m \;=\; -\frac{1}{RT}\sum_{i=1}^{N}\nu_{mi}\,\hat{\mu}_i^\circ,
+\label{eq:lnK_rebuild}
+\end{equation}
+e monitora-se \(\Delta_m \equiv \ln \hat{K}_m - \ln K_m\).
+
+\section{Resumo do código (main.cpp)}
+
+\subsection{Variáveis independentes}
+\begin{itemize}
+  \item \(T\), \(P\).
+  \item Totais globais definidos pela alimentação global.
+  \item \(\ln K(T,P)\) para as 3 reações (Capítulo~\ref{ch:infra_comum}, Seção~\ref{sec:infra_lnK}).
+  \item Parâmetros PC-SAFT e funções auxiliares.
+\end{itemize}
+
+\subsection{Variáveis dependentes (vetor de decisão)}
+O problema de minimização usa diretamente os moles em cada fase como variáveis de decisão:
+\[
+\nvec = \big[\nvec^{L}, \; \nvec^{V}\big],
+\]
+com \(\nvec^{L}\in\mathbb{R}^6\) e \(\nvec^{V}\in\mathbb{R}^2\), conforme
+definição do sistema no Capítulo~\ref{ch:infra_comum} (Seção~\ref{sec:infra_sistema}).
+
+\section{Função objetivo (Gibbs total)}
+
+A função objetivo é a energia livre de Gibbs total:
+\[
+G(\nvec) = \sum_{i\in L} n_i\,\mu_i^L + \sum_{j\in V} n_j\,\mu_j^V,
+\]
+com potenciais químicos escritos como
+\(\mu_i^{\alpha} = \hat{\mu}_i^{\circ,\alpha} + RT\ln a_i^\alpha\),
+onde as atividades \(a_i^\alpha\) seguem as convenções do
+Capítulo~\ref{ch:infra_comum} (Seção~\ref{sec:infra_atividades}) e
+\(\hat{\boldsymbol{\mu}}^\circ\) é obtido conforme Seção~\ref{sec:mu_aparente_leal}.
+
+\subsection{Derivadas usadas no gradiente da função objetivo}
+
+Para uma fase \(\alpha\) a \(T,P\) constantes, vale a identidade de Gibbs--Duhem
+\(\sum_{i\in\alpha} n_i^\alpha\,d\mu_i^\alpha=0\).
+Como consequência, para
+\(G^\alpha(\nvec_\alpha)=\sum_{i\in\alpha} n_i^\alpha\,\mu_i^\alpha\),
+tem-se
+\[
+\frac{\partial G^\alpha}{\partial n_k^\alpha}=\mu_k^\alpha.
+\]
+A discussão detalhada e as considerações numéricas de truncamento por pisos
+permanecem como no texto original desta seção.
+
+\section{Restrições do problema}
+
+O solver usa restrições de igualdade e desigualdade no NLopt (SLSQP).
+
+\subsection{Seleção de restrições linearmente independentes}
+\label{sec:gem_restricoes_independentes}
+
+\paragraph{Seleção de restrições linearmente independentes.}
+Embora as quatro relações usuais de viabilidade global --- balanços de C, H e O,
+além da eletroneutralidade --- sejam usadas para formular o problema,
+a implementação numérica seleciona previamente apenas um subconjunto linearmente
+independente dessas equações antes de passá-las ao otimizador.
+
+Seja
+\(
+\mathbf{R}=\{r_C, r_H, r_O, r_q\}
+\)
+o conjunto de linhas candidatas (três balanços elementares e uma equação de carga).
+Define-se então um índice ativo
+\(
+\mathcal{I}_{\mathrm{act}}\subseteq\{C,H,O,q\}
+\)
+contendo apenas as linhas independentes, e o NLopt impõe
+\begin{equation}
+r_i(\nvec)=0,\qquad i\in\mathcal{I}_{\mathrm{act}}.
+\end{equation}
+
+Essa etapa evita sobre-restrição e degenerescência numérica quando há dependência
+linear entre as equações candidatas, mantendo a mesma variedade física de soluções
+admissíveis.
+
+\paragraph{Nota de implementação.}
+No texto, as restrições de C/H/O/carga são apresentadas de forma completa por
+clareza física; na execução, contudo, somente as linhas independentes são
+efetivamente enviadas ao solver, conforme critério algébrico de independência linear.
+
+\subsection{Bounds superiores heurísticos baseados em estequiometria elementar}
+\label{sec:gem_bounds_heuristicos}
+
+Além do vínculo físico \(n_i\ge 0\), o solver impõe limites superiores
+\begin{equation}
+0 \le n_i \le \bar n_i,
+\end{equation}
+com \(\bar n_i\) construídos por heurísticas baseadas nos totais elementares globais
+\((C_{\mathrm{tot}},H_{\mathrm{tot}},O_{\mathrm{tot}})\). O objetivo é reduzir a exploração do SLSQP
+em regiões fisicamente irrelevantes, melhorando condicionamento e tempo de convergência.
+
+\paragraph{Exemplos típicos (fase líquida).}
+Usando apenas estequiometria, define-se, por exemplo:
+\begin{equation}
+\bar n_{\ce{H2O}}^{L}=\min\!\left(\frac{H_{\mathrm{tot}}}{2},\,O_{\mathrm{tot}}\right),
+\qquad
+\bar n_{\ce{CO2(aq)}}^{L}=\min\!\left(C_{\mathrm{tot}},\,\frac{O_{\mathrm{tot}}}{2}\right),
+\end{equation}
+\begin{equation}
+\bar n_{\ce{HCO3-}}^{L}=\min\!\left(C_{\mathrm{tot}},\,H_{\mathrm{tot}},\,\frac{O_{\mathrm{tot}}}{3}\right),
+\qquad
+\bar n_{\ce{CO3^{2-}}}^{L}=\min\!\left(C_{\mathrm{tot}},\,\frac{O_{\mathrm{tot}}}{3}\right).
+\end{equation}
+Para o vapor (apenas \(\ce{H2O}\) e \(\ce{CO2}\)), aplica-se lógica análoga.
+
+\paragraph{Ion cap para autoprotólise.}
+Para limitar buscas em regiões com íons em excesso (frequentemente numéricas, não químicas),
+impõe-se um teto adicional:
+\begin{equation}
+\bar n_{\ce{H+}}\leftarrow \min\!\left(\bar n_{\ce{H+}},\,n_{\mathrm{ion\mbox{-}cap}}\right),
+\qquad
+\bar n_{\ce{OH-}}\leftarrow \min\!\left(\bar n_{\ce{OH-}},\,n_{\mathrm{ion\mbox{-}cap}}\right),
+\end{equation}
+com
+\begin{equation}
+n_{\mathrm{ion\mbox{-}cap}}=\max\!\left(10^{-18},\,10^{-2}\,n_{\ce{H2O},\mathrm{cap}}\right),
+\qquad
+n_{\ce{H2O},\mathrm{cap}}=\bar n_{\ce{H2O}}^{L}+\bar n_{\ce{H2O}}^{V}.
+\end{equation}
+
+\subsection{Balanços elementares (C, H, O)}
+As restrições impõem conservação global de elementos:
+\[
+\sum_{i\in L} a_{e,i}\,n_i^{L}+\sum_{j\in V} a_{e,j}\,n_j^{V}=t_e,
+\qquad e\in\{\ce{C},\ce{H},\ce{O}\}.
+\]
+As derivadas (gradientes) são constantes:
+\[
+\frac{\partial}{\partial n_k^{L}}\left(\sum_{i} a_{e,i} n_i^{L}+\sum_{j} a_{e,j} n_j^{V}\right)=a_{e,k},
+\qquad
+\frac{\partial}{\partial n_k^{V}}\left(\sum_{i} a_{e,i} n_i^{L}+\sum_{j} a_{e,j} n_j^{V}\right)=a_{e,k}.
+\]
+
+\subsection{Eletroneutralidade}
+A carga total na fase líquida deve ser nula:
+\[
+\sum_{i\in L} z_i\,n_i^{L} = 0,
+\]
+com \(z_i\) obtidos do banco reativo (Seção~\ref{sec:infra_banco}). O gradiente é:
+\[
+\frac{\partial}{\partial n_k^{L}}\left(\sum_{i\in L} z_i n_i^{L}\right)=z_k,
+\qquad
+\frac{\partial}{\partial n_k^{V}}\left(\sum_{i\in L} z_i n_i^{L}\right)=0.
+\]
+
+\subsection{Restrição de fase líquida rica em água}
+Uma restrição de desigualdade impõe \(x_{\ce{H2O}}^{L} \ge 0.5\):
+\[
+0.5\,\sum_{i\in L} n_i^{L} - n_{\ce{H2O}}^{L} \le 0,
+\]
+com gradiente linear constante como no texto original. O total da fase líquida inclui todas as espécies incluindo os íons.
+
+\section{Fluxo do algoritmo}
+
+\begin{verbatim}
+[Entrada: T,P,z_H2O,z_CO2]
+        |
+        v
+Pré-flash físico (H2O/CO2)  -> conforme Cap. Infra + Apêndice de chutes
+        |
+        v
+Chute reativo -> Apêndice (ch:initialGuess)
+        |
+        v
+lnK(T,P) -> Cap. Infra (sec:infra_lnK)
+        |
+        v
+lnK -> mu^o aparentes (Leal et al. 2016; SVD)
+        |
+        v
+Minimização NLopt (SLSQP)
+  - G(n_L, n_V)
+  - restrições de C,H,O e carga
+  - x_H2O^L >= 0.5
+        |
+        v
+Resultado final: n_L, n_V, pH, checagens (Cap. Infra)
+\end{verbatim}
+
+\section{Detalhes principais por bloco}
+
+\subsection{Propriedades auxiliares da água}
+As propriedades auxiliares da água empregadas por ambos os métodos estão
+consolidadas no Capítulo~\ref{ch:infra_comum} (Seção~\ref{subsec:infra_agua_props}).
+
+\subsection{Constantes de equilíbrio \(\ln K\)}
+A etapa de cálculo de \(\ln K_1\), \(\ln K_2\) e \(\ln K_w\) é comum e está
+descrita no Capítulo~\ref{ch:infra_comum} (Seção~\ref{sec:infra_lnK}).
+
+\subsection{Chute inicial reativo}
+O procedimento completo de geração de chutes iniciais reativos está
+consolidado no Apêndice~\ref{ch:initialGuess}.
+
+\subsection{Minimização com NLopt}
+O solver reativo é executado por
+\texttt{solve\_water\_co2\_phase\_chemical\_equilibrium\_minG}, que:
+\begin{itemize}
+  \item Define bounds físicos usando os totais elementares.
+  \item Aplica restrições de balanço e eletroneutralidade.
+  \item Minimiza \(G(\nvec)\) com \texttt{SLSQP}.
+\end{itemize}
+
+A configuração numérica usada no executável para o NLopt (\texttt{SLSQP}) é:
+\begin{itemize}
+  \item tolerâncias absolutas: \(\texttt{ftol\_abs}=10^{-14}\) e \(\texttt{xtol\_abs}=10^{-14}\);
+  \item tolerância das restrições: igualdades e desigualdades com \(\texttt{tol}=10^{-14}\);
+  \item limite de avaliações: \(\texttt{maxeval}=10^{6}\).
+\end{itemize}
+
+\subsection{Truncamento de atividades e máscara de gradiente}
+\label{sec:gem_truncamento_atividades}
+
+Para evitar instabilidades em \(\ln a_i\) quando \(a_i\to 0\), introduz-se uma atividade truncada:
+\begin{equation}
+\tilde a_i=\max\!\left(a_i,\,a_{\min}\right),
+\qquad a_{\min}=10^{-50}.
+\end{equation}
+A função objetivo usa
+\begin{equation}
+\mu_i=\hat\mu_i^{\circ}+RT\ln \tilde a_i,
+\qquad
+G(\nvec)=\sum_i n_i\,\mu_i.
+\end{equation}
+
+Para o gradiente, emprega-se uma máscara binária consistente com o truncamento:
+\begin{equation}
+\chi_i=
+\begin{cases}
+1, & a_i>a_{\min},\\
+0, & a_i\le a_{\min}.
+\end{cases}
+\end{equation}
+de modo que os termos proporcionais a \(1/a_i\) não explodam numericamente quando \(a_i\) é truncada. Em particular,
+\begin{equation}
+\frac{\partial G}{\partial n_j}
+=
+\mu_j
++
+\sum_i n_i\,RT\,\chi_i\,\frac{1}{\tilde a_i}\,
+\frac{\partial a_i}{\partial n_j}.
+\end{equation}
+
+\paragraph{Nota de suavidade.}
+A máscara introduz uma não suavidade em \(a_i=a_{\min}\), porém melhora robustez global. Uma alternativa suave (futura)
+é substituir a transição dura por uma aproximação contínua (por exemplo, \emph{softplus}).
+
+
+
+\subsection{Pós-processamento}
+Após a minimização, o código:
+\begin{itemize}
+  \item Calcula frações molares finais.
+  \item Calcula \(\mathrm{pH}\) (Seção~\ref{sec:infra_ph}).
+  \item Verifica conservação de átomos e carga (Seção~\ref{sec:infra_checagens}).
+  \item Avalia consistência termodinâmica \((\ln Q - \ln K)\) e isofugacidade \ce{H2O}/\ce{CO2}.
+\end{itemize}
