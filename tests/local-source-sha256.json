@@ -370,6 +370,71 @@
     "original": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7",
     "transferred": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7"
   },
+  "documentation/Chemical and Phase Equilibria - One salt/chapters/01_contexto_escopo.tex": {
+    "edits": [],
+    "original": "e346c92986522dd6366c2fa6ceef9f239103e89746f8280834cebc0487a53abe",
+    "transferred": "e346c92986522dd6366c2fa6ceef9f239103e89746f8280834cebc0487a53abe"
+  },
+  "documentation/Chemical and Phase Equilibria - One salt/chapters/02_implementacao.tex": {
+    "edits": [],
+    "original": "d136886e40256f2545482f7a5dc168afd364059e9488a2b214b09e3dd5198def",
+    "transferred": "d136886e40256f2545482f7a5dc168afd364059e9488a2b214b09e3dd5198def"
+  },
+  "documentation/Chemical and Phase Equilibria - One salt/referencias.bib": {
+    "edits": [],
+    "original": "d56301501eea0a68a74e0ce1ff687dccec744acdd0f300ec924a77a0379ef785",
+    "transferred": "d56301501eea0a68a74e0ce1ff687dccec744acdd0f300ec924a77a0379ef785"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/01_intro.tex": {
+    "edits": [],
+    "original": "8c678987f9db3ea35a91531e783e9996de8811e46273080db35c66b19f0dc20c",
+    "transferred": "8c678987f9db3ea35a91531e783e9996de8811e46273080db35c66b19f0dc20c"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/02A_listas.tex": {
+    "edits": [],
+    "original": "69e45ab35e6f16d3a96ac2d2b019fbfd5ae1d54a12d460a50675f65bd54c7692",
+    "transferred": "69e45ab35e6f16d3a96ac2d2b019fbfd5ae1d54a12d460a50675f65bd54c7692"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/02_notacao.tex": {
+    "edits": [],
+    "original": "dc2e6e1941ce3c536ea31e36ed2d80d3830dd6154ba223ed627864b64386187f",
+    "transferred": "dc2e6e1941ce3c536ea31e36ed2d80d3830dd6154ba223ed627864b64386187f"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/03_infraestrutura_comum.tex": {
+    "edits": [],
+    "original": "f1f845aed2cb1a1eb77834209c63de08e2a42732fa4ea95786c593e470236db0",
+    "transferred": "f1f845aed2cb1a1eb77834209c63de08e2a42732fa4ea95786c593e470236db0"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/04_LMA.tex": {
+    "edits": [],
+    "original": "053c74e915841cfbbe42ec845d10542bfed7aab94e3c6a405a07ce23e6385bad",
+    "transferred": "053c74e915841cfbbe42ec845d10542bfed7aab94e3c6a405a07ce23e6385bad"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/05_GEM.tex": {
+    "edits": [],
+    "original": "a17c824ba9b3d35a1e226fda201ef293c2458b5dba17d462dbd996e8895a9c8d",
+    "transferred": "a17c824ba9b3d35a1e226fda201ef293c2458b5dba17d462dbd996e8895a9c8d"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/06_chutes_iniciais.tex": {
+    "edits": [],
+    "original": "72f6a53755669cdd6f8c3d1de79af4e4f6b5c6f54f041a78a6b4d77e4298da1c",
+    "transferred": "72f6a53755669cdd6f8c3d1de79af4e4f6b5c6f54f041a78a6b4d77e4298da1c"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/07_conservacao.tex": {
+    "edits": [],
+    "original": "bc0d2cab3a904c629cb7da2e5f92d0e1df81c903ab9034db8adb47691f133e8d",
+    "transferred": "bc0d2cab3a904c629cb7da2e5f92d0e1df81c903ab9034db8adb47691f133e8d"
+  },
+  "documentation/Chemical and Phase Equilibria/chapters/08_gibbs_duhem_consistencia.tex": {
+    "edits": [],
+    "original": "e42349caa95493c0ea616b365458ece23e7d3dec3d82bbbeaf8c4bbb5c757e13",
+    "transferred": "e42349caa95493c0ea616b365458ece23e7d3dec3d82bbbeaf8c4bbb5c757e13"
+  },
+  "documentation/Chemical and Phase Equilibria/referencias.bib": {
+    "edits": [],
+    "original": "d56301501eea0a68a74e0ce1ff687dccec744acdd0f300ec924a77a0379ef785",
+    "transferred": "d56301501eea0a68a74e0ce1ff687dccec744acdd0f300ec924a77a0379ef785"
+  },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2/WaterCo2Equilibrium.json": {
     "edits": [],
     "original": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f",
