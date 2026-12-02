@@ -51,13 +51,13 @@ def main():
         block=replace_once(block,"  bool testP_equals_0, testP_infty;",
             "  constexpr double experimental_pressure_tol=1e-13;\n  bool testP_equals_0, testP_infty;")
         block=replace_once(block,"  auto tol = dbl_epsilon*dbl_epsilon*1000;",
-            "  auto tol = std::numeric_limits<double>::epsilon();")
+            "  auto tol = dbl_epsilon*dbl_epsilon;")
     # Return immediately if the initial midpoint already satisfies the
     # pressure condition; do not move away from an already acceptable root.
     threshold = "tol_new_bissec" if args.mode == "guard-only" else "experimental_pressure_tol"
     block=replace_once(block,"  auto fc = thermoProps.P/P - 1.;  ",
         "  auto fc = thermoProps.P/P - 1.;\n  if (std::isfinite(fc) && std::abs(fc) <= "+threshold+") return;")
-    source="#include <limits>\n"+source[:start]+block+source[end:]
+    source=source[:start]+block+source[end:]
     SOURCE.write_text(source)
     print("Experimental pressure guard mode:",args.mode,
           "; derivative-root helper and outer flash criteria unchanged.")
