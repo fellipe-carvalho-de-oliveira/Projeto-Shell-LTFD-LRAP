@@ -1,0 +1,667 @@
+\chapter{Infraestrutura comum (modelo, propriedades e ferramentas)}
+\label{ch:infra_comum}
+
+Este capítulo reúne as escolhas e componentes comuns às duas abordagens
+tratadas neste texto --- Lei de Ação das Massas (LMA) e Minimização da Energia
+Livre de Gibbs (GEM). A intenção é evitar duplicação de informações nos
+capítulos metodológicos, mantendo-os focados apenas no que é específico de cada
+formulação.
+
+\section{Sistema considerado: fases, espécies e reações}
+\label{sec:infra_sistema}
+
+Considera-se o sistema \ce{H2O-CO2} em duas fases (líquida + vapor), com
+especiação aquosa do sistema carbonato. A fase líquida contém as seis espécies:
+\(\{\ce{H2O}, \ce{CO2(aq)}, \ce{H+}, \ce{OH-}, \ce{HCO3-}, \ce{CO3^2-}\}\),
+enquanto a fase vapor contém apenas as espécies voláteis
+\(\{\ce{H2O}, \ce{CO2}\}\) (não há íons na fase vapor).
+
+As reações aquosas consideradas são as duas dissociações do sistema carbonato e
+a autoprotólise da água, caracterizadas por três constantes de equilíbrio
+\((K_1, K_2, K_w)\).
+
+\section{Espécies, banco reativo, matriz estequiométrica e cargas}
+\label{sec:infra_banco}
+
+As reações e as constantes de equilíbrio (\(K_w\), \(K_1\), \(K_2\), etc.) são
+obtidas de um banco de dados (por exemplo, \texttt{WaterCo2Equilibrium.json}),
+que define:
+\begin{itemize}
+  \item a lista de espécies e suas cargas elétricas \(z_i\);
+  \item a matriz estequiométrica \(\boldsymbol{\nu}\) das reações aquosas;
+  \item uma ordem consistente de espécies para montagem de vetores/matrizes no solver.
+\end{itemize}
+
+\section{Constantes de equilíbrio \texorpdfstring{\(\ln K(T,P)\)}{lnK(T,P)}}
+\label{sec:infra_lnK}
+
+As constantes de equilíbrio dependentes de \(T\) e \(P\) são obtidas por
+correlações de \citet{duan2008coupled}. No código, essa etapa é encapsulada em
+\texttt{compute\_lnK}, que computa \(\ln K_1(T,P)\), \(\ln K_2(T,P)\) e
+\(\ln K_w(T,P)\) para as três reações aquosas consideradas:
+\begin{align}
+\text{(1)}\;& \ce{H2O + CO2(aq) <=> HCO3- + H+},\\
+\text{(2)}\;& \ce{HCO3- <=> CO3^2- + H+},\\
+\text{(3)}\;& \ce{H2O <=> H+ + OH-}.
+\end{align}
+As expressões abaixo descrevem exatamente as formas implementadas.
+
+\subsection{Conversões e propriedades auxiliares da água}
+A função recebe \(T\) (K) e \(P\) (Pa). A pressão é convertida para bar:
+\begin{equation}
+P_{\mathrm{bar}} = \frac{P}{10^{5}}.
+\end{equation}
+Em seguida, calculam-se duas propriedades auxiliares da água (Seção~\ref{subsec:infra_agua_props}):
+\begin{equation}
+\rho_w(T,P)\;[\mathrm{g\,cm^{-3}}] \quad \text{e} \quad P^{\mathrm{sat}}_w(T)\;[\mathrm{bar}].
+\end{equation}
+Define-se também o desvio de pressão em relação à saturação (em bar),
+conforme usado na correlação de \citet{duan2008coupled}:
+\begin{equation}
+\Delta P \equiv P_{\mathrm{bar}} - P^{\mathrm{sat}}_w(T).
+\label{eq:dP_def}
+\end{equation}
+
+\paragraph{Convenção para a pressão de saturação usada em \texorpdfstring{$\Delta P$}{DeltaP}.}
+Na implementação adotada neste trabalho, seguindo a consideração utilizada no ajuste de
+\citet{duan2008coupled} para o domínio subcrítico, utiliza-se:
+\begin{equation}
+p_s(T)=1\,\text{bar}, \qquad 273.15 < T < 373.15\,\text{K},
+\end{equation}
+e, fora desse intervalo, emprega-se a correlação IF97 para $p_s(T)$.
+Assim, o termo de pressão nas correlações de $\ln K_1$ e $\ln K_2$ é sempre calculado por
+\(\Delta P = P_{\mathrm{bar}} - p_s(T)\) com essa definição por partes.
+
+\subsection{Expressão para \texorpdfstring{\(\ln K_1\)}{lnK1} e \texorpdfstring{\(\ln K_2\)}{lnK2} (forma tipo Eq. 25)}
+Para \(K_1\) e \(K_2\), utiliza-se uma forma polinomial em \(T\), \(1/T\),
+\(1/T^2\), \(\ln T\) e em potências de \(\Delta P\), com coeficientes
+\(\{a_i\}_{i=1}^{11}\) específicos de cada constante. Escrevendo
+\(T\) em K e \(\Delta P\) em bar, define-se
+\begin{equation}
+\ln K(T,P)
+=
+\underbrace{
+a_1 + a_2 T + \frac{a_3}{T} + \frac{a_4}{T^2} + a_5 \ln T
+}_{\text{termo base}}
++
+\underbrace{
+\left(
+\frac{a_6}{T} + \frac{a_7}{T^2} + \frac{a_8}{T}\ln T
+\right)\Delta P
+}_{\text{termo linear em }\Delta P}
++
+\underbrace{
+\left(
+\frac{a_9}{T} + \frac{a_{10}}{T^2} + \frac{a_{11}}{T}\ln T
+\right)\Delta P^2
+}_{\text{termo quadrático em }\Delta P}.
+\label{eq:lnK_eq25}
+\end{equation}
+No código, \eqref{eq:lnK_eq25} é implementada por uma função auxiliar que, dado um
+vetor de coeficientes \(a_1,\dots,a_{11}\), retorna \(\ln K\).
+
+Os coeficientes para \(K_1\) são:
+\begin{equation}
+\mathbf{a}^{(K_1)}=
+\begin{bmatrix}
+233.5159304\\
+0.0\\
+-11974.38348\\
+0.0\\
+-36.50633536\\
+-45.08004597\\
+2131.318848\\
+6.714256299\\
+0.008393915212\\
+-0.4015441404\\
+-0.00124018735
+\end{bmatrix},
+\label{eq:coef_K1}
+\end{equation}
+e os coeficientes para \(K_2\) são:
+\begin{equation}
+\mathbf{a}^{(K_2)}=
+\begin{bmatrix}
+-151.1815202\\
+-0.0886955777\\
+-1362.259146\\
+0.0\\
+27.79798156\\
+-29.51448102\\
+1389.015354\\
+4.419625804\\
+0.003219993525\\
+-0.1644471261\\
+-0.0004736672395
+\end{bmatrix}.
+\label{eq:coef_K2}
+\end{equation}
+Assim, calcula-se
+\begin{equation}
+\ln K_1(T,P) = \ln K(T,P)\big|_{\mathbf{a}=\mathbf{a}^{(K_1)}},
+\qquad
+\ln K_2(T,P) = \ln K(T,P)\big|_{\mathbf{a}=\mathbf{a}^{(K_2)}}.
+\end{equation}
+
+\subsection{Expressão para \texorpdfstring{\(\ln K_w\)}{lnKw}}
+Para o produto iônico da água, \(K_w\), a correlação é fornecida em base 10 e
+depende de \(T\) (K) e da densidade da água \(\rho_w\) (g/cm\(^3\)).
+Define-se primeiro:
+\begin{equation}
+\log_{10}K_w
+=
+A + \frac{B}{T} + \frac{C}{T^2} + \frac{D}{T^3}
++
+\left(
+E + \frac{F}{T} + \frac{G}{T^2}
+\right)\log_{10}\rho_w,
+\label{eq:log10Kw}
+\end{equation}
+com os coeficientes constantes
+\begin{equation}
+A=-4.098,\quad
+B=-3245.2,\quad
+C=2.2362\times 10^{5},\quad
+D=-3.984\times 10^{7},
+\end{equation}
+\begin{equation}
+E=13.957,\quad
+F=-1262.3,\quad
+G=8.5641\times 10^{5}.
+\end{equation}
+No código, impõe-se um piso numérico \(\rho_w\ge 10^{-12}\) antes de computar
+\(\log_{10}\rho_w\), para evitar instabilidades.
+
+Por fim, converte-se para logaritmo natural por
+\begin{equation}
+\ln K_w(T,P) = \ln(10)\,\log_{10}K_w(T,P),
+\qquad
+\ln(10)=2.302585092994045684.
+\label{eq:lnKw_from_log10}
+\end{equation}
+
+\subsection{Resumo operacional}
+Em síntese, para uma dada condição \((T,P)\), o cálculo segue:
+\begin{enumerate}
+  \item calcula \(P_{\mathrm{bar}}\) e as propriedades auxiliares \(\rho_w(T,P)\) e \(P_w^{\mathrm{sat}}(T)\);
+  \item computa \(\Delta P\) por \eqref{eq:dP_def};
+  \item calcula \(\ln K_1\) e \(\ln K_2\) por \eqref{eq:lnK_eq25} usando os coeficientes
+        \eqref{eq:coef_K1} e \eqref{eq:coef_K2};
+  \item calcula \(\ln K_w\) a partir de \eqref{eq:log10Kw} e \eqref{eq:lnKw_from_log10}.
+\end{enumerate}
+Essas correlações requerem propriedades auxiliares da água (pressão de saturação e densidade),
+descritas na Seção~\ref{subsec:infra_agua_props}.
+
+
+\section{Propriedades termodinâmicas utilizadas por ambos}
+\label{sec:infra_props}
+
+Em ambas as metodologias, são necessárias propriedades auxiliares para
+relacionar atividades/fugacidades e para construir os termos de equilíbrio e/ou
+a função objetivo. As equações de estado utilizadas foram PC-SAFT e ePC-SAFT.
+
+\subsection{Água: propriedades auxiliares}
+\label{subsec:infra_agua_props}
+
+As propriedades auxiliares da água empregadas no cálculo de \(\ln K(T,P)\) e em
+fechamentos termodinâmicos são obtidas por correlações da formulação
+IAPWS-IF97 (Região 1, quando aplicável). Em particular, utilizam-se as rotinas
+\texttt{water\_psat\_bar} (pressão de saturação) e
+\texttt{water\_density\_gcm3} (densidade), descritas a seguir.
+
+\subsubsection{Pressão de saturação \(p_s(T)\)}
+\label{subsubsec:water_psat_if97}
+
+\paragraph{Nota de consistência com a Seção~\ref{sec:infra_lnK}.}
+Para evitar duplicidade, a convenção por partes usada para \(p_s(T)\) no cálculo de
+\(\Delta P\) (incluindo \(p_s=1\) bar em \(273.15<T<373.15\) K) é definida apenas na
+Seção~\ref{sec:infra_lnK}; aqui apresenta-se apenas a forma geral da correlação IF97.
+
+A pressão de saturação da água é calculada a partir da equação de saturação da
+IAPWS-IF97, em que se define
+\begin{equation}
+\theta \;=\; \frac{T_s}{T^\ast} \;+\; \frac{n_9}{\left(\dfrac{T_s}{T^\ast}\right)-n_{10}},
+\qquad
+p^\ast = 1~\mathrm{MPa},\;\; T^\ast = 1~\mathrm{K}.
+\end{equation}
+Como \(T^\ast=1~\mathrm{K}\), no código \(\,T_s/T^\ast = T_s\) (com \(T_s\) em K).
+Em seguida, definem-se os polinômios em \(\theta\):
+\begin{equation}
+A \;=\; \theta^{2} + n_{1}\theta + n_{2},
+\end{equation}
+\begin{equation}
+B \;=\; n_{3}\theta^{2} + n_{4}\theta + n_{5},
+\end{equation}
+\begin{equation}
+C \;=\; n_{6}\theta^{2} + n_{7}\theta + n_{8}.
+\end{equation}
+A relação adimensional para a pressão de saturação é então
+\begin{equation}
+\frac{p_s}{p^\ast}
+\;=\;
+\left[
+\frac{2C}{-B + \sqrt{B^{2}-4AC}}
+\right]^{4},
+\end{equation}
+de modo que \(p_s = p^\ast\left(\dfrac{2C}{-B + \sqrt{B^{2}-4AC}}\right)^{4}\).
+No código, obtém-se \(p_s\) inicialmente em MPa (pois \(p^\ast=1~\mathrm{MPa}\))
+e, em seguida, converte-se para bar:
+\begin{equation}
+p_s[\mathrm{bar}] \;=\; 10\,p_s[\mathrm{MPa}].
+\end{equation}
+A faixa de validade indicada para esta correlação (IAPWS-IF97) é
+\begin{equation}
+273.15~\mathrm{K} \le T \le 647.096~\mathrm{K}.
+\end{equation}
+
+\subsubsection{Densidade \(\rho(T,P)\) na Região 1}
+\label{subsubsec:water_rho_if97}
+
+A densidade é calculada via a formulação da IAPWS-IF97 na Região 1, a partir do
+volume específico \(v\) obtido da derivada do potencial de Gibbs adimensional.
+Definem-se as variáveis adimensionais
+\begin{equation}
+\pi \;=\; \frac{p}{p^\ast},
+\qquad
+\tau \;=\; \frac{T^\ast}{T},
+\qquad
+p^\ast = 16.53~\mathrm{MPa},
+\qquad
+T^\ast = 1386~\mathrm{K},
+\end{equation}
+com \(p\) em MPa na definição de \(\pi\). A relação fundamental usada é
+\begin{equation}
+\frac{v\,p}{RT} \;=\; \pi\,\gamma_{\pi},
+\end{equation}
+onde \(\gamma_{\pi}\) é a derivada parcial do potencial de Gibbs adimensional
+em relação a \(\pi\). No código, \(\gamma_{\pi}\) é calculada como uma soma de
+34 termos:
+\begin{equation}
+\gamma_{\pi}
+\;=\;
+\sum_{i=1}^{34}
+\left[
+-\,n_i\,I_i\,(7.1-\pi)^{\,I_i-1}\,(\tau-1.222)^{\,J_i}
+\right],
+\end{equation}
+com coeficientes \(\{n_i,I_i,J_i\}\) tabulados pela IAPWS-IF97 (Região 1).
+Assim, o volume específico (em \(\mathrm{m^3\,kg^{-1}}\)) é obtido como
+\begin{equation}
+v \;=\; \frac{R_{\mathrm{spec}}\,T}{p}\,(\pi\,\gamma_{\pi}),
+\end{equation}
+onde \(R_{\mathrm{spec}} = R/M_{\ce{H2O}}\) é a constante específica da água,
+com \(R\) a constante universal dos gases e \(M_{\ce{H2O}}\) a massa molar da água.
+Por fim, a densidade é calculada por
+\begin{equation}
+\rho \;=\; \frac{1}{v},
+\end{equation}
+sendo convertida de \(\mathrm{kg\,m^{-3}}\) para \(\mathrm{g\,cm^{-3}}\) por
+\begin{equation}
+\rho[\mathrm{g\,cm^{-3}}] \;=\; \frac{\rho[\mathrm{kg\,m^{-3}}]}{1000}.
+\end{equation}
+A faixa de validade indicada (IAPWS-IF97, Região 1) é:
+\begin{equation}
+273.15~\mathrm{K} \le T \le 623.15~\mathrm{K},
+\qquad
+p_s(T) \le p \le 100~\mathrm{MPa}.
+\end{equation}
+
+\subsubsection{Rotinas utilizadas}
+\begin{itemize}
+  \item \texttt{water\_psat\_bar(T)}: calcula \(p_s(T)\) e retorna em bar.
+  \item \texttt{water\_density\_gcm3(T,P)}: calcula \(\rho(T,P)\) e retorna em g/cm\(^3\).
+\end{itemize}
+
+
+\section{Convenções termodinâmicas: atividades e estados padrão}
+\label{sec:infra_atividades}
+
+Ambas as metodologias (LMA e GEM) adotam a mesma escolha de estados padrão e a
+mesma definição operacional de atividades, de modo a manter consistência entre:
+(i) equilíbrio químico no líquido, (ii) isofugacidade entre líquido e vapor
+para espécies voláteis, e (iii) avaliação de potenciais químicos no objetivo
+(GEM) e nos resíduos (LMA). Em qualquer fase \(\alpha\in\{L,V\}\), usa-se a forma
+geral
+\begin{equation}
+\mu_i^\alpha(T,P,\mathbf{x}^\alpha)
+\;=\;
+\mu_i^{\circ,\alpha}(T,P)
+\;+\;
+RT\ln a_i^\alpha(T,P,\mathbf{x}^\alpha),
+\label{eq:mu_def_atividade}
+\end{equation}
+em que a escolha de estado padrão define simultaneamente \(\mu_i^{\circ,\alpha}\)
+e a expressão de \(a_i^\alpha\).
+
+\subsection{Fase vapor: estado padrão de fugacidade (convenção simétrica)}
+\label{subsec:infra_ativ_vapor}
+
+No vapor, adota-se o estado padrão de fugacidade (gás real) na pressão padrão
+\(P^\circ\) (tipicamente \(1~\mathrm{bar}\)). A atividade é definida por
+\begin{equation}
+a_i^{V}
+\;=\;
+\frac{f_i^{V}}{f_i^{\circ,V}}
+\;=\;
+\frac{y_i\,\phi_i^{V}(T,P,\mathbf{y})\,P}{P^\circ},
+\label{eq:atividade_vapor_fugacidade}
+\end{equation}
+onde \(f_i^{V}=y_i\phi_i^{V}P\) é a fugacidade parcial e \(f_i^{\circ,V}=P^\circ\)
+corresponde ao estado padrão. Assim,
+\begin{equation}
+\mu_i^{V}=\mu_i^{\circ,V}+RT\ln\!\left(y_i\phi_i^{V}\frac{P}{P^\circ}\right).
+\end{equation}
+
+\subsection{Fase líquida: referência mista (convenção assimétrica)}
+\label{subsec:infra_ativ_liquido_misto}
+
+Na fase líquida, adota-se uma convenção assimétrica (ou mista), na qual o
+solvente (água) usa um estado padrão distinto do usado para solutos/íons. Essa
+escolha é conveniente para soluções aquosas, pois separa o comportamento do
+solvente majoritário do comportamento de espécies traço em diluição infinita.
+
+\subsubsection{Água no líquido: estado padrão de água pura na mesma \((T,P)\)}
+\label{subsubsec:infra_ativ_agua_pura}
+
+Para a água na fase líquida, o estado padrão é água pura na mesma temperatura e
+pressão do sistema. Escrevendo a fugacidade no líquido como
+\(f_{\ce{H2O}}^{L}=x_{\ce{H2O}}^{L}\phi_{\ce{H2O}}^{L}P\) e a fugacidade de referência
+da água pura como \(f_{\ce{H2O}}^{*,L}=\phi_{\ce{H2O}}^{*,L}P\), define-se
+\begin{equation}
+a_{\ce{H2O}}^{L}
+\;=\;
+\frac{f_{\ce{H2O}}^{L}}{f_{\ce{H2O}}^{*,L}}
+\;=\;
+x_{\ce{H2O}}^{L}\,
+\frac{\phi_{\ce{H2O}}^{L}}{\phi_{\ce{H2O}}^{*,L}}
+\;=\;
+x_{\ce{H2O}}^{L}\,\exp\!\Big(\ln\phi_{\ce{H2O}}^{L}-\ln\phi_{\ce{H2O}}^{*,L}\Big).
+\label{eq:atividade_agua_pura}
+\end{equation}
+Logo,
+\begin{equation}
+\mu_{\ce{H2O}}^{L}
+=
+\mu_{\ce{H2O}}^{*,L}
++
+RT\ln a_{\ce{H2O}}^{L},
+\end{equation}
+onde \(\mu_{\ce{H2O}}^{*,L}\) é o potencial químico padrão correspondente à água
+pura na fase líquida.
+
+\subsubsection{Solutos e íons no líquido: estado padrão molal em diluição infinita}
+\label{subsubsec:infra_ativ_molal}
+
+Para \ce{CO2(aq)} e espécies iônicas no líquido, utiliza-se o estado padrão
+molal em diluição infinita. Define-se a atividade em base molal por
+\begin{equation}
+a_i^{L}
+\;=\;
+\gamma_i^{m}\,
+\frac{m_i}{m^\circ},
+\qquad
+m^\circ = 1~\mathrm{mol\,kg^{-1}},
+\label{eq:atividade_molal_def}
+\end{equation}
+em que \(m_i\) é a molalidade e \(\gamma_i^m\) é o coeficiente de atividade molal,
+com a condição de diluição infinita
+\begin{equation}
+\lim_{m_i\to 0}\gamma_i^{m}=1.
+\label{eq:diluicao_infinita}
+\end{equation}
+No presente trabalho, \(m_i\) é calculada a partir dos moles no líquido por
+\begin{equation}
+m_i
+=
+\frac{n_i^{L}}{M_{\ce{H2O}}\,n_{\ce{H2O}}^{L}},
+\label{eq:molalidade_def}
+\end{equation}
+onde \(M_{\ce{H2O}}\) é a massa molar da água (em \(\mathrm{kg\,mol^{-1}}\)).
+
+Uma forma operacional compatível com o modelo PC-SAFT consiste em construir
+\(\gamma_i^m\) a partir de uma diferença entre o coeficiente de fugacidade no
+líquido no estado atual e no limite de diluição infinita:
+\begin{equation}
+\ln\gamma_i^{m}
+=
+\big(\ln\phi_i^{L}-\ln\phi_i^{\infty}\big)
++
+\ln x_{\ce{H2O}}^{L},
+\label{eq:lngamma_m_pcsaft}
+\end{equation}
+onde \(\phi_i^{\infty}\) representa o coeficiente de fugacidade do soluto no
+limite de diluição infinita em água. Substituindo \eqref{eq:lngamma_m_pcsaft} em
+\eqref{eq:atividade_molal_def}, obtém-se
+\begin{equation}
+a_i^{L}
+=
+\exp\!\big(\ln\gamma_i^{m}\big)\,
+\frac{m_i}{m^\circ}.
+\end{equation}
+
+\subsection{Convenções simétrica e assimétrica: interpretação e implicações}
+\label{subsec:infra_simetrica_assimetrica}
+
+A convenção simétrica utiliza, para todas as espécies em uma fase, um mesmo tipo
+de referência definida intrinsecamente naquela fase (por exemplo, fugacidade no
+vapor). Já a convenção assimétrica (ou mista) combina referências diferentes
+para subconjuntos de espécies, como solvente (água) referenciado ao estado de
+água pura e solutos/íons referenciados ao estado molal de diluição infinita.
+
+Do ponto de vista da forma geral \eqref{eq:mu_def_atividade}, a escolha de
+convenção altera a decomposição entre \(\mu_i^{\circ,\alpha}\) e \(a_i^\alpha\),
+mas não altera as condições de equilíbrio quando as transformações de estado
+padrão são tratadas de forma consistente. Em particular:
+\begin{itemize}
+  \item no LMA, a condição de equilíbrio químico depende de combinações do tipo
+        \(\sum_i \nu_{mi}\ln a_i\), e mudanças de referência são absorvidas em
+        \(\ln K_m\) quando necessário;
+  \item no GEM, mudanças de estado padrão equivalem a somar constantes a
+        \(\mu_i^{\circ,\alpha}\), mantendo a equivalência termodinâmica quando
+        \(\hat{\boldsymbol{\mu}}^\circ\) é reconstruído de forma compatível com
+        \(\ln\mathbf{K}(T,P)\).
+\end{itemize}
+
+\subsection{Conexão operacional com as rotinas do código}
+\label{subsec:infra_conexao_rotinas_codigo}
+
+Na implementação numérica, as expressões acima são avaliadas por rotinas que
+computam diretamente quantidades de referência e de diluição infinita, de forma
+a manter consistência entre líquido e vapor. Em termos conceituais:
+\begin{itemize}
+  \item a referência de água pura, necessária em \eqref{eq:atividade_agua_pura}
+        via \(\phi_{\ce{H2O}}^{*,L}\), é obtida por uma rotina específica de
+        água pura, avaliada na mesma condição \((T,P)\);
+  \item a referência de diluição infinita, necessária em \eqref{eq:lngamma_m_pcsaft}
+        via \(\phi_i^{\infty}\), é obtida por uma rotina de diluição infinita
+        dos solutos/íons em água, consistente com o modelo PC-SAFT/ePC-SAFT;
+  \item os coeficientes de fugacidade no líquido e no vapor, \(\phi_i^L\) e
+        \(\phi_i^V\), são obtidos pela rotina termodinâmica principal, que
+        retorna também as derivadas necessárias quando o método exige gradientes.
+\end{itemize}
+Essa separação evita duplicação de lógica, pois as atividades são sempre
+montadas a partir de um conjunto mínimo de quantidades de referência e de estado.
+
+\subsection{Observação sobre estado padrão de Henry para \texorpdfstring{\ce{CO2(aq)}}{CO2(aq)}}
+\label{subsec:infra_henry_co2}
+
+Para solutos moleculares pouco dissociados, como \ce{CO2(aq)}, é comum interpretar
+o estado padrão em diluição infinita como um estado padrão do tipo Henry. Nessa
+visão, a relação fundamental é escrita em termos da fugacidade no vapor e da
+atividade no líquido:
+\begin{equation}
+f_{\ce{CO2}}^{V}
+=
+f_{\ce{CO2}}^{\circ,V}\,a_{\ce{CO2(aq)}}^{L},
+\end{equation}
+com \(a_{\ce{CO2(aq)}}^{L}\) definido por \eqref{eq:atividade_molal_def}. Em limites
+de baixa concentração, essa escolha é equivalente a escrever uma lei de Henry
+na forma
+\begin{equation}
+f_{\ce{CO2}}^{V} \approx H(T,P)\,m_{\ce{CO2}},
+\end{equation}
+em que \(H(T,P)\) é a constante de Henry consistente com o mesmo estado padrão.
+No presente trabalho, o uso explícito de \(H\) não é necessário, pois o modelo
+PC-SAFT/ePC-SAFT fornece de maneira direta as quantidades de referência em
+diluição infinita (absorvendo a informação equivalente à lei de Henry na
+definição de \(\mu_{\ce{CO2}}^{\circ,L}\) e/ou em \(\phi_{\ce{CO2}}^{\infty}\)).
+Isso garante que a transição entre o tratamento de equilíbrio químico no líquido
+e o fechamento líquido--vapor para \ce{CO2} permaneça internamente consistente.
+
+
+\section{Convenções numéricas comuns}
+\label{sec:infra_conv_num}
+
+Para garantir estabilidade numérica e reprodutibilidade, adota-se um conjunto
+comum de convenções, incluindo:
+\begin{itemize}
+  \item tolerâncias de convergência e critérios de parada (por exemplo, normas
+        de resíduo e variação absoluta, conforme cada solver);
+  \item parada por iteração máxima e por tolerâncias de variáveis dependentes e
+        independentes;
+  \item escalonamento/normalização de variáveis quando necessário;
+  \item tratamento de limites físicos (não negatividade de quantidades extensivas)
+        por pisos numéricos.
+\end{itemize}
+
+\section{Políticas numéricas comuns (robustez e rastreabilidade)}
+\label{sec:infra_politicas_numericas}
+
+As duas abordagens (LMA e GEM) compartilham políticas numéricas de robustez, para manter o solver estável em regimes
+composição-traço, acoplamento forte e/ou condicionamento adverso. Para evitar redundância, os detalhes completos ficam
+nos capítulos ``donos'' de cada mecanismo:
+\begin{itemize}
+  \item globalização do passo de Newton no LMA (pré-escalonamento, backtracking e clipping físico):
+        ver Capítulo~\ref{ch:lma}, Seção~\ref{sec:lma_globalizacao_newton};
+  \item regularização de pivôs quase singulares na etapa linear do LMA:
+        ver Capítulo~\ref{ch:lma}, Seção~\ref{sec:lma_regularizacao_pivo};
+  \item bounds heurísticos e \emph{ion cap} usados no GEM (SLSQP):
+        ver Capítulo~\ref{ch:gem}, Seção~\ref{sec:gem_bounds_heuristicos};
+  \item truncamento de atividades (\(a_{\min}\)) e máscara de gradiente no GEM:
+        ver Capítulo~\ref{ch:gem}, Seção~\ref{sec:gem_truncamento_atividades};
+  \item correções finais de fechamento (C/H/O/carga) no chute inicial:
+        ver Apêndice~\ref{ch:initialGuess}, Seção~\ref{sec:correcoes_finais_chute}.
+\end{itemize}
+
+A Seção~\ref{sec:infra_parametros_numericos} reúne, por conveniência, os valores (tolerâncias/pisos) usados no executável.
+
+\section{Parâmetros numéricos do executável (tolerâncias, pisos e limites)}
+\label{sec:infra_parametros_numericos}
+\label{sec:infra_param_numericos}
+
+Esta seção consolida, em um único lugar, os valores numéricos efetivamente
+usados no código (\texttt{LMA\_main.cpp}, \texttt{GEM\_main.cpp},
+\texttt{equilibrium.cpp} e \texttt{reaction.cpp}). O objetivo é evitar
+divergências entre o texto e a implementação, e fornecer rastreabilidade das
+escolhas numéricas.
+
+\subsection{Parâmetros de pré-flash e chutes iniciais}
+O pré-flash físico (apenas \ce{H2O} e \ce{CO2}) e a inicialização do sistema
+carbonato utilizam os seguintes valores:
+
+\begin{equation}
+\mathbf{P}_{\mathrm{guess}}=
+\begin{bmatrix}
+\text{fração inicial de }\ce{H2O}\text{ no líquido} & 0.99 \\
+\text{fração inicial de }\ce{CO2}\text{ no líquido} & 0.01 \\
+\text{lower bound do pré-flash (moles)} & 10^{-12} \\
+\text{concentração molar da água (para }V_L\text{)} & 55.508 \\
+\text{piso de moles na inicialização reativa} & 10^{-16} \\
+\text{clamp de }[\ce{H+}]\text{ (inferior)} & 10^{-20} \\
+\text{clamp de }[\ce{H+}]\text{ (superior)} & 10^{2}
+\end{bmatrix}.
+\end{equation}
+
+\subsection{Parâmetros do solver LMA (Newton)}
+O solver LMA resolve um sistema não linear via Newton, com configuração de
+tolerância e limites de iteração definidos no executável e repassados para o
+solver em \texttt{equilibrium.cpp}:
+
+\begin{equation}
+\mathbf{P}_{\mathrm{LMA}}=
+\begin{bmatrix}
+\text{tolerância do solver (resíduo/critério global)} & 10^{-8} \\
+\text{máximo de iterações externas (atualização termodinâmica)} & 100 \\
+\text{máximo de iterações internas (Newton com termos ``congelados'')} & 100 \\
+\text{piso físico de moles no loop de Newton/line-search} & 10^{-20}
+\end{bmatrix}.
+\end{equation}
+
+\subsection{Parâmetros do solver GEM (NLopt/SLSQP)}
+O solver GEM usa o algoritmo \texttt{NLOPT\_LD\_SLSQP} com tolerâncias absolutas,
+tolerâncias de restrições e limite máximo de avaliações:
+
+\begin{equation}
+\mathbf{P}_{\mathrm{GEM}}=
+\begin{bmatrix}
+\text{algoritmo} & \text{NLOPT\_LD\_SLSQP} \\
+\text{tolerância absoluta em }f\text{ (}\texttt{ftol\_abs}\text{)} & 10^{-14} \\
+\text{tolerância absoluta em }x\text{ (}\texttt{xtol\_abs}\text{)} & 10^{-14} \\
+\text{tolerância de desigualdades (vetor)} & 10^{-14} \\
+\text{tolerância de igualdades (vetor)} & 10^{-14} \\
+\text{máximo de avaliações (}\texttt{maxeval}\text{)} & 10^{6} \\
+\text{piso de atividade }a_{\min}\text{ (truncamento numérico)} & 10^{-50}
+\end{bmatrix}.
+\end{equation}
+
+\subsection{Parâmetros numéricos na conversão \texorpdfstring{$\ln\mathbf{K}\rightarrow\hat{\boldsymbol{\mu}}^\circ$}{lnK -> mu-hat} (pseudoinversa)}
+A reconstrução de potenciais padrão aparentes em \texttt{reaction.cpp}
+(adotando uma solução de norma mínima por pseudoinversa baseada em decomposição
+eigen/SVD-like) usa tolerâncias internas para robustez:
+
+\begin{equation}
+\mathbf{P}_{\mathrm{SVD}}=
+\begin{bmatrix}
+\text{tolerância interna do Jacobi/eigen (}\texttt{AtA}\text{)} & 10^{-14} \\
+\text{tolerância para autovalores negativos (}\texttt{neg\_tol}\text{)} & 10^{-12} \\
+\text{tolerância global do solver linear (}\texttt{tol}\text{)} & 10^{-15} \\
+\text{máximo de sweeps (Jacobi)} & 100
+\end{bmatrix}.
+\end{equation}
+
+\paragraph{Observação.}
+Os valores acima são apresentados como parâmetros efetivos de execução. Quando
+for necessário discutir o impacto numérico (robustez, condicionamento,
+sensibilidade a tolerâncias), recomenda-se referenciar esta seção e, se
+apropriado, o apêndice de chutes iniciais (Apêndice~\ref{ch:initialGuess}) para
+o procedimento detalhado de inicialização.
+
+\section{Checagens comuns: conservação e eletroneutralidade}
+\label{sec:infra_checagens}
+
+Após a obtenção de uma solução (via LMA ou GEM), são aplicadas checagens de:
+\begin{itemize}
+  \item \textbf{Conservação de elementos} (C, H, O), via balanços elementares;
+  \item \textbf{Eletroneutralidade}, garantindo soma de cargas nula na fase aquosa.
+\end{itemize}
+As demonstrações e a forma matricial dessas checagens estão consolidadas no
+Apêndice~\ref{ch:conservacao}.
+
+\section{Definição comum de pH e pós-processamento}
+\label{sec:infra_ph}
+
+Adota-se \( \mathrm{pH} \equiv -\log_{10}(a_{\ce{H+}}^{L}) \), onde
+\(a_{\ce{H+}}^{L}\) é a atividade de \ce{H+} na fase líquida definida de acordo
+com a convenção da Seção~\ref{sec:infra_atividades}. Os capítulos metodológicos
+apenas descrevem como cada solver fornece o estado final (moles/frações/atividades)
+a partir do qual o pH é calculado.
+
+\section{Estratégia geral de chutes iniciais}
+\label{sec:infra_chutes_visao_geral}
+
+Tanto no solver LMA (não linear) quanto no solver GEM (otimização restrita),
+a qualidade do chute inicial impacta diretamente robustez e desempenho.
+De forma geral, a estratégia adotada consiste em:
+\begin{itemize}
+  \item iniciar de um estado físico plausível para a partição líquido--vapor
+        no subsistema volátil \(\{\ce{H2O},\ce{CO2}\}\) (pré-flash físico);
+  \item assumir um \ce{CO2} dissolvido inicial compatível com \(T\), \(P\) e
+        condições de alimentação;
+  \item estimar uma especiação inicial do sistema carbonato (pH inicial e
+        distribuição \(\alpha\));
+  \item ajustar a estimativa para respeitar conservação e eletroneutralidade,
+        aplicando pisos numéricos para robustez.
+\end{itemize}
+
+O procedimento \emph{detalhado} (incluindo passo a passo e rotinas associadas)
+está no Apêndice~\ref{ch:initialGuess}.
