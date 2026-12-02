@@ -1,0 +1,17 @@
+\chapter{Introdução e visão geral do problema}
+\label{ch:intro}
+
+Este documento descreve duas estratégias para resolver o equilíbrio químico e de fases do sistema \ce{H2O-CO2}
+com especiação aquosa (\ce{H+}, \ce{OH-}, \ce{HCO3-}, \ce{CO3^2-}) em duas fases (líquida e vapor),
+usando PC-SAFT \citep{Gross2001PCSAFT} e ePC-SAFT \citep{Held2014ePCSAFTRevised} para propriedades termodinâmicas e correlações de equilíbrio químico via $\ln K(T,P)$.
+
+As estratégias são:
+\begin{itemize}
+  \item \textbf{Lei de ação das massas (LMA)}: resolve simultaneamente equilíbrio de fases + equilíbrio químico como um sistema de equações não lineares.
+  \item \textbf{Minimização da energia livre de Gibbs (GEM)}: formula o problema como minimização de $G$ sob restrições (balanços elementares e eletroneutralidade), incorporando a informação de $\ln K$ via potenciais padrão aparentes.
+\end{itemize}
+
+A notação e as convenções são fixadas no Cap.~\ref{ch:notacao}. Os detalhes completos de cada abordagem são apresentados
+nos Cap.~\ref{ch:lma} (LMA) e Cap.~\ref{ch:gem} (GEM), e os capítulos de suporte (chutes iniciais, conservação e validações)
+são compartilhados.
+
