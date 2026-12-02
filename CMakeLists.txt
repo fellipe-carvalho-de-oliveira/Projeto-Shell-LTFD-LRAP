@@ -106,6 +106,15 @@ if(BUILD_TESTING)
         TIMEOUT 120 LABELS smoke
         ENVIRONMENT "PAPER_ODR_JACOBIAN_MODE=analytic;PAPER_ODR_JOB=00000;PAPER_ODR_MAXIT=100;PAPER_ODR_DEBUG=0")
 
+    # Run the original reactive water-CO2 case against its saved PC regression.
+    add_executable(water_co2 "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2/main.cpp")
+    target_link_libraries(water_co2 PRIVATE equilibrium)
+    add_test(NAME water_co2 COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" "$<TARGET_FILE:water_co2>")
+    set_tests_properties(water_co2 PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2"
+        TIMEOUT 600 LABELS regression)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

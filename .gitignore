@@ -13,3 +13,7 @@ Testing/
 *.log
 *.out
 __pycache__/
+
+# Generated reactive equilibrium reports (not source data).
+otimizacao_*.txt
+nlopt_log_otimizacao_*.txt

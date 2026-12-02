@@ -1,6 +1,6 @@
 # Projeto Shell LTFD LRAP
 
-A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state. This initial repository contains the thermodynamic core, parameter readers, and diagnostics for temperature-dependent binary interactions and electrolyte derivatives. Phase and chemical equilibrium cases are pending dependency and dataset review.
+A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state. This initial repository contains the thermodynamic core, parameter readers, and diagnostics for temperature-dependent binary interactions and electrolyte derivatives. The water–CO₂ reactive equilibrium example is included with a saved PC regression; other phase and chemical equilibrium cases remain pending.
 
 Developed at UFRJ's Laboratory for Advanced Oil Recovery (LRAP). Project documentation credits Fellipe Carvalho de Oliveira.
 
@@ -32,6 +32,23 @@ The project also builds the authorized local quadrature and ODRPACK variants. A 
 The `sigma_temperature_smoke` test only exercises the original input initialization; the numerical derivative blocks in that source are commented out, and a corresponding numerical reference is not yet verified. It is not a regression approval.
 
 The checkout may be located in any directory, including a path containing spaces. Do not hardcode machine-specific absolute paths, usernames, or installation locations in source files, build scripts, data references, or examples. Use paths relative to the project or case directory, CMake dependency discovery, and configurable inputs. CMake and runtime code may resolve absolute paths dynamically from the current checkout. Run the diagnostics with CTest so their working directories are set correctly.
+
+## Water–CO₂ reactive equilibrium
+
+The original case uses the published 37-point data series from Ascani et al. (2022), supporting information, Table 7, pp. 12–14, with experimental data attributed to Peng et al. (2013), *Journal of Supercritical Fluids* 82, 129–137. The reaction JSON cites Duan (2008). Run it with `ctest --test-dir build -R '^water_co2
+
+Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists the planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
+
+## References
+
+- Gross and Sadowski (2001), [10.1021/ie0003887](https://doi.org/10.1021/ie0003887)
+- Held et al. (2014), [10.1016/j.cherd.2014.05.017](https://doi.org/10.1016/j.cherd.2014.05.017)
+- Ascani et al. (2022), [10.1039/D2CC02943J](https://doi.org/10.1039/D2CC02943J)
+- Duan and Li (2008), [10.1016/j.gca.2008.07.025](https://doi.org/10.1016/j.gca.2008.07.025)
+- Leal et al. (2016), [10.1016/j.chemgeo.2016.05.029](https://doi.org/10.1016/j.chemgeo.2016.05.029)
+
+All rights reserved until release.
+ --output-on-failure`. The comparator uses the original local summary and tolerances; successful compilation alone does not establish regression equivalence.
 
 ## Project handoff
 

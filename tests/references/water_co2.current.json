@@ -1,0 +1,286 @@
+{
+  "case_name": "chemical_phase_equilibrium.water_co2",
+  "case_path": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 37,
+    "cases": {
+      "1": {
+        "norm_equations": 3.303440113942e-11,
+        "ph_final": 3.713072391572,
+        "pressure_Pa": 380000.0,
+        "pressure_bar": 3.8,
+        "temperature_K": 308.3
+      },
+      "10": {
+        "norm_equations": 1.076701069315e-11,
+        "ph_final": 3.542042512359,
+        "pressure_Pa": 980000.0,
+        "pressure_bar": 9.8,
+        "temperature_K": 323.0
+      },
+      "11": {
+        "norm_equations": 4.774888508063e-12,
+        "ph_final": 3.35152691006,
+        "pressure_Pa": 2430000.0,
+        "pressure_bar": 24.3,
+        "temperature_K": 323.0
+      },
+      "12": {
+        "norm_equations": 8.463691675567e-12,
+        "ph_final": 3.173822852514,
+        "pressure_Pa": 6230000.0,
+        "pressure_bar": 62.3,
+        "temperature_K": 323.0
+      },
+      "13": {
+        "norm_equations": 3.755206077575e-12,
+        "ph_final": 3.118229472191,
+        "pressure_Pa": 9280000.0,
+        "pressure_bar": 92.8,
+        "temperature_K": 323.0
+      },
+      "14": {
+        "norm_equations": 4.811649536418e-12,
+        "ph_final": 3.081884262833,
+        "pressure_Pa": 15360000.0,
+        "pressure_bar": 153.6,
+        "temperature_K": 323.0
+      },
+      "15": {
+        "norm_equations": 5.299459683352e-11,
+        "ph_final": 3.818789012928,
+        "pressure_Pa": 380000.0,
+        "pressure_bar": 3.8,
+        "temperature_K": 343.0
+      },
+      "16": {
+        "norm_equations": 1.466790519534e-09,
+        "ph_final": 3.70998218251,
+        "pressure_Pa": 610000.0,
+        "pressure_bar": 6.1,
+        "temperature_K": 343.0
+      },
+      "17": {
+        "norm_equations": 6.281879644517e-09,
+        "ph_final": 3.602266466521,
+        "pressure_Pa": 990000.0,
+        "pressure_bar": 9.9,
+        "temperature_K": 343.0
+      },
+      "18": {
+        "norm_equations": 2.829351842747e-09,
+        "ph_final": 3.410417744957,
+        "pressure_Pa": 2430000.0,
+        "pressure_bar": 24.3,
+        "temperature_K": 343.0
+      },
+      "19": {
+        "norm_equations": 3.493850978583e-10,
+        "ph_final": 3.226948195708,
+        "pressure_Pa": 6220000.0,
+        "pressure_bar": 62.2,
+        "temperature_K": 343.0
+      },
+      "2": {
+        "norm_equations": 1.545548228691e-11,
+        "ph_final": 3.610275783378,
+        "pressure_Pa": 610000.0,
+        "pressure_bar": 6.1,
+        "temperature_K": 308.3
+      },
+      "20": {
+        "norm_equations": 4.638364827209e-12,
+        "ph_final": 3.16187724614,
+        "pressure_Pa": 9280000.0,
+        "pressure_bar": 92.8,
+        "temperature_K": 343.0
+      },
+      "21": {
+        "norm_equations": 4.970821876454e-12,
+        "ph_final": 3.103908220965,
+        "pressure_Pa": 15390000.0,
+        "pressure_bar": 153.9,
+        "temperature_K": 343.0
+      },
+      "22": {
+        "norm_equations": 1.388330190465e-11,
+        "ph_final": 3.827815712943,
+        "pressure_Pa": 600000.0,
+        "pressure_bar": 6.0,
+        "temperature_K": 368.1
+      },
+      "23": {
+        "norm_equations": 1.213060359417e-11,
+        "ph_final": 3.704615661936,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 368.1
+      },
+      "24": {
+        "norm_equations": 4.008408657813e-12,
+        "ph_final": 3.506913396465,
+        "pressure_Pa": 2420000.0,
+        "pressure_bar": 24.2,
+        "temperature_K": 368.1
+      },
+      "25": {
+        "norm_equations": 2.935446616071e-12,
+        "ph_final": 3.309875504714,
+        "pressure_Pa": 6360000.0,
+        "pressure_bar": 63.6,
+        "temperature_K": 368.1
+      },
+      "26": {
+        "norm_equations": 7.158209561773e-12,
+        "ph_final": 3.241437379137,
+        "pressure_Pa": 9300000.0,
+        "pressure_bar": 93.0,
+        "temperature_K": 368.1
+      },
+      "27": {
+        "norm_equations": 9.774874695313e-12,
+        "ph_final": 3.165568662677,
+        "pressure_Pa": 15410000.0,
+        "pressure_bar": 154.1,
+        "temperature_K": 368.1
+      },
+      "28": {
+        "norm_equations": 2.567257175247e-11,
+        "ph_final": 3.876027994751,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 398.3
+      },
+      "29": {
+        "norm_equations": 1.233580581951e-11,
+        "ph_final": 3.649891338202,
+        "pressure_Pa": 2440000.0,
+        "pressure_bar": 24.4,
+        "temperature_K": 398.3
+      },
+      "3": {
+        "norm_equations": 6.931255922116e-12,
+        "ph_final": 3.510775174299,
+        "pressure_Pa": 970000.0,
+        "pressure_bar": 9.7,
+        "temperature_K": 308.3
+      },
+      "30": {
+        "norm_equations": 5.942105878849e-12,
+        "ph_final": 3.441929293787,
+        "pressure_Pa": 6290000.0,
+        "pressure_bar": 62.9,
+        "temperature_K": 398.3
+      },
+      "31": {
+        "norm_equations": 3.90833375924e-09,
+        "ph_final": 3.362881075263,
+        "pressure_Pa": 9360000.0,
+        "pressure_bar": 93.6,
+        "temperature_K": 398.3
+      },
+      "32": {
+        "norm_equations": 5.488152659056e-12,
+        "ph_final": 3.274100390938,
+        "pressure_Pa": 15360000.0,
+        "pressure_bar": 153.6,
+        "temperature_K": 398.3
+      },
+      "33": {
+        "norm_equations": 2.357388606714e-11,
+        "ph_final": 4.08388694225,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 423.2
+      },
+      "34": {
+        "norm_equations": 7.252879396574e-09,
+        "ph_final": 3.796151709978,
+        "pressure_Pa": 2440000.0,
+        "pressure_bar": 24.4,
+        "temperature_K": 423.2
+      },
+      "35": {
+        "norm_equations": 4.003266952456e-11,
+        "ph_final": 3.567023845231,
+        "pressure_Pa": 6290000.0,
+        "pressure_bar": 62.9,
+        "temperature_K": 423.2
+      },
+      "36": {
+        "norm_equations": 1.334695042253e-11,
+        "ph_final": 3.481231842394,
+        "pressure_Pa": 9360000.0,
+        "pressure_bar": 93.6,
+        "temperature_K": 423.2
+      },
+      "37": {
+        "norm_equations": 4.921810701945e-12,
+        "ph_final": 3.38214162744,
+        "pressure_Pa": 15370000.0,
+        "pressure_bar": 153.7,
+        "temperature_K": 423.2
+      },
+      "4": {
+        "norm_equations": 9.419771144958e-12,
+        "ph_final": 3.319362402468,
+        "pressure_Pa": 2430000.0,
+        "pressure_bar": 24.3,
+        "temperature_K": 308.3
+      },
+      "5": {
+        "norm_equations": 4.913166296741e-11,
+        "ph_final": 3.146279995668,
+        "pressure_Pa": 6230000.0,
+        "pressure_bar": 62.3,
+        "temperature_K": 308.3
+      },
+      "6": {
+        "norm_equations": 3.110658431961e-12,
+        "ph_final": 3.111064291811,
+        "pressure_Pa": 9280000.0,
+        "pressure_bar": 92.8,
+        "temperature_K": 308.3
+      },
+      "7": {
+        "norm_equations": 2.980156543925e-12,
+        "ph_final": 3.084221696051,
+        "pressure_Pa": 15380000.0,
+        "pressure_bar": 153.8,
+        "temperature_K": 308.3
+      },
+      "8": {
+        "norm_equations": 1.843793963525e-11,
+        "ph_final": 3.748962653255,
+        "pressure_Pa": 380000.0,
+        "pressure_bar": 3.8,
+        "temperature_K": 323.0
+      },
+      "9": {
+        "norm_equations": 3.931499951072e-09,
+        "ph_final": 3.644691196637,
+        "pressure_Pa": 610000.0,
+        "pressure_bar": 6.1,
+        "temperature_K": 323.0
+      }
+    }
+  },
+  "normalized_log_sha256": "1701b778447b2578dcd6f7cad9df5f1218a7e950ef370f6258eb42273af829f2",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_16-02-13.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}
