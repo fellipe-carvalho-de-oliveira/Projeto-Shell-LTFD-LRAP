@@ -19,14 +19,16 @@ def run(exe, cwd):
     print(result.stdout)
     if result.returncode:
         raise ValueError(f"exit {result.returncode}: {result.stderr[-2000:]}")
+    return result.stdout
 
 
 def logk(exe, root):
     case = root / LOGK
     case.mkdir(parents=True)
     shutil.copy2(ROOT / LOGK / "reactions_ex3.json", case / "reactions_ex3.json")
-    run(exe, case)
+    stdout = run(exe, case)
     report = (case / "mu_aparentes.txt").read_text()
+    print(report)
     ref = REFERENCE["logk"]
     if "M = 9 reacoes, N = 16 especies" not in report:
         raise ValueError("wrong reaction or species count")
@@ -40,15 +42,45 @@ def logk(exe, root):
         provided, reconstructed, delta = map(float, row[2:])
         if provided != ref["reported_input"][i] or provided != reconstructed or delta != 0.0:
             raise ValueError(f"reaction {i+1}: reconstruction differs at printed precision")
-    mu = {name: float(value) for name, value in re.findall(r"^\s*(\S+)\s+:\s+(\S+)$", right, re.M)}
-    if set(mu) != set(ref["species_mu_J_mol"]) or not all(math.isfinite(v) for v in mu.values()):
-        raise ValueError("wrong species or non-finite chemical potentials")
+    # The current C++ labels encode charge as sign then magnitude; the
+    # historical report used a caret and magnitude then sign. Restrict aliases
+    # to the seven verified species; preserve the phase and charge identity.
+    aliases = {
+        "H+(aq)": "H^+(aq)", "OH-(aq)": "OH^-(aq)",
+        "CO3-2(aq)": "CO3^2-(aq)", "SO4-2(aq)": "SO4^2-(aq)",
+        "Mg+2(aq)": "Mg^2+(aq)", "H2SiO4-2(aq)": "H2SiO4^2-(aq)",
+        "Ca+2(aq)": "Ca^2+(aq)",
+    }
+    mu = {}
+    for name, value in re.findall(r"^\s*(\S+)\s+:\s+(\S+)\s*$", right, re.M):
+        key = aliases.get(name, name)
+        if key in mu:
+            raise ValueError(f"duplicate species after label mapping: {key}")
+        mu[key] = float(value)
+    expected = set(ref["species_mu_J_mol"])
+    if set(mu) != expected or not all(math.isfinite(v) for v in mu.values()):
+        raise ValueError(f"wrong species or non-finite chemical potentials: "
+                         f"missing={sorted(expected-set(mu))}, extra={sorted(set(mu)-expected)}")
     match = re.search(r"max \|d\| = (\S+)\s+rms = (\S+)", report)
     if not match or not all(math.isfinite(float(v)) and float(v) >= 0 for v in match.groups()):
         raise ValueError("invalid residual report")
     print("Reported reconstruction max/rms:", match.groups(), "historical:", ref["max_abs_residual"], ref["rms"])
     print("Max difference in printed potentials (J/mol):", max(abs(mu[k]-v) for k, v in ref["species_mu_J_mol"].items()))
+    print("Norm of printed potentials (J/mol):", math.hypot(*mu.values()))
+    print("Historical norm (J/mol):", math.hypot(*ref["species_mu_J_mol"].values()))
     print("Reconstruction is algebraic only; log10 versus ln convention remains unresolved.")
+    # Check the rank bound using the cutoff already present in solve_linear_svd.
+    # A 9 x 16 matrix cannot have more than 9 nonzero singular values.
+    spectrum = re.search(r"^Singular values \(desc\): (.+)$", stdout, re.M)
+    if not spectrum:
+        raise ValueError("missing singular-value diagnostic")
+    singular = [float(v) for v in spectrum.group(1).split()]
+    if len(singular) != 16 or not all(math.isfinite(v) and v >= 0 for v in singular):
+        raise ValueError("invalid singular-value diagnostic")
+    active = sum(v > 1e-15 for v in singular)
+    if active > 9:
+        raise ValueError(f"pseudoinverse rank bound violated: {active} active modes for 9 reactions "
+                         "(original solver cutoff 1e-15)")
 
 
 def cce(exe, root):
