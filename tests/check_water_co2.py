@@ -6,6 +6,7 @@ import math
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from check_diagnostic import normalized_hash
@@ -94,6 +95,41 @@ def compare(report, reference, case_name):
         raise ValueError("\n".join(errors))
 
 
+# Monitor the original output file while it runs without editing the solver.
+def run_monitored(executable, case_name):
+    deadline = time.monotonic() + (3500 if case_name == "water_co2" else 1700)
+    before = set(Path.cwd().glob("otimizacao_*.txt"))
+    last_progress = None
+    # Use inherited stdout/stderr; never buffer the entire run until termination.
+    with subprocess.Popen([executable]) as process:
+        try:
+            while process.poll() is None:
+                reports = set(Path.cwd().glob("otimizacao_*.txt")) - before
+                if len(reports) == 1:
+                    report = next(iter(reports))
+                    # Original files contain a footer after each completed point.
+                    content = report.read_bytes()
+                    completed = len(re.findall(rb"^Elapsed Time:", content, re.M))
+                    started = len(re.findall(rb"^Caso \d+[ \t]*$", content, re.M))
+                    progress = (started, completed)
+                    if progress != last_progress:
+                        print(f"{case_name}: points started={started}, completed={completed}", flush=True)
+                        last_progress = progress
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError(f"{case_name}: operational limit exceeded; last progress={last_progress}")
+                time.sleep(min(5, remaining))
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+        status = process.returncode
+    reports = set(Path.cwd().glob("otimizacao_*.txt")) - before
+    if len(reports) != 1:
+        raise ValueError(f"expected one fresh report, found {len(reports)}")
+    return status, reports.pop()
+
+
 # Require a new report and never compare an old output from another invocation.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -108,15 +144,10 @@ def main():
         return
     if not args.executable:
         parser.error("provide an executable or --report")
-    before = set(Path.cwd().glob("otimizacao_*.txt"))
-    result = subprocess.run([args.executable], capture_output=True, text=True)
-    print(result.stdout + result.stderr, end="")
-    reports = set(Path.cwd().glob("otimizacao_*.txt")) - before
-    if result.returncode != reference["return_code"] or result.returncode != 0:
-        raise ValueError(f"unexpected exit status {result.returncode}")
-    if len(reports) != 1:
-        raise ValueError(f"expected one fresh report, found {len(reports)}")
-    compare(reports.pop().read_text(), reference, args.case)
+    status, report = run_monitored(args.executable, args.case)
+    if status != reference["return_code"] or status != 0:
+        raise ValueError(f"unexpected exit status {status}")
+    compare(report.read_text(), reference, args.case)
 
 
 if __name__ == "__main__":

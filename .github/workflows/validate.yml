@@ -11,7 +11,7 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: portable checkout

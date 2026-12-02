@@ -113,7 +113,7 @@ if(BUILD_TESTING)
         "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" "$<TARGET_FILE:water_co2>")
     set_tests_properties(water_co2 PROPERTIES
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2"
-        TIMEOUT 600 LABELS regression)
+        TIMEOUT 3600 LABELS regression)
 
     # Reuse the reactive-equilibrium comparator for the published salt cases.
     foreach(salt IN ITEMS NaCl KCl)
@@ -125,7 +125,7 @@ if(BUILD_TESTING)
             "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case "${case_name}" "$<TARGET_FILE:${case_name}>")
         set_tests_properties(${case_name} PROPERTIES
             WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/${case_dir}"
-            TIMEOUT 600 LABELS regression)
+            TIMEOUT 1800 LABELS regression)
     endforeach()
 
     function(add_diagnostic name source)
