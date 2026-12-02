@@ -82,4 +82,21 @@ Total da família Pabsch auditada no estado final: 249 pontos por variante (211 
 
 ### Investigação separada NaCl/KCl
 
-O método equilibrium_H2O_otherVolatileComponent_and_electrolytes3 usa deslocamento de Newton escalar e atualização de K de ambas fases. NaCl: 8/47 pontos violam err2<=1e-28, máximo 3.00604e-22, limite 100 avaliações; KCl: 11/37 violam err2<=1e-30, máximo 1.33778e-22, limite 300 avaliações. As composições e fugacidades são próximas do equilíbrio, mas não passam a condição original. A função newton_bissection em PCSAFT/math_algorithms.cpp usa |Pcalc/P-1|<1e-9, potencial fonte de ruído nas composições com tolerância externa 1e-14 ou 1e-15. A diferença de escala é uma hipótese de causa, não conclusão. O workflow [46968169059](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46968169059), commit 1005b70, testa apenas a tolerância interna de raiz de pressão (1e-9, 1e-12, 1e-14), sem alterar raiz de derivadas, equações, perfis, limites ou critério externo. Resultados mais estritos ainda pendentes no instante deste registro; comparar número de falhas, resíduo, composição e custo antes de qualquer decisão. Não substituir tolerâncias originais no código de produção.
+O método equilibrium_H2O_otherVolatileComponent_and_electrolytes3 usa deslocamento de Newton escalar e atualização de K de ambas fases. NaCl: 8/47 pontos violam err2<=1e-28, máximo 3.00604e-22, limite 100 avaliações; KCl: 11/37 violam err2<=1e-30, máximo 1.33778e-22, limite 300 avaliações. As composições e fugacidades são próximas do equilíbrio, mas não passam a condição original. A função newton_bissection em PCSAFT/math_algorithms.cpp usa |Pcalc/P-1|<1e-9, potencial fonte de ruído nas composições com tolerância externa 1e-14 ou 1e-15. A diferença de escala é uma hipótese de causa, não conclusão. O workflow [46968169059](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46968169059), commit 1005b70, testa apenas a tolerância interna de raiz de pressão (1e-9, 1e-12, 1e-14), sem alterar raiz de derivadas, equações, perfis, limites ou critério externo. Resultados reconciliados na seção seguinte. Não substituir tolerâncias originais no código de produção.
+
+
+### Resultado do experimento de precisão de pressão
+
+Actions 46968169059: todos os três jobs compilaram e executaram os 84 pontos. Nenhuma das precisões aprovou os dois testes. Os resultados abaixo contam violações do critério quadrático original, não meras diferenças de tabela.
+
+| Tolerância relativa interna de pressão | NaCl: pontos reprovados / 47 | KCl: pontos reprovados / 37 | NaCl: maior err2 | KCl: maior err2 | NaCl: maior abs(ln fL/fV) | KCl: maior abs(ln fL/fV) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1e-9 (controle) | 8 | 11 | 3.00604e-22 | 1.33778e-22 | 7.03168e-11 | 7.29611e-11 |
+| 1e-12 | 10 | 13 | 5.50336e-18 | 1.11554e-22 | 1.38672e-8 | 1.01541e-10 |
+| 1e-14 | 10 | 14 | 5.46130e-18 | 5.06717e-23 | 1.38037e-8 | 8.57352e-11 |
+
+Os critérios externos 1e-28/1e-30 e os limites 100/300 foram mantidos. Apertar a precisão interna isoladamente não resolve a causa e piora NaCl (especialmente o ponto 12). Não adotar alteração global de tolerância. A investigação deve considerar o acoplamento das fases, derivadas e ruído numérico da EOS.
+
+### Candidato Newton acoplado em duas variáveis
+
+Commits 9365051, 4312dab, 71bc52e e f19d367. Em checkout descartável, substitui apenas o núcleo da função escalar equilibrium_H2O_otherVolatileComponent_and_electrolytes3 por protótipo de Newton acoplado usando u=xCO2 e v=yH2O. xH2O=(1-u)/(1+a_c+a_a), x_c=a_c*xH2O, x_a=a_a*xH2O, yCO2=1-v; a_i=nu_i*m*M_H2O. Resolve os dois resíduos logarítmicos de isofugacidade com Jacobiano analítico a T,P fixos e regra da cadeia de todas as composições, usando a mesma EOS e as mesmas tolerâncias internas da versão legada. A busca linear mantém composições físicas e reduz o máximo resíduo; perto do limite de passo admite apenas passo cheio que já satisfaça a condição original. Mede tanto o passo integral proposto como a mudança quadrática real das seis frações; passo amortecido artificialmente pequeno não pode declarar sucesso. Não se adiciona tolerância de isofugacidade para aprovar o caso. Preserva comparador histórico, nMaxIter, tol e diagnóstico final de fugacidade; o novo status é verificado separadamente. Esse é um candidato experimental, não correção validada. A compilação/execução remota ainda deve ser confirmada.
