@@ -128,3 +128,15 @@ Os quatro testes atingiram seus respectivos limites originais de 100 ou 300 aval
 Rastreabilidade: jobs 143782204593 (guard-only) e 143782205388 (guard-refined). Os logs registram PC normalized table SHA-256 NaCl a7a7a6e126fadf52fa3024f49c1458da21a5b177873ea2fad15ba42b414f1157 e KCl ef502188c9999bd87f2a464d9cc0c9bb77c428dc7480aab6825b78dbcde97bc8. Este último diverge do hash normalizado KCl citado na tabela de auditoria acima (53682639...); reconciliar a definição/arquivo antes de atribuir identidade de hash. Não se alterou referência alguma. Hashes de saída NaCl/KCl: guard-only 6c0f18b0e3808f8a859651c286a8d1328084b9aeeb739557ead927cc96175766 / 529dc53f5d6ee9e634728744d9be7492cf330fa3b83ae1934e50cfd078bcee26; guard-refined ddb74889248f933f71562073aa05fa96091ed03f7e24435b2996e969f24e36d3 / 04416446a80383eacd25825c4f9c52aef6fb97153ecd0eae40858d6094fef5d6.
 
 Próxima hipótese: distinguir o ruído de raiz de pressão/EOS do erro de iteração escalar. Medir a evolução de normalização da fase líquida, mudanças de K e resíduo de pressão em ambas as fases no estado de entrada de cada iteração. A rotina escalar aplica a derivada parcial em xH2O, embora simultaneamente atualize as demais frações e K de vapor; o Newton acoplado global já foi rejeitado. Não substituir a iteração por outro solver antes de testar um diagnóstico localizado na trajetória original, com critérios originais e referência independente.
+
+### Reconciliação de proveniência KCl — 2026-12-02
+
+Verificação direta, somente leitura, da pasta original no Google Drive: output.dat e regression/current.raw.log têm 5143 bytes e são idênticos byte a byte. O resumo regression/current.summary.json tem 7604 bytes. A partir dos bytes recuperados, Python recalculou:
+
+| Artefato KCl | SHA-256 |
+| --- | --- |
+| output.dat e current.raw.log (bruto) | `53682639b3d74f9242d48e328233490dea5e3973cad7b1459889b6600ccb4a6a` |
+| tabela normalizada (rstrip por linha, strip externo, LF final; nenhuma linha de tempo) | `ef502188c9999bd87f2a464d9cc0c9bb77c428dc7480aab6825b78dbcde97bc8` |
+| current.summary.json original | `ae9ada1da7dcca0e1fe60c4e18de75ccd30a288a559cf128365879bbe517a71f` |
+
+As 37 linhas e 222 frações do arquivo bruto são exatamente iguais às do JSON. O blob Git SHA-1 do JSON original é f90e19ff6e3970d8843346cf0bce8d4b92a939d4, idêntico ao arquivo no commit fc5877f e na main corrente. O manifesto de origem registra corretamente o SHA-256 do JSON. Portanto a primeira tabela de hashes deste relatório rotulou equivocadamente o SHA-256 do JSON como bruto e o SHA-256 bruto como normalizado na linha KCl. A presente seção retifica esses rótulos com evidência direta. Nenhuma referência, dado, fonte, tolerância ou manifesto foi modificado; não foram transferidos arquivos brutos nem identificadores privados de Drive ao Git.
