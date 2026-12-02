@@ -157,6 +157,15 @@ if(BUILD_TESTING)
         TIMEOUT 3600 LABELS investigation
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;ENABLE_THERMO_DEBUG=0;Z_CO2_OVERALL=0.1")
 
+    # The published Pabsch NaCl case runs in an isolated relative-path tree.
+    add_executable(pabsch_water_co2_na_cl "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_cl-/main.cpp")
+    target_link_libraries(pabsch_water_co2_na_cl PRIVATE equilibrium)
+    add_test(NAME pabsch_water_co2_na_cl COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_pabsch_nacl.py" "$<TARGET_FILE:pabsch_water_co2_na_cl>")
+    set_tests_properties(pabsch_water_co2_na_cl PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
+        TIMEOUT 1800 LABELS investigation)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

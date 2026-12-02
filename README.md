@@ -66,6 +66,10 @@ ctest --test-dir build -R '^water_co2$' --output-on-failure
 ```
 
 
+## Pabsch nonreactive electrolyte flash
+
+The NaCl example uses 47 conditions in the order of Table S2, Pabsch et al. (2020), supporting information (DOI 10.1021/acs.jced.0c00704). Its saved reference contains all six mole fractions per point. The original input order includes repeated conditions. Four fixed local paths were replaced with project-relative paths; equations and stopping criteria are unchanged. The isolated test checks the table and the original printed squared-change stopping criterion, not an independent isofugacity residual. The case remains under investigation until its remote result is verified. Run the test with CTest using the name pabsch_water_co2_na_cl.
+
 ## Project handoff
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
