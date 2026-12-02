@@ -1,0 +1,35 @@
+name: Experimental logK SVD candidate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/logk_svd/**'
+      - '.github/workflows/logk-svd-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: portable checkout
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install independent toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 gfortran liblapack-dev libblas-dev
+      - name: Configure standalone candidate
+        run: cmake -S research/logk_svd -B build/logk-svd -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Build
+        run: cmake --build build/logk-svd --parallel 2
+      - name: Check synthetic and stoichiometric cases
+        run: ctest --test-dir build/logk-svd --no-tests=error --verbose
