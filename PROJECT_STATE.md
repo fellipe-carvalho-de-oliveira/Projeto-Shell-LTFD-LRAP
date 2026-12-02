@@ -23,6 +23,14 @@ O commit de código `b0e939581fa5a9a7fd68b340601977f60a651a94` contém o núcleo
 
 A checagem de Born mantém a falha de regressão e as tolerâncias originais. A compilação registrou avisos nos fontes existentes. [Última execução verificada](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46897343527)
 
+## Investigação de Born — 2026-12-02
+
+As execuções [46896785138](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46896785138) e [46897343527](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46897343527) produziram as mesmas métricas remotas: 66 comparações; erro absoluto máximo 0,3085677623749 em `Px[1]`; erro relativo máximo 6,589064597228e-05 em `dlnphi_dT[2]`. A referência local corrente tem erro relativo máximo 6,589049358918e-05 na mesma grandeza. A diferença de máximos relativos (1,523831e-10) não demonstra equivalência das derivadas analíticas; os máximos absolutos e seus rótulos continuam divergentes. GCC 13.3.0 foi identificado na execução inicial.
+
+O comparador foi preparado para imprimir o relatório completo de Born e a saída do executável no Actions, inclusive quando a comparação falhar, e impedir a leitura de um relatório antigo. O critério de regressão, os fontes C++ e as referências salvas permanecem inalterados. A execução dessa revisão e a inspeção do relatório ainda precisam ser verificadas.
+
+A causa continua aberta: sensibilidade das diferenças finitas, diferenças de ambiente e correspondência entre versão dos fontes e referência local são hipóteses a testar. Para concluir, obter o relatório local completo correspondente, os hashes dos fontes e o perfil de compilação original; comparar estado base, valores analíticos, diferenças finitas e varreduras de passo por grandeza. Não substituir a referência nem flexibilizar tolerâncias.
+
 ## Retomada
 
 1. Confirmar o direito de redistribuir as rotinas de quadratura de Paulo Lage, exigidas pelos casos reativos. Verificar também os termos do ODRPACK e a proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.

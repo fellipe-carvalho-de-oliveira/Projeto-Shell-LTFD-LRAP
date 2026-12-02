@@ -71,13 +71,24 @@ def main():
         return check_sources()
     case, executable = sys.argv[1:]
     reference = json.loads((TESTS / "local-results.json").read_text())[case]["current"]
+    # Never accept a stale Born report from an earlier execution.
+    born_report = Path("verificacao_termo_born.log")
+    is_born = reference["parser"] == "born_verification"
+    if is_born:
+        born_report.unlink(missing_ok=True)
     result = subprocess.run([executable], capture_output=True, text=True)
     output = result.stdout + result.stderr
     if result.returncode != reference["return_code"] or result.returncode != 0:
         print(output, end="")
         raise ValueError(f"exit status: PC={reference['return_code']}, GitHub={result.returncode}")
-    if reference["parser"] == "born_verification":
-        check_born(Path("verificacao_termo_born.log").read_text(), reference)
+    if is_born:
+        # Expose the original diagnostic evidence without changing its regression rule.
+        print(output, end="")
+        report = born_report.read_text()
+        print("\n--- Born diagnostic report ---")
+        print(report, end="\n" if not report.endswith("\n") else "")
+        print("--- End Born diagnostic report ---")
+        check_born(report, reference)
     else:
         digest = normalized_hash(output)
         print("PC output SHA-256:    ", reference["normalized_log_sha256"])
