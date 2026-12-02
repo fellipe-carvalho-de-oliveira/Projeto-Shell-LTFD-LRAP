@@ -1,0 +1,49 @@
+name: Experimental Pabsch binary and sweep audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/pabsch_stopping/prepare_extra_cases.py'
+      - '.github/workflows/pabsch-extra-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Binary and pressure sweep / ${{ matrix.backend }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [legacy, corrected]
+    defaults:
+      run:
+        working-directory: portable checkout
+    env:
+      BACKEND: ${{ matrix.backend }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 gfortran libnlopt-cxx-dev python3
+      - name: Verify original sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Apply disposable diagnostic overlay
+        run: |
+          python3 research/pabsch_stopping/prepare_extra_cases.py --backend "$BACKEND"
+          git diff --check
+          git diff --stat
+      - name: Compile two selected cases
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake --build build --parallel 2 --target pabsch_co2_solubility pabsch_water_co2
+      - name: Run historical comparators and final-state diagnostics
+        run: ctest --test-dir build -R '^pabsch_(co2_solubility|water_co2)$' --no-tests=error --verbose
