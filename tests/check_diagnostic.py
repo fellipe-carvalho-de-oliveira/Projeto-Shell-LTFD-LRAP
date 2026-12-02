@@ -65,20 +65,35 @@ def check_sources():
     # Remove web URLs before matching filesystem paths; require a drive-letter boundary.
     url = re.compile(r"\b(?:https?|ftp)://[^\s\"'<>]+", re.I)
     absolute_literal = re.compile(
-        r'''(?:["']/(?![/"]|')\S|(?<![\w])(?:[A-Za-z]:[\\/] (?![\\/]))|#\s*include\s*[<"]/)''',
-        re.X,
+        r'''(?:["']/(?![/"'])\S|(?<!\w)[A-Za-z]:[\\/]|#\s*include\s*[<"]/|["']\\{2,}[A-Za-z0-9])'''
     )
     machine_path = re.compile(
         r"/(?:home|Users|root|mnt|media|opt|usr|tmp|var|run|workspace)/"
     )
+    # Exercise representative URL, Unix, Windows and checkout-relative cases before scanning.
+    def contains_fixed_path(line):
+        candidate = url.sub("", line)
+        return bool(absolute_literal.search(candidate) or machine_path.search(candidate))
+
+    for sample, expected in (
+        ("// https://example.org/home/reference", False),
+        ('#include "../../header.hpp"', False),
+        ('#include "/some/header.hpp"', True),
+        (r'path = "C:\\Users\\name"', True),
+        ('path = "C:/Users/name"', True),
+        (r'path = "\\\\server\\share"', True),
+        ('path = "${PROJECT_SOURCE_DIR}/examples"', False),
+    ):
+        if contains_fixed_path(sample) != expected:
+            raise ValueError("fixed-path detector self-test failed")
+
     portability_files = set(manifest) | {
         "CMakeLists.txt",
         ".github/workflows/validate.yml",
     }
     for filename in sorted(portability_files):
         for number, line in enumerate((ROOT / filename).read_text().splitlines(), 1):
-            candidate = url.sub("", line)
-            if absolute_literal.search(candidate) or machine_path.search(candidate):
+            if contains_fixed_path(line):
                 raise ValueError(f"possible fixed absolute path: {filename}:{number}")
     print(f"Checked {len(portability_files)} files for fixed absolute path patterns.")
     return 0
