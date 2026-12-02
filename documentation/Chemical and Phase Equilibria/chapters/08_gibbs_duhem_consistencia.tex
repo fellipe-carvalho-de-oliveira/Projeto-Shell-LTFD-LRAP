@@ -1,0 +1,164 @@
+\chapter{Gibbs--Duhem e consistência do gradiente analítico com base mista (água pura, íons e \ce{CO2(aq)} em molalidade)}
+\label{ch:gibbs_duhem}
+
+Esta seção adapta a demonstração para a forma usada no código: na fase líquida, a água é referenciada a água pura, enquanto solutos (incluindo íons e \ce{CO2(aq)}) são referenciados a diluição infinita em escala molal; na fase vapor usa-se fugacidade padrão via \(\phi\).
+Além disso, no solver reativo, os termos de referência são potenciais padrão aparentes
+\(\hat{\mu}_i^{\circ,\alpha}\) construídos a partir de \(\ln\mathbf{K}\) (Seção~\ref{sec:mu_aparente_leal}),
+os quais não dependem da composição.
+
+\section{Identidade geral de Gibbs--Duhem}
+
+Para uma fase \(\alpha\), a forma geral é
+\[
+\sum_{i\in\alpha} n_i^{\alpha}\,d\mu_i^{\alpha}
+= -S^{\alpha}\,dT + V^{\alpha}\,dP.
+\]
+Logo, a \(T,P\) constantes,
+\[
+\sum_{i\in\alpha} n_i^{\alpha}\,d\mu_i^{\alpha}=0.
+\]
+Essa identidade independe da escolha de estado padrão; ela vale para os potenciais químicos físicos \(\mu_i^{\alpha}\).
+
+\section{Forma do potencial químico e atividades (base mista)}
+
+Em cada fase, o código usa a decomposição
+\[
+\mu_i^{\alpha} = \hat{\mu}_i^{\circ,\alpha} + RT\ln a_i^{\alpha},
+\]
+onde \(\hat{\mu}_i^{\circ,\alpha}\) é um termo de referência (estado padrão aparente, fixo a \(T,P\))
+e \(a_i^{\alpha}\) é a atividade compatível com esse estado padrão.
+
+\subsection{Fase líquida: água com referência de água pura}
+
+Para a água no líquido, uma escolha consistente é definir a atividade pela razão de fugacidades em relação à água pura nas mesmas condições:
+\[
+a_{\ce{H2O}}^{L} \equiv \frac{f_{\ce{H2O}}^{L}}{f_{\ce{H2O}}^{*,L}},
+\qquad
+\mu_{\ce{H2O}}^{L}=\mu_{\ce{H2O}}^{*,L}+RT\ln a_{\ce{H2O}}^{L},
+\]
+onde \(*\) denota água pura (mesma \(T,P\)). Em muitas notações, também se escreve
+\[
+a_{\ce{H2O}}^{L} = x_{\ce{H2O}}^{L}\,\gamma_{\ce{H2O}}^{L},
+\]
+com \(\gamma_{\ce{H2O}}^{L}\) definido de modo compatível com a referência de água pura.
+
+\subsection{Fase líquida: solutos e íons em referência molal (diluição infinita)}
+
+Para solutos no líquido (por exemplo \ce{CO2(aq)} e íons), usa-se a base molal com estado padrão de diluição infinita:
+\[
+a_i^{L} \equiv \frac{m_i}{m^{\circ}}\gamma_i^{m},
+\qquad
+\mu_i^{L} = \hat{\mu}_i^{\circ,L} + RT\ln\!\left(\frac{m_i}{m^{\circ}}\gamma_i^{m}\right),
+\qquad i\in\{\ce{CO2(aq)},\ce{H+},\ce{OH-},\ce{HCO3-},\ce{CO3^2-}\},
+\]
+onde \(m^{\circ}=1~\mathrm{mol\,kg^{-1}}\) e \(\gamma_i^{m}\) é o coeficiente de atividade molal, com referência de diluição infinita.
+
+A molalidade é
+\[
+m_i = \frac{n_i^{L}}{m_{\mathrm{solv}}}
+= \frac{n_i^{L}}{M_{\ce{H2O}}\,n_{\ce{H2O}}^{L}},
+\]
+onde \(m_{\mathrm{solv}}\) é a massa do solvente em kg e \(M_{\ce{H2O}}\) é a massa molar da água em kg/mol.
+
+\subsection{Fase vapor: atividade por fugacidade}
+
+No vapor, uma forma usual é
+\[
+a_i^{V} = y_i^{V}\,\phi_i^{V}\,\frac{P}{P^{\circ}},
+\qquad
+\mu_i^{V} = \hat{\mu}_i^{\circ,V} + RT\ln\!\left(y_i^{V}\,\phi_i^{V}\,\frac{P}{P^{\circ}}\right),
+\qquad i\in\{\ce{H2O},\ce{CO2}\}.
+\]
+
+\section{Gibbs--Duhem em termos de atividades (independente do estado padrão aparente)}
+
+Como \(\hat{\mu}_i^{\circ,\alpha}\) não depende da composição (a \(T,P\) fixos), tem-se
+\[
+d\mu_i^{\alpha} = RT\,d\ln a_i^{\alpha}\qquad (T,P\ \text{constantes}).
+\]
+Substituindo na identidade de Gibbs--Duhem a \(T,P\) constantes,
+\[
+\sum_{i\in\alpha} n_i^{\alpha}\,d\mu_i^{\alpha} = 0
+\quad\Longrightarrow\quad
+RT\sum_{i\in\alpha} n_i^{\alpha}\,d\ln a_i^{\alpha}=0,
+\]
+isto é,
+\[
+\sum_{i\in\alpha} n_i^{\alpha}\,d\ln a_i^{\alpha}=0.
+\]
+Essa forma permanece verdadeira mesmo com a base mista, desde que \(a_i^{\alpha}\) seja definido de modo consistente com \(\mu_i^{\alpha}\) para cada espécie.
+
+\section{Consequência para o gradiente analítico do Gibbs}
+
+A função objetivo por fase é
+\[
+G^{\alpha}(\nvec_{\alpha})=\sum_{i\in\alpha} n_i^{\alpha}\,\mu_i^{\alpha}.
+\]
+Seu diferencial é
+\[
+dG^{\alpha} = \sum_{i\in\alpha} \mu_i^{\alpha}\,dn_i^{\alpha}
++ \sum_{i\in\alpha} n_i^{\alpha}\,d\mu_i^{\alpha}.
+\]
+Pela relação de Gibbs--Duhem a \(T,P\) constantes, o segundo termo é nulo:
+\[
+\sum_{i\in\alpha} n_i^{\alpha}\,d\mu_i^{\alpha}=0.
+\]
+Logo,
+\[
+dG^{\alpha} = \sum_{i\in\alpha} \mu_i^{\alpha}\,dn_i^{\alpha},
+\]
+o que implica, diretamente,
+\[
+\frac{\partial G^{\alpha}}{\partial n_k^{\alpha}} = \mu_k^{\alpha},
+\qquad \forall k\in\alpha.
+\]
+Portanto, para o problema bifásico,
+\[
+\nabla_{\nvec} G(\nvec)=
+\begin{bmatrix}
+\nabla_{\nvec^{L}}G^{L}\\
+\nabla_{\nvec^{V}}G^{V}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\boldsymbol{\mu}^{L}\\
+\boldsymbol{\mu}^{V}
+\end{bmatrix}.
+\]
+Assim, o gradiente analítico implementado ao retornar \(\mu_i^{L}\) e \(\mu_i^{V}\) é consistente com Gibbs--Duhem mesmo com a base mista, porque os termos de dependência composicional de \(\mu\) não geram contribuições extras em \(dG\).
+
+\section{Forma explícita das atividades na base mista}
+
+Na fase líquida, usando as definições acima,
+\[
+d\ln a_{\ce{H2O}}^{L} = d\ln\!\left(\frac{f_{\ce{H2O}}^{L}}{f_{\ce{H2O}}^{*,L}}\right),
+\]
+e, para solutos/íons,
+\[
+d\ln a_i^{L} = d\ln\!\left(\frac{m_i}{m^{\circ}}\right) + d\ln \gamma_i^{m}
+= d\ln m_i + d\ln\gamma_i^{m}.
+\]
+Como \(m_i = n_i^{L}/(M_{\ce{H2O}}n_{\ce{H2O}}^{L})\),
+\[
+d\ln m_i = d\ln n_i^{L} - d\ln n_{\ce{H2O}}^{L},
+\]
+a depender do caminho de variação. A consistência de Gibbs--Duhem a \(T,P\) constantes fica então expressa por
+\[
+n_{\ce{H2O}}^{L}\,d\ln a_{\ce{H2O}}^{L}
++ \sum_{i\in\{\ce{CO2(aq)},\ce{H+},\ce{OH-},\ce{HCO3-},\ce{CO3^2-}\}}
+n_i^{L}\,d\ln a_i^{L} = 0,
+\]
+onde o termo de cada soluto inclui automaticamente o efeito do solvente via \(d\ln m_i\).
+
+\section{Checagem numérica direta compatível com a implementação  - A verificar}
+
+Uma checagem prática, usando o mesmo modelo que fornece \(\boldsymbol{\mu}\), é verificar na fase líquida que, para cada variável \(n_j^{L}\),
+\[
+\sum_{i\in \mathcal{S}_L} n_i^{L}\,\frac{\partial \mu_i^{L}}{\partial n_j^{L}} \approx 0,
+\]
+e, equivalentemente, em termos de atividades,
+\[
+\sum_{i\in \mathcal{S}_L} n_i^{L}\,\frac{\partial \ln a_i^{L}}{\partial n_j^{L}} \approx 0,
+\]
+com derivadas obtidas analiticamente usando as rotinas que já existem no código.
+Satisfazer essas identidades dentro da tolerância numérica é uma verificação direta de que a forma mista de atividades e o gradiente analítico são compatíveis com Gibbs--Duhem.
