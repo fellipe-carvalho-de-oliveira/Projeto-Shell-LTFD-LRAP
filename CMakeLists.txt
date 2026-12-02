@@ -30,8 +30,25 @@ include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     function(add_diagnostic name source)
-        add_executable(${name} "${source}")
-        target_link_libraries(${name} PRIVATE pcsaft)
+        if(name STREQUAL "born_term")
+            # Match the original Born Makefile and its regression reference.
+            add_executable(${name} "${source}"
+                databases/pcsaft/reading.cpp
+                PCSAFT/math_algorithms.cpp
+                PCSAFT/density.cpp
+                PCSAFT/thermo_properties.cpp
+                PCSAFT/pcsaft_association.cpp
+            )
+            set_target_properties(${name} PROPERTIES
+                CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF
+            )
+            target_include_directories(${name} SYSTEM PRIVATE "${NLOPT_INCLUDE_DIR}")
+            target_link_libraries(${name} PRIVATE m)
+            target_compile_options(${name} PRIVATE -O2 -UNDEBUG -Wall -Wextra -Wpedantic)
+        else()
+            add_executable(${name} "${source}")
+            target_link_libraries(${name} PRIVATE pcsaft)
+        endif()
         get_filename_component(case_dir "${source}" DIRECTORY)
         add_test(NAME ${name}
             COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_diagnostic.py"

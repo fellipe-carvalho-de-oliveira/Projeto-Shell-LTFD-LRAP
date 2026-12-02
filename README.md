@@ -14,7 +14,7 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-term comparison alone. GitHub Actions compiles and runs all included diagnostics on Ubuntu. Each test compares its output against the latest saved local regression summary. `tests/local-source-sha256.json` records original and transferred source hashes and the portability edits.
+Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-term comparison alone. GitHub Actions compiles and runs all included diagnostics on Ubuntu. Each test compares its output against the latest saved local regression summary. The Born diagnostic uses the original Makefile’s `-O2` profile for its finite-difference comparison. `tests/local-source-sha256.json` records original and transferred source hashes and the portability edits.
 
 - `PCSAFT/` contains the equations of state and analytical derivative routines.
 - `databases/pcsaft/` contains parameter tables and their reader.
