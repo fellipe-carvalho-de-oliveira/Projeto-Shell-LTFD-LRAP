@@ -54,7 +54,7 @@ O [manifesto da inspeção](../../import-manifest.json) lista os 127 arquivos ca
 
 ## Inventário dos executáveis
 
-Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 30 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
+Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 31 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
 
 ### Equilíbrio químico e de fases
 
@@ -66,14 +66,14 @@ Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem
 | `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp` | Importado: 29 pontos reproduzidos, caso 23 falha eletroneutralidade. |
 | `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp` | Importado: 29 pontos; regressão e consistência pendentes. |
 | `Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp` | Importado: 37 pontos; regressão e consistência pendentes. |
-| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/mainCo2reservoir.cpp` | Referência própria a verificar. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/mainCo2reservoir.cpp` | Importado byte a byte; 29 casos, investigação estrutural, referência própria pendente. |
 
 ### Série de Pabsch
 
 | Executável | Referência e situação |
 | --- | --- |
-| `electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp` | Importado: 20 pontos de pressão, stdout auditado; investigação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2/main.cpp` | Importado: 18 condições e xCO2 de planilha histórica parcial; beta, convergência e tolerância próprios não disponíveis. Investigação remota pendente. |
+| `electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp` | Importado: 20 pontos de pressão, 40 valores reproduzidos exatamente no Actions. |
+| `electrolytes_pabsch_et_al/water_co2/main.cpp` | Importado: 18 condições e xCO2 de planilha histórica parcial; beta, convergência e tolerância próprios não disponíveis. 18 valores xCO2 reproduzidos exatamente no Actions. |
 | `electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp` | 8 pontos reproduzidos; convergência declarada aprovada, condição dy0 pendente. |
 | `electrolytes_pabsch_et_al/water_co2_k+_cl-/main.cpp` | 37 pontos reproduzidos, 11 não convergidos pelo critério original. |
 | `electrolytes_pabsch_et_al/water_co2_k+_no3-/main.cpp` | 3 pontos reproduzidos; convergência declarada aprovada, condição dy0 pendente. |
@@ -92,7 +92,7 @@ Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp` | Importado: 4 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp` | Importado: 8 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp` | Importado: 24 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp` | Piloto integrado importado; 3 pontos históricos não convergidos, execução remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp` | Piloto integrado importado; 3 pontos históricos e 3 remotos falham critério original, integração executada. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp` | Importado: 8 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp` | Importado: 80 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_G_standard_at_T_and_P/main.cpp` | Referência própria a verificar. |

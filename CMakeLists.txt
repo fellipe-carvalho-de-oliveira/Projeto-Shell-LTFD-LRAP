@@ -138,6 +138,15 @@ if(BUILD_TESTING)
         TIMEOUT 1800 LABELS investigation
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;USE_NUMERICAL_JACOBIAN=0;COMPARE_JACOBIANS=0;ENABLE_THERMO_DEBUG=0;MAX_OUTER_ITER=100;MAX_INNER_ITER=100;Z_CO2_OVERALL=0.1")
 
+
+    # Open CO2 reservoir: structural investigation, not a closed-system regression.
+    add_executable(water_co2_NaHCO3_reservoir "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/mainCo2reservoir.cpp")
+    target_link_libraries(water_co2_NaHCO3_reservoir PRIVATE equilibrium)
+    add_test(NAME water_co2_NaHCO3_reservoir COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_co2_reservoir.py" "$<TARGET_FILE:water_co2_NaHCO3_reservoir>")
+    set_tests_properties(water_co2_NaHCO3_reservoir PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 3600 LABELS investigation)
+
     # Compare the Gibbs-minimization variant against its own saved reference.
     add_executable(water_co2_minG "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp")
     target_link_libraries(water_co2_minG PRIVATE equilibrium)

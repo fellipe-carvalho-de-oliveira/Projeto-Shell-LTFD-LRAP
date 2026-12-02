@@ -12,6 +12,7 @@ on:
       - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/**'
       - 'tests/check_diagnostic.py'
       - 'tests/check_water_co2.py'
+      - 'tests/check_co2_reservoir.py'
       - 'tests/check_ci_partitions.py'
       - 'tests/local-results.json'
       - 'tests/local-source-sha256.json'
@@ -73,6 +74,4 @@ jobs:
         run: cmake --build build --parallel 2 -- --keep-going
       # These are real failures, not expected-success tests; do not suppress exit codes.
       - name: Run all unresolved scientific tests
-        run: ctest --test-dir build -L '^investigation
- ${{ matrix.selector }} '^gibbs_.*_integrated
- --no-tests=error --verbose
+        run: ctest --test-dir build -L '^investigation$' ${{ matrix.selector }} '^gibbs_.*_integrated$' --no-tests=error --verbose
