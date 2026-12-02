@@ -1,0 +1,32 @@
+# Projeto Shell LTFD LRAP
+
+A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state. This initial repository contains the thermodynamic core, parameter readers, and diagnostics for temperature-dependent binary interactions and electrolyte derivatives. Phase and chemical equilibrium cases are pending dependency and dataset review.
+
+Developed at UFRJ's Laboratory for Advanced Oil Recovery (LRAP). Project documentation credits Fellipe Carvalho de Oliveira.
+
+## Build and run
+
+Install a C++20 compiler, CMake, NLopt with its C++ headers, and Python 3 for the validation script. On Ubuntu, the relevant packages are `g++`, `cmake`, `libnlopt-cxx-dev`, and `python3`.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-term comparison alone. GitHub Actions compiles and runs all included diagnostics on Ubuntu. Each test compares its output against the latest saved local regression summary. `tests/local-source-sha256.json` records original and transferred source hashes and the portability edits.
+
+- `PCSAFT/` contains the equations of state and analytical derivative routines.
+- `databases/pcsaft/` contains parameter tables and their reader.
+- `examples/pcsaft/cpp/` contains the diagnostic executables.
+- `tests/` contains the diagnostic output checks.
+
+## References
+
+- Gross and Sadowski (2001), [10.1021/ie0003887](https://doi.org/10.1021/ie0003887)
+- Held et al. (2014), [10.1016/j.cherd.2014.05.017](https://doi.org/10.1016/j.cherd.2014.05.017)
+- Ascani et al. (2022), [10.1039/D2CC02943J](https://doi.org/10.1039/D2CC02943J)
+- Duan and Li (2008), [10.1016/j.gca.2008.07.025](https://doi.org/10.1016/j.gca.2008.07.025)
+- Leal et al. (2016), [10.1016/j.chemgeo.2016.05.029](https://doi.org/10.1016/j.chemgeo.2016.05.029)
+
+All rights reserved until release.

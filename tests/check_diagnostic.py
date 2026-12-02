@@ -1,0 +1,96 @@
+"""Check a GitHub Actions run against the saved local regression reference."""
+
+import hashlib
+import json
+import math
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+TESTS = Path(__file__).resolve().parent
+ROOT = TESTS.parent
+
+
+# Match the normalization in the original project's regression runner.
+def normalized_hash(text):
+    text = text.replace(str(ROOT), "<REPO_ROOT>")
+    for pattern, replacement in (
+        (r"otimizacao_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.txt", "otimizacao_TIMESTAMP.txt"),
+        (r"\b\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\b", "TIMESTAMP"),
+        (r"\b\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\b", "TIMESTAMP"),
+    ):
+        text = re.sub(pattern, replacement, text)
+    excluded = ("Inicio:", "Termino:", "Elapsed Time:", "Tempo:")
+    filtered = [line.rstrip() for line in text.splitlines() if not line.strip().startswith(excluded)]
+    normalized = "\n".join(filtered).strip() + "\n"
+    return hashlib.sha256(normalized.encode()).hexdigest()
+
+
+# Check the Born report with the same metrics and tolerance rule as the original.
+def check_born(report, reference):
+    count = re.search(r"^Comparacoes realizadas = (\S+)$", report, re.M)
+    current = {"comparisons": float(count[1])} if count else {}
+    for key, label in (("max_abs_error", "absoluto"), ("max_rel_error", "relativo")):
+        match = re.search(r"^Maior erro " + label + r" = (\S+) em ([^\n]+)", report, re.M)
+        if match:
+            current[key] = float(match[1])
+            current[key + "_label"] = match[2].strip()
+    error_messages = []
+    for key, expected in reference["metrics"].items():
+        actual = current.get(key)
+        if isinstance(expected, (int, float)):
+            equal = isinstance(actual, (int, float)) and math.isfinite(actual)
+            if equal:
+                difference = abs(actual - expected)
+                scaled = difference / max(abs(actual), abs(expected), 1.0)
+                equal = difference <= reference["tolerances"]["abs"] or scaled <= reference["tolerances"]["rel"]
+        else:
+            equal = actual == expected
+        if not equal:
+            error_messages.append(f"{key}: PC={expected!r}, GitHub={actual!r}")
+    print("Born metrics:", json.dumps(current, sort_keys=True))
+    if error_messages:
+        raise ValueError("\n".join(error_messages))
+
+
+# Verify the transferred source bytes separately from the runtime baseline.
+def check_sources():
+    manifest = json.loads((TESTS / "local-source-sha256.json").read_text())
+    for filename, checksums in manifest.items():
+        actual = hashlib.sha256((ROOT / filename).read_bytes()).hexdigest()
+        if actual != checksums["transferred"]:
+            raise ValueError(f"source checksum differs: {filename}")
+    print(f"Verified {len(manifest)} transferred source and data files.")
+    return 0
+
+
+# Run the executable and compare against the latest saved local reference.
+def main():
+    if sys.argv[1:] == ["--check-sources"]:
+        return check_sources()
+    case, executable = sys.argv[1:]
+    reference = json.loads((TESTS / "local-results.json").read_text())[case]["current"]
+    result = subprocess.run([executable], capture_output=True, text=True)
+    output = result.stdout + result.stderr
+    if result.returncode != reference["return_code"] or result.returncode != 0:
+        print(output, end="")
+        raise ValueError(f"exit status: PC={reference['return_code']}, GitHub={result.returncode}")
+    if reference["parser"] == "born_verification":
+        check_born(Path("verificacao_termo_born.log").read_text(), reference)
+    else:
+        digest = normalized_hash(output)
+        print("PC output SHA-256:    ", reference["normalized_log_sha256"])
+        print("GitHub output SHA-256:", digest)
+        if digest != reference["normalized_log_sha256"]:
+            print(output, end="")
+            raise ValueError("normalized output differs from the latest saved local reference")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (ValueError, OSError) as error:
+        print(error, file=sys.stderr)
+        sys.exit(1)

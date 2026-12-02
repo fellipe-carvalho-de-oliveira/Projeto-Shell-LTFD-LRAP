@@ -1,0 +1,27 @@
+#include <vector>
+#include "math.h"
+#include <string>
+#include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <chrono>
+#include <thread>
+#include <vector>
+#include <iomanip>
+#include <algorithm>
+#include <unordered_map>
+#include <unordered_set>
+#include <regex>
+#include <iterator>
+#include <stdexcept>
+#include <assert.h>
+#include <numeric>
+#include <ctime>
+#include <functional>
+#include <limits>
+#include <span>
+#include <random>
+#include <tuple>
+#include <nlopt.hpp>
+#include <cstring>   // memcpy, memset em C++
+#include <cstdlib>

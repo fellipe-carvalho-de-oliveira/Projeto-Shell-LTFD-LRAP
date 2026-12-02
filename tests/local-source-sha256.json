@@ -1,0 +1,143 @@
+{
+  "AGENTS.md": {
+    "edits": [],
+    "original": "7ee2a2961f795648aade73ec9c9a56452176e24bc6d9dc5ab68158481630c4ed",
+    "transferred": "7ee2a2961f795648aade73ec9c9a56452176e24bc6d9dc5ab68158481630c4ed"
+  },
+  "PCSAFT/PCSAFT.hpp": {
+    "edits": [
+      "removed one commented local include"
+    ],
+    "original": "8675972b8ac14835639924e7da42acefffb32ecc506d4111c739ac11b7f60f6e",
+    "transferred": "04d81179b5c1df872b2effcc8bded700c0c99fc60996d16f858f3ea991e09b98"
+  },
+  "PCSAFT/definitions.hpp": {
+    "edits": [],
+    "original": "0e50c3e83bd5012f4ebbfad5e3ee1fda4898ccb02f78a7dd53b6104bdadf1d2f",
+    "transferred": "0e50c3e83bd5012f4ebbfad5e3ee1fda4898ccb02f78a7dd53b6104bdadf1d2f"
+  },
+  "PCSAFT/density.cpp": {
+    "edits": [],
+    "original": "d7f4c62458015af413fccefc005fe6d0d8a65245799f17e211d3bc0797b566be",
+    "transferred": "d7f4c62458015af413fccefc005fe6d0d8a65245799f17e211d3bc0797b566be"
+  },
+  "PCSAFT/density.hpp": {
+    "edits": [],
+    "original": "f9d298a13a4125b22f96bafcf4a652588afd62332ec558e66dc993b627bee4ba",
+    "transferred": "f9d298a13a4125b22f96bafcf4a652588afd62332ec558e66dc993b627bee4ba"
+  },
+  "PCSAFT/density_parameter_derivatives.cpp": {
+    "edits": [],
+    "original": "e6c3d6622550ee792334025e6fbbe63924a9146697f89a02cf44e716e22a2270",
+    "transferred": "e6c3d6622550ee792334025e6fbbe63924a9146697f89a02cf44e716e22a2270"
+  },
+  "PCSAFT/density_parameter_derivatives.hpp": {
+    "edits": [],
+    "original": "b4c750974dd9f1f2f68a51a420488f0b625a972b67ff6aabfab252391ac2f349",
+    "transferred": "b4c750974dd9f1f2f68a51a420488f0b625a972b67ff6aabfab252391ac2f349"
+  },
+  "PCSAFT/fugacity_parameter_derivatives.cpp": {
+    "edits": [],
+    "original": "1c7cd789362175dd5d3e00576f8839281975cf8cada133ee5ee2847f16b22dc5",
+    "transferred": "1c7cd789362175dd5d3e00576f8839281975cf8cada133ee5ee2847f16b22dc5"
+  },
+  "PCSAFT/fugacity_parameter_derivatives.hpp": {
+    "edits": [],
+    "original": "41271cdbae8f21aa6a2bd847a81911342e37778c0c0a82b15acd3144ab9ce7ab",
+    "transferred": "41271cdbae8f21aa6a2bd847a81911342e37778c0c0a82b15acd3144ab9ce7ab"
+  },
+  "PCSAFT/includes.hpp": {
+    "edits": [],
+    "original": "1cd2001805f1691ee8415e7db5b73a8264650ce9e9412263157fbc4526f1902a",
+    "transferred": "1cd2001805f1691ee8415e7db5b73a8264650ce9e9412263157fbc4526f1902a"
+  },
+  "PCSAFT/math_algorithms.cpp": {
+    "edits": [],
+    "original": "8d27a679a4fff39cd89c2d6399d05221269bac8d95e451606a3d2d5e347bf7e7",
+    "transferred": "8d27a679a4fff39cd89c2d6399d05221269bac8d95e451606a3d2d5e347bf7e7"
+  },
+  "PCSAFT/math_algorithms.hpp": {
+    "edits": [],
+    "original": "61c114c321248c58db18fb45897ef77ce5794c26038cf17d98aca4c27409611e",
+    "transferred": "61c114c321248c58db18fb45897ef77ce5794c26038cf17d98aca4c27409611e"
+  },
+  "PCSAFT/parameter_gradients.cpp": {
+    "edits": [],
+    "original": "fd6ff57d8520e539bbdc15ecf24955d447e5e6b44bbb767fc84f1be834e27458",
+    "transferred": "fd6ff57d8520e539bbdc15ecf24955d447e5e6b44bbb767fc84f1be834e27458"
+  },
+  "PCSAFT/parameter_gradients.hpp": {
+    "edits": [],
+    "original": "ada4a4bae79ade528596ff0e9fe9fdbd753cb86e3fb1ef5523f5f0ddba0aa38e",
+    "transferred": "ada4a4bae79ade528596ff0e9fe9fdbd753cb86e3fb1ef5523f5f0ddba0aa38e"
+  },
+  "PCSAFT/pcsaft_association.cpp": {
+    "edits": [],
+    "original": "b5e14ecaf38d6cbd96497248a48899188bdf583b1c4c0b719b315260a792acf0",
+    "transferred": "b5e14ecaf38d6cbd96497248a48899188bdf583b1c4c0b719b315260a792acf0"
+  },
+  "PCSAFT/pcsaft_association.hpp": {
+    "edits": [],
+    "original": "8eba6a23ab9bd24c30058734119d83e841c88ae7f19ea6eb472db7f05bee5c29",
+    "transferred": "8eba6a23ab9bd24c30058734119d83e841c88ae7f19ea6eb472db7f05bee5c29"
+  },
+  "PCSAFT/pressure_parameter_derivatives.cpp": {
+    "edits": [],
+    "original": "da6ca71e87a1d3fe699d478ba7d7b26d893b5590e46195efc6d1686895a2756c",
+    "transferred": "da6ca71e87a1d3fe699d478ba7d7b26d893b5590e46195efc6d1686895a2756c"
+  },
+  "PCSAFT/pressure_parameter_derivatives.hpp": {
+    "edits": [],
+    "original": "aece138b31a12e8f157aaaab53d2dd923bd37f7b045cfcb4af733daee0b43f98",
+    "transferred": "aece138b31a12e8f157aaaab53d2dd923bd37f7b045cfcb4af733daee0b43f98"
+  },
+  "PCSAFT/thermo_properties.cpp": {
+    "edits": [],
+    "original": "f5caeba0468c6353a07b426dc998beb5d3a47170650e6c4aaf80623f98122d36",
+    "transferred": "f5caeba0468c6353a07b426dc998beb5d3a47170650e6c4aaf80623f98122d36"
+  },
+  "PCSAFT/thermo_properties.hpp": {
+    "edits": [],
+    "original": "d159eec91eb0b17e4b39bbf5cc71bca384eaa035873613a917db3c01d9e036ef",
+    "transferred": "d159eec91eb0b17e4b39bbf5cc71bca384eaa035873613a917db3c01d9e036ef"
+  },
+  "databases/pcsaft/pabsch_et_al.yml": {
+    "edits": [],
+    "original": "5374527b8a8d159bbcbe471950fd7b12c3d3bef8fac4a75fd9eca5694ffe4400",
+    "transferred": "5374527b8a8d159bbcbe471950fd7b12c3d3bef8fac4a75fd9eca5694ffe4400"
+  },
+  "databases/pcsaft/params-pcsaft.yml": {
+    "edits": [],
+    "original": "c914ecf1802a20fdce19afc2c549caab7e2fd7ff121b551123985ed22e693c15",
+    "transferred": "c914ecf1802a20fdce19afc2c549caab7e2fd7ff121b551123985ed22e693c15"
+  },
+  "databases/pcsaft/reading.cpp": {
+    "edits": [],
+    "original": "01f8445999fa3f48b73e2d115376dea8d359fd9d0a4ef74437df778161968398",
+    "transferred": "01f8445999fa3f48b73e2d115376dea8d359fd9d0a4ef74437df778161968398"
+  },
+  "databases/pcsaft/reading.hpp": {
+    "edits": [],
+    "original": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7",
+    "transferred": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7"
+  },
+  "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp": {
+    "edits": [
+      "made three include and database paths relative"
+    ],
+    "original": "2e5719c39d615fefad164034dee2d6a43d686ab87b5d37bbdd59acec894de574",
+    "transferred": "fd628ff54e7562d6f1633dd74e61e6325011fbd763d66016ef5d9047cf0474ef"
+  },
+  "examples/pcsaft/cpp/testes_derivadas_termo_eletrolitico/water_co2_na+_cl-/main.cpp": {
+    "edits": [
+      "made three include and database paths relative"
+    ],
+    "original": "de93ab5f9598d6b95ef27c6e2bf6ce8880b4a1ab6df4867e5b6626c68552071e",
+    "transferred": "a51025098b933030ade0a39a23e8d4ce94843793a61cb9a37a76994175f38404"
+  },
+  "examples/pcsaft/cpp/verificacaoTermoBorn/main.cpp": {
+    "edits": [],
+    "original": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6",
+    "transferred": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6"
+  }
+}

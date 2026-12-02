@@ -1,0 +1,80 @@
+{
+  "born_term": {
+    "baseline": {
+      "metrics": {
+        "comparisons": 66.0,
+        "max_abs_error": 0.8540264500771,
+        "max_abs_error_label": "Px[0]",
+        "max_rel_error": 7.416132887918e-05,
+        "max_rel_error_label": "PDD"
+      },
+      "normalized_log_sha256": "54fad2134c50416d227f8362b607a1df8be996a79351ac7dc70d21c1a925bf03",
+      "parser": "born_verification",
+      "return_code": 0,
+      "tolerances": {
+        "abs": 1e-08,
+        "rel": 1e-06
+      }
+    },
+    "current": {
+      "metrics": {
+        "comparisons": 66.0,
+        "max_abs_error": 0.38064742391,
+        "max_abs_error_label": "Px[0]",
+        "max_rel_error": 6.589049358918e-05,
+        "max_rel_error_label": "dlnphi_dT[2]"
+      },
+      "normalized_log_sha256": "f3f3ee57f7fa69ce7e58f75c2770a33d39f19841418e1ecdf15267767fe4d9ec",
+      "parser": "born_verification",
+      "return_code": 0,
+      "tolerances": {
+        "abs": 1e-08,
+        "rel": 1e-06
+      }
+    }
+  },
+  "electrolyte_derivatives": {
+    "baseline": {
+      "metrics": {},
+      "normalized_log_sha256": "2c7711ca5001748a351c66813ef56b9f180ecd05c267d949121d5bcc6920421a",
+      "parser": "text_hash",
+      "return_code": 0,
+      "tolerances": {
+        "abs": 1e-08,
+        "rel": 1e-06
+      }
+    },
+    "current": {
+      "metrics": {},
+      "normalized_log_sha256": "10ba2c938e8616079d4671ffdc9f9f0cd1db1ef5eff1fa95f24ee4161025261a",
+      "parser": "text_hash",
+      "return_code": 0,
+      "tolerances": {
+        "abs": 1e-08,
+        "rel": 1e-06
+      }
+    }
+  },
+  "kij_temperature": {
+    "baseline": {
+      "metrics": {},
+      "normalized_log_sha256": "baacdb19ee50fc002d987987e611ab33f847a304aa057876aea478bad0404ec1",
+      "parser": "text_hash",
+      "return_code": 0,
+      "tolerances": {
+        "abs": 1e-08,
+        "rel": 1e-06
+      }
+    },
+    "current": {
+      "metrics": {},
+      "normalized_log_sha256": "a88caaefd46c35c56c3450767a372b9b24c45ceafb1fa694b6f8697fc1db1ec5",
+      "parser": "text_hash",
+      "return_code": 0,
+      "tolerances": {
+        "abs": 1e-08,
+        "rel": 1e-06
+      }
+    }
+  }
+}

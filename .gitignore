@@ -1,0 +1,15 @@
+# Build and diagnostics artifacts
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Testing/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.log
+*.out
+__pycache__/

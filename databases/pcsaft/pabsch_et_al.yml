@@ -1,0 +1,148 @@
+Params:
+  PCSAFT:
+  - Name: Water2B
+    PCSAFT_Type: A_PCSAFT
+      m: 1.2046
+      sigma: 2.7927
+      epsilon: 353.94
+      kappa: 0.0450
+      eassoc: 2425.6
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: CO2_induced
+    PCSAFT_Type: A_PCSAFT
+      m: 2.0729
+      sigma: 2.7852
+      epsilon: 169.21
+      kappa: 0.0450
+      eassoc: 0.0
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: Na+
+    PCSAFT_Type: E_PCSAFT  
+      m: 1.0
+      sigma: 2.8232
+      epsilon: 230.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 1
+      dielectric: 8.0  
+  - Name: K+
+    PCSAFT_Type: E_PCSAFT  
+      m: 1.0
+      sigma: 3.3417
+      epsilon: 200.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 1
+      dielectric: 8.0  
+  - Name: Mg+2
+    PCSAFT_Type: E_PCSAFT  
+      m: 1.0
+      sigma: 3.1327
+      epsilon: 1500.0
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 2
+      dielectric: 8.0   
+  - Name: Ca+2
+    PCSAFT_Type: E_PCSAFT  
+      m: 1.0
+      sigma: 3.2648
+      epsilon: 1060.0
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 2
+      dielectric: 8.0                       
+  - Name: Cl-
+    PCSAFT_Type: E_PCSAFT 
+      m: 1.0
+      sigma: 2.7560	
+      epsilon: 170.0
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+  - Name: NO3-
+    PCSAFT_Type: E_PCSAFT 
+      m: 1.0
+      sigma: 3.2988	
+      epsilon: 130.0
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0      
+  - Name: HCO3-
+    PCSAFT_Type: E_PCSAFT 
+      m: 1.0
+      sigma: 2.9296
+      epsilon: 70.0
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0     
+  - Name: CO3-2
+    PCSAFT_Type: E_PCSAFT 
+      m: 1.0
+      sigma: 2.4422
+      epsilon: 249.26
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -2
+      dielectric: 8.0
+  - Name: H+
+    PCSAFT_Type: E_PCSAFT 
+      m: 1.0
+      sigma: 3.4656
+      epsilon: 500.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 1
+      dielectric: 8.0
+  - Name: OH-
+    PCSAFT_Type: E_PCSAFT 
+      m: 1.0
+      sigma: 2.0177
+      epsilon: 650.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+  - Name: H2O
+    PCSAFT_Type: A_PCSAFT
+      m: 1.2046
+      sigma: 2.7927
+      epsilon: 353.94
+      kappa: 0.0450
+      eassoc: 2425.6
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: CO2
+    PCSAFT_Type: A_PCSAFT
+      m: 2.0729
+      sigma: 2.7852
+      epsilon: 169.21
+      kappa: 0.0450
+      eassoc: 0.0
+      n_donor_sites: 1
+      n_acceptor_sites: 1

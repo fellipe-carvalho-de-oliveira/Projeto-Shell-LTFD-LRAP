@@ -1,0 +1,49 @@
+cmake_minimum_required(VERSION 3.22)
+project(pcsaft_electrolytes LANGUAGES CXX)
+
+# Build the thermodynamic core once and use it for every diagnostic.
+find_path(NLOPT_INCLUDE_DIR NAMES nlopt.hpp REQUIRED)
+find_library(NLOPT_LIBRARY NAMES nlopt REQUIRED)
+find_package(Threads REQUIRED)
+add_library(pcsaft STATIC
+    PCSAFT/density.cpp
+    PCSAFT/density_parameter_derivatives.cpp
+    PCSAFT/fugacity_parameter_derivatives.cpp
+    PCSAFT/math_algorithms.cpp
+    PCSAFT/parameter_gradients.cpp
+    PCSAFT/pcsaft_association.cpp
+    PCSAFT/pressure_parameter_derivatives.cpp
+    PCSAFT/thermo_properties.cpp
+    databases/pcsaft/reading.cpp
+)
+target_compile_features(pcsaft PUBLIC cxx_std_20)
+target_include_directories(pcsaft SYSTEM PUBLIC "${NLOPT_INCLUDE_DIR}")
+target_link_libraries(pcsaft PUBLIC "${NLOPT_LIBRARY}" Threads::Threads)
+
+# Keep compiler warnings enabled for the library and its callers.
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(pcsaft PUBLIC -Wall -Wextra -Wpedantic)
+endif()
+
+# Register the diagnostics with their original database lookup directories.
+include(CTest)
+if(BUILD_TESTING)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    function(add_diagnostic name source)
+        add_executable(${name} "${source}")
+        target_link_libraries(${name} PRIVATE pcsaft)
+        get_filename_component(case_dir "${source}" DIRECTORY)
+        add_test(NAME ${name}
+            COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_diagnostic.py"
+                    "${name}" "$<TARGET_FILE:${name}>"
+        )
+        set_tests_properties(${name} PROPERTIES
+            WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/${case_dir}"
+            TIMEOUT 120
+        )
+    endfunction()
+
+    add_diagnostic(kij_temperature "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp")
+    add_diagnostic(electrolyte_derivatives "examples/pcsaft/cpp/testes_derivadas_termo_eletrolitico/water_co2_na+_cl-/main.cpp")
+    add_diagnostic(born_term "examples/pcsaft/cpp/verificacaoTermoBorn/main.cpp")
+endif()

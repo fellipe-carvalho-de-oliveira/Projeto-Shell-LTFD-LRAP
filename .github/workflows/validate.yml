@@ -1,0 +1,33 @@
+name: Validate C++ diagnostics
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Check out the commit under test without leaving Git credentials in the clone.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 libnlopt-cxx-dev python3
+      - name: Verify transferred sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Configure
+        id: configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Build diagnostics
+        run: cmake --build build --parallel 2 -- --keep-going
+      - name: Run every diagnostic
+        if: ${{ !cancelled() && steps.configure.outcome == 'success' }}
+        run: ctest --test-dir build --verbose
