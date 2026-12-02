@@ -25,6 +25,8 @@ Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-te
 
 The local DIRECT implementation is preserved in `Utilities/direct/` with its original AUTHORS, COPYING and README, and the [upstream NLopt copyright notice](Utilities/direct/NLOPT-COPYRIGHT). Its standalone smoke test checks a known convex objective. This is not a thermodynamic regression. The other deferred dependencies still require provenance and redistribution review.
 
+The project also builds the authorized local quadrature and ODRPACK variants. A Fortran compiler (GNU gfortran is tested) is required in addition to C and C++20. The quadrature smoke test checks the integral of x² over [0,1]. Original author notices and local modifications are retained; private repository authorization is not a public license.
+
 ## Portability
 
 The `sigma_temperature_smoke` test only exercises the original input initialization; the numerical derivative blocks in that source are commented out, and a corresponding numerical reference is not yet verified. It is not a regression approval.

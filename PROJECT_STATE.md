@@ -58,6 +58,10 @@ A execução [46909971816](https://github.com/fellipe-carvalho-de-oliveira/Proje
 
 Os 14 arquivos candidatos de quadratura foram recuperados da origem Google Drive. Os hashes SHA-256 de origem e destino foram calculados; 12 foram preservados byte a byte, e dois tiveram somente o prefixo de caminho absoluto de comentários RCS removido. Integração C/Fortran e testes ainda pendentes. Nenhum binário ou saída gerada foi importado.
 
+## Integração C/Fortran e ODRPACK — 2026-12-02
+
+Os oito arquivos ODRPACK candidatos foram recuperados da árvore autorizada, com hashes calculados e sem modificações. São preservadas as variantes locais (incluindo interface IDX e callbacks), não substituídas pelo upstream. Quadratura e fontes Fortran do ODRPACK passaram pela compilação isolada com GCC/gfortran em ambiente auxiliar. A quadratura integrou x² em [0,1], retornando 0,333333333333333 e erro absoluto 3,88578058618805e-16. A integração CMake adiciona bibliotecas estáticas e o smoke da quadratura; o workflow instala gfortran. A checagem de caminhos foi ajustada para não interpretar delimitadores FORMAT Fortran como caminhos. ODRPACK ainda necessita teste funcional e integração com os casos de equilíbrio. A validação deste commit no Actions ainda não foi concluída.
+
 ## Retomada
 
 1. Integrar a quadratura e ODRPACK, cuja inclusão privada foi autorizada pelo pesquisador. Preservar avisos e rastreabilidade; conferir proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.

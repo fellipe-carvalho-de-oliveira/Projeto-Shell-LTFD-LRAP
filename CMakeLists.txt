@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(pcsaft_electrolytes LANGUAGES C CXX)
+project(pcsaft_electrolytes LANGUAGES C CXX Fortran)
 
 # Build the thermodynamic core once and use it for every diagnostic.
 find_path(NLOPT_INCLUDE_DIR NAMES nlopt.hpp REQUIRED)
@@ -41,10 +41,48 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(direct PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
+# Build the authorized legacy quadrature and regression libraries without numerical edits.
+add_library(quadrature STATIC
+    Utilities/ortho_poly_routines/autoquad.c
+    Utilities/ortho_poly_routines/quad.c
+    Utilities/ortho_poly_routines/Gauss-Christoffel.c
+    Utilities/ortho_poly_routines/KDFs.c
+    Utilities/ortho_poly_routines/ErrMsg.f
+    Utilities/ortho_poly_routines/d1mach.f
+    Utilities/ortho_poly_routines/dcheb.f
+    Utilities/ortho_poly_routines/dgauss.f
+    Utilities/ortho_poly_routines/drecur.f
+    Utilities/ortho_poly_routines/imtql2.for
+)
+target_compile_features(quadrature PUBLIC c_std_99)
+target_include_directories(quadrature PUBLIC "${PROJECT_SOURCE_DIR}/Utilities/ortho_poly_routines")
+add_library(odrpack STATIC
+    Utilities/odrpack/d_lpkbls.f
+    Utilities/odrpack/d_mprec.f
+    Utilities/odrpack/d_odr.f
+    Utilities/odrpack/odrfit.f
+    Utilities/odrpack/odrpack.cpp
+    Utilities/odrpack/odrpack_user_jacobian.cpp
+)
+target_link_libraries(odrpack PUBLIC pcsaft)
+if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(quadrature PRIVATE $<$<COMPILE_LANGUAGE:Fortran>:-std=legacy>)
+    target_compile_options(odrpack PRIVATE $<$<COMPILE_LANGUAGE:Fortran>:-std=legacy>)
+endif()
+if(NOT MSVC)
+    target_link_libraries(quadrature PUBLIC m)
+endif()
+
 # Register the diagnostics with their original database lookup directories.
 include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+    # Check quadrature against the analytic integral of x squared.
+    add_executable(quadrature_smoke tests/quadrature_smoke.c)
+    target_link_libraries(quadrature_smoke PRIVATE quadrature)
+    add_test(NAME quadrature_smoke COMMAND quadrature_smoke)
+    set_tests_properties(quadrature_smoke PROPERTIES TIMEOUT 120 LABELS smoke)
 
     # Check the imported optimizer on a known convex objective.
     add_executable(direct_smoke tests/direct_smoke.c)

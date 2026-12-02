@@ -146,6 +146,46 @@
     "original": "24aa33af58bca1f68ed9c51a6dee79ad50e3cb785387fdead6fb20eb040c8469",
     "transferred": "24aa33af58bca1f68ed9c51a6dee79ad50e3cb785387fdead6fb20eb040c8469"
   },
+  "Utilities/odrpack/d_lpkbls.f": {
+    "edits": [],
+    "original": "b3ef6c2c683cdaf4fc903a03091478a29389ae7fa217c222951c83e1fd9913bd",
+    "transferred": "b3ef6c2c683cdaf4fc903a03091478a29389ae7fa217c222951c83e1fd9913bd"
+  },
+  "Utilities/odrpack/d_mprec.f": {
+    "edits": [],
+    "original": "c9f314167710b1f9382691ca21c17090ab7eeb4a41cc080ed250e4d6a3a83e73",
+    "transferred": "c9f314167710b1f9382691ca21c17090ab7eeb4a41cc080ed250e4d6a3a83e73"
+  },
+  "Utilities/odrpack/d_odr.f": {
+    "edits": [],
+    "original": "433946bfc6e3b56b0bc8f78419266863d591cb741119bfde0310bd96b50fbaa4",
+    "transferred": "433946bfc6e3b56b0bc8f78419266863d591cb741119bfde0310bd96b50fbaa4"
+  },
+  "Utilities/odrpack/odrfit.f": {
+    "edits": [],
+    "original": "ede23aa1c70093b7503157be3880083419d64496e0fca06030b1d7b856355ff0",
+    "transferred": "ede23aa1c70093b7503157be3880083419d64496e0fca06030b1d7b856355ff0"
+  },
+  "Utilities/odrpack/odrpack.cpp": {
+    "edits": [],
+    "original": "5de97101f0c6466857f83b14d5e73605de660774d6b79365bde285ca4d2ab7e5",
+    "transferred": "5de97101f0c6466857f83b14d5e73605de660774d6b79365bde285ca4d2ab7e5"
+  },
+  "Utilities/odrpack/odrpack.hpp": {
+    "edits": [],
+    "original": "b642caedeaab8e028231b0dd1cb12f9d1675d689d6d9271d1239536bf43137a4",
+    "transferred": "b642caedeaab8e028231b0dd1cb12f9d1675d689d6d9271d1239536bf43137a4"
+  },
+  "Utilities/odrpack/odrpack_user_jacobian.cpp": {
+    "edits": [],
+    "original": "5998617c7d71fc034af44cf313092a6f84faee4fadc731968112c3b5883218d1",
+    "transferred": "5998617c7d71fc034af44cf313092a6f84faee4fadc731968112c3b5883218d1"
+  },
+  "Utilities/odrpack/odrpack_user_jacobian.hpp": {
+    "edits": [],
+    "original": "bb98ff6c97958c8577a16e9dd14b7f08f0a2d76594a163f41d406fb123103074",
+    "transferred": "bb98ff6c97958c8577a16e9dd14b7f08f0a2d76594a163f41d406fb123103074"
+  },
   "Utilities/ortho_poly_routines/ErrMsg.f": {
     "edits": [
       "removed machine-specific prefix from historical RCS comment"
