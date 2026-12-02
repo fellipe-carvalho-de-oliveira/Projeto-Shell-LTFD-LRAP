@@ -78,3 +78,25 @@ Controle 3/9 CTests; candidato 6/9 CTests. Nenhuma mudança de critérios. A dif
 - Commit 2334319: prepare_root_polish.py, refinamento local somente se o erro da raiz selecionada exceder 1e-9. Usa delta=(P-Pcalc)/PD analítico, até oito passos dentro de 1e-5 da densidade original, exige PD>0, restaura o melhor estado efetivamente calculado. A região de confiança e o teto de oito passos são escolhas experimentais de segurança, não tolerâncias físicas novas. Não usa transporte de fugacidade, não arredonda nem altera a seleção de fase. Commit cc8a713: workflow compara local-polish com guard-refined anterior sob a mesma política física, [run 46986627782](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46986627782). Os dois jobs já verificaram fontes e overlays e compilarão/testarão as nove séries; resultado ainda pendente.
 - Commit eee135a: prepare_binary_policy.py. O flash binário original interrompe a iteração de Rachford-Rice com base em mudança de beta antes de aplicar beta_new, e interrompe o loop externo antes de atualizar fugacidades. O experimento usa residual RR <=1e-13 (meta interna mais estrita, escolhida para o balanço 1e-12), Newton com bracket [0,1], conserva os tetos de 50 iterações e atualiza o estado antes da aceitação. Critério externo de isofugacidade, balanço, normalização e pressão idêntico à política já aprovada. O comparador histórico do xCO2 é preservado. Reavalia ambas as raízes e fugacidades no retorno; mantém também o diagnóstico anterior não polido no main, que em modo physical-polish serve apenas como contraste com a raiz polida. A referência histórica de beta/status permanece ausente. Workflow fc0873d teve erro de expressão YAML/CTest (run 46986844177, sem ciência); corrigido em 3e7b483, [run 46986867111](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46986867111) compara control, physical, physical-polish nos 18 casos. Resultados pendentes.
 Nenhuma alteração de fontes ou referências de produção. Não promover sem verificar logs, comparadores e estabilidade global.
+
+## Recuperação das raízes e aprovação local integral — 46986627782
+
+Jobs 143842012678 (local-polish) e 143842013239 (refined-guard) terminaram com sucesso integral: cada um compila e executa 231 pontos, 231/231 com parada física explícita, 9/9 CTests e referências históricas preservadas. 462 avaliações; nenhuma violação de critério físico ou de domínio. A tabela fornece máximos por série em ambas variantes.
+
+| Série | max fug local-polish | max pressão local-polish | max fug refined-guard | max pressão refined-guard |
+| --- | ---: | ---: | ---: | ---: |
+| NaCl | 9.47676e-11 | 9.21177e-10 | 9.50678e-11 | 4.71057e-11 |
+| KCl | 9.83671e-11 | 9.18168e-10 | 9.79163e-11 | 4.45055e-11 |
+| MgCl2 | 9.15573e-11 | 7.54708e-10 | 9.15350e-11 | 8.71525e-14 |
+| CaCl2 | 7.90310e-11 | 9.58322e-10 | 7.90781e-11 | 1.15907e-13 |
+| NaNO3 | 6.08266e-11 | 6.39165e-10 | 5.98679e-11 | 7.01950e-12 |
+| KNO3 | 9.34907e-11 | 5.42498e-10 | 6.64481e-11 | 4.83801e-11 |
+| Mg(NO3)2 | 7.44186e-11 | 4.63558e-10 | 5.91568e-11 | 4.02860e-11 |
+| NaHCO3 | 9.60730e-11 | 9.87523e-10 | 9.40033e-11 | 6.33493e-11 |
+| Varredura | 9.96483e-11 | 7.55192e-10 | 9.96723e-11 | 3.53551e-12 |
+
+Máximo dos demais resíduos em ambas variantes 1.39222e-13 (normalização NaCl), carga líquida zero reportada. Máximo count=21 em ambas; NaCl<=17, KCl<=16, NaHCO3<=10. A varredura reproduz exatamente os 40 valores históricos. refined-guard tem máximo de erro de pressão 6.33493e-11 contra 9.87523e-10 local-polish, e tempos CTest menores nesta execução (não benchmark controlado); o alvo interno 1e-13 não foi alcançado em todos os pontos, mas o limite físico de 1e-9 foi cumprido. local-polish é intervenção de escopo menor, recupera apenas as raízes que excedem o limite. A escolha para produção deverá considerar os demais consumidores da rotina global de densidade, custos e portabilidade. A aprovação é local, não certificação de estabilidade global.
+
+## Binário — execução 46986867111 (dois jobs concluídos)
+
+Controle 143842873508: 18/18 pontos executados, todos violam isofugacidade, último também balanço; max fug 1.96301e-8, pressão 9.93093e-10, max count=13, CTest reprovado pela nova política. O candidato physical 143842873742 compilou e passou 1/1 CTest; 18/18 pontos com parada física explícita antes do teto, max fug 9.55418e-11, pressão 9.92956e-10, balanço material 1.11022e-16, max count=16. Comparação com a planilha parcial: 16/18 xCO2 impressos idênticos, dois diferem 1e-9 (casos 4 e 12), sem tolerância histórica definida. Não criar baseline de beta ou tolerância retroativa. A variante physical-polish ainda estava em execução. Assim, há pelo menos um candidato local aprovado para cada uma das dez séries Pabsch (249/249), mas a estabilidade global e a proveniência parcial do binário permanecem abertas, sem alteração da biblioteca de produção.
