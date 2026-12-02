@@ -146,6 +146,80 @@
     "original": "24aa33af58bca1f68ed9c51a6dee79ad50e3cb785387fdead6fb20eb040c8469",
     "transferred": "24aa33af58bca1f68ed9c51a6dee79ad50e3cb785387fdead6fb20eb040c8469"
   },
+  "Utilities/ortho_poly_routines/ErrMsg.f": {
+    "edits": [
+      "removed machine-specific prefix from historical RCS comment"
+    ],
+    "original": "849de2886e0a8e539ce4efffe5e0a0c5bf551706a5d936020e59aef20170cb2a",
+    "transferred": "6a82893d809571a88ffaaf58ed9cef2ffc1d1e097175daf0122e9271b5d4a63f"
+  },
+  "Utilities/ortho_poly_routines/Gauss-Christoffel.c": {
+    "edits": [],
+    "original": "99043ce26b112eed66422e559293963b77e0c6154ddd108adeda8c2bec3aafc0",
+    "transferred": "99043ce26b112eed66422e559293963b77e0c6154ddd108adeda8c2bec3aafc0"
+  },
+  "Utilities/ortho_poly_routines/Gauss-Christoffel.h": {
+    "edits": [],
+    "original": "2c2c135e74eafeb0e26982c4702de64a54b0b87f6414415984aa5a67959ab9d4",
+    "transferred": "2c2c135e74eafeb0e26982c4702de64a54b0b87f6414415984aa5a67959ab9d4"
+  },
+  "Utilities/ortho_poly_routines/KDFs.c": {
+    "edits": [],
+    "original": "e92c81107b19146e1ef2ecc744bb2d1e4713906209d6956c34ce3ddb5841ac9f",
+    "transferred": "e92c81107b19146e1ef2ecc744bb2d1e4713906209d6956c34ce3ddb5841ac9f"
+  },
+  "Utilities/ortho_poly_routines/KDFs.h": {
+    "edits": [],
+    "original": "fa6e07a8fbb9810e24ddd8bff341f5813a5e997f41c87712ef044f4e9ea22847",
+    "transferred": "fa6e07a8fbb9810e24ddd8bff341f5813a5e997f41c87712ef044f4e9ea22847"
+  },
+  "Utilities/ortho_poly_routines/autoquad.c": {
+    "edits": [],
+    "original": "0e44fa7591bbc351ca538301e2ff86fadecde1605dada66298d183ffb404b403",
+    "transferred": "0e44fa7591bbc351ca538301e2ff86fadecde1605dada66298d183ffb404b403"
+  },
+  "Utilities/ortho_poly_routines/autoquad.h": {
+    "edits": [],
+    "original": "15f8e4fa17ad37d77fac993aaeb21e6ea59733c5f122bed0079f9b24c038722b",
+    "transferred": "15f8e4fa17ad37d77fac993aaeb21e6ea59733c5f122bed0079f9b24c038722b"
+  },
+  "Utilities/ortho_poly_routines/autoquadWrapperC++.hpp": {
+    "edits": [],
+    "original": "44c3b39361fcd93e12cd2d84eeba6dac77939eb44e46f3132128cdacecfe32bb",
+    "transferred": "44c3b39361fcd93e12cd2d84eeba6dac77939eb44e46f3132128cdacecfe32bb"
+  },
+  "Utilities/ortho_poly_routines/d1mach.f": {
+    "edits": [
+      "removed machine-specific prefix from historical RCS comment"
+    ],
+    "original": "4a480e41a4e93835604aab6d71620c50e0ae1a413bf78e4de73c46cf42b88018",
+    "transferred": "ae173a66b20a9b817d23b2602e3f57af7f26c750dd37316587e00622498acc97"
+  },
+  "Utilities/ortho_poly_routines/dcheb.f": {
+    "edits": [],
+    "original": "260ac42911957d6cb9c955e2655fe376a6d8a1491c698f55434ebe5ca3a33b88",
+    "transferred": "260ac42911957d6cb9c955e2655fe376a6d8a1491c698f55434ebe5ca3a33b88"
+  },
+  "Utilities/ortho_poly_routines/dgauss.f": {
+    "edits": [],
+    "original": "6bcbc1c327f62a40a066e6ff64809eb2a315ade548ab47dcf383b1712f067bb2",
+    "transferred": "6bcbc1c327f62a40a066e6ff64809eb2a315ade548ab47dcf383b1712f067bb2"
+  },
+  "Utilities/ortho_poly_routines/drecur.f": {
+    "edits": [],
+    "original": "55857601afb1eb45aad8c1171b2f61db400574eb0d475aa12457e7ed9c9a0348",
+    "transferred": "55857601afb1eb45aad8c1171b2f61db400574eb0d475aa12457e7ed9c9a0348"
+  },
+  "Utilities/ortho_poly_routines/imtql2.for": {
+    "edits": [],
+    "original": "904cc289c67d008215afce4a7e7cfa3c615bba533e76fee277e1a675fb61cbda",
+    "transferred": "904cc289c67d008215afce4a7e7cfa3c615bba533e76fee277e1a675fb61cbda"
+  },
+  "Utilities/ortho_poly_routines/quad.c": {
+    "edits": [],
+    "original": "2fa8f67760cd1f09d2c84b33597fc465417aad73b5211a42b76ce984ca5a4471",
+    "transferred": "2fa8f67760cd1f09d2c84b33597fc465417aad73b5211a42b76ce984ca5a4471"
+  },
   "databases/pcsaft/pabsch_et_al.yml": {
     "edits": [],
     "original": "5374527b8a8d159bbcbe471950fd7b12c3d3bef8fac4a75fd9eca5694ffe4400",

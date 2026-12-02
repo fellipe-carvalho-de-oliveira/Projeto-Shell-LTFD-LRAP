@@ -50,9 +50,17 @@ A execução [46909296961](https://github.com/fellipe-carvalho-de-oliveira/Proje
 
 DIRECT: foram conferidos os nove arquivos candidatos e a licença original em COPYING (MIT), coincidente com a versão upstream NLopt; o [aviso de copyright upstream](https://github.com/stevengj/nlopt/blob/master/COPYRIGHT) é preservado separadamente para a conversão C. Os nove arquivos locais foram importados sem alteração de bytes. O teste isolado da implementação C em ambiente auxiliar encontrou x=(0,23; -0,37) com objetivo 7,70371977755e-34, status 1 (limite de avaliações). O novo CTest verifica esse problema convexo conhecido com critérios próprios, não altera tolerâncias termodinâmicas. A execução remota deste commit ainda precisa ser confirmada. Avisos do código de terceiros permanecem preservados; não foram modificados algoritmos. ODRPACK e quadratura ainda aguardam análise/autorização de redistribuição.
 
+## Autorização e quadratura — 2026-12-02
+
+O pesquisador confirmou expressamente possuir as autorizações necessárias para incluir os componentes de terceiros no repositório privado, inclusive as rotinas de Paulo Lage. Determinou execução autônoma, com consulta apenas para decisões críticas. Preservar autoria, avisos e escopo privado; a autorização não implica adoção de uma licença pública nem autorização de alterar equações ou tolerâncias. A exclusão dos materiais fora do recorte permanece vigente.
+
+A execução [46909971816](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46909971816) confirmou 37 hashes, 39 arquivos na verificação de caminhos e compilação portátil. DIRECT, kij(T), derivadas eletrolíticas e sigma(T) smoke passaram; somente Born falhou pelo critério original.
+
+Os 14 arquivos candidatos de quadratura foram recuperados da origem Google Drive. Os hashes SHA-256 de origem e destino foram calculados; 12 foram preservados byte a byte, e dois tiveram somente o prefixo de caminho absoluto de comentários RCS removido. Integração C/Fortran e testes ainda pendentes. Nenhum binário ou saída gerada foi importado.
+
 ## Retomada
 
-1. Confirmar o direito de redistribuir as rotinas de quadratura de Paulo Lage, exigidas pelos casos reativos. Verificar também os termos do ODRPACK e a proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.
+1. Integrar a quadratura e ODRPACK, cuja inclusão privada foi autorizada pelo pesquisador. Preservar avisos e rastreabilidade; conferir proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.
 2. Identificar uma referência de Born com a versão do fonte correspondente para explicar a diferença. Localizar referências para `sigma(T)` e outros executáveis ainda pendentes. Manter os resultados verificados e os casos pendentes explícitos.
 3. Ampliar o recorte à medida que as dependências e entradas forem liberadas. Compilar e executar cada executável incluído no GitHub Actions e registrar a comparação com o PC.
 4. Quando o login do coordenador for fornecido, conceder acesso de escrita ao repositório privado e verificar o estado do convite. Registrar as decisões de licença antes de uma eventual abertura ao público.
