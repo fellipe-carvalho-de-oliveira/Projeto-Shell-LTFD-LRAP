@@ -80,7 +80,12 @@
           // reevaluation is dominated by floating-point noise. No tiny line
           // search step can masquerade as convergence.
           if (trial_merit<merit || (ls==0 && raw2<=tol2)) {
-            err2=step2(un-u,vn-v);
+            // Use actual rounded compositions, not only their linearized change.
+            const double old_water=(1.0-u)/scale;
+            const auto sq=[](double value) { return value*value; };
+            err2=sq(lx[idxCO2_L]-u)+sq(lx[idxH2O_L]-old_water)+
+              sq(lx[idxCation_L]-ac*old_water)+sq(lx[idxAnion_L]-aa*old_water)+
+              sq(vy[idxH2O_V]-v)+sq(vy[idxCO2_V]-(1.0-v));
             u=un; v=vn; current=trial;
             accepted=true;
             accepted_convergence=(ls==0 && raw2<=tol2 && err2<=tol2);
