@@ -90,20 +90,20 @@ if(BUILD_TESTING)
     add_executable(quadrature_smoke tests/quadrature_smoke.c)
     target_link_libraries(quadrature_smoke PRIVATE quadrature)
     add_test(NAME quadrature_smoke COMMAND quadrature_smoke)
-    set_tests_properties(quadrature_smoke PROPERTIES TIMEOUT 120 LABELS smoke)
+    set_tests_properties(quadrature_smoke PROPERTIES TIMEOUT 120 LABELS "engineering;smoke")
 
     # Check the imported optimizer on a known convex objective.
     add_executable(direct_smoke tests/direct_smoke.c)
     target_link_libraries(direct_smoke PRIVATE direct)
     add_test(NAME direct_smoke COMMAND direct_smoke)
-    set_tests_properties(direct_smoke PROPERTIES TIMEOUT 120 LABELS smoke)
+    set_tests_properties(direct_smoke PROPERTIES TIMEOUT 120 LABELS "engineering;smoke")
 
     # Exercise the local C++/Fortran ODRPACK bridge with exact analytic Jacobians.
     add_executable(odrpack_smoke tests/odrpack_smoke.cpp)
     target_link_libraries(odrpack_smoke PRIVATE odrpack)
     add_test(NAME odrpack_smoke COMMAND odrpack_smoke)
     set_tests_properties(odrpack_smoke PROPERTIES
-        TIMEOUT 120 LABELS smoke
+        TIMEOUT 120 LABELS "engineering;smoke"
         ENVIRONMENT "PAPER_ODR_JACOBIAN_MODE=analytic;PAPER_ODR_JOB=00000;PAPER_ODR_MAXIT=100;PAPER_ODR_DEBUG=0")
 
     # Run the original reactive water-CO2 case against its saved PC regression.
@@ -135,7 +135,7 @@ if(BUILD_TESTING)
         "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3 "$<TARGET_FILE:water_co2_NaHCO3>")
     set_tests_properties(water_co2_NaHCO3 PROPERTIES
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3"
-        TIMEOUT 1800 LABELS regression
+        TIMEOUT 1800 LABELS investigation
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;USE_NUMERICAL_JACOBIAN=0;COMPARE_JACOBIANS=0;ENABLE_THERMO_DEBUG=0;MAX_OUTER_ITER=100;MAX_INNER_ITER=100;Z_CO2_OVERALL=0.1")
 
     # Compare the Gibbs-minimization variant against its own saved reference.
@@ -145,7 +145,7 @@ if(BUILD_TESTING)
         "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_minG "$<TARGET_FILE:water_co2_minG>")
     set_tests_properties(water_co2_minG PROPERTIES
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG"
-        TIMEOUT 1800 LABELS regression)
+        TIMEOUT 1800 LABELS investigation)
 
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
@@ -182,12 +182,16 @@ if(BUILD_TESTING)
     add_diagnostic(electrolyte_derivatives "examples/pcsaft/cpp/testes_derivadas_termo_eletrolitico/water_co2_na+_cl-/main.cpp")
     add_diagnostic(born_term "examples/pcsaft/cpp/verificacaoTermoBorn/main.cpp")
 
+    # A test belongs to exactly one CI category; known discrepancies remain strict.
+    set_tests_properties(kij_temperature electrolyte_derivatives PROPERTIES LABELS regression)
+    set_tests_properties(born_term PROPERTIES LABELS investigation)
+
     # The original sigma case only initializes inputs; keep it a smoke test, not a regression.
     add_executable(sigma_temperature "examples/pcsaft/cpp/teste_sigma_as_T_func/main.cpp")
     target_link_libraries(sigma_temperature PRIVATE pcsaft)
     add_test(NAME sigma_temperature_smoke COMMAND $<TARGET_FILE:sigma_temperature>)
     set_tests_properties(sigma_temperature_smoke PROPERTIES
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/teste_sigma_as_T_func"
-        TIMEOUT 120 LABELS smoke
+        TIMEOUT 120 LABELS "engineering;smoke"
     )
 endif()

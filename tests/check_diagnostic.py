@@ -90,6 +90,7 @@ def check_sources():
     portability_files = set(manifest) | {
         "CMakeLists.txt",
         ".github/workflows/validate.yml",
+        ".github/workflows/scientific-investigations.yml",
     }
     for filename in sorted(portability_files):
         for number, line in enumerate((ROOT / filename).read_text().splitlines(), 1):

@@ -1,22 +1,32 @@
-name: Validate C++ diagnostics
+name: CI - Engineering and consolidated regressions
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'PCSAFT/**'
+      - 'Utilities/**'
+      - 'databases/**'
+      - 'examples/**'
+      - 'tests/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/validate.yml'
+      - '.github/workflows/scientific-investigations.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  linux:
+  engineering:
+    name: Engineering - integrity, build and smoke tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 210
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: portable checkout
     steps:
-      # Check out the commit under test without leaving Git credentials in the clone.
+      # Use the same portable checkout and pinned checkout action as the original CI.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -28,10 +38,39 @@ jobs:
       - name: Verify transferred sources
         run: python3 tests/check_diagnostic.py --check-sources
       - name: Configure
-        id: configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Verify complete and disjoint test categories
+        run: python3 tests/check_ci_partitions.py build
+      - name: Build all included executables
+        run: cmake --build build --parallel 2 -- --keep-going
+      - name: Run engineering smoke tests
+        run: ctest --test-dir build -L '^engineering$' --no-tests=error --verbose
+
+  consolidated:
+    name: Consolidated PC regressions
+    needs: engineering
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: portable checkout
+    steps:
+      # Use the same portable checkout and pinned checkout action as the original CI.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 libnlopt-cxx-dev python3 gfortran
+      - name: Verify transferred sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Verify complete and disjoint test categories
+        run: python3 tests/check_ci_partitions.py build
       - name: Build diagnostics
         run: cmake --build build --parallel 2 -- --keep-going
-      - name: Run every diagnostic
-        if: ${{ !cancelled() && steps.configure.outcome == 'success' }}
-        run: ctest --test-dir build --verbose
+      - name: Run consolidated regressions
+        run: ctest --test-dir build -L '^regression$' --no-tests=error --verbose

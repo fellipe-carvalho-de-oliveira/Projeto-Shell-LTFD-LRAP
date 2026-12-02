@@ -1,0 +1,55 @@
+name: Scientific investigations - unresolved discrepancies
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'PCSAFT/**'
+      - 'Utilities/**'
+      - 'databases/**'
+      - 'examples/pcsaft/cpp/verificacaoTermoBorn/**'
+      - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/**'
+      - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/**'
+      - 'tests/check_diagnostic.py'
+      - 'tests/check_water_co2.py'
+      - 'tests/check_ci_partitions.py'
+      - 'tests/local-results.json'
+      - 'tests/local-source-sha256.json'
+      - 'tests/references/water_co2_NaHCO3.current.json'
+      - 'tests/references/water_co2_minG.current.json'
+      - 'CMakeLists.txt'
+      - '.github/workflows/scientific-investigations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scientific:
+    name: Scientific investigations - strict tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: portable checkout
+    steps:
+      # Use the same portable checkout and pinned checkout action as the original CI.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: portable checkout
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++-13 libnlopt-cxx-dev python3 gfortran
+      - name: Verify transferred sources
+        run: python3 tests/check_diagnostic.py --check-sources
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+      - name: Verify complete and disjoint test categories
+        run: python3 tests/check_ci_partitions.py build
+      - name: Build diagnostics
+        run: cmake --build build --parallel 2 -- --keep-going
+      # These are real failures, not expected-success tests; do not suppress exit codes.
+      - name: Run all unresolved scientific tests
+        run: ctest --test-dir build -L '^investigation$' --no-tests=error --verbose
