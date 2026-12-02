@@ -140,3 +140,24 @@ Verificação direta, somente leitura, da pasta original no Google Drive: output
 | current.summary.json original | `ae9ada1da7dcca0e1fe60c4e18de75ccd30a288a559cf128365879bbe517a71f` |
 
 As 37 linhas e 222 frações do arquivo bruto são exatamente iguais às do JSON. O blob Git SHA-1 do JSON original é f90e19ff6e3970d8843346cf0bce8d4b92a939d4, idêntico ao arquivo no commit fc5877f e na main corrente. O manifesto de origem registra corretamente o SHA-256 do JSON. Portanto a primeira tabela de hashes deste relatório rotulou equivocadamente o SHA-256 do JSON como bruto e o SHA-256 bruto como normalizado na linha KCl. A presente seção retifica esses rótulos com evidência direta. Nenhuma referência, dado, fonte, tolerância ou manifesto foi modificado; não foram transferidos arquivos brutos nem identificadores privados de Drive ao Git.
+
+### Transporte analítico de fugacidade — execução 46971986352
+
+Os dois jobs compilaram e executaram os dois sistemas. O controle trace-only reproduziu os resultados legados (8/47 e 11/37 falhas). A instrumentação observou, por exemplo, no NaCl ponto 8, erro relativo de pressão da raiz líquida de aproximadamente 5.05e-10 a 5.89e-10 nas iterações 96–100 e variações de lnK da ordem de 1e-11. Isso indica contribuição do ruído da avaliação da pressão para a estagnação, sem demonstrar que seja a única causa.
+
+| Variante | NaCl: falhas / 47 | KCl: falhas / 37 | NaCl: max err² | KCl: max err² | NaCl: max residual fugacidade bruto | KCl: max residual fugacidade bruto |
+|---|---:|---:|---:|---:|---:|---:|
+| trace-only | 8 | 11 | 3.00604e-22 | 1.33778e-22 | 7.03167975e-11 | 7.29611163e-11 |
+| pressure-transport | 0 | 1 | 9.35008e-29 | 8.89938e-30 | 2.770128237906e-9 | 1.545107958245e-9 |
+
+Transport: 83/84 pontos atingiram os critérios quadráticos históricos, NaCl em no máximo 21 iterações; KCl ponto 16 atingiu o teto de 300. Erro máximo absoluto das composições em relação às tabelas: 1.300000107562e-10 e 4.269170572613e-10, respectivamente. Normalização <=2.22e-16; equações de molalidade sem erro reportado. Contudo os resíduos de fugacidade da EOS sem transporte pioraram: não promover a variante. O CTest registrou 0/2 nos dois jobs: além das falhas reais de convergência, a leitura do diagnóstico do último ponto incluía linhas numéricas do resumo final. Esse defeito do leitor não altera os resultados do comparador histórico; será corrigido separadamente.
+
+KCl ponto 16: iterações 296–300 alternam densidade líquida próxima de 5.42009339711635e4, erro de pressão relativo 1.54042e-9 / 1.57619e-9, delta lnKH2O +/-5.55112e-15, delta lnKCO2 +/-4.26326e-14, F=delta=0 e err²=8.89937561458657e-30. O cancelamento em F é hipótese, não conclusão.
+
+Hashes normalizados das tabelas produzidas:
+- trace-only NaCl: 953ce60ff9f5c14dfcce52b80bf507d520625e9f56cc1eb629080ee14ea4ea35; KCl: afd1e25e9f8ae8068b3cf84a534842fca79b854abf600b860ae8518622101e50.
+- pressure-transport NaCl: c30964f8d3208231db7fda51083136dbcb586f3c5863a81d653f69676905f6d1; KCl: 78ae48d6df8c29d250a1eebf3518d9b3a740d07018eddbb5a636f451036f94bc.
+
+### Próximo teste discriminante: matriz de refinamento
+
+Commits 4707d41a3ea0e5a8aac959066d08915861c24c87 e a524539edd6233d42815b787f20d334ab5a0f618. Quatro variantes em checkout descartável: transport-only (leitor corrigido), transport-stable (F reescrito em long double e complemento exato do vapor), refined-transport (guarda refinada de pressão combinada com transporte) e refined-stable (ambas intervenções). Não há mudança do critério quadrático externo, dos tetos de iteração, das tabelas ou dos critérios de comparação. O derivado escalar legado permanece inalterado. A auditoria de fugacidade final permanece sem transporte, com a raiz correspondente ao modo de pressão. O objetivo é separar efeito de ruído de pressão e cancelamento aritmético, sem assumir que convergência do iterado implica equilíbrio físico. A promoção de alterações numéricas permanece condicionada a decisão explícita e validação completa.
