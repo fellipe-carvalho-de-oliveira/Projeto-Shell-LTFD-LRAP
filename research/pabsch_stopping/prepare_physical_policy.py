@@ -147,14 +147,21 @@ bool pabsch_physical_state(const Vec<double>& x, const Vec<double>& y,
 
     # Use an explicit separate physical comparator; never suppress invalid data,
     # reference differences, input-order failures, or missing phase diagnostics.
-    check_code="""            physical_rows = [line for line in result.stdout.splitlines()
+    check_code="""            final_rows = [line for line in result.stdout.splitlines()
+                          if line.startswith("PABSCH_FUG ")]
+            physical_rows = [line for line in result.stdout.splitlines()
                              if line.startswith("PABSCH_PHYS ")]
-            if len(physical_rows)!=len(conditions):
+            if len(physical_rows)!=len(conditions) or len(final_rows)!=len(conditions):
                 raise ValueError("missing physical diagnostics")
             policy_errors=[]
             for i,line in enumerate(physical_rows,1):
                 print(f"point {i}: {line}")
                 v=list(map(float,line.split()[1:]))
+                residual=list(map(float,final_rows[i-1].split()[1:]))
+                if len(residual)!=9 or not all(math.isfinite(a) for a in residual) or residual[:2]!=[1,1]:
+                    policy_errors.append(f"point {i}: invalid independent fugacity diagnostic")
+                elif max(map(abs,residual[3:5]))>1e-10 or max(map(abs,residual[5:9]))>1e-12:
+                    policy_errors.append(f"point {i}: independent residual criterion failed")
                 if len(v)!=14 or not all(math.isfinite(a) for a in v):
                     policy_errors.append(f"point {i}: invalid physical diagnostics")
                     continue
@@ -172,7 +179,7 @@ bool pabsch_physical_state(const Vec<double>& x, const Vec<double>& y,
     if physical:
         a='            errors += check_progress(result.stdout, conditions, rows, reference["tolerances"], method, nmax, tol)'
         checker=once(checker,a,"""            for error in check_progress(result.stdout, conditions, rows, reference["tolerances"], method, nmax, tol):
-                if "squared change" in error and "exceeds original criterion" in error:
+                if "squared change" in error and "exceeds original criterion" in error and float(error.split("squared change ",1)[1].split()[0]) >= 0:
                     print("Legacy criterion diagnostic:",error)
                 else:
                     errors.append(error)""")
