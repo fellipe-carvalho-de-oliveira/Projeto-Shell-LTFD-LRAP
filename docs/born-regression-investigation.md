@@ -20,10 +20,25 @@ O erro escalado do diagnóstico usa max(1, |analítico|, |numérico|), e portant
 
 Na varredura do modelo Born, PDDD numérico varia de 5,375850682594 (h_rho/rho=1e-7) a 2,572403844092e-4 (1e-5); valor analítico 2,532147843180e-4. PTT numérico se aproxima do analítico 64,71307061631 à medida que o passo cresce de 0,001 a 0,1 K. Evidência clara de sensibilidade ao passo e cancelamento numérico nessas diferenças finitas, mas não prova que essa seja a única causa da divergência PC/GitHub. As discrepâncias em dlnphi_dT têm sinal e magnitude semelhantes para os quatro componentes; a varredura existente não testa essa derivada especificamente. Os erros máximos não demonstram equivalência das derivadas analíticas entre ambientes.
 
+## Comparação com a referência original localizada no Google Drive
+
+A origem `Programas_posdoc` foi encontrada no Google Drive e consultada apenas em leitura. A informação anterior sobre Dropbox está obsoleta. Foram obtidos o log original de Born de 20/03/2026, seu Makefile e o main.cpp. O SHA-256 do código-fonte original é `e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6`, igual ao manifesto remoto. O SHA-256 normalizado do log é `f3f3ee57f7fa69ce7e58f75c2770a33d39f19841418e1ecdf15267767fe4d9ec`, igual ao campo current em tests/local-results.json. O Makefile usa C++20 (-std=c++2a), -O2, g++ e fontes relativos ao diretório do caso. A versão local do compilador que gerou o log histórico não foi verificada.
+
+Comparação dos 66 pares, na ordem e com os rótulos do relatório, usando |a-b|/max(1,|a|,|b|) sobre os valores impressos (precisão limitada a 12 casas em notação científica):
+
+| Indicador PC versus GitHub | Valor | Grandeza |
+| --- | ---: | --- |
+| Maior discrepância escalada analítica | 4,254500016e-10 | dlnphi_dx[3,0] |
+| Maior discrepância absoluta analítica | 1,300009899e-5 | Px[0] |
+| Maior discrepância escalada de diferenças finitas | 7,906570402e-5 | PDD |
+| Maior discrepância absoluta de diferenças finitas | 0,1780999899 | Px[2] |
+
+O estado base impresso coincide, inclusive densidade. A concordância analítica é forte para este estado e estas grandezas; o comportamento das diferenças finitas depende do passo e do ambiente. Esta análise não demonstra a correção universal das equações nem substitui o critério vigente de regressão. A decisão sobre alterar o critério agregado permanece reservada ao pesquisador. Não foram alteradas equações, dados ou tolerâncias.
+
 ## Riscos existentes
 
 - Avisos GCC: reading.cpp:147 (test e n_param possivelmente não inicializados; ramo default do switch não os atribui); math_algorithms.cpp:119 (imax possivelmente não inicializado; matrizes singulares/não finitas podem prejudicar seleção do pivô). Não se confirmou que esses caminhos tenham sido percorridos no caso Born. Não alterar fontes ou tolerâncias sem autorização.
-- Não foi possível obter o relatório local completo, Makefile original, ambiente e revisão que geraram a referência local. A comparação linha a linha entre PC e GitHub continua bloqueada.
+- O relatório local completo e o Makefile foram recuperados e comparados; ainda falta confirmar a versão do compilador e todos os hashes da árvore de origem na data do log histórico.
 - Os fontes candidatos que ainda não estão no GitHub devem ser obtidos da árvore original em modo somente leitura. Não reconstruir fontes a partir de descrições nem introduzir substituições silenciosas.
 
 ## Triagem de dependências externas
@@ -35,4 +50,4 @@ Na varredura do modelo Born, PDDD numérico varia de 5,375850682594 (h_rho/rho=1
 
 ## Retomada
 
-Obter acesso somente leitura à origem, incluindo o relatório de Born e os arquivos do manifesto candidatos aprovados sob condição. Verificar correspondência dos hashes, metadados de compilação e referências antes de migrar. Priorizar diagnósticos independentes de dependências não liberadas. Não publicar materiais excluídos. Manter a falha explícita e preservar as tolerâncias.
+Acesso somente leitura à origem via Google Drive confirmado. Localizar os arquivos do manifesto candidatos aprovados sob condição. Verificar correspondência dos hashes, metadados de compilação e referências antes de migrar. Priorizar diagnósticos independentes de dependências não liberadas. Não publicar materiais excluídos. Manter a falha explícita e preservar as tolerâncias.

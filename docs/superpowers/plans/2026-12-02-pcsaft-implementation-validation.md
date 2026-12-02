@@ -15,7 +15,7 @@ O [manifesto da inspeção](../../import-manifest.json) lista os 127 arquivos ca
 - Núcleo PC-SAFT/ePC-SAFT e derivadas analíticas em `PCSAFT/`. Leitura e bancos selecionados em `databases/pcsaft/`.
 - Equilíbrio de fases, reações, saturação, CCE, propriedades padrão e análise estatística. A inclusão dos fontes de DIRECT, ODRPACK e quadratura depende da necessidade e dos termos de redistribuição da cópia usada.
 - Casos da lista abaixo, documentação própria de métodos e implementação e referências verificadas. Manter o README em inglês, refletindo apenas o que o repositório oferece.
-- Preservar as exclusões de `PROJECT_STATE.md`. Para inclusões de origem incerta, registrar a pendência e pedir decisão antes do envio. Mudanças de portabilidade aprovadas ficam na cópia enviada. Mudanças nos cálculos e alterações de tolerância exigem autorização.
+- Preservar as exclusões de `PROJECT_STATE.md`. Para inclusões de origem incerta, registrar a pendência e pedir decisão antes do envio. Mudanças de portabilidade aprovadas ficam na cópia enviada. Não incluir caminhos absolutos fixos; resolver dependências e caminhos de entrada em relação à árvore ou ao caso, ou por configuração explícita. Caminhos absolutos derivados automaticamente do checkout são permitidos. Conferir também uma árvore em localização arbitrária com espaços. Mudanças nos cálculos e alterações de tolerância exigem autorização.
 
 ## Tarefas e evidências
 

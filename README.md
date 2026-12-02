@@ -21,6 +21,10 @@ Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-te
 - `examples/pcsaft/cpp/` contains the diagnostic executables.
 - `tests/` contains the diagnostic output checks.
 
+## Portability
+
+The checkout may be located in any directory, including a path containing spaces. Do not hardcode machine-specific absolute paths, usernames, or installation locations in source files, build scripts, data references, or examples. Use paths relative to the project or case directory, CMake dependency discovery, and configurable inputs. CMake and runtime code may resolve absolute paths dynamically from the current checkout. Run the diagnostics with CTest so their working directories are set correctly.
+
 ## Project handoff
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists the planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.

@@ -62,6 +62,23 @@ def check_sources():
         if actual != checksums["transferred"]:
             raise ValueError(f"source checksum differs: {filename}")
     print(f"Verified {len(manifest)} transferred source and data files.")
+    # Reject common hardcoded absolute-path literals in imported files and build configuration.
+    # Dynamic paths derived from the current checkout remain valid.
+    absolute_literal = re.compile(
+        r'''(?:["']/(?![/"]|')\S|[A-Za-z]:[\\/]|#\s*include\s*[<"]/)'''
+    )
+    machine_path = re.compile(
+        r"/(?:home|Users|root|mnt|media|opt|usr|tmp|var|run|workspace)/"
+    )
+    portability_files = set(manifest) | {
+        "CMakeLists.txt",
+        ".github/workflows/validate.yml",
+    }
+    for filename in sorted(portability_files):
+        for number, line in enumerate((ROOT / filename).read_text().splitlines(), 1):
+            if absolute_literal.search(line) or machine_path.search(line):
+                raise ValueError(f"possible fixed absolute path: {filename}:{number}")
+    print(f"Checked {len(portability_files)} files for fixed absolute path patterns.")
     return 0
 
 
