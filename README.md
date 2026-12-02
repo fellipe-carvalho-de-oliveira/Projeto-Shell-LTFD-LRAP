@@ -82,6 +82,10 @@ Run an individual case with `ctest --test-dir build -R '^gibbs_k_no3_integrated$
 
 The two Gibbs/chemical-potential derivative diagnostics are included as structural investigations. They print four analytic-versus-numeric comparisons each, but no corresponding saved numerical baseline or original error threshold is established. Passing the structural check does not establish derivative accuracy.
 
+## CCE and apparent standard chemical potentials
+
+The methanol/isobutane CCE example reads a single calculated bubble-point input, extracted from the source model output (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The historical values may be decimal logarithms, whereas the routine expects natural logarithms; their physical convention and provenance remain open. Both tests are structural investigations, not scientific approvals.
+
 ## Project handoff
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.

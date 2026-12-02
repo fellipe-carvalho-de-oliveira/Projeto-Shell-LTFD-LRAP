@@ -244,6 +244,20 @@ if(BUILD_TESTING)
     set_tests_properties(chemical_potential_derivatives PROPERTIES
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
 
+
+    # Legacy CCE and reaction-constant diagnostics; no historical tolerance was saved.
+    add_executable(cce_methanol_isobutane "examples/pcsaft/cpp/Implementation_tests/CCE/cce.cpp" Utilities/cce/cce.cpp)
+    target_link_libraries(cce_methanol_isobutane PRIVATE equilibrium)
+    add_test(NAME cce_methanol_isobutane COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_cce_logk.py" --case cce "$<TARGET_FILE:cce_methanol_isobutane>")
+    set_tests_properties(cce_methanol_isobutane PROPERTIES WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
+
+    add_executable(chemical_potential_from_logk "examples/pcsaft/cpp/Chemical_potencial_from_logK/main.cpp")
+    target_link_libraries(chemical_potential_from_logk PRIVATE equilibrium)
+    add_test(NAME chemical_potential_from_logk COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_cce_logk.py" --case logk "$<TARGET_FILE:chemical_potential_from_logk>")
+    set_tests_properties(chemical_potential_from_logk PROPERTIES WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

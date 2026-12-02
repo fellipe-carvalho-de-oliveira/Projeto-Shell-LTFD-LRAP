@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "title": "Example 3 - Listing 1 (PHREEQC) - Reaction Set",
+    "units": { "charge": "elementary charge", "stoich": "moles" },
+    "notes": "Todas as especies na chave 'equation' possuem sufixos de fase. Campo 'elements' traz contagem atomica por elemento."
+  },
+  "reactions": [
+    {
+      "id": 1,
+      "equation": "H2O(l) <=> H+(aq) + OH-(aq)",
+      "reactants": [
+        { "species": "H2O", "phase": "l", "charge": 0, "nu": 1.0, "elements": { "H": 2, "O": 1 } }
+      ],
+      "products": [
+        { "species": "H",  "phase": "aq", "charge": 1,  "nu": 1.0, "elements": { "H": 1 } },
+        { "species": "OH", "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "O": 1, "H": 1 } }
+      ]
+    },
+    {
+      "id": 2,
+      "equation": "CO3^2-(aq) + H+(aq) <=> HCO3-(aq)",
+      "reactants": [
+        { "species": "CO3", "phase": "aq", "charge": -2, "nu": 1.0, "elements": { "C": 1, "O": 3 } },
+        { "species": "H",   "phase": "aq", "charge": 1,  "nu": 1.0, "elements": { "H": 1 } }
+      ],
+      "products": [
+        { "species": "HCO3", "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "H": 1, "C": 1, "O": 3 } }
+      ]
+    },
+    {
+      "id": 3,
+      "equation": "CO3^2-(aq) + 2 H+(aq) <=> CO2(aq) + H2O(l)",
+      "reactants": [
+        { "species": "CO3", "phase": "aq", "charge": -2, "nu": 1.0, "elements": { "C": 1, "O": 3 } },
+        { "species": "H",   "phase": "aq", "charge": 1,  "nu": 2.0, "elements": { "H": 1 } }
+      ],
+      "products": [
+        { "species": "CO2", "phase": "aq", "charge": 0, "nu": 1.0, "elements": { "C": 1, "O": 2 } },
+        { "species": "H2O","phase": "l",  "charge": 0, "nu": 1.0, "elements": { "H": 2, "O": 1 } }
+      ]
+    },
+    {
+      "id": 4,
+      "equation": "H+(aq) + SO4^2-(aq) <=> HSO4-(aq)",
+      "reactants": [
+        { "species": "H",   "phase": "aq", "charge": 1,  "nu": 1.0, "elements": { "H": 1 } },
+        { "species": "SO4", "phase": "aq", "charge": -2, "nu": 1.0, "elements": { "S": 1, "O": 4 } }
+      ],
+      "products": [
+        { "species": "HSO4", "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "H": 1, "S": 1, "O": 4 } }
+      ]
+    },
+    {
+      "id": 5,
+      "equation": "H2O(l) + Mg^2+(aq) <=> H+(aq) + MgOH+(aq)",
+      "reactants": [
+        { "species": "H2O", "phase": "l",  "charge": 0, "nu": 1.0, "elements": { "H": 2, "O": 1 } },
+        { "species": "Mg",  "phase": "aq", "charge": 2, "nu": 1.0, "elements": { "Mg": 1 } }
+      ],
+      "products": [
+        { "species": "H",    "phase": "aq", "charge": 1, "nu": 1.0, "elements": { "H": 1 } },
+        { "species": "MgOH", "phase": "aq", "charge": 1, "nu": 1.0, "elements": { "Mg": 1, "O": 1, "H": 1 } }
+      ]
+    },
+    {
+      "id": 6,
+      "equation": "CO3^2-(aq) + Mg^2+(aq) <=> MgCO3(aq)",
+      "reactants": [
+        { "species": "CO3", "phase": "aq", "charge": -2, "nu": 1.0, "elements": { "C": 1, "O": 3 } },
+        { "species": "Mg",  "phase": "aq", "charge": 2,  "nu": 1.0, "elements": { "Mg": 1 } }
+      ],
+      "products": [
+        { "species": "MgCO3", "phase": "aq", "charge": 0, "nu": 1.0, "elements": { "Mg": 1, "C": 1, "O": 3 } }
+      ]
+    },
+    {
+      "id": 7,
+      "equation": "H4SiO4(aq) <=> H+(aq) + H3SiO4-(aq)",
+      "reactants": [
+        { "species": "H4SiO4", "phase": "aq", "charge": 0, "nu": 1.0, "elements": { "H": 4, "Si": 1, "O": 4 } }
+      ],
+      "products": [
+        { "species": "H",       "phase": "aq", "charge": 1,  "nu": 1.0, "elements": { "H": 1 } },
+        { "species": "H3SiO4",  "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "H": 3, "Si": 1, "O": 4 } }
+      ]
+    },
+    {
+      "id": 8,
+      "equation": "H4SiO4(aq) <=> 2 H+(aq) + H2SiO4^2-(aq)",
+      "reactants": [
+        { "species": "H4SiO4", "phase": "aq", "charge": 0, "nu": 1.0, "elements": { "H": 4, "Si": 1, "O": 4 } }
+      ],
+      "products": [
+        { "species": "H",        "phase": "aq", "charge": 1,  "nu": 2.0, "elements": { "H": 1 } },
+        { "species": "H2SiO4",   "phase": "aq", "charge": -2, "nu": 1.0, "elements": { "H": 2, "Si": 1, "O": 4 } }
+      ]
+    },
+    {
+      "id": 9,
+      "equation": "CaCO3(s) <=> CO3^2-(aq) + Ca^2+(aq)",
+      "reactants": [
+        { "species": "CaCO3", "phase": "s", "charge": 0, "nu": 1.0, "elements": { "Ca": 1, "C": 1, "O": 3 } }
+      ],
+      "products": [
+        { "species": "CO3", "phase": "aq", "charge": -2, "nu": 1.0, "elements": { "C": 1, "O": 3 } },
+        { "species": "Ca",  "phase": "aq", "charge": 2,  "nu": 1.0, "elements": { "Ca": 1 } }
+      ]
+    }
+  ]
+}

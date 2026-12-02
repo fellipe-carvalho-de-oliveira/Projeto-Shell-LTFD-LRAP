@@ -79,6 +79,18 @@
     "original": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f",
     "transferred": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f"
   },
+  "examples/pcsaft/cpp/Chemical_potencial_from_logK/main.cpp": {
+    "edits": [
+      "converted one absolute include to relative path"
+    ],
+    "original": "5e751ba45e6d11530c1aef87b85aebdbbe410b2bf60449d10bd805c11118975b",
+    "transferred": "9cd5f30c62a1b11d655aad8cf4740a2e85d5ccf047c76b3347e5d5b44f1a4684"
+  },
+  "examples/pcsaft/cpp/Chemical_potencial_from_logK/reactions_ex3.json": {
+    "edits": [],
+    "original": "8f8d428cb2c129e839a13883871bc1daea262ff16605d5d98106b918f6400a00",
+    "transferred": "8f8d428cb2c129e839a13883871bc1daea262ff16605d5d98106b918f6400a00"
+  },
   "examples/pcsaft/cpp/electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp": {
     "edits": [
       "converted three absolute includes and one database path to project-relative paths"
@@ -148,6 +160,11 @@
     ],
     "original": "3dd65967dbb216244444653a825cd7c4a3313a74663c08ffb79b656dbfbf7e80",
     "transferred": "cf6668c778802b2ca9f8b5bb1525eb2d702f64e4d0cc56d0de8b12823b97e9fe"
+  },
+  "examples/pcsaft/cpp/Implementation_tests/CCE/cce.cpp": {
+    "edits": [],
+    "original": "0af046aa0104ed71cda6251dc0ce67b8812a110bd87152f67e5d7aefd18574ad",
+    "transferred": "0af046aa0104ed71cda6251dc0ce67b8812a110bd87152f67e5d7aefd18574ad"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp": {
     "edits": [
@@ -454,6 +471,16 @@
     "edits": [],
     "original": "8e4df047397d9ff2a41bb7b430d6b1eefe03cd91554b004eaa4864f7989ff494",
     "transferred": "8e4df047397d9ff2a41bb7b430d6b1eefe03cd91554b004eaa4864f7989ff494"
+  },
+  "Utilities/cce/cce.cpp": {
+    "edits": [],
+    "original": "19c57b91d0e6af32a91815fb777615c0ba90615a8a92f4ac3b62c914b150ef49",
+    "transferred": "19c57b91d0e6af32a91815fb777615c0ba90615a8a92f4ac3b62c914b150ef49"
+  },
+  "Utilities/cce/cce.hpp": {
+    "edits": [],
+    "original": "2248bbd38cdc6fe475bf783f1d054933b92d6ebcf13cf994b5af2f8945c1d467",
+    "transferred": "2248bbd38cdc6fe475bf783f1d054933b92d6ebcf13cf994b5af2f8945c1d467"
   },
   "Utilities/direct/AUTHORS": {
     "edits": [],

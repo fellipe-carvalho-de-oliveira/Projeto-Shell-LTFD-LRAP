@@ -1,0 +1,91 @@
+"""Structural CCE and logK diagnostics; historical outputs have no saved tolerances."""
+import argparse
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+REFERENCE = json.loads((ROOT / "tests/references/cce_logk.partial.json").read_text())
+LOGK = Path("examples/pcsaft/cpp/Chemical_potencial_from_logK")
+CCE = Path("examples/pcsaft/cpp/Implementation_tests/CCE")
+
+
+def run(exe, cwd):
+    result = subprocess.run([str(exe)], cwd=cwd, capture_output=True, text=True, timeout=240)
+    print(result.stdout)
+    if result.returncode:
+        raise ValueError(f"exit {result.returncode}: {result.stderr[-2000:]}")
+
+
+def logk(exe, root):
+    case = root / LOGK
+    case.mkdir(parents=True)
+    shutil.copy2(ROOT / LOGK / "reactions_ex3.json", case / "reactions_ex3.json")
+    run(exe, case)
+    report = (case / "mu_aparentes.txt").read_text()
+    ref = REFERENCE["logk"]
+    if "M = 9 reacoes, N = 16 especies" not in report:
+        raise ValueError("wrong reaction or species count")
+    left, right = report.split("[mu_hat]", 1)
+    rows = re.findall(r"^\s*(\d+)\s+(\d+)\s+(\S+)\s+(\S+)\s+(\S+)\s*$", left, re.M)
+    if len(rows) != 9:
+        raise ValueError("wrong reconstruction table size")
+    for i, row in enumerate(rows):
+        if int(row[0]) != i or int(row[1]) != i+1:
+            raise ValueError("wrong reaction order")
+        provided, reconstructed, delta = map(float, row[2:])
+        if provided != ref["reported_input"][i] or provided != reconstructed or delta != 0.0:
+            raise ValueError(f"reaction {i+1}: reconstruction differs at printed precision")
+    mu = {name: float(value) for name, value in re.findall(r"^\s*(\S+)\s+:\s+(\S+)$", right, re.M)}
+    if set(mu) != set(ref["species_mu_J_mol"]) or not all(math.isfinite(v) for v in mu.values()):
+        raise ValueError("wrong species or non-finite chemical potentials")
+    match = re.search(r"max \|d\| = (\S+)\s+rms = (\S+)", report)
+    if not match or not all(math.isfinite(float(v)) and float(v) >= 0 for v in match.groups()):
+        raise ValueError("invalid residual report")
+    print("Reported reconstruction max/rms:", match.groups(), "historical:", ref["max_abs_residual"], ref["rms"])
+    print("Max difference in printed potentials (J/mol):", max(abs(mu[k]-v) for k, v in ref["species_mu_J_mol"].items()))
+    print("Reconstruction is algebraic only; log10 versus ln convention remains unresolved.")
+
+
+def cce(exe, root):
+    case = root / CCE
+    case.mkdir(parents=True)
+    db = Path("databases/pcsaft/params-pcsaft.yml")
+    (root / db).parent.mkdir(parents=True)
+    shutil.copy2(ROOT / db, root / db)
+    ref = REFERENCE["cce"]
+    bubble = case.parent / "Bubble P"
+    bubble.mkdir()
+    # The unchanged reader skips exactly four lines and reads exactly one calculated row.
+    (bubble / "Bubble_P_met_isob.dat").write_text(
+        "Calculated bubble point: methanol/isobutane\nGross and Sadowski (2001)\n"
+        "Gross and Sadowski (2002)\nx0 x1 y0 y1 T P\n" + " ".join(ref["input_first_row"]) + "\n")
+    run(exe, case)
+    lines = (case / "cce.out").read_text().splitlines()
+    if not lines or lines[0].split() != ["T(K)", "P(Pa)", "betaMol", "betaVol", "Vrel", "Vtotal(m3/mol)", "rhoTotal(mol/m3)"]:
+        raise ValueError("unexpected CCE header")
+    rows = [[float(v) for v in line.split()] for line in lines[1:] if line.strip()]
+    if len(rows) != 6 or any(len(row) != 7 for row in rows):
+        raise ValueError("incomplete CCE table")
+    T, P = map(float, ref["input_first_row"][-2:])
+    for row, multiplier in zip(rows, (1.03, 1.01, 1.0, .99, .97, .95)):
+        if not all(math.isfinite(v) for v in row) or row[0] != T or not math.isclose(row[1], P*multiplier, rel_tol=1e-14):
+            raise ValueError("invalid conditions or non-finite values")
+        if not (0 <= row[2] <= 1 and 0 <= row[3] <= 1 and min(row[4:]) > 0):
+            raise ValueError("unphysical CCE value")
+    print("Historical max absolute difference per column:", [
+        max(abs(row[i]-old[i]) for row, old in zip(rows, ref["rows"])) for i in range(7)])
+    print("No saved numerical tolerance; the historical near-zero beta below P_ref also requires investigation.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--case", choices=["cce", "logk"], required=True)
+    parser.add_argument("executable", type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="cce logk ") as tmp:
+        {"cce": cce, "logk": logk}[args.case](args.executable.resolve(), Path(tmp))
