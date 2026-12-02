@@ -328,3 +328,7 @@ As oito tabelas `molFracEquilibrium.dat` foram localizadas nas pastas originais 
 5. Conferir README, portabilidade, autoria, licença e acesso do coordenador quando o login for fornecido. Licença pública pendente.
 
 Autorização reafirmada em 02/12/2026: continuar autonomamente, consultando o pesquisador somente para decisões críticas. Conferir a ponta de main e os últimos Actions a cada retomada. Atualizar esta memória quando houver evidência nova.
+
+## Autossuficiência obrigatória — 2026-12-02
+
+O pesquisador determinou explicitamente que o projeto deve ser autocontido: tudo que os casos e testes incluídos usam deve estar no próprio projeto. A entrega não pode depender de caminhos pessoais, Google Drive, arquivos de dados externos fornecidos manualmente ou saídas preexistentes de outra máquina. O Drive permanece fonte somente leitura para recuperar os arquivos originais. Insumos históricos necessários à reprodução Gibbs devem ser incorporados como fixtures de entrada rastreáveis, preservando bytes e hashes originais; isso não autoriza importar relatórios brutos, dados laboratoriais fora do recorte ou materiais sem proveniência. Recuperar standardProps.yaml original e verificar autoria/proveniência antes de incluí-lo; não inventar dados. Registrar e automatizar dependências de compilação usuais, auditando a necessidade de dependências de terceiros e suas licenças. Manter critérios e referências científicos originais. Não declarar a entrega autocontida enquanto existirem dependências de dados não resolvidas.
