@@ -1,0 +1,121 @@
+\chapter{O que foi implementado para ``one salt''}
+\label{ch:implementacao_one_salt}
+
+\section{Infraestrutura que permanece id\^entica ao documento-base}
+\label{sec:infra_base_one_salt}
+
+Os tr\^es casos preservam a mesma arquitetura geral do documento-base:
+\begin{enumerate}
+  \item \textbf{pr\'e-flash f\'isico} por minimiza\c{c}\~ao de Gibbs apenas no
+        subsistema vol\'atil \(\{\ce{H2O},\ce{CO2}\}\), usando
+        \texttt{GN\_ORIG\_DIRECT\_L};
+  \item \textbf{solver reativo multif\'asico} baseado na formula\c{c}\~ao do flash
+        reativo do sistema carbonato;
+  \item \textbf{mesmo conjunto de rea\c{c}\~oes \'acido-base}:
+        \begin{align*}
+          \ce{CO2(aq) + H2O(l) &<=> HCO3-(aq) + H+(aq)} \\
+          \ce{HCO3-(aq) &<=> CO3^2-(aq) + H+(aq)} \\
+          \ce{H2O(l) &<=> H+(aq) + OH-(aq)}
+        \end{align*}
+  \item \textbf{mesmas checagens finais}: conserva\c{c}\~ao elementar,
+        eletroneutralidade, \(\ln Q-\ln K\) e
+        \(\ln(f_i^L/f_i^V)\) para \ce{H2O} e \ce{CO2}.
+\end{enumerate}
+
+O ponto importante \'e que a adi\c{c}\~ao de sal \textbf{n\~ao altera o pr\'e-flash
+vol\'atil}; ela altera a composi\c{c}\~ao do l\'iquido reativo, o invent\'ario
+alimentado e os pares i\^on--i\~ao / mol\'ecula--\'ion no modelo.
+
+\section{Esp\'ecies e bookkeeping por sistema}
+\label{sec:species_bookkeeping_one_salt}
+
+\begin{table}[H]
+\centering
+\caption{Conjunto de esp\'ecies e forma de alimenta\c{c}\~ao usada em cada caso com um sal.}
+\label{tab:species_bookkeeping_one_salt}
+\begin{tabular}{p{2.2cm}p{6.0cm}p{6.3cm}}
+\toprule
+Sistema & Esp\'ecies l\'iquidas do solver reativo & Como o sal entra no invent\'ario \\
+\midrule
+\ce{NaCl} &
+\ce{H2O}, \ce{CO2}, \ce{H+}, \ce{OH-}, \ce{HCO3-}, \ce{CO3^2-}, \ce{Na+}, \ce{Cl-} &
+\path{m(NaCl)} fixa simultaneamente \(n_{\ce{Na+}}\) e \(n_{\ce{Cl-}}\), sem adicionar
+carbono ou alcalinidade. \\
+\ce{KCl} &
+\ce{H2O}, \ce{CO2}, \ce{H+}, \ce{OH-}, \ce{HCO3-}, \ce{CO3^2-}, \ce{K+}, \ce{Cl-} &
+\path{m(KCl)} fixa simultaneamente \(n_{\ce{K+}}\) e \(n_{\ce{Cl-}}\), tamb\'em sem
+adicionar carbono ou alcalinidade. \\
+\ce{NaHCO3} &
+\ce{H2O}, \ce{CO2}, \ce{H+}, \ce{OH-}, \ce{HCO3-}, \ce{CO3^2-}, \ce{Na+} &
+\path{m(NaHCO3)} adiciona \(\ce{Na+}\) e \(\ce{HCO3-}\). Logo, o sal entra
+simultaneamente em \(C_\mathrm{total}\), \(H_\mathrm{total}\), \(O_\mathrm{total}\),
+eletroneutralidade e alcalinidade. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A diferen\c{c}a estrutural mais importante est\'a na terceira linha da
+Tabela~\ref{tab:species_bookkeeping_one_salt}: em \ce{NaCl} e \ce{KCl}, o bicarbonato
+continua sendo uma esp\'ecie de especia\c{c}\~ao gerada a partir do \ce{CO2}; em
+\ce{NaHCO3}, ele passa a ser \textbf{esp\'ecie alimentada}. Todo o restante da
+interpreta\c{c}\~ao dos resultados decorre desse fato.
+
+\section{Par\^ametros bin\'arios `kij`}
+\label{sec:kij_one_salt}
+
+Os casos com cloretos reutilizam exatamente a l\'ogica validada nos arquivos
+\path{VERIFICACAO_ASCANI_SI.md}: \ce{H2O}-\'ion e \ce{CO2}-\'ion ficam zerados, e apenas os
+pares explicitamente suportados pelo conjunto de refer\^encia recebem valores n\~ao
+nulos. O caso \ce{NaHCO3} expande essa mesma filosofia e adiciona o par
+\ce{Na+}-\ce{HCO3-}. A Tabela~\ref{tab:kij_one_salt} resume os valores usados.
+
+\begin{table}[H]
+\centering
+\caption{Par\^ametros bin\'arios `kij` efetivamente implementados.}
+\label{tab:kij_one_salt}
+\begin{tabular}{p{4.3cm}p{3.0cm}p{7.6cm}}
+\toprule
+Par & Valor & Coment\'ario de implementa\c{c}\~ao \\
+\midrule
+\ce{H2O}-\ce{CO2} & \(0.0122 + 0.0003016(T-298.15)\) &
+Mesmo par molecular do documento-base e das valida\c{c}\~oes com Ascani. \\
+\ce{Na+}-\ce{Cl-} & 0.317 & Usado em \ce{NaCl}. \\
+\ce{K+}-\ce{Cl-} & 0.064 & Usado em \ce{KCl}. \\
+\ce{H+}-\ce{Cl-} & 0.654 & Presente nos dois casos com cloretos. \\
+\ce{Na+}-\ce{OH-} & 0.649 & Presente em \ce{NaCl} e tamb\'em reaproveitado em \ce{NaHCO3}. \\
+\ce{K+}-\ce{OH-} & 1.000 & Presente em \ce{KCl}. \\
+\ce{Na+}-\ce{HCO3-} & -0.514 & Par adicional que distingue o caso \ce{NaHCO3}. \\
+\ce{H2O}-\ce{Na+}, \ce{H2O}-\ce{Cl-}, \ce{CO2}-\ce{Na+}, \ce{CO2}-\ce{Cl-} & 0 &
+Mantidos em zero nos ramos com cloretos. \\
+\ce{H2O}-\ce{Na+}, \ce{CO2}-\ce{Na+} no ramo \ce{NaHCO3} & 0 &
+Tamb\'em mantidos em zero no caso com bicarbonato. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Diferen\c{c}as de c\'odigo entre os tr\^es ramos}
+\label{sec:diferencas_codigo_one_salt}
+
+As diferen\c{c}as de implementa\c{c}\~ao observadas nos fontes s\~ao:
+\begin{itemize}
+  \item \textbf{\ce{NaCl} e \ce{KCl}} usam matriz estequiom\'etrica hardcoded com
+        tr\^es rea\c{c}\~oes e dois \'ions espectadores.
+  \item \textbf{\ce{NaHCO3}} carrega o conjunto reativo de
+        \path{WaterCo2Equilibrium.json}, alinha a matriz estequiom\'etrica \`a ordem das
+        esp\'ecies do solver e adiciona uma camada espec\'ifica de bookkeeping para
+        \path{salt}.
+  \item O ramo \textbf{\ce{NaHCO3}} tamb\'em introduz:
+        \begin{itemize}
+          \item regulariza\c{c}\~ao do chute l\'iquido
+                (\path{make_liquid_guess_fugacity_safe});
+          \item checagens expl\'icitas de carga e invent\'ario para o caso com sal;
+          \item modos de execu\c{c}\~ao com jacobiano anal\'itico, num\'erico e
+                compara\c{c}\~ao entre ambos;
+          \item instrumenta\c{c}\~ao auxiliar para relat\'orios de testes.
+        \end{itemize}
+\end{itemize}
+
+Em outras palavras, \ce{NaCl} e \ce{KCl} s\~ao extens\~oes relativamente \emph{finas}
+do caso-base, enquanto \ce{NaHCO3} j\'a \'e uma extens\~ao \textbf{estrutural}, porque
+o sal deixa de ser apenas um eletr\'olito espectador e passa a interferir diretamente
+na manifold de especia\c{c}\~ao aquosa.
