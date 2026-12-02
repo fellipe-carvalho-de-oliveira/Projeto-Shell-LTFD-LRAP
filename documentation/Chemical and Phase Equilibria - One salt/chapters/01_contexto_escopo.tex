@@ -1,0 +1,116 @@
+\chapter{Escopo, fontes e protocolo de an\'alise}
+\label{ch:escopo_one_salt}
+
+Este documento funciona como uma \textbf{extens\~ao direta} do material em
+\path{Programas_posdoc/documentation/Chemical and Phase Equilibria}. O foco aqui n\~ao
+\`e reexplicar todo o formalismo do \emph{flash} reativo \ce{H2O}+\ce{CO2}, mas
+documentar em detalhe o que foi \textbf{implementado, executado e diagnosticado}
+quando um \'unico sal \'e adicionado ao sistema. Os tr\^es ramos estudados foram:
+\begin{itemize}
+  \item \path{water_co2_NaCl};
+  \item \path{water_co2_KCl};
+  \item \path{water_co2_NaHCO3}.
+\end{itemize}
+
+O material foi montado a partir de \textbf{todos os artefatos versionados de sa\'ida
+e otimiza\c{c}\~ao} presentes nessas pastas em \textbf{16 de mar\c{c}o de 2026}. Isso
+incluiu relat\'orios \path{otimizacao_*.txt}, trilhas \path{nlopt_log_*.txt},
+resumos de regress\~ao `current.summary.json`/`baseline.summary.json`, arquivos de
+densidade \path{density.log}, documentos de verifica\c{c}\~ao de par\^ametros e, no caso
+\ce{NaHCO3}, as tr\^es baterias de testes diagn\'osticos com seus respectivos
+relat\'orios.
+
+\section{Lacuna versionada no caso \ce{NaHCO3}}
+\label{sec:lacuna_nahco3}
+
+As pastas \path{water_co2_NaCl} e \path{water_co2_KCl} j\'a trazem seus relat\'orios
+\path{otimizacao_*.txt} versionados. A pasta \path{water_co2_NaHCO3} n\~ao preserva esse
+arquivo bruto no reposit\'orio; ela preserva apenas o resumo de regress\~ao, o
+\path{density.log} versionado e os relat\'orios de testes. Para cobrir essa lacuna sem
+alterar o caso original, foi executado um \textbf{rerun isolado em uma \'arvore
+tempor\'aria} em \textbf{16 de mar\c{c}o de 2026}, gerando:
+\begin{itemize}
+  \item \path{sources/nahco3_rerun/otimizacao_2026-03-16_15-16-10.txt};
+  \item \path{sources/nahco3_rerun/nlopt_log_otimizacao_2026-03-16_15-16-10.txt};
+  \item \path{sources/nahco3_rerun/density_rerun_2026-03-16.log}.
+\end{itemize}
+
+Esse rerun n\~ao introduziu diverg\^encia num\'erica em rela\c{c}\~ao ao resumo
+versionado. A Tabela~\ref{tab:summary_consistency_one_salt} mostra que os valores
+reconstru\'idos a partir do relat\'orio bruto coincidem com os resumos de regress\~ao,
+com diferen\c{c}as m\'aximas nulas para \(\mathrm{pH}\) e norma das equa\c{c}\~oes, e
+da ordem de \(10^{-13}\) para as grandezas de \ce{CO2} no caso \ce{NaHCO3}.
+
+\pgfplotstableread[col sep=comma]{generated/summary_consistency.csv}{\summaryconsistency}
+\pgfplotstableread[col sep=comma]{generated/regression_identity.csv}{\regidentity}
+
+\begin{table}[H]
+\centering
+\caption{Consist\^encia entre os relat\'orios de otimiza\c{c}\~ao lidos neste
+documento e os resumos `current.summary.json`.}
+\label{tab:summary_consistency_one_salt}
+\pgfplotstabletypeset[
+  doctable,
+  columns={system,case_count,max_abs_diff_pH_final,max_abs_diff_norm_equations,max_abs_diff_m_CO2_liq,max_abs_diff_x_CO2_liq,max_abs_diff_y_CO2_vap},
+  columns/system/.style={string type,column name=Sistema},
+  columns/case_count/.style={column name={Casos}},
+  columns/max_abs_diff_pH_final/.style={column name={$\max |\Delta \mathrm{pH}|$}, sci, sci zerofill, precision=1},
+  columns/max_abs_diff_norm_equations/.style={column name={$\max |\Delta \|\mathbf{F}\||$}, sci, sci zerofill, precision=1},
+  columns/max_abs_diff_m_CO2_liq/.style={column name={$\max |\Delta m_{\ce{CO2}}|$}, sci, sci zerofill, precision=1},
+  columns/max_abs_diff_x_CO2_liq/.style={column name={$\max |\Delta x_{\ce{CO2}}|$}, sci, sci zerofill, precision=1},
+  columns/max_abs_diff_y_CO2_vap/.style={column name={$\max |\Delta y_{\ce{CO2}}|$}, sci, sci zerofill, precision=1}
+]{\summaryconsistency}
+\end{table}
+
+\section{Rastreabilidade dos artefatos}
+\label{sec:rastreabilidade_one_salt}
+
+Ao todo, o levantamento consolidou \textbf{24 arquivos de trabalho}:
+\begin{itemize}
+  \item 6 artefatos no ramo \ce{NaCl};
+  \item 5 artefatos no ramo \ce{KCl};
+  \item 13 artefatos no ramo \ce{NaHCO3}, incluindo o rerun bruto e os relat\'orios
+        diagn\'osticos.
+\end{itemize}
+
+O invent\'ario completo aparece no
+Ap\^endice~\ref{ch:apendice_tabelas_one_salt}. No corpo principal, a informa\c{c}\~ao
+mais importante \'e que os resumos de regress\~ao `current` e `baseline` s\~ao
+\textbf{byte a byte id\^enticos} para os tr\^es sistemas, como mostra a
+Tabela~\ref{tab:regression_identity_one_salt}. Isso significa que, no estado em que o
+material foi auditado, nenhuma regress\~ao adicional estava aberta.
+
+\begin{table}[H]
+\centering
+\caption{Resultado da compara\c{c}\~ao direta entre `current.summary.json` e
+`baseline.summary.json` em 16 de mar\c{c}o de 2026.}
+\label{tab:regression_identity_one_salt}
+\pgfplotstabletypeset[
+  doctable,
+  columns={system,current_equals_baseline},
+  columns/system/.style={string type,column name=Sistema},
+  columns/current_equals_baseline/.style={string type,column name={Current = baseline?}}
+]{\regidentity}
+\end{table}
+
+\section{Protocolo de leitura}
+\label{sec:protocolo_leitura_one_salt}
+
+A leitura foi estruturada em quatro camadas, sempre na mesma ordem:
+\begin{enumerate}
+  \item \textbf{implementa\c{c}\~ao}: esp\'ecies, invent\'ario alimentado, conjunto de
+        rea\c{c}\~oes e par\^ametros bin\'arios `kij`;
+  \item \textbf{pr\'e-flash f\'isico}: minimiza\c{c}\~ao de Gibbs do subsistema
+        vol\'atil \(\{\ce{H2O},\ce{CO2}\}\);
+  \item \textbf{solver reativo}: fechamento de balan\c{c}o, eletroneutralidade,
+        \(\ln Q-\ln K\), partilha de fases e c\'alculo de pH;
+  \item \textbf{diagn\'osticos auxiliares}: logs de densidade, resumos de regress\~ao
+        e, para \ce{NaHCO3}, as tr\^es baterias de testes estruturadas.
+\end{enumerate}
+
+Essa organiza\c{c}\~ao permite responder duas perguntas distintas:
+\begin{itemize}
+  \item \textbf{o que foi implementado?}
+  \item \textbf{o que os arquivos de sa\'ida e otimiza\c{c}\~ao mostram sobre o
+        comportamento num\'erico e f\'isico de cada sal?}
+\end{itemize}
