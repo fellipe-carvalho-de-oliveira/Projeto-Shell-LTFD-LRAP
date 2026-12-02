@@ -10,7 +10,7 @@
 
 ## Escopo de implementação
 
-- Núcleo PC-SAFT/ePC-SAFT e derivadas analíticas em `PCSAFT/`; leitura e bancos selecionados em `databases/pcsaft/`.
+- Núcleo PC-SAFT/ePC-SAFT e derivadas analíticas em `PCSAFT/`. Leitura e bancos selecionados em `databases/pcsaft/`.
 - Equilíbrio de fases, reações, saturação, CCE, propriedades padrão e análise estatística. A inclusão dos fontes de DIRECT, ODRPACK e quadratura depende da necessidade e dos termos de redistribuição da cópia usada.
 - Casos da lista abaixo, documentação própria de métodos e implementação e referências verificadas. Manter o README em inglês, refletindo apenas o que o repositório oferece.
 - Preservar as exclusões de `PROJECT_STATE.md`. Para inclusões de origem incerta, registrar a pendência e pedir decisão antes do envio. Mudanças de portabilidade aprovadas ficam na cópia enviada. Mudanças nos cálculos e alterações de tolerância exigem autorização.
