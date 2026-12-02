@@ -55,5 +55,4 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
           cmake --build build --parallel 2 --target pabsch_water_co2
       - name: Run experimental policy and preserved reference comparison
-        run: ctest --test-dir build -R '^pabsch_water_co2
- --no-tests=error --verbose
+        run: ctest --test-dir build -R '^pabsch_water_co2$' --no-tests=error --verbose
