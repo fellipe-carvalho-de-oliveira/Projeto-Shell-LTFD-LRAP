@@ -1,0 +1,105 @@
+% chapters/02A_listas.tex
+
+% ============================================================================
+% Apêndice: Lista de símbolos e abreviações (gerada automaticamente via nomencl)
+%
+% Observação importante:
+% - \printnomenclature, por padrão, cria um \chapter*{\nomname} (um título
+%   próprio). Como aqui queremos que a lista seja um APÊNDICE normal (com letra
+%   e entrada automática no sumário), criamos o \chapter{...} manualmente e,
+%   em seguida, apenas inserimos o arquivo .nls (sem gerar um segundo título).
+% ============================================================================
+
+\addcontentsline{toc}{chapter}{Lista de símbolos e abreviações}
+\label{ap:nomencl}
+
+% -----------------------------------------------------------------------------
+% Entradas da nomenclatura: devem vir ANTES do \printnomenclature
+% -----------------------------------------------------------------------------
+
+% === Símbolos (grupo A) ===
+\nomenclature[A]{$T$}{Temperatura.}
+\nomenclature[A]{$P$}{Pressão.}
+\nomenclature[A]{$P_{\mathrm{bar}}$}{Pressão em bar, $P_{\mathrm{bar}}=P/10^{5}$.}
+\nomenclature[A]{$P_w^{\mathrm{sat}}(T)$}{Pressão de saturação da água (bar).}
+\nomenclature[A]{$p_s(T)$}{Pressão de saturação da água (bar), conforme convenção adotada.}
+\nomenclature[A]{$\Delta P$}{Desvio de pressão em relação à saturação (bar), $\Delta P\equiv P_{\mathrm{bar}}-P_w^{\mathrm{sat}}(T)$.}
+\nomenclature[A]{$\rho_w(T,P)$}{Densidade da água (g\,cm$^{-3}$) usada nas correlações de $\ln K(T,P)$.}
+\nomenclature[A]{$\rho$}{Densidade (forma geral); quando necessário, $\rho=1/v$.}
+\nomenclature[A]{$v$}{Volume específico.}
+
+\nomenclature[A]{$\mathcal{S}$}{Conjunto de espécies do sistema (líquido + vapor).}
+\nomenclature[A]{$\mathcal{S}_L$}{Conjunto de espécies na fase líquida.}
+\nomenclature[A]{$\mathcal{S}_V$}{Conjunto de espécies na fase vapor.}
+\nomenclature[A]{$n_s$}{Número total de espécies.}
+\nomenclature[A]{$n_r$}{Número de reações independentes.}
+\nomenclature[A]{$n_e$}{Número de elementos químicos conservados.}
+
+\nomenclature[A]{$\nvec$}{Vetor de números de mols totais (todas as espécies).}
+\nomenclature[A]{$\nvec^{\alpha}$}{Vetor de números de mols na fase $\alpha\in\{L,V\}$.}
+\nomenclature[A]{$n_i^{\alpha}$}{Número de mols da espécie $i$ na fase $\alpha$.}
+\nomenclature[A]{$\xvec^{\alpha}$}{Vetor de frações molares na fase $\alpha$, $\xvec^{\alpha}=\nvec^{\alpha}/\sum_i n_i^{\alpha}$.}
+\nomenclature[A]{$x_i^{L}$}{Fração molar da espécie $i$ na fase líquida.}
+\nomenclature[A]{$y_i^{V}$}{Fração molar da espécie $i$ na fase vapor.}
+\nomenclature[A]{$N_i^{\mathrm{tot}}$}{Alimentação (mols totais globais) da espécie $i$ no pré-flash não reativo.}
+
+\nomenclature[A]{$\A$}{Matriz elemento--espécie (composição elementar).}
+\nomenclature[A]{$A_{k i}$}{Número de átomos do elemento $k$ na espécie $i$.}
+\nomenclature[A]{$\mathbf{b}$}{Vetor de totais elementares, $\mathbf{b}=\A\,\nvec$.}
+\nomenclature[A]{$\zvec$}{Vetor de cargas elétricas das espécies.}
+\nomenclature[A]{$z_i$}{Carga elétrica da espécie $i$.}
+
+\nomenclature[A]{$\boldsymbol{\nu}$}{Matriz estequiométrica (coeficientes estequiométricos).}
+\nomenclature[A]{$\nu_{i r}$}{Coeficiente estequiométrico da espécie $i$ na reação $r$ (reagentes: $\nu<0$; produtos: $\nu>0$).}
+\nomenclature[A]{$\boldsymbol{\xi}$}{Vetor de extensões/coord. de reação.}
+\nomenclature[A]{$\xi_r$}{Extensão da reação $r$.}
+
+\nomenclature[A]{$\hat{f}_i^{\alpha}$}{Fugacidade (ou fugacidade efetiva) da espécie $i$ na fase $\alpha$.}
+\nomenclature[A]{$a_i^{\alpha}$}{Atividade (ou função de fugacidade compatível com o modelo) da espécie $i$ na fase $\alpha$.}
+\nomenclature[A]{$\mu_i^{\alpha}$}{Potencial químico parcial da espécie $i$ na fase $\alpha$.}
+\nomenclature[A]{$\mu_i^{\circ,\alpha}$}{Potencial químico padrão (ou padrão aparente) na fase $\alpha$.}
+\nomenclature[A]{$\R$}{Constante universal dos gases.}
+\nomenclature[A]{$G$}{Energia livre de Gibbs total do sistema.}
+
+\nomenclature[A]{$K_r(T,P)$}{Constante de equilíbrio da reação $r$.}
+\nomenclature[A]{$K_1$}{Constante de equilíbrio (dissociação do carbonato: 1ª etapa).}
+\nomenclature[A]{$K_2$}{Constante de equilíbrio (dissociação do carbonato: 2ª etapa).}
+\nomenclature[A]{$K_w$}{Constante de equilíbrio (autoprotólise da água).}
+\nomenclature[A]{$\ln K$}{Logaritmo natural da constante de equilíbrio.}
+
+\nomenclature[A]{$C_T$}{Carbono inorgânico total dissolvido: $C_T\equiv[\ce{CO2(aq)}]+[\ce{HCO3-}]+[\ce{CO3^2-}]$.}
+\nomenclature[A]{$\alpha_0$}{Fração de distribuição do carbonato: $\alpha_0=[\ce{CO2(aq)}]/C_T$.}
+\nomenclature[A]{$\alpha_1$}{Fração de distribuição do carbonato: $\alpha_1=[\ce{HCO3-}]/C_T$.}
+\nomenclature[A]{$\alpha_2$}{Fração de distribuição do carbonato: $\alpha_2=[\ce{CO3^2-}]/C_T$.}
+\nomenclature[A]{$[i]$}{Concentração molar (mol\,L$^{-1}$), usada na heurística idealizada de chutes iniciais.}
+
+\nomenclature[A]{$\mathbf{P}$}{Matriz de permutação (seleção) entre \emph{solver-order} e \emph{stoich-order}.}
+\nomenclature[A]{$\mathbf{E}$}{Operador linear que injeta/embute o vapor no espaço das espécies líquidas (quando necessário).}
+\nomenclature[A]{$\mathbf{t}$}{Vetor de totais por espécie na base líquida (alimentação global), usado na formulação de balanço por espécie no solver.}
+
+% === Abreviações (grupo B) ===
+\nomenclature[B]{LMA}{Lei de Ação das Massas.}
+\nomenclature[B]{GEM}{Minimização da energia livre de Gibbs (\emph{Gibbs Energy Minimization}).}
+\nomenclature[B]{EOS}{Equação de estado (\emph{Equation of State}).}
+\nomenclature[B]{SAFT}{\emph{Statistical Associating Fluid Theory}.}
+\nomenclature[B]{PC-SAFT}{\emph{Perturbed-Chain SAFT}.}
+\nomenclature[B]{ePC-SAFT}{Versão estendida/eletrólitos da PC-SAFT (conforme implementação adotada).}
+\nomenclature[B]{SVD}{Decomposição em valores singulares (\emph{Singular Value Decomposition}).}
+\nomenclature[B]{SLSQP}{\emph{Sequential Least Squares Programming} (otimizador usado na minimização com restrições).}
+\nomenclature[B]{YAML}{\emph{YAML Ain't Markup Language} (formato de arquivo/serialização usado em entradas do código).}
+\nomenclature[B]{IAPWS}{\emph{International Association for the Properties of Water and Steam} (padrões/correlações da água; ex.: IF97).}
+\nomenclature[B]{MAE}{\emph{Mean Absolute Error} (erro absoluto médio).}
+\nomenclature[B]{RMSE}{\emph{Root Mean Square Error} (raiz do erro quadrático médio).}
+\nomenclature[B]{RE}{\emph{Relative Error} (erro relativo).}
+
+% -----------------------------------------------------------------------------
+% Impressão: o \chapter acima já garante a entrada no sumário.
+% Aqui, imprimimos apenas o conteúdo gerado pelo makeindex (arquivo .nls),
+% evitando que o nomencl gere um segundo título.
+% -----------------------------------------------------------------------------
+\begingroup
+  \makeatletter
+  \renewcommand{\printnomenclature}{\@input@{\jobname.nls}}%
+  \makeatother
+  \printnomenclature
+\endgroup
