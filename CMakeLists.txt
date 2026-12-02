@@ -73,6 +73,14 @@ if(NOT MSVC)
     target_link_libraries(quadrature PUBLIC m)
 endif()
 
+# Compile the original equilibrium, reaction and standard-property implementation.
+add_library(equilibrium STATIC
+    Utilities/equilibrium/equilibrium.cpp
+    Utilities/equilibrium/reaction.cpp
+    Utilities/standardProperties/standardProp.cpp
+)
+target_link_libraries(equilibrium PUBLIC pcsaft direct quadrature odrpack)
+
 # Register the diagnostics with their original database lookup directories.
 include(CTest)
 if(BUILD_TESTING)

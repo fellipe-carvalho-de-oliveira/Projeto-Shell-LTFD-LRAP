@@ -68,6 +68,10 @@ A execução [46911487816](https://github.com/fellipe-carvalho-de-oliveira/Proje
 
 Foi registrado um smoke adicional de ODRPACK por regressão linear sintética exata, usando a interface C++/Fortran original, índices por observação e Jacobianos analíticos de parâmetros e variáveis independentes. O teste verifica recuperação de beta=(2,3) a partir de (1,1), com tolerância própria de 1e-6, valores finitos e chamadas efetivas dos Jacobianos. A execução remota deste novo teste ainda deve ser conferida. Nenhum fonte original ou critério termodinâmico foi alterado.
 
+## Importação das rotinas comuns de equilíbrio — 2026-12-02
+
+Seis fontes de equilíbrio, reação e propriedades padrão foram recuperados da árvore completa Programas_posdoc no Drive, conferidos por tamanho, SHA-256 local e identidade de blob Git. Todos foram preservados byte a byte e registrados no manifesto de hashes. Os includes são relativos. O CMake passa a compilar a biblioteca estática equilibrium com dependências pcsaft, DIRECT, quadratura e ODRPACK. A compilação remota e a ligação por um executável de equilíbrio ainda precisam de validação. Não foram importados dados experimentais, binários ou saídas; nenhuma equação foi alterada. As derivadas de flash/bolha e os casos de equilíbrio permanecem pendentes.
+
 ## Retomada
 
 1. Integrar a quadratura e ODRPACK, cuja inclusão privada foi autorizada pelo pesquisador. Preservar avisos e rastreabilidade; conferir proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.
