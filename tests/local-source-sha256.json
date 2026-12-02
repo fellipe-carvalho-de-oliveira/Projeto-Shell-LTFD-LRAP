@@ -101,6 +101,51 @@
     "original": "d159eec91eb0b17e4b39bbf5cc71bca384eaa035873613a917db3c01d9e036ef",
     "transferred": "d159eec91eb0b17e4b39bbf5cc71bca384eaa035873613a917db3c01d9e036ef"
   },
+  "Utilities/direct/AUTHORS": {
+    "edits": [],
+    "original": "b5829d45e21b4934fc0e2da7071298b6047d734470ebcc6d965bf50f0653c899",
+    "transferred": "b5829d45e21b4934fc0e2da7071298b6047d734470ebcc6d965bf50f0653c899"
+  },
+  "Utilities/direct/COPYING": {
+    "edits": [],
+    "original": "a7669da81aac1b0539f161cf93d6a94956d24ff476537e0b0579925997eec3f0",
+    "transferred": "a7669da81aac1b0539f161cf93d6a94956d24ff476537e0b0579925997eec3f0"
+  },
+  "Utilities/direct/README.md": {
+    "edits": [],
+    "original": "41a480b126b36b0a225215728a953d6218d13138999ead9952fc1a1575be8ac5",
+    "transferred": "41a480b126b36b0a225215728a953d6218d13138999ead9952fc1a1575be8ac5"
+  },
+  "Utilities/direct/src/DIRect.c": {
+    "edits": [],
+    "original": "9ea7ff2275e66f35ca892d0d5e69914573e29157c9a13e462df89a99f618ab9a",
+    "transferred": "9ea7ff2275e66f35ca892d0d5e69914573e29157c9a13e462df89a99f618ab9a"
+  },
+  "Utilities/direct/src/DIRserial.c": {
+    "edits": [],
+    "original": "6a69219341fc4ac9c7ce4f1cf1b123c2cec7ffc4603ea66e1e4a5a4cfa59bba6",
+    "transferred": "6a69219341fc4ac9c7ce4f1cf1b123c2cec7ffc4603ea66e1e4a5a4cfa59bba6"
+  },
+  "Utilities/direct/src/DIRsubrout.c": {
+    "edits": [],
+    "original": "2df6cfae043de5fb0e2d58b9f7a307f28cf366df8c85c3a5b033247cc5cba9ec",
+    "transferred": "2df6cfae043de5fb0e2d58b9f7a307f28cf366df8c85c3a5b033247cc5cba9ec"
+  },
+  "Utilities/direct/src/direct-internal.h": {
+    "edits": [],
+    "original": "a7b11c4b71d99f04af54315c71cf1e73766ed9b8d7020520e2beb41dadaa6bc1",
+    "transferred": "a7b11c4b71d99f04af54315c71cf1e73766ed9b8d7020520e2beb41dadaa6bc1"
+  },
+  "Utilities/direct/src/direct.h": {
+    "edits": [],
+    "original": "4244aefca46dd9c5cefa8bb5d51d206e8dc1d559b60bf261ab0446164d79c871",
+    "transferred": "4244aefca46dd9c5cefa8bb5d51d206e8dc1d559b60bf261ab0446164d79c871"
+  },
+  "Utilities/direct/src/direct_wrap.c": {
+    "edits": [],
+    "original": "24aa33af58bca1f68ed9c51a6dee79ad50e3cb785387fdead6fb20eb040c8469",
+    "transferred": "24aa33af58bca1f68ed9c51a6dee79ad50e3cb785387fdead6fb20eb040c8469"
+  },
   "databases/pcsaft/pabsch_et_al.yml": {
     "edits": [],
     "original": "5374527b8a8d159bbcbe471950fd7b12c3d3bef8fac4a75fd9eca5694ffe4400",

@@ -6,7 +6,7 @@ Developed at UFRJ's Laboratory for Advanced Oil Recovery (LRAP). Project documen
 
 ## Build and run
 
-Install a C++20 compiler, CMake, NLopt with its C++ headers, and Python 3 for the validation script. On Ubuntu, the relevant packages are `g++`, `cmake`, `libnlopt-cxx-dev`, and `python3`.
+Install a C compiler, C++20 compiler, CMake, NLopt with its C++ headers, and Python 3 for the validation script. On Ubuntu, the relevant packages are `gcc`, `g++`, `cmake`, `libnlopt-cxx-dev`, and `python3`.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -20,6 +20,10 @@ Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-te
 - `databases/pcsaft/` contains parameter tables and their reader.
 - `examples/pcsaft/cpp/` contains the diagnostic executables.
 - `tests/` contains the diagnostic output checks.
+
+## Third-party components
+
+The local DIRECT implementation is preserved in `Utilities/direct/` with its original AUTHORS, COPYING and README, and the [upstream NLopt copyright notice](Utilities/direct/NLOPT-COPYRIGHT). Its standalone smoke test checks a known convex objective. This is not a thermodynamic regression. The other deferred dependencies still require provenance and redistribution review.
 
 ## Portability
 

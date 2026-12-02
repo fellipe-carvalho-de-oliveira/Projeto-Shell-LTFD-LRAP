@@ -40,9 +40,15 @@ O Actions [46907359484](https://github.com/fellipe-carvalho-de-oliveira/Projeto-
 
 A execução 46908949111 confirmou os 28 hashes, mas a expressão regular de portabilidade falhou na compilação por um caractere # em modo verbose. Corrigida e testada em Python com exemplos de URL, caminhos relativos, Unix, Windows e UNC; incluída autoverificação no validador. A nova execução ainda deve ser conferida.
 
-Inspeção da origem: `equilibrium.hpp` depende de DIRECT, ODRPACK e `standardProp.hpp`, que inclui o wrapper de AUTOQUAD. O arquivo COPYING de DIRECT confirma licença MIT para o código original e exigência de preservar os avisos; as cópias específicas ainda requerem conferência. Quad.c e Gauss-Christoffel.c creditam Paulo Lage e não apresentam licença de redistribuição nos cabeçalhos examinados; a autorização continua necessária. Não foram transferidas dependências bloqueadas.
+Inspeção da origem: `equilibrium.hpp` depende de DIRECT, ODRPACK e `standardProp.hpp`, que inclui o wrapper de AUTOQUAD. O arquivo COPYING de DIRECT confirma licença MIT para o código original e exigência de preservar os avisos; os nove arquivos foram posteriormente conferidos e importados conforme a seção seguinte. Quad.c e Gauss-Christoffel.c creditam Paulo Lage e não apresentam licença de redistribuição nos cabeçalhos examinados; a autorização continua necessária. Não foram transferidas dependências bloqueadas.
 
 O fonte original de `teste_sigma_as_T_func/main.cpp` foi localizado no Google Drive e copiado com três ajustes de caminhos relativos, registrados no manifesto. As seções de diferenças finitas e avaliação de propriedades estão comentadas na origem; o código ativo inicializa parâmetros e retorna. Incluído como `sigma_temperature_smoke`, sem declarar equivalência científica nem inventar referência. Compilação e execução remotas ainda devem ser verificadas. A origem, o núcleo C++ e tolerâncias de Born permanecem inalterados.
+
+## Validação portátil e DIRECT — 2026-12-02
+
+A execução [46909296961](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46909296961) verificou 28 hashes e 30 arquivos quanto a caminhos fixos, configurou e compilou em pasta contendo espaço. Kij(T), derivadas eletrolíticas e smoke de sigma(T) passaram; Born manteve a única falha de regressão, sem mudança de métricas. Três de quatro testes CTest passaram, sendo dois de regressão termodinâmica e um smoke.
+
+DIRECT: foram conferidos os nove arquivos candidatos e a licença original em COPYING (MIT), coincidente com a versão upstream NLopt; o [aviso de copyright upstream](https://github.com/stevengj/nlopt/blob/master/COPYRIGHT) é preservado separadamente para a conversão C. Os nove arquivos locais foram importados sem alteração de bytes. O teste isolado da implementação C em ambiente auxiliar encontrou x=(0,23; -0,37) com objetivo 7,70371977755e-34, status 1 (limite de avaliações). O novo CTest verifica esse problema convexo conhecido com critérios próprios, não altera tolerâncias termodinâmicas. A execução remota deste commit ainda precisa ser confirmada. Avisos do código de terceiros permanecem preservados; não foram modificados algoritmos. ODRPACK e quadratura ainda aguardam análise/autorização de redistribuição.
 
 ## Retomada
 

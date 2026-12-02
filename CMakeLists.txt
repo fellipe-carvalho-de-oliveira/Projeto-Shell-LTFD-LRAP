@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(pcsaft_electrolytes LANGUAGES CXX)
+project(pcsaft_electrolytes LANGUAGES C CXX)
 
 # Build the thermodynamic core once and use it for every diagnostic.
 find_path(NLOPT_INCLUDE_DIR NAMES nlopt.hpp REQUIRED)
@@ -25,10 +25,33 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(pcsaft PUBLIC -Wall -Wextra -Wpedantic)
 endif()
 
+# Preserve the separately licensed DIRECT C implementation as an independent library.
+add_library(direct STATIC
+    Utilities/direct/src/DIRect.c
+    Utilities/direct/src/DIRserial.c
+    Utilities/direct/src/DIRsubrout.c
+    Utilities/direct/src/direct_wrap.c
+)
+target_compile_features(direct PUBLIC c_std_99)
+target_include_directories(direct PUBLIC "${PROJECT_SOURCE_DIR}/Utilities/direct/src")
+if(NOT MSVC)
+    target_link_libraries(direct PUBLIC m)
+endif()
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(direct PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 # Register the diagnostics with their original database lookup directories.
 include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+    # Check the imported optimizer on a known convex objective.
+    add_executable(direct_smoke tests/direct_smoke.c)
+    target_link_libraries(direct_smoke PRIVATE direct)
+    add_test(NAME direct_smoke COMMAND direct_smoke)
+    set_tests_properties(direct_smoke PROPERTIES TIMEOUT 120 LABELS smoke)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.
