@@ -52,7 +52,7 @@ def main():
       static_cast<long double>(Kco2)*(1.0L-a*h));""")
         # Compute the complementary vapor fraction directly; identical
         # algebra in exact arithmetic, no damping or altered stopping test.
-        fn = once(fn, "    yco2 = y[idxCO2_V] = Kco2*xco2;",
+        fn = once(fn, "    yco2 = y[idxCO2_V] = Kco2*xco2; ",
             "    yco2 = y[idxCO2_V] = 1.-yh2o;")
         source = source[:start]+fn+source[end:]
     SOURCE.write_text(source)
