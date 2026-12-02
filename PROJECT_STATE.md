@@ -315,6 +315,10 @@ Importados do Drive, byte a byte, os dez fontes previamente aprovados e faltante
 
 Nova execução CI [46991085457](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46991085457) (integridade/engenharia/regressões) e [46991085433](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46991085433) (investigações existentes) do commit 2336262 ainda enfileiradas na consulta. Conferir compilação dos novos módulos, não declarar aprovação sem resultados. As execuções 46990565677 e 46990565603 precedem o último registro da documentação. Nenhuma alteração de equações ou tolerâncias nesta retomada. A fonte original no Drive foi consultada apenas em leitura.
 
+## Alimentações Gibbs históricas reconfirmadas — 2026-12-02
+
+As oito tabelas `molFracEquilibrium.dat` foram localizadas nas pastas originais do Drive, recuperadas somente em leitura e verificadas contra os SHA-256 existentes em `tests/gibbs_case_config.json`. 8/8 hashes coincidem, com 211 linhas totais: KNO3 3, NaCl 47, KCl 37, MgCl2 4, CaCl2 8, NaNO3 24, Mg(NO3)2 8, NaHCO3 80. As tabelas são os insumos históricos próprios da minimização Gibbs, e não as saídas novas do produtor Pabsch. Nenhuma tabela bruta foi publicada, nem a origem modificada. O replay com o executável migrado ainda não foi executado; a disponibilidade e identidade dos insumos estão confirmadas. CI 46991085457 e 46991085433 permanecem enfileirados na última consulta.
+
 ## Retomada
 
 1. Conferir CI 46991085457 e 46991085433 do commit 2336262; verificar a compilação dos módulos originais recém-importados, integridade e resultados dos 35 executáveis. Corrigir apenas falhas de portabilidade/migração comprovadas.
