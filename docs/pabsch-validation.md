@@ -165,3 +165,15 @@ Commits 4707d41a3ea0e5a8aac959066d08915861c24c87 e a524539edd6233d42815b787f20d3
 ### Refinamento combinado — execução 46972662388
 
 O leitor corrigido permitiu aprovação CTest de NaCl nas duas variantes executadas. KCl continua reprovado. Transport-only reproduziu os resultados anteriores. Refined-transport: NaCl 47 pontos, max count=21, max err²=9.47619e-29, max abs(ln fL/fV)=4.479990683980972e-11; KCl 37 pontos, max count=300, max err²=5.54669e-30, max abs(ln fL/fV)=4.416587928712801e-11. Máximas diferenças absolutas nas tabelas 1.3000001075624823e-10 e 4.26916835216673e-10; normalização até 2.220446049250313e-16 e resíduos de molalidade zero. Hashes normalizados: NaCl c30964f8d3208231db7fda51083136dbcb586f3c5863a81d653f69676905f6d1; KCl fc5167daf60c3f64d2ecf811990211262946c8c5030a31086dec4c9972ae5a59. A combinação recupera resíduos de fugacidade em relação ao controle, mas não fecha o critério de KCl. Os jobs stable não executaram teste científico: git diff --check recusou espaço final herdado da linha original alterada pelo overlay. Correção exclusivamente textual em 31e4b3a88aacb87117391415b3807149048d7994; novo run [46973125906](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46973125906) em execução nesta atualização. Nenhuma tolerância externa alterada, nenhum fonte de produção promovido.
+
+### Reexecução após correção textual — 46973125906
+
+Os três jobs abaixo foram concluídos, compilaram e executaram ambos os sistemas. O quarto (transport-only) ainda executava na verificação. Todos os três aprovaram NaCl e reprovaram KCl no comparador original.
+
+| Variante | max err² NaCl | max err² KCl | max abs(ln fL/fV) NaCl | max abs(ln fL/fV) KCl |
+|---|---:|---:|---:|---:|
+| transport-stable | 9.93375e-29 | 8.89938e-30 | 2.850296075552e-9 | 1.580834425169e-9 |
+| refined-transport | 9.47619e-29 | 5.54669e-30 | 4.479990683981e-11 | 4.416587928713e-11 |
+| refined-stable | 9.91223e-29 | 5.54669e-30 | 4.479990683981e-11 | 3.830169861829e-11 |
+
+Os tetos de iteração observados foram 21/300 nas três variantes. A reexpressão de F em long double e o complemento exato do vapor, isoladamente ou combinados, não eliminam a estagnação de KCl. A variante refined-stable apresenta resíduos finais comparáveis ou menores que refined-transport, mas não satisfaz o critério de KCl e não pode ser promovida. Hashes normalizados KCl: transport-stable 22555e5a35c0a370e87c88b8af8a76d2beca77f815127e671963056748438227; refined-transport fc5167daf60c3f64d2ecf811990211262946c8c5030a31086dec4c9972ae5a59; refined-stable e2f64a7df77784322d54df67eb420ebf107aa904f3d0e0591aaabc36d88446ec. NaCl mantém c30964f8d3208231db7fda51083136dbcb586f3c5863a81d653f69676905f6d1. Próximo teste: separar cancelamento/precisão de avaliação de ln(phi) e lnK, inclusive a reconstrução da densidade e da pressão na EOS, em vez de modificar somente F ou o critério de parada. Não usar média de ciclo, arredondamento dos iterados ou aumento de tolerância como substituto de solução física. Não promover automaticamente as correções numéricas.
