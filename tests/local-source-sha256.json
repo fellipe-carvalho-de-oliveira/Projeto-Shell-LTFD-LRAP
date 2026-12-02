@@ -430,12 +430,61 @@
     "original": "18530ef8dd9e55a43d5ee1d0f0498cd9fe1adae62bc065ffff08ad4d37a2164c",
     "transferred": "4076375a489ee28791cfb0ff2a2948b66ae76308b3dbaf574d97a5de5df4973b"
   },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+    ],
+    "original": "00c8e1f01ea36a209b941ed4853f25b2f8cd458d2a61563f756c494fe5c2993e",
+    "transferred": "2488beee161d1104d71adae810d16a6e450be7e6dd8fe76360ca38f65843628d"
+  },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+    ],
+    "original": "8e72f937db18cbf9d489398ed769374e7ec9a01e849b964b7ab36c5bb432bd5e",
+    "transferred": "5c2547c0e2082ccbb20d0bea36d352a0ed55279189b37249cf3b2273c1442087"
+  },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+    ],
+    "original": "26084e06557ce2b0a5d82039abf3c170e5b0e34e9795b64ba09fba22bf372896",
+    "transferred": "5cac70cff25741130d85141387916a30c537631184131b512fc4dedec64f29ba"
+  },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+    ],
+    "original": "e1ba904cfae03be838e6be050e5ee680b421208a849847b021a18d769563b4f3",
+    "transferred": "4cbf82c7afd63c06ad116c0821ae93105f24f6007ec70081b63fc302ce49a547"
+  },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+    ],
+    "original": "68274bd3968b0ef49d754677c014faf218484bff4a6d2782b24404b4783f6034",
+    "transferred": "1f70bc80d345383f75499657b962bafe66140754762703abc4b1ab0f24d51853"
+  },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp": {
     "edits": [
       "removed six unused standard-property loader declarations/calls; replaced preceding comment; original zero Gibbs-standard vectors unchanged"
     ],
     "original": "d63204081590bece753a6fc9b406872060078f95b0122f77aa301e9f25b4fdc0",
     "transferred": "b6bf5041df062c483117a84564d7d1c22bec4c05610f86b68ef814f2bb0115af"
+  },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+    ],
+    "original": "d7137c0d31f2cc56942fc58407cd17d6a4cb17f6331f7bd682180da826e22b4b",
+    "transferred": "95ce99873d0baf0bfbe6baceba2aa4177c6c21351f705c7b4e95d7bb4c0a1f25"
+  },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+    ],
+    "original": "1bf5595ff5865da4cdcd02602d6a616d4753fb841e808ba2ea919cdeedadece3",
+    "transferred": "904a48ac459be473b7e396083c410e37a7eeb2bc7066c53a1e22c795dbc8d0e9"
   },
   "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp": {
     "edits": [
@@ -463,10 +512,45 @@
     "original": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6",
     "transferred": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6"
   },
+  "tests/references/gibbs_ca_cl2.historical.json": {
+    "edits": [],
+    "original": "994829282b623e951dbc18dd067bae51ab0bebb2c09b8966152539e2033d4356",
+    "transferred": "994829282b623e951dbc18dd067bae51ab0bebb2c09b8966152539e2033d4356"
+  },
+  "tests/references/gibbs_k_cl.historical.json": {
+    "edits": [],
+    "original": "2516c4be09d55d4e1225378212e66848cf36bdc8f83eb4163e3d93b1af968fa4",
+    "transferred": "2516c4be09d55d4e1225378212e66848cf36bdc8f83eb4163e3d93b1af968fa4"
+  },
   "tests/references/gibbs_k_no3.historical.json": {
     "edits": [],
     "original": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb",
     "transferred": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb"
+  },
+  "tests/references/gibbs_mg_cl2.historical.json": {
+    "edits": [],
+    "original": "e61617be26c617b0df78684e00b07819b08bea95d30f43e82e811ac434c5338d",
+    "transferred": "e61617be26c617b0df78684e00b07819b08bea95d30f43e82e811ac434c5338d"
+  },
+  "tests/references/gibbs_mg_no3.historical.json": {
+    "edits": [],
+    "original": "87effdc24e2a71553031c7600c7fefe10e84ff5b9be8352816ea84da0bab36cc",
+    "transferred": "87effdc24e2a71553031c7600c7fefe10e84ff5b9be8352816ea84da0bab36cc"
+  },
+  "tests/references/gibbs_na_cl.historical.json": {
+    "edits": [],
+    "original": "e46febaf29688f03eeef7bde00238d8b811dd886a120d1fa99821b45adfc38f0",
+    "transferred": "e46febaf29688f03eeef7bde00238d8b811dd886a120d1fa99821b45adfc38f0"
+  },
+  "tests/references/gibbs_na_hco3.historical.json": {
+    "edits": [],
+    "original": "7cf8278ffaa01351ac20f913b027017b8ad8227764f3c0d5f8e6efb5c68b55ad",
+    "transferred": "7cf8278ffaa01351ac20f913b027017b8ad8227764f3c0d5f8e6efb5c68b55ad"
+  },
+  "tests/references/gibbs_na_no3.historical.json": {
+    "edits": [],
+    "original": "1c998f7f3c4ce1c58125843a374847fd2bf3f5054d16808d1904463b11fbe5cf",
+    "transferred": "1c998f7f3c4ce1c58125843a374847fd2bf3f5054d16808d1904463b11fbe5cf"
   },
   "tests/references/pabsch_co2_solubility.current.json": {
     "edits": [],

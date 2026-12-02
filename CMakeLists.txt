@@ -201,6 +201,25 @@ if(BUILD_TESTING)
     set_tests_properties(gibbs_k_no3_integrated PROPERTIES
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 3600 LABELS investigation)
 
+    # Run the actual flash producer before each Gibbs consumer.
+    function(add_gibbs_case salt directory timeout)
+        set(name "gibbs_${salt}")
+        add_executable(${name} "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/${directory}/main.cpp")
+        target_link_libraries(${name} PRIVATE equilibrium)
+        add_test(NAME ${name}_integrated COMMAND "${Python3_EXECUTABLE}"
+            "${PROJECT_SOURCE_DIR}/tests/check_gibbs_kno3.py" --case "${salt}"
+            "$<TARGET_FILE:pabsch_water_co2_${salt}>" "$<TARGET_FILE:${name}>")
+        set_tests_properties(${name}_integrated PROPERTIES
+            WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT ${timeout} LABELS investigation)
+    endfunction()
+    add_gibbs_case(na_cl "1-NaCl_CO2_H2O_minimization" 4000)
+    add_gibbs_case(k_cl "2-KCl_CO2_H2O_minimization" 3700)
+    add_gibbs_case(mg_cl2 "3-MgCl2_CO2_H2O_minimization" 3500)
+    add_gibbs_case(ca_cl2 "4-CaCl2_CO2_H2O_minimization" 3500)
+    add_gibbs_case(na_no3 "5-NaNO3_CO2_H2O_minimization" 3500)
+    add_gibbs_case(mg_no3 "7-Mg(NO3)2_CO2_H2O_minimization" 3500)
+    add_gibbs_case(na_hco3 "8-NaHNO3_CO2_H2O_minimization" 6200)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

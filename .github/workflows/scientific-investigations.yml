@@ -27,6 +27,7 @@ on:
       - 'tests/references/pabsch_water_co2.partial.json'
       - 'examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/**'
       - 'tests/check_gibbs_kno3.py'
+      - 'tests/gibbs_case_config.json'
       - 'tests/references/gibbs_*.historical.json'
       - 'CMakeLists.txt'
       - '.github/workflows/scientific-investigations.yml'
@@ -37,7 +38,15 @@ permissions:
 
 jobs:
   scientific:
-    name: Scientific investigations - strict tests
+    name: Scientific investigations - ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: core and flash
+            selector: '-E'
+          - group: integrated Gibbs
+            selector: '-R'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     defaults:
@@ -63,4 +72,6 @@ jobs:
         run: cmake --build build --parallel 2 -- --keep-going
       # These are real failures, not expected-success tests; do not suppress exit codes.
       - name: Run all unresolved scientific tests
-        run: ctest --test-dir build -L '^investigation$' --no-tests=error --verbose
+        run: ctest --test-dir build -L '^investigation
+ ${{ matrix.selector }} '^gibbs_.*_integrated
+ --no-tests=error --verbose

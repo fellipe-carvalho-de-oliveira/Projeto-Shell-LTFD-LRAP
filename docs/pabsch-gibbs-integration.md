@@ -26,3 +26,19 @@ Original source and historical summary identified by the source hash manifest. R
 Only six unused declarations/reads and their explanatory comment were changed. In the original source, standardPropsPath has exactly three occurrences; liquid_props and vapor_props each two. The loader mutates only the supplied vectors and emits console diagnostics; neither vector is used by the calculation. Standard Gibbs terms remain zero; no objective, constraints, algorithm, or tolerance modified. This intentionally removes an unused I/O dependency, not a standard-state thermodynamics correction. Legacy report label remains for traceability.
 
 The integrated wrapper runs the actual flash in an isolated tree, validates all original producer checks, copies output.dat byte-for-byte to the consumer, checks the reported case order and isofugacity row against the actual generated feed, reports objective/beta/chemical-potential and molality differences, and requires the original local-vs-flash criterion. The historic report is not a new acceptance baseline. Historical audit mode requires the two exact original files and checks their hashes, metrics, and the original failed convergence criterion. No historical raw data is embedded. The producer's dy0 caveat prevents scientific promotion even if the integrated test passes. Compile/run pending on GitHub.
+
+## Complete historical audit and integrated cases
+
+All seven remaining reports, their exact input tables, and source files were audited. The normalized hashes match the historical summaries. All 208 additional points (1664 metrics and 1248 feed fractions) match exactly; combined with KNO3, 211 points, 1688 metrics and 1266 feed fractions. Every point fails the original local-versus-isofugacity criterion 1e-12. All three printed composition rows per point are finite, normalized and charge-balanced at the saved absolute tolerance. No new tolerance is introduced.
+
+| System | Points (all fail) | Max local vs flash | Max local chemical-potential difference | Max molality deviation | Elapsed seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| na_cl | 47 | 0.000052613144462 | 0.00037001825 | 0.0002286817 | 630 |
+| k_cl | 37 | 0.000046749328921 | 0.00048823543 | 0.000204453 | 518 |
+| mg_cl2 | 4 | 0.000072562981879 | 0.00000146812 | 0.0003133249 | 45 |
+| ca_cl2 | 8 | 0.000070578994028 | 0.0000319713 | 0.0003049861 | 83 |
+| na_no3 | 24 | 0.0000017919240625 | 0.000070491437 | 0.0000055345 | 354 |
+| mg_no3 | 8 | 0.0000022898391589 | 0.000481695531 | 0.000013768 | 162 |
+| na_hco3 | 80 | 7.7430600082e-7 | 0.000150333347 | 8.237e-7 | 1357 |
+
+Elapsed time is the final cumulative report time, not the sum of intermediate cumulative values. The exact raw report and feed hashes are stored in tests/gibbs_case_config.json; raw reports and feeds stay outside Git. In each source the six unused standard-property declarations/reads were verified individually and removed; the standard Gibbs terms stay zero. Each CTest uses the actual flash producer. For NaCl/KCl only, squared-change failures are retained and the otherwise verified feed may continue to Gibbs as an investigation; any such producer failure still fails the integrated test. Other producer errors stop execution. No substitution of saved input or historical objective targets. Divalent salts use the original anion-to-cation ratio of two. The legacy NaHNO3 directory actually contains NaHCO3. Remote build and execution remain unverified. Scientific CI splits disjoint core/flash and integrated-Gibbs subsets without relaxing failures.

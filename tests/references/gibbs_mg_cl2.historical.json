@@ -1,0 +1,67 @@
+{
+  "case_name": "minimization.3_MgCl2_CO2_H2O",
+  "case_path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 4,
+    "cases": {
+      "1": {
+        "beta": 0.4869976078,
+        "delta_count": 2,
+        "g_global": -3.0611242888,
+        "g_local": -3.0611242888,
+        "max_abs_delta": 4.4379e-06,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 373.0
+      },
+      "2": {
+        "beta": 0.4745762389,
+        "delta_count": 2,
+        "g_global": -3.392241929,
+        "g_local": -3.392241929,
+        "max_abs_delta": 1.3747e-05,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 373.0
+      },
+      "3": {
+        "beta": 0.4870058238,
+        "delta_count": 2,
+        "g_global": -2.2522407054,
+        "g_local": -2.2522407054,
+        "max_abs_delta": 0.000100884,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 423.0
+      },
+      "4": {
+        "beta": 0.4745886058,
+        "delta_count": 2,
+        "g_global": -2.5409453597,
+        "g_local": -2.5409453597,
+        "max_abs_delta": 0.0003133249,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 423.0
+      }
+    }
+  },
+  "normalized_log_sha256": "581546023c4e5b471764f8531482ac091ca19c7dfb1cca420b5d230c40214cfa",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_16-39-43.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

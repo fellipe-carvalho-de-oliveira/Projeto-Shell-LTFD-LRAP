@@ -1,0 +1,397 @@
+{
+  "case_name": "minimization.2_KCl_CO2_H2O",
+  "case_path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 37,
+    "cases": {
+      "1": {
+        "beta": 0.4668104575,
+        "delta_count": 2,
+        "g_global": -2.9743921322,
+        "g_local": -2.9743921322,
+        "max_abs_delta": 9.2637e-06,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 373.0
+      },
+      "10": {
+        "beta": 0.4911532212,
+        "delta_count": 2,
+        "g_global": -1.4435951447,
+        "g_local": -1.4435951447,
+        "max_abs_delta": 2.3579e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "11": {
+        "beta": 0.4991012576,
+        "delta_count": 2,
+        "g_global": -1.8097136576,
+        "g_local": -1.8097136884,
+        "max_abs_delta": 1.9e-09,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "12": {
+        "beta": 0.4911556726,
+        "delta_count": 2,
+        "g_global": -1.8012288192,
+        "g_local": -1.8012288193,
+        "max_abs_delta": 8.005e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "13": {
+        "beta": 0.4826172997,
+        "delta_count": 2,
+        "g_global": -1.7733468192,
+        "g_local": -1.7733468192,
+        "max_abs_delta": 9.505e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "14": {
+        "beta": 0.4664017796,
+        "delta_count": 2,
+        "g_global": -1.6930604828,
+        "g_local": -1.6930604828,
+        "max_abs_delta": 1.3346e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "15": {
+        "beta": 0.4955368633,
+        "delta_count": 2,
+        "g_global": -1.2503509418,
+        "g_local": -1.2503509418,
+        "max_abs_delta": 6.876e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 323.15
+      },
+      "16": {
+        "beta": 0.4955364393,
+        "delta_count": 2,
+        "g_global": -0.83223828436,
+        "g_local": -0.83223828437,
+        "max_abs_delta": 5.586e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 348.15
+      },
+      "17": {
+        "beta": 0.4911539839,
+        "delta_count": 2,
+        "g_global": -1.2433014152,
+        "g_local": -1.2433014153,
+        "max_abs_delta": 1.543e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 323.15
+      },
+      "18": {
+        "beta": 0.4911528471,
+        "delta_count": 2,
+        "g_global": -0.82759672622,
+        "g_local": -0.82759672622,
+        "max_abs_delta": 6.85e-08,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 348.15
+      },
+      "19": {
+        "beta": 0.4784542196,
+        "delta_count": 2,
+        "g_global": -1.2004280139,
+        "g_local": -1.2004280139,
+        "max_abs_delta": 9.3474e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 323.15
+      },
+      "2": {
+        "beta": 0.4668996265,
+        "delta_count": 2,
+        "g_global": -4.1318924712,
+        "g_local": -4.1318924712,
+        "max_abs_delta": 2.5803e-06,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 323.0
+      },
+      "20": {
+        "beta": 0.4784517553,
+        "delta_count": 2,
+        "g_global": -0.79110651662,
+        "g_local": -0.79110652261,
+        "max_abs_delta": 1.13534e-05,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 348.15
+      },
+      "21": {
+        "beta": 0.4663957552,
+        "delta_count": 2,
+        "g_global": -1.1392395818,
+        "g_local": -1.1392395818,
+        "max_abs_delta": 1.83025e-05,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 323.15
+      },
+      "22": {
+        "beta": 0.4663911205,
+        "delta_count": 2,
+        "g_global": -0.7348768554,
+        "g_local": -0.7348768554,
+        "max_abs_delta": 3.32901e-05,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 348.15
+      },
+      "23": {
+        "beta": 0.4870934051,
+        "delta_count": 2,
+        "g_global": -4.1360348574,
+        "g_local": -4.1360348574,
+        "max_abs_delta": 4.796e-07,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 318.15
+      },
+      "24": {
+        "beta": 0.4665909092,
+        "delta_count": 2,
+        "g_global": -2.8183864617,
+        "g_local": -2.8183864617,
+        "max_abs_delta": 1.456e-06,
+        "pressure_Pa": 3482000.0,
+        "pressure_bar": 34.82,
+        "temperature_K": 333.1
+      },
+      "25": {
+        "beta": 0.4666600748,
+        "delta_count": 2,
+        "g_global": -3.0307897072,
+        "g_local": -3.0307897072,
+        "max_abs_delta": 9.342e-07,
+        "pressure_Pa": 4927000.0,
+        "pressure_bar": 49.27,
+        "temperature_K": 333.1
+      },
+      "26": {
+        "beta": 0.4667167203,
+        "delta_count": 2,
+        "g_global": -3.187013748,
+        "g_local": -3.187013748,
+        "max_abs_delta": 6.313e-07,
+        "pressure_Pa": 6292000.0,
+        "pressure_bar": 62.92,
+        "temperature_K": 333.1
+      },
+      "27": {
+        "beta": 0.4667541104,
+        "delta_count": 2,
+        "g_global": -3.2893595708,
+        "g_local": -3.2893595708,
+        "max_abs_delta": 8.125e-07,
+        "pressure_Pa": 7337000.0,
+        "pressure_bar": 73.37,
+        "temperature_K": 333.1
+      },
+      "28": {
+        "beta": 0.466805733,
+        "delta_count": 2,
+        "g_global": -3.4441585055,
+        "g_local": -3.4441585055,
+        "max_abs_delta": 7.677e-07,
+        "pressure_Pa": 9137000.0,
+        "pressure_bar": 91.37,
+        "temperature_K": 333.1
+      },
+      "29": {
+        "beta": 0.4665699878,
+        "delta_count": 2,
+        "g_global": -2.4762699399,
+        "g_local": -2.4762699399,
+        "max_abs_delta": 4.861e-07,
+        "pressure_Pa": 3896000.0,
+        "pressure_bar": 38.96,
+        "temperature_K": 353.1
+      },
+      "3": {
+        "beta": 0.466775989,
+        "delta_count": 2,
+        "g_global": -2.2319158388,
+        "g_local": -2.2319158388,
+        "max_abs_delta": 0.000204453,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 423.0
+      },
+      "30": {
+        "beta": 0.4666284458,
+        "delta_count": 2,
+        "g_global": -2.6722510312,
+        "g_local": -2.6722510312,
+        "max_abs_delta": 1.198e-07,
+        "pressure_Pa": 5405000.0,
+        "pressure_bar": 54.05,
+        "temperature_K": 353.1
+      },
+      "31": {
+        "beta": 0.4666774557,
+        "delta_count": 2,
+        "g_global": -2.818113558,
+        "g_local": -2.818113558,
+        "max_abs_delta": 3.18e-08,
+        "pressure_Pa": 6833000.0,
+        "pressure_bar": 68.33,
+        "temperature_K": 353.1
+      },
+      "32": {
+        "beta": 0.466737504,
+        "delta_count": 2,
+        "g_global": -2.9911247006,
+        "g_local": -2.9911247006,
+        "max_abs_delta": 2.084e-07,
+        "pressure_Pa": 8909000.0,
+        "pressure_bar": 89.09,
+        "temperature_K": 353.1
+      },
+      "33": {
+        "beta": 0.4665647628,
+        "delta_count": 2,
+        "g_global": -2.2121382269,
+        "g_local": -2.2121382269,
+        "max_abs_delta": 1.2423e-05,
+        "pressure_Pa": 4508000.0,
+        "pressure_bar": 45.08,
+        "temperature_K": 373.1
+      },
+      "34": {
+        "beta": 0.4666331582,
+        "delta_count": 2,
+        "g_global": -2.4407178771,
+        "g_local": -2.4407178771,
+        "max_abs_delta": 9.7633e-06,
+        "pressure_Pa": 6653000.0,
+        "pressure_bar": 66.53,
+        "temperature_K": 373.1
+      },
+      "35": {
+        "beta": 0.4666361664,
+        "delta_count": 2,
+        "g_global": -2.4499096412,
+        "g_local": -2.4499096412,
+        "max_abs_delta": 9.7737e-06,
+        "pressure_Pa": 6755000.0,
+        "pressure_bar": 67.55,
+        "temperature_K": 373.1
+      },
+      "36": {
+        "beta": 0.4666752691,
+        "delta_count": 2,
+        "g_global": -2.5656785212,
+        "g_local": -2.5656785212,
+        "max_abs_delta": 8.7275e-06,
+        "pressure_Pa": 8156000.0,
+        "pressure_bar": 81.56,
+        "temperature_K": 373.1
+      },
+      "37": {
+        "beta": 0.4666975846,
+        "delta_count": 2,
+        "g_global": -2.6299203904,
+        "g_local": -2.6299203904,
+        "max_abs_delta": 8.6612e-06,
+        "pressure_Pa": 9031000.0,
+        "pressure_bar": 90.31,
+        "temperature_K": 373.1
+      },
+      "4": {
+        "beta": 0.4788158812,
+        "delta_count": 2,
+        "g_global": -4.0532518503,
+        "g_local": -4.0532518503,
+        "max_abs_delta": 1.2606e-06,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 323.0
+      },
+      "5": {
+        "beta": 0.4787515442,
+        "delta_count": 2,
+        "g_global": -2.8869284464,
+        "g_local": -2.8869284464,
+        "max_abs_delta": 4.3294e-06,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 373.0
+      },
+      "6": {
+        "beta": 0.4787282872,
+        "delta_count": 2,
+        "g_global": -2.1379395469,
+        "g_local": -2.1379395469,
+        "max_abs_delta": 9.61796e-05,
+        "pressure_Pa": 15000000.0,
+        "pressure_bar": 150.0,
+        "temperature_K": 423.0
+      },
+      "7": {
+        "beta": 0.4667132411,
+        "delta_count": 2,
+        "g_global": -2.6306838522,
+        "g_local": -2.6306838522,
+        "max_abs_delta": 8.6163e-06,
+        "pressure_Pa": 9031000.0,
+        "pressure_bar": 90.31,
+        "temperature_K": 373.05
+      },
+      "8": {
+        "beta": 0.4666488411,
+        "delta_count": 2,
+        "g_global": -2.4414688364,
+        "g_local": -2.4414688364,
+        "max_abs_delta": 9.8583e-06,
+        "pressure_Pa": 6653000.0,
+        "pressure_bar": 66.53,
+        "temperature_K": 373.05
+      },
+      "9": {
+        "beta": 0.4786602723,
+        "delta_count": 2,
+        "g_global": -2.5195393529,
+        "g_local": -2.5195393529,
+        "max_abs_delta": 4.0553e-06,
+        "pressure_Pa": 8500000.0,
+        "pressure_bar": 85.0,
+        "temperature_K": 373.05
+      }
+    }
+  },
+  "normalized_log_sha256": "c2b50b9e11a6faf467fb9479418481898a2f07f78bf6282bd81e6b2c2363062d",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_16-30-03.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

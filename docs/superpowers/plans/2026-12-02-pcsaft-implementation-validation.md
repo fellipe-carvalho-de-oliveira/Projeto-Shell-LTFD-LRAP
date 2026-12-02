@@ -54,7 +54,7 @@ O [manifesto da inspeção](../../import-manifest.json) lista os 127 arquivos ca
 
 ## Inventário dos executáveis
 
-Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 21 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
+Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 28 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
 
 ### Equilíbrio químico e de fases
 
@@ -87,14 +87,14 @@ Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem
 
 | Executável | Referência e situação |
 | --- | --- |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp` | Importado: 47 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization/main.cpp` | Importado: 37 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp` | Importado: 4 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp` | Importado: 8 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp` | Importado: 24 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp` | Piloto integrado importado; 3 pontos históricos não convergidos, execução remota pendente. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp` | Importado: 8 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
+| `minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp` | Importado: 80 pontos históricos auditados, todos falham comparação local/isofugacidade; investigação integrada remota pendente. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_G_standard_at_T_and_P/main.cpp` | Referência própria a verificar. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_minimization/main.cpp` | Referência própria a verificar. |
 | `minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp` | Referência própria a verificar. |

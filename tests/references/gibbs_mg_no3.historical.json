@@ -1,0 +1,107 @@
+{
+  "case_name": "minimization.7_MgNO3_2_CO2_H2O",
+  "case_path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 8,
+    "cases": {
+      "1": {
+        "beta": 0.4933366376,
+        "delta_count": 2,
+        "g_global": -1.9339542138,
+        "g_local": -1.9339542138,
+        "max_abs_delta": 7.07e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "2": {
+        "beta": 0.4868486988,
+        "delta_count": 2,
+        "g_global": -2.041983242,
+        "g_local": -2.041983242,
+        "max_abs_delta": 9.204e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "3": {
+        "beta": 0.4743714587,
+        "delta_count": 2,
+        "g_global": -2.2278695879,
+        "g_local": -2.2278695879,
+        "max_abs_delta": 1.224e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "4": {
+        "beta": 0.4625178674,
+        "delta_count": 2,
+        "g_global": -2.3837550539,
+        "g_local": -2.3837550539,
+        "max_abs_delta": 1.6381e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "5": {
+        "beta": 0.4933356949,
+        "delta_count": 2,
+        "g_global": -1.5640148778,
+        "g_local": -1.5640148778,
+        "max_abs_delta": 1.2052e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "6": {
+        "beta": 0.4868465896,
+        "delta_count": 2,
+        "g_global": -1.6613452365,
+        "g_local": -1.6613452365,
+        "max_abs_delta": 4.4529e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "7": {
+        "beta": 0.4743678034,
+        "delta_count": 2,
+        "g_global": -1.8259604111,
+        "g_local": -1.8259604111,
+        "max_abs_delta": 9.7812e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "8": {
+        "beta": 0.4625132376,
+        "delta_count": 2,
+        "g_global": -1.9609541189,
+        "g_local": -1.9609541189,
+        "max_abs_delta": 1.3768e-05,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      }
+    }
+  },
+  "normalized_log_sha256": "b9a336c822ad2494ada8180e0e0ccdb62206f49847e23528f7b622bccedfb915",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_16-53-23.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

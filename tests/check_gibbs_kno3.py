@@ -1,4 +1,4 @@
-"""Run the KNO3 Gibbs example using newly computed flash compositions.
+"""Run a salted Gibbs example using newly computed flash compositions.
 
 Historical and integrated cases are deliberately distinct: the original Gibbs
 report used a different molFracEquilibrium.dat. Do not assert its metrics
@@ -20,10 +20,7 @@ import tempfile
 from check_diagnostic import normalized_hash
 from check_pabsch_nacl import CASE_CONFIG, ROOT, check_progress, check_table, input_conditions
 
-FLASH = "pabsch_water_co2_k_no3"
-HISTORICAL = ROOT / "tests/references/gibbs_k_no3.historical.json"
-INPUT_SHA256 = "4efc1bfb8b61c7448a88001f57980ac81357ce35257e45466b6bd98e80a8b821"
-REPORT_SHA256 = "79d90d825b2366d7aad86a99d76a418c1d5810120cf7f672793ca99df8b34a9a"
+CONFIG = ROOT / "tests/gibbs_case_config.json"
 ORIGINAL_FRACTION_TOL = 1e-12
 
 
@@ -39,7 +36,7 @@ def scalar(pattern, block):
 
 
 # Read all case blocks and the exact reported isofugacity input row.
-def parse_report(report, conditions, input_rows, abs_tol):
+def parse_report(report, conditions, input_rows, abs_tol, species, valence):
     parts = re.split(r"^Caso (\d+)[ \t]*$", report, flags=re.M)
     if (len(parts) != 1 + 2 * len(conditions) or
             parts[1::2] != [str(i) for i in range(1, len(conditions) + 1)]):
@@ -56,9 +53,10 @@ def parse_report(report, conditions, input_rows, abs_tol):
         pb = scalar(r"^  P = \S+ Pa \((\S+) bar\)$", block)
         m = scalar(r"^  Molalidade \(KCl\) = (\S+) mol/kg$", block)
         # The legacy report label says KCl even for KNO3. Verify actual species.
-        if "Componentes (Liq): Water2B, CO2_induced, NO3-, K+" not in block:
+        if ("Componentes (Liq): Water2B, CO2_induced, " + ", ".join(species) not in block or
+                "Componentes (Vap): Water2B, CO2_induced" not in block):
             raise ValueError(f"case {n}: unexpected liquid species")
-        if (Decimal(str(pb)), Decimal(str(t)), Decimal(str(m))) != condition or p != pb * 100000:
+        if (Decimal(str(pb)), Decimal(str(t)), Decimal(str(m))) != condition or Decimal(str(p)) != condition[0] * Decimal(100000):
             raise ValueError(f"case {n}: input conditions differ")
         g_global = scalar(r"^G\(global\): (\S+)$", block)
         g_local = scalar(r"^G\(local\): (\S+)$", block)
@@ -77,7 +75,7 @@ def parse_report(report, conditions, input_rows, abs_tol):
             if (any(v < 0 or v > 1 for v in a[:6]) or
                     abs(sum(a[:4]) - 1) > abs_tol or
                     abs(sum(a[4:6]) - 1) > abs_tol or
-                    abs(a[2] - a[3]) > abs_tol):
+                    abs(a[2] - valence * a[3]) > abs_tol):
                 errors.append(f"case {n}: unphysical {tag} fractions")
             table[tag] = a
         # The C++ matrix prints scientific notation at precision 10.
@@ -106,8 +104,8 @@ def parse_report(report, conditions, input_rows, abs_tol):
 
 
 # Ensure the historical audit uses the exact saved files, not a new producer run.
-def audit_historical(report_path, input_path, reference, conditions):
-    for path, digest in ((report_path, REPORT_SHA256), (input_path, INPUT_SHA256)):
+def audit_historical(report_path, input_path, reference, conditions, config):
+    for path, digest in ((report_path, config["report_sha256"]), (input_path, config["input_sha256"])):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"historical file hash mismatch: {path.name}")
     report = report_path.read_text()
@@ -116,7 +114,7 @@ def audit_historical(report_path, input_path, reference, conditions):
     rows = [list(map(float, line.split())) for line in input_path.read_text().splitlines() if line.strip()]
     if len(rows) != len(conditions) or any(len(row) != 6 for row in rows):
         raise ValueError("invalid historical input table")
-    metrics, errors = parse_report(report, conditions, rows, reference["tolerances"]["abs"])
+    metrics, errors = parse_report(report, conditions, rows, reference["tolerances"]["abs"], config["species"], config["valence"])
     if metrics != reference["metrics"]["cases"]:
         raise ValueError("historical summary differs from original report")
     print(f"Historical audit: {len(metrics) * 8} exact metrics; {len(rows) * 6} exact input values.")
@@ -126,13 +124,17 @@ def audit_historical(report_path, input_path, reference, conditions):
 # Generate an isolated feed from the actual producer executable.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    configs = json.loads(CONFIG.read_text())
+    parser.add_argument("--case", choices=configs, default="k_no3")
     parser.add_argument("flash", nargs="?", type=Path)
     parser.add_argument("gibbs", nargs="?", type=Path)
     parser.add_argument("--historical-report", type=Path)
     parser.add_argument("--historical-input", type=Path)
     args = parser.parse_args()
-    reference = json.loads(HISTORICAL.read_text())
-    flash_ref = json.loads((ROOT / "tests/references" / f"{FLASH}.current.json").read_text())
+    config = configs[args.case]
+    flash_name = f"pabsch_water_co2_{args.case}"
+    reference = json.loads((ROOT / "tests/references" / f"gibbs_{args.case}.historical.json").read_text())
+    flash_ref = json.loads((ROOT / "tests/references" / f"{flash_name}.current.json").read_text())
     consumer = Path(reference["case_path"])
     producer = Path(flash_ref["case_path"])
     for path in (consumer, producer):
@@ -146,7 +148,7 @@ def main():
     if args.historical_report or args.historical_input:
         if not (args.historical_report and args.historical_input) or args.flash or args.gibbs:
             parser.error("historical audit requires both historical paths and no executables")
-        errors = audit_historical(args.historical_report, args.historical_input, reference, conditions)
+        errors = audit_historical(args.historical_report, args.historical_input, reference, conditions, config)
     else:
         if not args.flash or not args.gibbs:
             parser.error("provide producer and consumer executables")
@@ -163,26 +165,35 @@ def main():
             if result.returncode != 0:
                 raise ValueError(f"flash exit code {result.returncode}")
             table_path = scratch / producer / "output.dat"
-            valence, method, nmax, tol = CASE_CONFIG[FLASH]
+            valence, method, nmax, tol = CASE_CONFIG[flash_name]
+            if valence != config["valence"]:
+                raise ValueError("producer and consumer valence differ")
             rows, errors = check_table(table_path.read_text(), flash_ref, valence, conditions)
-            errors += check_progress(result.stdout, conditions, rows, flash_ref["tolerances"], method, nmax, tol)
             if errors:
-                raise ValueError("producer did not pass its existing checks:\n" + "\n".join(errors))
+                raise ValueError("producer table failed checks:\n" + "\n".join(errors))
+            producer_errors = check_progress(result.stdout, conditions, rows, flash_ref["tolerances"], method, nmax, tol)
+            if producer_errors:
+                if method != "squared" or any("squared change" not in e for e in producer_errors):
+                    raise ValueError("producer trace failed checks:\n" + "\n".join(producer_errors))
+                print("Producer missed squared-change criterion; feed for investigation only.", flush=True)
+                print("\n".join(producer_errors), flush=True)
             # No historical table substitution, normalization, or rounding.
             target = scratch / consumer / "molFracEquilibrium.dat"
             shutil.copyfile(table_path, target)
             digest = hashlib.sha256(target.read_bytes()).hexdigest()
             print("Generated input SHA-256:", digest, flush=True)
-            print("Historical input SHA-256:", INPUT_SHA256, flush=True)
-            print("Producer declared convergence; its dy0 stopping-condition caveat remains open.", flush=True)
+            print("Historical input SHA-256:", config["input_sha256"], flush=True)
+            if method == "successive":
+                print("Producer declared convergence; its dy0 stopping-condition caveat remains open.", flush=True)
             result = subprocess.run([str(gibbs)], cwd=scratch / consumer,
-                                    capture_output=True, text=True, timeout=1700)
+                                    capture_output=True, text=True, timeout=config["consumer_timeout_s"])
             if result.returncode != 0:
                 raise ValueError(f"Gibbs exit code {result.returncode}: {result.stderr}")
             reports = list((scratch / consumer).glob("otimizacao_*.txt"))
             if len(reports) != 1:
                 raise ValueError("missing or ambiguous fresh Gibbs report")
-            metrics, errors = parse_report(reports[0].read_text(), conditions, rows, reference["tolerances"]["abs"])
+            metrics, errors = parse_report(reports[0].read_text(), conditions, rows, reference["tolerances"]["abs"], config["species"], valence)
+            errors = producer_errors + errors
             print("Fresh feed: historical metrics are contextual only, not acceptance baselines.")
     if errors:
         raise ValueError("\n".join(errors))

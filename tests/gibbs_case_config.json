@@ -1,0 +1,82 @@
+{
+  "k_no3": {
+    "species": [
+      "NO3-",
+      "K+"
+    ],
+    "valence": 1,
+    "input_sha256": "4efc1bfb8b61c7448a88001f57980ac81357ce35257e45466b6bd98e80a8b821",
+    "report_sha256": "79d90d825b2366d7aad86a99d76a418c1d5810120cf7f672793ca99df8b34a9a",
+    "consumer_timeout_s": 1700
+  },
+  "na_cl": {
+    "species": [
+      "Cl-",
+      "Na+"
+    ],
+    "valence": 1,
+    "input_sha256": "1bdf972d74f779f697d3e63259dd2ffe57ec0a0fb2c20c5c56187cb053d02f8a",
+    "report_sha256": "43dbf238b6308d605e1ac2d35bfd6fb3b77ae66ae16c322ee5471bd857bcdab7",
+    "consumer_timeout_s": 2200
+  },
+  "k_cl": {
+    "species": [
+      "Cl-",
+      "K+"
+    ],
+    "valence": 1,
+    "input_sha256": "6e026e83f4c37ffc0a6e28c992d70d0a93349e43434df5cd9a9d12943d0e5b89",
+    "report_sha256": "1bc21536126425116101e656a0ca025f43449aab49d1446edc40bd8d06845d13",
+    "consumer_timeout_s": 1900
+  },
+  "mg_cl2": {
+    "species": [
+      "Cl-",
+      "Mg+2"
+    ],
+    "valence": 2,
+    "input_sha256": "6b62da736c0f36d17016f0bef54ae52dd5955973dc4cf133c65a714deace4d8c",
+    "report_sha256": "7c888c1c3ce463cb5d05ceae8d33b7f31ab2718e9f1888007fca6e2fae6bb088",
+    "consumer_timeout_s": 1700
+  },
+  "ca_cl2": {
+    "species": [
+      "Cl-",
+      "Ca+2"
+    ],
+    "valence": 2,
+    "input_sha256": "5684f41c840d2e1a766105fbdd796c0aea59721413bce2091bd0a7255c1a1bbd",
+    "report_sha256": "41d73f8e72afa4da07eabf2784df8638424841c80ef0e885eaa7917e5e9c95b7",
+    "consumer_timeout_s": 1700
+  },
+  "na_no3": {
+    "species": [
+      "NO3-",
+      "Na+"
+    ],
+    "valence": 1,
+    "input_sha256": "76a23486e8307caf9d313d8e691a04007218eebaf5ea424820385226d47eee63",
+    "report_sha256": "9edba453abed72be4dc327fff27af93d7e735f3b18a9bc26aa60e9950e07b21a",
+    "consumer_timeout_s": 1700
+  },
+  "mg_no3": {
+    "species": [
+      "NO3-",
+      "Mg+2"
+    ],
+    "valence": 2,
+    "input_sha256": "c438990b122dd7c336f4fa77c2f02342e93da1c87440e45f6291ed3b099feb0f",
+    "report_sha256": "8363eef0df183a2fe6dcbea0109a2cd0bfb1b7ccd94bc8e90222b3f9aefe8dda",
+    "consumer_timeout_s": 1700
+  },
+  "na_hco3": {
+    "species": [
+      "HCO3-",
+      "Na+"
+    ],
+    "valence": 1,
+    "input_sha256": "5713d436f8c145d2f92e04268e7d6bafa21af994f15e0b7f4d5e456bc2544f6a",
+    "report_sha256": "72ac7694e82f8ef5adb581d098525c6b320d6ddb7e72923724ec36442a391005",
+    "consumer_timeout_s": 4400
+  }
+}
