@@ -136,11 +136,19 @@ Os sete casos restantes de eletrólitos Pabsch (KCl, MgCl2, CaCl2, NaNO3, KNO3, 
 
 O comparador existente foi generalizado, preservando o CLI padrão NaCl, o critério de comparação das referências, os limites de cada caso, a ordem das condições e o isolamento temporário. KCl usa 300 iterações/tol=1e-15 na variante 3, NaCl 100/tol=1e-14. Outros seis usam substituição sucessiva (100 iterações; MgCl2/CaCl2 tol=1e-15, nitratos e NaHCO3 tol_new_bissec). A rotina de substituição sucessiva contém uma provável incorreção: std::fabs(dy0) é testado como booleano, sem < tol; isso tanto pode aceitar uma variação de vapor acima da tolerância como rejeitar zero exato. Não houve correção do solver. O teste verifica a convergência declarada, não certifica a isofugacidade. Todos permanecem em investigation. Workflow científico ajustado para 300 min devido ao aumento do conjunto. Validação remota desta revisão ainda pendente.
 
+## Auditoria remota e integração Pabsch–Gibbs — 2026-12-02
+
+O commit fc5877f passou a engenharia/regressões 9/9 (run 46941231015), 97 hashes e 100 arquivos verificados; investigação 6/12 (run 46941230889). Todos os 211 pontos e 1266 frações Pabsch reproduzem o PC; NaCl 8/47 e KCl 11/37 falharam critério de mudança quadrática. KCl máximo err2 1,33778e-22 vs 1e-30; os seis demais passaram a comparação e a convergência declarada, ainda sob ressalva dy0.
+
+Auditoria dos oito pares Gibbs: T/P/molalidade e ordem iguais aos produtores, mas 211/211 linhas de entrada históricas diferem das referências atuais e 69/211 excedem a tolerância de regressão original. Não confundir alimentação nova com reprodução histórica. Detalhes em docs/pabsch-gibbs-integration.md.
+
+Piloto KNO3: 3 pontos, 24/24 métricas do relatório bruto e 18/18 frações históricas verificadas. Todos os 3 não atingiram a comparação original 1e-12. O fonte e o resumo foram incorporados; removeram-se somente seis declarações/leituras redundantes do standardProps.yaml (vetores carregados nunca utilizados), com comentário explicativo; G padrão continua zero. Novo teste integrado produz a entrada com o flash real, em árvore temporária, e não substitui o cálculo por valores históricos. O modo de auditoria histórica exige os dois arquivos originais e seus hashes. Compilação e execução remota pendentes.
+
 ## Retomada
 
-1. Conferir a nova execução de engenharia/regressões e as 12 investigações, registrar resultado individual dos sete casos Pabsch; não promover apenas por reprodução de tabela.
+1. Conferir a nova execução de engenharia/regressões e as 13 investigações, especialmente gibbs_k_no3_integrated; não promover apenas por reprodução de tabela.
 2. Auditar as duas séries Pabsch restantes (binário e CO2 solubility in function of molality), com referência específica. O output.dat corrente do segundo caso está vazio na origem; investigar seu resumo e formato. 
-3. Preparar oito pares Gibbs/Pabsch em árvores temporárias com as frações geradas pelo produtor, ordem e T/P/molalidade verificados. Não usar uma tabela de referência como substituto de execução do produtor; não declarar convergência se o produtor não atingir critério original. Registrar explicitamente se a entrada é apenas uma investigação.
+3. Generalizar o piloto aos sete pares Gibbs/Pabsch restantes em árvores temporárias com as frações geradas pelo produtor, ordem e T/P/molalidade verificados. Não usar uma tabela de referência como substituto de execução do produtor; não declarar convergência se o produtor não atingir critério original. Registrar explicitamente se a entrada é apenas uma investigação.
 4. Investigar Born, eletroneutralidade NaHCO3 caso 23, as duas variantes reativas Gibbs e os critérios Pabsch (variação quadrática e condição dy0). Não alterar algoritmos ou tolerâncias sem autorização. Triar saídas antigas do mainCo2reservoir.cpp para referência própria; standardProps.yaml e dados de terceiros pendentes.
 5. Ampliar o recorte incluindo derivadas de flash/bolha, demais Gibbs, CCE e diagnósticos com referências próprias. Quando o login do coordenador for fornecido, conceder acesso de escrita e verificar o convite. Licença pública pendente.
 

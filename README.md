@@ -72,6 +72,25 @@ The eight salted examples use all 211 conditions in the order of Tables S2–S9,
 
 NaCl reproduced all 282 saved values remotely, but eight of 47 points missed its original squared-change stopping criterion. The successive-substitution routine also contains a source-level issue in the vapor-composition stopping condition. All eight cases remain in scientific investigation. See [the audit](docs/pabsch-validation.md). The two remaining Pabsch executables (binary and solubility versus molality) still require their own reference assessment.
 
+## Integrated Pabsch–Gibbs pilot
+
+The KNO3 Gibbs consumer uses a fresh flash output in an isolated runtime tree, not the historical input. All eight historical input files differ from the current producer reference; 69 of 211 rows exceed the original regression tolerance. The KNO3 pilot removes unused standard-properties reads only; zero standard Gibbs vectors, objective, constraints and algorithms remain unchanged. The original historical KNO3 report failed the local-vs-isofugacity comparison in all three cases. The strict integrated investigation preserves its 1e-12 criterion and reports chemical-potential differences. See [the pairing audit](docs/pabsch-gibbs-integration.md).
+
+Run the pilot with `ctest --test-dir build -R '^gibbs_k_no3_integrated
+
+Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
+
+## References
+
+- Gross and Sadowski (2001), [10.1021/ie0003887](https://doi.org/10.1021/ie0003887)
+- Held et al. (2014), [10.1016/j.cherd.2014.05.017](https://doi.org/10.1016/j.cherd.2014.05.017)
+- Ascani et al. (2022), [10.1039/D2CC02943J](https://doi.org/10.1039/D2CC02943J)
+- Duan and Li (2008), [10.1016/j.gca.2008.07.025](https://doi.org/10.1016/j.gca.2008.07.025)
+- Leal et al. (2016), [10.1016/j.chemgeo.2016.05.029](https://doi.org/10.1016/j.chemgeo.2016.05.029)
+
+All rights reserved until release.
+ --output-on-failure`. To audit the historical files without executing the solver, run `python3 tests/check_gibbs_kno3.py --historical-report PATH_TO_ORIGINAL_REPORT --historical-input PATH_TO_ORIGINAL_INPUT`. This checks exact file hashes and historical metrics, and returns failure for the original scientific discrepancy.
+
 ## Project handoff
 
 Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.

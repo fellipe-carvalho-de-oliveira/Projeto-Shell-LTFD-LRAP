@@ -176,6 +176,15 @@ if(BUILD_TESTING)
     add_pabsch_case(pabsch_water_co2_mg_no3 "water_co2_mg+2_no3-")
     add_pabsch_case(pabsch_water_co2_na_hco3 "water_co2_na+_HCO3-")
 
+    # Generate the Gibbs feed with the actual KNO3 producer in a disposable tree.
+    add_executable(gibbs_k_no3 "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp")
+    target_link_libraries(gibbs_k_no3 PRIVATE equilibrium)
+    add_test(NAME gibbs_k_no3_integrated COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tests/check_gibbs_kno3.py"
+        "$<TARGET_FILE:pabsch_water_co2_k_no3>" "$<TARGET_FILE:gibbs_k_no3>")
+    set_tests_properties(gibbs_k_no3_integrated PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 3600 LABELS investigation)
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

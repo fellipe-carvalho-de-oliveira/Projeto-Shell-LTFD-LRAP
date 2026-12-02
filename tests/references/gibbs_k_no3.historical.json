@@ -1,0 +1,57 @@
+{
+  "case_name": "minimization.6_KNO3_CO2_H2O",
+  "case_path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "case_count": 3,
+    "cases": {
+      "1": {
+        "beta": 0.4911542749,
+        "delta_count": 2,
+        "g_global": -1.3966979863,
+        "g_local": -1.3966979863,
+        "max_abs_delta": 7.914e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "2": {
+        "beta": 0.4826161595,
+        "delta_count": 2,
+        "g_global": -1.327988222,
+        "g_local": -1.327988222,
+        "max_abs_delta": 3.1676e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "3": {
+        "beta": 0.4743694499,
+        "delta_count": 2,
+        "g_global": -1.2542887231,
+        "g_local": -1.2542887231,
+        "max_abs_delta": 1.00546e-05,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      }
+    }
+  },
+  "normalized_log_sha256": "0eb822f91100dc44bd70e12a4e83de653774d4fabcec679779c1ee28065dd728",
+  "parser": "optimization_report",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "otimizacao_2026-03-20_16-51-16.txt",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

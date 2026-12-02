@@ -416,6 +416,13 @@
     "original": "18530ef8dd9e55a43d5ee1d0f0498cd9fe1adae62bc065ffff08ad4d37a2164c",
     "transferred": "4076375a489ee28791cfb0ff2a2948b66ae76308b3dbaf574d97a5de5df4973b"
   },
+  "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp": {
+    "edits": [
+      "removed six unused standard-property loader declarations/calls; replaced preceding comment; original zero Gibbs-standard vectors unchanged"
+    ],
+    "original": "d63204081590bece753a6fc9b406872060078f95b0122f77aa301e9f25b4fdc0",
+    "transferred": "b6bf5041df062c483117a84564d7d1c22bec4c05610f86b68ef814f2bb0115af"
+  },
   "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp": {
     "edits": [
       "made three include and database paths relative"
@@ -441,6 +448,11 @@
     "edits": [],
     "original": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6",
     "transferred": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6"
+  },
+  "tests/references/gibbs_k_no3.historical.json": {
+    "edits": [],
+    "original": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb",
+    "transferred": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb"
   },
   "tests/references/pabsch_water_co2_ca_cl2.current.json": {
     "edits": [],
