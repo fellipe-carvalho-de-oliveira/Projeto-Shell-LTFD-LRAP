@@ -1,0 +1,84 @@
+\chapter{Notação, espécies e convenções}
+\label{ch:notacao}
+
+Esta seção padroniza a notação usada nas duas estratégias (Lei de ação das massas -- LMA, e minimização de Gibbs -- GEM).
+A intenção é garantir consistência entre: (i) o equacionamento termodinâmico (fugacidades/atividades),
+(ii) as restrições de conservação (elementos e carga), e (iii) a ordem de espécies usada em cada parte do código.
+
+\section{Sistema, fases e vetores de composição}
+
+Considera-se o sistema reativo bifásico (líquido $L$ e vapor $V$) do conjunto de espécies:
+\[
+\mathcal{S}=\{\ce{H2O},\ce{CO2},\ce{H+},\ce{OH-},\ce{HCO3-},\ce{CO3^2-}\}.
+\]
+Seja $n_s$ o número de espécies e defina os vetores de número de mols em cada fase:
+\begin{equation}
+\nvec^{L} = (n^{L}_1,\ldots,n^{L}_{n_s})^{\mathsf{T}}, 
+\qquad
+\nvec^{V} = (n^{V}_1,\ldots,n^{V}_{n_s})^{\mathsf{T}}.
+\end{equation}
+As quantidades totais são $\nvec = \nvec^{L}+\nvec^{V}$ e, quando conveniente, usa-se o vetor de frações molares em cada fase
+\begin{equation}
+\xvec^{\alpha} = \frac{\nvec^{\alpha}}{\sum_{i=1}^{n_s} n_i^{\alpha}}, 
+\qquad \alpha\in\{L,V\}.
+\end{equation}
+
+\section{Ordem de espécies: \emph{solver-order} vs \emph{stoich-order}}
+
+No texto e no código podem coexistir duas ordenações:
+\begin{itemize}
+  \item \textbf{solver-order}: ordem do vetor de decisão do algoritmo (por exemplo, as espécies efetivamente otimizadas/atualizadas no Newton ou no GEM);
+  \item \textbf{stoich-order}: ordem canônica da matriz estequiométrica e dos vetores de balanço elementar/carga.
+\end{itemize}
+
+Quando necessário, define-se uma permutação (matriz de seleção) $\mathbf{P}$ tal que
+\begin{equation}
+\nvec_{\text{stoich}} = \mathbf{P}\, \nvec_{\text{solver}},
+\qquad
+\nvec_{\text{solver}} = \mathbf{P}^{\mathsf{T}} \nvec_{\text{stoich}},
+\end{equation}
+onde $\mathbf{P}$ contém exatamente um ``1'' por linha e por coluna, e zeros caso contrário.
+
+\section{Balanços de elementos e eletroneutralidade}
+
+Sejam $n_e$ elementos químicos conservados (aqui, tipicamente $\{ \mathrm{H},\mathrm{O},\mathrm{C}\}$).
+A matriz de composição elementar $\A\in\mathbb{Z}^{n_e\times n_s}$ é definida por
+\begin{equation}
+A_{k i} = \text{número de átomos do elemento $k$ na espécie $i$}.
+\end{equation}
+O vetor de totais elementares $\mathbf{b}\in\mathbb{R}^{n_e}$ é
+\begin{equation}
+\mathbf{b} = \A\,\nvec.
+\end{equation}
+
+Para carga elétrica, define-se o vetor de cargas $\zvec\in\mathbb{Z}^{n_s}$ (por exemplo, $z_{\ce{H+}}=+1$, $z_{\ce{CO3^2-}}=-2$, etc.).
+A eletroneutralidade na fase aquosa é imposta como
+\begin{equation}
+\zvec^{\mathsf{T}} \nvec^{L} = 0,
+\end{equation}
+ou, de forma equivalente, na base \emph{stoich-order}.
+
+\section{Fugacidade, atividade e potenciais químicos}
+
+Denote por $\hat{f}_i^{\alpha}$ a fugacidade (ou fugacidade efetiva) da espécie $i$ na fase $\alpha$.
+O potencial químico parcial é
+\begin{equation}
+\mu_i^{\alpha} = \mu_i^{\circ,\alpha} + \R T \ln a_i^{\alpha},
+\end{equation}
+em que $a_i^{\alpha}$ é a atividade (ou função de fugacidade compatível com o modelo).
+Quando o modelo fornece diretamente $\hat{f}_i^{\alpha}$, usa-se $a_i^{\alpha}\propto \hat{f}_i^{\alpha}$, conforme detalhado nos capítulos de LMA e GEM. As equações de estado usadas neste trabalho foram PC-SAFT e ePC-SAFT.
+
+\section{Lei de ação das massas e reações independentes}
+
+Para um conjunto de $n_r$ reações independentes com matriz estequiométrica $\boldsymbol{\nu}\in\mathbb{Z}^{n_s\times n_r}$,
+a lei de ação das massas pode ser escrita como
+\begin{equation}
+\ln K_r(T,P) = \sum_{i=1}^{n_s} \nu_{i r} \ln a_i,
+\qquad r=1,\ldots,n_r.
+\end{equation}
+No GEM, a mesma informação pode ser embutida em potenciais padrão aparentes $\mu_i^{\circ,\text{app}}$, construídos de modo que
+\begin{equation}
+\boldsymbol{\nu}^{\mathsf{T}} \boldsymbol{\mu}^{\circ,\text{app}} = -\R T \,\ln \mathbf{K},
+\end{equation}
+resolvido, por exemplo, via SVD (capítulo GEM).
+
