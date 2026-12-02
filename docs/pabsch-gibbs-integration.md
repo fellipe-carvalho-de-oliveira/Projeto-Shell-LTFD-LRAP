@@ -46,3 +46,29 @@ Elapsed time is the final cumulative report time, not the sum of intermediate cu
 ## Remote pilot — 2026-12-02
 
 Run [46949967018](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46949967018), commit 6e84bbb: real KNO3 producer completed, all 18 fractions passed (max absolute deviation 2e-11), then the actual consumer completed. The three local-vs-isofugacity differences were 6.4857657955e-7, 1.2282490879e-6, 2.8035898736e-7; all exceed 1e-12. Max chemical potential difference 0.000170010755; max molality delta 2.6446e-6. No numerical settings changed. Scientific failure, not an execution failure.
+
+## Reconciliation of all eight integrated cases (original scope)
+
+Run [46955253660](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46955253660), job 143727617227: all eight migrated consumers compiled and executed all 211 points. All fresh producer tables passed their original numeric tolerances; NaCl/KCl still reported the original squared-change failure. The integrated comparator uses the newly calculated feed and does not assert reproduction of the old Gibbs metrics with a different feed. All eight integrated CTests failed their original scientific checks. From the 211 printed per-case differences, 210 exceed the original 1e-12 criterion; one KCl point is within it (this alone is not a complete convergence-status audit).
+
+| Salt | Points | Historical max local vs flash | Fresh integrated max local vs flash | Fresh max abs(muL-muV) | Fresh max molality deviation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NaCl | 47 | 5.2613144462e-5 | 1.6813026634e-6 | 3.0166035000001035e-4 | 6.4248e-6 |
+| KCl | 37 | 4.6749328921e-5 | 1.4957509255e-6 | 1.6459161000000055e-4 | 6.7047e-6 |
+| MgCl2 | 4 | 7.2562981879e-5 | 8.8687755251e-8 | 2.036799999771688e-6 | 1.876e-7 |
+| CaCl2 | 8 | 7.0578994028e-5 | 6.7868580998e-8 | 2.468420000012461e-6 | 2.895e-7 |
+| NaNO3 | 24 | 1.7919240625e-6 | 1.1106861675e-7 | 7.973112000000254e-5 | 6.691e-7 |
+| KNO3 | 3 | 3.1195155955e-6 | 1.2282490879e-6 | 1.7001075500000518e-4 | 2.6446e-6 |
+| Mg(NO3)2 | 8 | 2.2898391589e-6 | 1.1369473081e-6 | 4.02641322999997e-4 | 4.2677e-6 |
+| NaHCO3 | 80 | 7.7430600082e-7 | 7.4851206261e-7 | 4.951113660000006e-4 | 6.215e-7 |
+
+The maximum composition discrepancy is smaller in each fresh integrated series, but different feeds prevent causal attribution or a claim of numeric regression equivalence. All 211 historical cases already failed the original local-vs-flash criterion. Distinguish pre-existing scientific limitations from migration defects.
+
+The researcher has delimited the project to the original Drive inventory. A new optional **same-input replay** wrapper, `tests/replay_gibbs_historical.py` (a2772f9), verifies the original input SHA-256, copies the original bytes into a disposable case tree, executes the migrated Gibbs executable, compares its eight existing metrics using the saved regression tolerances, and reports regression and original scientific criteria separately. It does not replace the real-producer integrated test, publish raw feeds, change the solver, or change historical tolerances. The wrapper's replay has not yet been executed with the externally supplied historical inputs. Example from the repository root, after CMake build:
+
+```sh
+python3 tests/replay_gibbs_historical.py --case k_no3 \
+  --historical-input /path/to/original/molFracEquilibrium.dat build/gibbs_k_no3
+```
+
+A nonzero result is retained when either regression or scientific criteria fail; the two statuses distinguish the failure classes. Paths in the example are user-supplied, not hard-coded in the software. No new global stability investigation is required for the original migration scope.
