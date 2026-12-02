@@ -54,18 +54,18 @@ O [manifesto da inspeção](../../import-manifest.json) lista os 127 arquivos ca
 
 ## Inventário dos executáveis
 
-Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. Três diagnósticos já estão no GitHub.
+Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem 35 candidatos. Foram encontrados 26 resumos locais distintos e nove referências ainda a verificar. 18 executáveis científicos estão incorporados; verificar PROJECT_STATE.md para o estado de validação.
 
 ### Equilíbrio químico e de fases
 
 | Executável | Referência e situação |
 | --- | --- |
-| `Chemical_and_Phase_Equilibrium/water_co2/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `Chemical_and_Phase_Equilibrium/water_co2_KCl/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `Chemical_and_Phase_Equilibrium/water_co2_NaCl/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `Chemical_and_Phase_Equilibrium/water_co2/main.cpp` | Validado: 37 pontos, regressão remota aprovada. |
+| `Chemical_and_Phase_Equilibrium/water_co2_KCl/main.cpp` | Validado: 2 pontos, regressão remota aprovada. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaCl/main.cpp` | Validado: 3 pontos, regressão remota aprovada. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp` | Importado: 29 pontos reproduzidos, caso 23 falha eletroneutralidade. |
+| `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp` | Importado: 29 pontos; regressão e consistência pendentes. |
+| `Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp` | Importado: 37 pontos; regressão e consistência pendentes. |
 | `Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/mainCo2reservoir.cpp` | Referência própria a verificar. |
 
 ### Série de Pabsch
@@ -74,14 +74,14 @@ Caminhos relativos a `examples/pcsaft/cpp/`. O recorte inicial da inspeção tem
 | --- | --- |
 | `electrolytes_pabsch_et_al/CO2 solubility in function of molality/main.cpp` | Resumo local salvo. Validação remota pendente. |
 | `electrolytes_pabsch_et_al/water_co2/main.cpp` | Referência própria a verificar. |
-| `electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2_k+_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2_k+_no3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2_mg+2_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2_mg+2_no3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2_na+_HCO3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2_na+_cl-/main.cpp` | Resumo local salvo. Validação remota pendente. |
-| `electrolytes_pabsch_et_al/water_co2_na+_no3-/main.cpp` | Resumo local salvo. Validação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp` | Importado: 8 pontos, referência auditada; investigação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_k+_cl-/main.cpp` | Importado: 37 pontos, referência auditada; investigação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_k+_no3-/main.cpp` | Importado: 3 pontos, referência auditada; investigação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_mg+2_cl-/main.cpp` | Importado: 4 pontos, referência auditada; investigação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_mg+2_no3-/main.cpp` | Importado: 8 pontos, referência auditada; investigação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_na+_HCO3-/main.cpp` | Importado: 80 pontos, referência auditada; investigação remota pendente. |
+| `electrolytes_pabsch_et_al/water_co2_na+_cl-/main.cpp` | Importado: 47 pontos reproduzidos, oito não convergidos pelo critério original. |
+| `electrolytes_pabsch_et_al/water_co2_na+_no3-/main.cpp` | Importado: 24 pontos, referência auditada; investigação remota pendente. |
 
 ### Minimização de Gibbs
 

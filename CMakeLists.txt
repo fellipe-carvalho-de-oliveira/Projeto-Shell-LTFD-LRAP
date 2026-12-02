@@ -157,14 +157,24 @@ if(BUILD_TESTING)
         TIMEOUT 3600 LABELS investigation
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;ENABLE_THERMO_DEBUG=0;Z_CO2_OVERALL=0.1")
 
-    # The published Pabsch NaCl case runs in an isolated relative-path tree.
-    add_executable(pabsch_water_co2_na_cl "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_cl-/main.cpp")
-    target_link_libraries(pabsch_water_co2_na_cl PRIVATE equilibrium)
-    add_test(NAME pabsch_water_co2_na_cl COMMAND "${Python3_EXECUTABLE}"
-        "${PROJECT_SOURCE_DIR}/tests/check_pabsch_nacl.py" "$<TARGET_FILE:pabsch_water_co2_na_cl>")
-    set_tests_properties(pabsch_water_co2_na_cl PROPERTIES
-        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
-        TIMEOUT 1800 LABELS investigation)
+    # Register all published salted Pabsch flash cases with isolated runtime trees.
+    function(add_pabsch_case name directory)
+        add_executable(${name} "examples/pcsaft/cpp/electrolytes_pabsch_et_al/${directory}/main.cpp")
+        target_link_libraries(${name} PRIVATE equilibrium)
+        add_test(NAME ${name} COMMAND "${Python3_EXECUTABLE}"
+            "${PROJECT_SOURCE_DIR}/tests/check_pabsch_nacl.py" --case "${name}" "$<TARGET_FILE:${name}>")
+        set_tests_properties(${name} PROPERTIES
+            WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
+            TIMEOUT 1800 LABELS investigation)
+    endfunction()
+    add_pabsch_case(pabsch_water_co2_na_cl "water_co2_na+_cl-")
+    add_pabsch_case(pabsch_water_co2_k_cl "water_co2_k+_cl-")
+    add_pabsch_case(pabsch_water_co2_mg_cl2 "water_co2_mg+2_cl-")
+    add_pabsch_case(pabsch_water_co2_ca_cl2 "water_co2_ca+2_cl-")
+    add_pabsch_case(pabsch_water_co2_na_no3 "water_co2_na+_no3-")
+    add_pabsch_case(pabsch_water_co2_k_no3 "water_co2_k+_no3-")
+    add_pabsch_case(pabsch_water_co2_mg_no3 "water_co2_mg+2_no3-")
+    add_pabsch_case(pabsch_water_co2_na_hco3 "water_co2_na+_HCO3-")
 
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")

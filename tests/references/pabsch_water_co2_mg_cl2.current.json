@@ -1,0 +1,60 @@
+{
+  "case_name": "electrolytes_pabsch_et_al.water_co2_mg_cl2",
+  "case_path": "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_mg+2_cl-",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "column_count": 6,
+    "row_count": 4,
+    "rows": [
+      [
+        0.93810815013,
+        0.01119100689,
+        0.03380056199,
+        0.016900280995,
+        0.017805582563,
+        0.98219441744
+      ],
+      [
+        0.89541235594,
+        0.0078010182122,
+        0.064524417231,
+        0.032262208615,
+        0.016111769576,
+        0.98388823042
+      ],
+      [
+        0.93970123922,
+        0.0095118179608,
+        0.033857961882,
+        0.016928980941,
+        0.056596951375,
+        0.94340304863
+      ],
+      [
+        0.89649185599,
+        0.0066048331916,
+        0.064602207213,
+        0.032301103607,
+        0.051864696433,
+        0.94813530357
+      ]
+    ]
+  },
+  "normalized_log_sha256": "1394df3e82dc389a02e832bb6bfc6dd6e5ff39834598964b23c67a4c425ded48",
+  "parser": "numeric_table",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "output.dat",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}

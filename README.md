@@ -37,7 +37,7 @@ ctest --test-dir build -L '^investigation$' --no-tests=error --output-on-failure
 ```
 
 
-The investigations currently include Born, NaHCO3 and both reactive Gibbs variants. They are not marked expected-fail, skipped or allowed to fail silently. New tests without remote approval evidence remain in the investigation category. Promotion requires documented evidence under the original acceptance criteria and resolution of relevant scientific issues.
+The investigations currently include Born, NaHCO3, both reactive Gibbs variants and the Pabsch flash cases. They are not marked expected-fail, skipped or allowed to fail silently. New tests without remote approval evidence remain in the investigation category. Promotion requires documented evidence under the original acceptance criteria and resolution of relevant scientific issues.
 
 ## Third-party components
 
@@ -68,7 +68,9 @@ ctest --test-dir build -R '^water_co2$' --output-on-failure
 
 ## Pabsch nonreactive electrolyte flash
 
-The NaCl example uses 47 conditions in the order of Table S2, Pabsch et al. (2020), supporting information (DOI 10.1021/acs.jced.0c00704). Its saved reference contains all six mole fractions per point. The original input order includes repeated conditions. Four fixed local paths were replaced with project-relative paths; equations and stopping criteria are unchanged. The isolated test checks the table and the original printed squared-change stopping criterion, not an independent isofugacity residual. The case remains under investigation until its remote result is verified. Run the test with CTest using the name pabsch_water_co2_na_cl.
+The eight salted examples use all 211 conditions in the order of Tables S2–S9, Pabsch et al. (2020), supporting information (DOI 10.1021/acs.jced.0c00704). Their saved references contain all 1266 mole fractions. Four fixed local paths per source were replaced with project-relative paths; equations and stopping criteria are unchanged. The isolated tests check the table, physical normalization, charge and molality equation, and the original reported iteration criterion or status. They do not establish independent isofugacity.
+
+NaCl reproduced all 282 saved values remotely, but eight of 47 points missed its original squared-change stopping criterion. The successive-substitution routine also contains a source-level issue in the vapor-composition stopping condition. All eight cases remain in scientific investigation. See [the audit](docs/pabsch-validation.md). The two remaining Pabsch executables (binary and solubility versus molality) still require their own reference assessment.
 
 ## Project handoff
 

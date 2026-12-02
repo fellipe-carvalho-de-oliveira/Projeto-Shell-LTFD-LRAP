@@ -19,8 +19,8 @@ on:
       - 'tests/references/water_co2_minG.current.json'
       - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/**'
       - 'tests/references/water_co2_NaHCO3_minG.current.json'
-      - 'examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_cl-/**'
-      - 'tests/references/pabsch_water_co2_na_cl.current.json'
+      - 'examples/pcsaft/cpp/electrolytes_pabsch_et_al/**'
+      - 'tests/references/pabsch_*.current.json'
       - 'tests/check_pabsch_nacl.py'
       - 'CMakeLists.txt'
       - '.github/workflows/scientific-investigations.yml'
@@ -33,7 +33,7 @@ jobs:
   scientific:
     name: Scientific investigations - strict tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 300
     defaults:
       run:
         working-directory: portable checkout

@@ -360,12 +360,61 @@
     "original": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed",
     "transferred": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed"
   },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "6d9401ab6d339c3f3cd43ded2da8548c464893bb7a96fb2ee1ff9bcf0171f149",
+    "transferred": "bdc3cf11831440c19d7f512455ca8ba9686784aeeeb1d2d9436d3ca6d725de7b"
+  },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_k+_cl-/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "36569f6611d6ff780902244fbfe0085a64e9dc826b94ca47ddfb60c1263360e8",
+    "transferred": "4325914461bc1b1919c466af24ee0b3a4a9a87fcd03597ee2d135717ed77d466"
+  },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_k+_no3-/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "d42a0961d837d265fce1254c8551099252ac57ae6aeecc5ec5a0f4eaac1b6a55",
+    "transferred": "39eb50b534fc5b71f6c3fe7f352a3e92bcd915b62a09f9010d210d356f986882"
+  },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_mg+2_cl-/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "bd2ec746bdffeaa0bb032f9f94a2a63b5401c7763d8c6ee4952378f2a6d4a6d5",
+    "transferred": "664390deb90b0f66469e30040dc8b632e3a9bbb1f1bcd9ee8ef3d6b83884a352"
+  },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_mg+2_no3-/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "acac3e1e1c753a84890ec79aa7e599026ce590a67e05f6f6ff2834d56856fcaa",
+    "transferred": "7d1f6e61258658242a6c06ee135eff5e81e6d1d636171de58a3a9296fdd7d809"
+  },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_HCO3-/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "41a4fc853b0c41f5ed4cb679564f4ec39a5814ffb90b21bd25b1f6f8031a61e1",
+    "transferred": "8e245e55497132ab83e737557f00b658d27217eac94612477cbae6197e58bb30"
+  },
   "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_cl-/main.cpp": {
     "edits": [
       "converted three absolute includes and one database path to project-relative paths"
     ],
     "original": "c7dd4f01ec8157d0a0703a865e1253440d7cb93babaa43575c6418eda5d65ed0",
     "transferred": "db412d6975ad3c87ff5bebf5bececbf6b623464d417a7748d466c6e3c3747e74"
+  },
+  "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_na+_no3-/main.cpp": {
+    "edits": [
+      "converted three absolute includes and one database path to project-relative paths"
+    ],
+    "original": "18530ef8dd9e55a43d5ee1d0f0498cd9fe1adae62bc065ffff08ad4d37a2164c",
+    "transferred": "4076375a489ee28791cfb0ff2a2948b66ae76308b3dbaf574d97a5de5df4973b"
   },
   "examples/pcsaft/cpp/teste_kij_as_func_of_T/water_co2_na+_cl-/main.cpp": {
     "edits": [
@@ -393,10 +442,45 @@
     "original": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6",
     "transferred": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6"
   },
+  "tests/references/pabsch_water_co2_ca_cl2.current.json": {
+    "edits": [],
+    "original": "e80f015337d58ee721d94d82b6a9bc689a4cd3a556839e751cad570bab85fe1a",
+    "transferred": "e80f015337d58ee721d94d82b6a9bc689a4cd3a556839e751cad570bab85fe1a"
+  },
+  "tests/references/pabsch_water_co2_k_cl.current.json": {
+    "edits": [],
+    "original": "ae9ada1da7dcca0e1fe60c4e18de75ccd30a288a559cf128365879bbe517a71f",
+    "transferred": "ae9ada1da7dcca0e1fe60c4e18de75ccd30a288a559cf128365879bbe517a71f"
+  },
+  "tests/references/pabsch_water_co2_k_no3.current.json": {
+    "edits": [],
+    "original": "a5e2d9c64092bf87728ad1aaaacc0c630ab5a1bea15a1189c0c542c45ff351d0",
+    "transferred": "a5e2d9c64092bf87728ad1aaaacc0c630ab5a1bea15a1189c0c542c45ff351d0"
+  },
+  "tests/references/pabsch_water_co2_mg_cl2.current.json": {
+    "edits": [],
+    "original": "c5d6910986f0e6300b58c0b29495db23688ed904d84e4d40c6ad32a9011c968e",
+    "transferred": "c5d6910986f0e6300b58c0b29495db23688ed904d84e4d40c6ad32a9011c968e"
+  },
+  "tests/references/pabsch_water_co2_mg_no3.current.json": {
+    "edits": [],
+    "original": "69ad5a2c64994cdaa7a76c6167ce8110c425a82e4dfbf7c2f3678368c40e6351",
+    "transferred": "69ad5a2c64994cdaa7a76c6167ce8110c425a82e4dfbf7c2f3678368c40e6351"
+  },
   "tests/references/pabsch_water_co2_na_cl.current.json": {
     "edits": [],
     "original": "e3523d2424659f03fedd3fabeec646b535a68c0b112cbe58f27f080d725d72c6",
     "transferred": "e3523d2424659f03fedd3fabeec646b535a68c0b112cbe58f27f080d725d72c6"
+  },
+  "tests/references/pabsch_water_co2_na_hco3.current.json": {
+    "edits": [],
+    "original": "a116ce20ff2657b95f59a96121ad0f1a9ce6e6b00544ca08394e6acf35c30345",
+    "transferred": "a116ce20ff2657b95f59a96121ad0f1a9ce6e6b00544ca08394e6acf35c30345"
+  },
+  "tests/references/pabsch_water_co2_na_no3.current.json": {
+    "edits": [],
+    "original": "0db0417f8615f7b10d7dd0e7bb8d487ad263e9b50ba6b5345428ae3accf9e385",
+    "transferred": "0db0417f8615f7b10d7dd0e7bb8d487ad263e9b50ba6b5345428ae3accf9e385"
   },
   "tests/references/water_co2.current.json": {
     "edits": [],

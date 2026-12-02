@@ -1,0 +1,52 @@
+{
+  "case_name": "electrolytes_pabsch_et_al.water_co2_k_no3",
+  "case_path": "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_k+_no3-",
+  "commands": {
+    "build": [
+      "make",
+      "-B"
+    ],
+    "run": [
+      "./main"
+    ]
+  },
+  "metrics": {
+    "column_count": 6,
+    "row_count": 3,
+    "rows": [
+      [
+        0.96491124591,
+        0.00032246154515,
+        0.01738314627,
+        0.01738314627,
+        0.071182037507,
+        0.92881796249
+      ],
+      [
+        0.93248745054,
+        0.00031645939073,
+        0.033598045036,
+        0.033598045036,
+        0.06958848117,
+        0.93041151883
+      ],
+      [
+        0.90217172894,
+        0.00031101322678,
+        0.048758628915,
+        0.048758628915,
+        0.068326221096,
+        0.9316737789
+      ]
+    ]
+  },
+  "normalized_log_sha256": "1721cbc1a55862cf4c7fea38c1dbd66b38d0886aee72596bfb368f7305e68eaf",
+  "parser": "numeric_table",
+  "return_code": 0,
+  "schema_version": 1,
+  "source": "output.dat",
+  "tolerances": {
+    "abs": 1e-08,
+    "rel": 1e-06
+  }
+}
