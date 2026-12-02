@@ -76,10 +76,25 @@ endif()
 # Compile the original equilibrium, reaction and standard-property implementation.
 add_library(equilibrium STATIC
     Utilities/equilibrium/equilibrium.cpp
+    Utilities/equilibrium/bubble_parameter_derivatives.cpp
+    Utilities/equilibrium/flash_parameter_derivatives.cpp
     Utilities/equilibrium/reaction.cpp
     Utilities/standardProperties/standardProp.cpp
 )
 target_link_libraries(equilibrium PUBLIC pcsaft direct quadrature odrpack)
+
+# Compile the remaining original utilities without changing their equations.
+add_library(cce STATIC
+    Utilities/cce/cce.cpp
+    Utilities/cce/relative_volume_parameter_derivatives.cpp
+)
+target_link_libraries(cce PUBLIC equilibrium)
+
+add_library(saturation STATIC Utilities/saturation/saturation.cpp)
+target_link_libraries(saturation PUBLIC pcsaft direct odrpack)
+
+add_library(statistical_analysis STATIC Utilities/statistical_analysis/statistical_analysis.cpp)
+target_link_libraries(statistical_analysis PUBLIC pcsaft)
 
 # Register the diagnostics with their original database lookup directories.
 include(CTest)
@@ -246,8 +261,8 @@ if(BUILD_TESTING)
 
 
     # Legacy CCE and reaction-constant diagnostics; no historical tolerance was saved.
-    add_executable(cce_methanol_isobutane "examples/pcsaft/cpp/Implementation_tests/CCE/cce.cpp" Utilities/cce/cce.cpp)
-    target_link_libraries(cce_methanol_isobutane PRIVATE equilibrium)
+    add_executable(cce_methanol_isobutane "examples/pcsaft/cpp/Implementation_tests/CCE/cce.cpp")
+    target_link_libraries(cce_methanol_isobutane PRIVATE cce)
     add_test(NAME cce_methanol_isobutane COMMAND "${Python3_EXECUTABLE}"
         "${PROJECT_SOURCE_DIR}/tests/check_cce_logk.py" --case cce "$<TARGET_FILE:cce_methanol_isobutane>")
     set_tests_properties(cce_methanol_isobutane PROPERTIES WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
