@@ -188,9 +188,24 @@ Cálculo independente auxiliar com a matriz inteira de estequiometria impressa n
 
 Convenção física: o primeiro valor -13.99480 para H2O(l) <=> H+(aq)+OH-(aq) a 298.15 K gera delta G de 34692.51 J/mol se interpretado como ln K, ou 79882.45 J/mol se interpretado como log10 K. A segunda interpretação é compatível com o pKw usual; confirmar fonte, estado padrão e convenção dos nove valores antes de alterar entradas. Não alterar equações, constantes nem tolerâncias originais.
 
+## Protótipo SVD direto para logK — 2026-12-02
+
+O protótipo experimental está em [research/logk_svd](research/logk_svd), separado da configuração principal e sem alteração de reaction.cpp, fontes originais, referências históricas ou tolerâncias existentes. Usa DGELSS (https://www.netlib.org/lapack/lapack_routine/dgelss.f), LAPACK LP64, com ponte Fortran ISO_C_BINDING, descoberta por CMake e corte relativo experimental eps*max(m,n). Não se forma A^T A. Não se exige LAPACK para compilar a biblioteca original. A matriz 9 x 16 foi transcrita do log Actions 46955253660, mantendo a ordem das espécies e as nove entradas. Usou-se o valor de R exatamente como definido no projeto (8.314462618 J/(mol K)) e a interpretação legada lnK, para isolar a questão numérica.
+
+Validação auxiliar real: GCC/gfortran 14.2.0, CMake Release, BLAS/LAPACK do sistema, 8 casos sintéticos (quadrado, subdeterminado, posto deficiente compatível e incompatível, sobredeterminado incompatível, matriz nula, escala singular pequena, escala global pequena) e caso estequiométrico: todos passaram. CTest 1/1. Posto 9, norma 31787.6943652114 J/mol, resíduo euclidiano 7.63813122454472e-11 J/mol. Valores singulares: 4.117514765258743, 2.299254898773501, 1.962380564507374, 1.500135965134152, 1.445860136762057, 1.204507103040833, 1.05678984577996, 1, 0.9999999999999991. Os três blobs publicados foram conferidos por identidade com os fontes compilados (CMakeLists.txt efcdf7606948f0849620eab7cf600d1ec69ba2ad; bridge.f90 9ba1d65000615c77f994098f111cbe38574453ef; candidate.cpp dea3f21b448b8eb50fa3976d8f588aab5eb9bc20). Commits 55343e7, 4cb98d0 e ad5507c. Workflow experimental independente em 02bd2ca; execução remota ainda a conferir.
+
+Reprodução a partir da raiz:
+```sh
+cmake -S research/logk_svd -B build/logk-svd -DCMAKE_BUILD_TYPE=Release
+cmake --build build/logk-svd --parallel 2
+ctest --test-dir build/logk-svd --output-on-failure
+```
+
+O experimento prova a alternativa para este caso e os exemplos sintéticos, não uma aprovação da biblioteca reativa. Antes de promover: auditar todos os chamadores de solve_linear_svd, testar matrizes mal condicionadas e limites de posto, distinguir sistemas incompatíveis de soluções de mínimos quadrados admissíveis, definir política de corte e dependência/portabilidade, obter autorização específica para substituição do algoritmo e reexecutar regressões. Confirmar ainda a fonte/convenção física de cada constante antes de qualquer conversão log10/ln.
+
 ## Retomada
 
-1. Conferir as execuções dos commits e5cf08f e d2a797a, em especial o diagnóstico logK corrigido; os resultados de 0432543 estão reconciliados acima. Manter a investigação científica aberta; não promover apenas por reprodução de tabela.
+1. Conferir o workflow experimental do commit 02bd2ca e as execuções dos commits e5cf08f e d2a797a, em especial o diagnóstico logK corrigido; os resultados de 0432543 estão reconciliados acima. Manter a investigação científica aberta; não promover apenas por reprodução de tabela.
 2. Conferir os novos testes pabsch_co2_solubility e pabsch_water_co2. Para o binário, obter beta, log bruto, vínculo com o fonte e critérios próprios antes de qualquer promoção. 
 3. Conferir os oito testes integrados Pabsch/Gibbs, distinguindo falhas de produtor, consumidor e critério local/isofugacidade; não promover sem evidência científica.
 4. Investigar Born, eletroneutralidade NaHCO3 caso 23, as duas variantes reativas Gibbs e os critérios Pabsch (variação quadrática e condição dy0). Não alterar algoritmos ou tolerâncias sem autorização. Triar saídas antigas do mainCo2reservoir.cpp para referência própria; confirmar convenção e fonte dos logK, CCE e proveniência de standardProps.yaml.
