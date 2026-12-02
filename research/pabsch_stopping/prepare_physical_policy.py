@@ -108,8 +108,8 @@ bool pabsch_physical_state(const Vec<double>& x, const Vec<double>& y,
   bool legacy_step=false;
   pabsch_capture_roots=true;""")
         if name.endswith("3"):
-            legacy_end="  }while ((count < nMaxIter) && (err2 > tol2));"
-            fn=once(fn,legacy_end,("  }while (count < nMaxIter);" if physical else legacy_end)+
+            legacy_end="  }while ((count < nMaxIter) && (err2 > tol2)); "
+            fn=once(fn,legacy_end,("  }while (count < nMaxIter);" if physical else legacy_end.rstrip())+
                     "\n  legacy_step=std::isfinite(err2) && err2<=tol2;")
         else:
             old="if ((std::fabs(dx0) < tol) && (std::fabs(dy0) < tol) && (norm(diffElec,0) < tol)) break;"
