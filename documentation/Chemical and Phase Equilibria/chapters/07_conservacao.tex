@@ -1,0 +1,318 @@
+\chapter{Conservação (elementos e carga)}
+\label{ch:conservacao}
+
+Este capítulo unifica as demonstrações/verificações de conservação presentes nos textos originais.
+O objetivo é deixar explícito que o algoritmo (seja LMA ou GEM) preserva:
+(i) os balanços de elementos ($\A\,\nvec=\mathbf{b}$) e
+(ii) a eletroneutralidade (carga líquida nula na fase aquosa), conforme definido no Cap.~\ref{ch:notacao}.
+
+\section{Resumo (GEM)}
+
+\label{ap:conservacao}
+
+Como as restrições incluem explicitamente:
+\[
+\A\,\big(\nvec^{L} + \mathbf{E}\nvec^{V}\big)=\A\,\mathbf{t},
+\qquad
+\zvec^{\mathsf{T}}\nvec^{L} = 0,
+\]
+qualquer solução viável do problema de minimização preserva o
+inventário total de átomos (C, H, O) e a eletroneutralidade global do líquido.
+A conservação não depende do método numérico, mas sim da forma das
+restrições impostas ao otimizador.
+
+\section{Demonstração de conservação de átomos (LMA)}
+\label{sec:atoms_conservation}
+
+Nesta seção mostramos, de forma geral, que o sistema de equações usado no solver (com coordenadas de reação e partição líquido--vapor) preserva a conservação do número de átomos para cada elemento químico.
+
+\section{Notação}
+
+Considere o conjunto de espécies do líquido (na ordem do solver)
+\[
+\mathcal{S}_L=\{\ce{H2O},\,\ce{CO2(aq)},\,\ce{H+},\,\ce{OH-},\,\ce{HCO3-},\,\ce{CO3^2-}\},
+\]
+e as espécies do vapor
+\[
+\mathcal{S}_V=\{\ce{H2O},\,\ce{CO2}\}.
+\]
+
+Defina os vetores de moles
+\[
+\nvec^{L}\in\mathbb{R}^{6},\qquad \nvec^{V}\in\mathbb{R}^{2},
+\]
+e o vetor de extensões de reação
+\[
+\boldsymbol{\xi}\in\mathbb{R}^{R},\qquad (R=3 \text{ no sistema carbonato + água}).
+\]
+
+A matriz estequiométrica do líquido é
+\[
+\boldsymbol{\nu}\in\mathbb{R}^{6\times R},\qquad \nu_{i,r}=\text{coeficiente estequiométrico da espécie }i\in\mathcal{S}_L \text{ na reação }r.
+\]
+Com a convenção usual: reagentes com \(\nu<0\) e produtos com \(\nu>0\).
+
+Defina também o vetor de totais (alimentação global) na mesma base das espécies líquidas,
+\[
+\mathbf{t}\in\mathbb{R}^{6},
+\]
+onde \(t_i\) representa o total global da espécie \(i\) antes de redistribuição entre fases e reações (ex.: \(t_{\ce{H2O}}\) e \(t_{\ce{CO2(aq)}}\) representam as quantidades globais alimentadas de água e dióxido de carbono no sistema; as espécies iônicas usualmente têm \(t_i=0\)).
+
+Como apenas \ce{H2O} e \ce{CO2} são voláteis no modelo, introduza o operador linear que injeta o vapor no espaço das espécies do líquido:
+\[
+\mathbf{E}\in\mathbb{R}^{6\times 2},\qquad
+\mathbf{E}\nvec^{V}=
+\begin{bmatrix}
+n^{V}_{\ce{H2O}}\\
+n^{V}_{\ce{CO2}}\\
+0\\
+0\\
+0\\
+0
+\end{bmatrix}.
+\]
+Assim, a soma total por espécie global (líquido + vapor, quando aplicável) é representada por \(\nvec^{L}+\mathbf{E}\nvec^{V}\).
+
+\section{Equações de balanço por espécie implementadas}
+
+O solver impõe, para cada espécie líquida \(i\in\mathcal{S}_L\), as equações de balanço (resíduos)
+\[
+\mathbf{F}_{\text{esp}}(\nvec^{L},\nvec^{V},\boldsymbol{\xi})
+=\mathbf{t}+\boldsymbol{\nu}\,\boldsymbol{\xi}-\nvec^{L}-\mathbf{E}\nvec^{V}
+=\mathbf{0}.
+\]
+Ou, componente a componente:
+\[
+t_i+\sum_{r=1}^{R}\nu_{i,r}\,\xi_r-n^{L}_{i}-\left(n^{V}_{i}\ \text{se } i\in\{\ce{H2O},\ce{CO2}\}\right)=0.
+\]
+Essas são exatamente as 6 equações que ``amarram'' as coordenadas de reação \(\boldsymbol{\xi}\) e os números de moles \((\nvec^{L},\nvec^{V})\).
+
+\section{Conservação de átomos: matriz elemento--espécie}
+
+Seja \(\mathcal{E}\) o conjunto de elementos químicos do problema (aqui, tipicamente \(\mathcal{E}=\{\ce{H},\ce{O},\ce{C}\}\)).
+Defina a matriz elemento--espécie do líquido
+\[
+\A\in\mathbb{R}^{|\mathcal{E}|\times 6},\qquad
+A_{e,i}=\text{número de átomos do elemento }e\text{ na espécie }i\in\mathcal{S}_L.
+\]
+Por exemplo, usando \(\mathcal{E}=\{\ce{H},\ce{O},\ce{C}\}\) e a ordem de \(\mathcal{S}_L\) acima,
+\begin{table}[htbp]
+\centering
+\caption{Matriz elemento--espécie \(\A\) para as espécies aquosas (ordem do solver).}
+\label{tab:matriz-A}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccccccc}
+\hline
+ & \ce{H2O} & \ce{CO2(aq)} & \ce{H+} & \ce{OH-} & \ce{HCO3-} & \ce{CO3^2-} \\
+\hline
+\ce{H} & 2 & 0 & 1 & 1 & 1 & 0 \\
+\ce{O} & 1 & 2 & 0 & 1 & 3 & 3 \\
+\ce{C} & 0 & 1 & 0 & 0 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{table}
+(Os íons têm os mesmos átomos que suas fórmulas indicam; a carga não afeta a contagem de átomos.)
+
+\section{Propriedade-chave: reações conservam elementos}
+
+Uma reação química conserva átomos se, para cada elemento \(e\in\mathcal{E}\),
+\[
+\sum_{i\in\mathcal{S}_L} A_{e,i}\,\nu_{i,r}=0,\qquad \forall r=1,\dots,R.
+\]
+Em forma matricial, isso equivale a
+\[
+\A\,\boldsymbol{\nu}=\mathbf{0}.
+\]
+Essa identidade é uma condição estrutural: ela não depende de \(T,P\) nem das incógnitas do solver, apenas da estequiometria usada para montar \(\boldsymbol{\nu}\).
+
+\paragraph{Exemplo com as 3 reações usuais.}
+Se o banco de reações representa, por exemplo:
+\[
+\text{(K1)}\quad \ce{CO2(aq) + H2O <=> H+ + HCO3-},
+\]
+\[
+\text{(K2)}\quad \ce{HCO3- <=> H+ + CO3^2-},
+\]
+\[
+\text{(Kw)}\quad \ce{H2O <=> H+ + OH-},
+\]
+então cada uma conserva \ce{H}, \ce{O} e \ce{C} (verifica-se diretamente somando os átomos em reagentes e produtos), portanto \(\A\boldsymbol{\nu}=\mathbf{0}\).
+
+\section{Prova: o algoritmo conserva átomos}
+
+Partindo das equações de balanço por espécie:
+\[
+\mathbf{t}+\boldsymbol{\nu}\,\boldsymbol{\xi}-\nvec^{L}-\mathbf{E}\nvec^{V}=\mathbf{0}.
+\]
+Multiplique à esquerda por \(\A\):
+\[
+\A\mathbf{t}+\A\boldsymbol{\nu}\,\boldsymbol{\xi}-\A\nvec^{L}-\A\mathbf{E}\nvec^{V}=\mathbf{0}.
+\]
+Usando a propriedade de conservação atômica das reações,
+\[
+\A\boldsymbol{\nu}=\mathbf{0},
+\]
+o termo das reações desaparece:
+\[
+\A\mathbf{t}-\A\nvec^{L}-\A\mathbf{E}\nvec^{V}=\mathbf{0}.
+\]
+Reorganizando,
+\[
+\A\big(\nvec^{L}+\mathbf{E}\nvec^{V}\big)=\A\mathbf{t}.
+\]
+
+\paragraph{Interpretação.}
+O vetor \(\A\mathbf{t}\) é o inventário total de átomos alimentado no sistema (por elemento).
+O vetor \(\A(\nvec^{L}+\mathbf{E}\nvec^{V})\) é o inventário total de átomos presente após a solução, somando o que está no líquido e no vapor (para as espécies voláteis).
+
+Logo, as equações do solver implicam, necessariamente, que o inventário de átomos por elemento é preservado:
+\[
+\boxed{\ \A\big(\nvec^{L}+\mathbf{E}\nvec^{V}\big)=\A\mathbf{t}\ },
+\]
+independentemente do valor de \(\boldsymbol{\xi}\) (desde que \(\boldsymbol{\nu}\) seja elementarmente balanceada), e independentemente de como o Newton itere internamente.
+
+\section{Observação sobre o Newton}
+
+O método de Newton resolve o sistema não linear buscando uma raiz \(\mathbf{F}(\mathbf{X})=\mathbf{0}\).
+Como as equações de balanço por espécie estão explicitamente presentes em \(\mathbf{F}\), qualquer solução convergida satisfaz exatamente
+\[
+\mathbf{t}+\boldsymbol{\nu}\,\boldsymbol{\xi}-\nvec^{L}-\mathbf{E}\nvec^{V}=\mathbf{0},
+\]
+e portanto satisfaz a identidade de conservação atômica demonstrada acima. Em outras palavras: a conservação de átomos não é ``um efeito colateral'' do Newton; ela é uma consequência direta da forma como os resíduos de balanço (com \(\boldsymbol{\nu}\,\boldsymbol{\xi}\)) foram construídos.
+
+\section{Demonstração de conservação de carga elétrica (LMA)}
+\label{sec:charge_conservation}
+
+Nesta seção mostramos que o sistema de equações do solver preserva a conservação da carga elétrica (eletroneutralidade global) de forma estrutural, como consequência direta da estequiometria e das equações de balanço por espécie.
+
+\section{Notação}
+
+Considere as espécies do líquido na ordem do solver
+\[
+\mathcal{S}_L=\{\ce{H2O},\,\ce{CO2(aq)},\,\ce{H+},\,\ce{OH-},\,\ce{HCO3-},\,\ce{CO3^2-}\}.
+\]
+
+Defina o vetor de moles no líquido \(\nvec^{L}\in\mathbb{R}^{6}\), o vetor de moles no vapor \(\nvec^{V}\in\mathbb{R}^{2}\) e as extensões de reação \(\boldsymbol{\xi}\in\mathbb{R}^{R}\) (\(R=3\)).
+
+A matriz estequiométrica do líquido é \(\boldsymbol{\nu}\in\mathbb{R}^{6\times R}\), com \(\nu_{i,r}\) o coeficiente estequiométrico da espécie \(i\in\mathcal{S}_L\) na reação \(r\).
+
+Como apenas \ce{H2O} e \ce{CO2} aparecem no vapor, use o operador \(\mathbf{E}\in\mathbb{R}^{6\times 2}\) que injeta as moles do vapor no espaço das espécies líquidas:
+\[
+\mathbf{E}\nvec^{V}=
+\begin{bmatrix}
+n^{V}_{\ce{H2O}}\\
+n^{V}_{\ce{CO2}}\\
+0\\
+0\\
+0\\
+0
+\end{bmatrix}.
+\]
+
+O vetor de totais globais por espécie (na base de \(\mathcal{S}_L\)) é \(\mathbf{t}\in\mathbb{R}^{6}\).
+
+\section{Equações de balanço por espécie usadas no solver}
+
+O solver impõe os balanços por espécie na forma vetorial:
+\[
+\mathbf{F}_{\mathrm{esp}}(\nvec^{L},\nvec^{V},\boldsymbol{\xi})
+=\mathbf{t}+\boldsymbol{\nu}\,\boldsymbol{\xi}-\nvec^{L}-\mathbf{E}\nvec^{V}
+=\mathbf{0}.
+\]
+Essas são as 6 equações que conectam \(\nvec^{L}\), \(\nvec^{V}\) e \(\boldsymbol{\xi}\).
+
+\section{Vetor de cargas das espécies}
+
+Defina o vetor de cargas (número de cargas elementares por espécie) para as espécies do líquido:
+\[
+\zvec=
+\begin{bmatrix}
+z_{\ce{H2O}}\\
+z_{\ce{CO2(aq)}}\\
+z_{\ce{H+}}\\
+z_{\ce{OH-}}\\
+z_{\ce{HCO3-}}\\
+z_{\ce{CO3^2-}}
+\end{bmatrix}
+=
+\begin{bmatrix}
+0\\
+0\\
++1\\
+-1\\
+-1\\
+-2
+\end{bmatrix}.
+\]
+A carga total no líquido é então
+\[
+Q_L = \zvec^{\mathsf{T}}\nvec^{L}.
+\]
+Como o vapor contém apenas espécies neutras (\ce{H2O} e \ce{CO2}), a carga no vapor é sempre nula:
+\[
+Q_V = 0,
+\qquad
+\zvec^{\mathsf{T}}\mathbf{E}\nvec^{V} = 0.
+\]
+
+\section{Propriedade-chave: reações conservam carga}
+
+Uma reação química conserva carga elétrica se, para cada reação \(r\),
+\[
+\sum_{i\in\mathcal{S}_L} z_i\,\nu_{i,r}=0.
+\]
+Em forma matricial, isso equivale a
+\[
+\zvec^{\mathsf{T}}\boldsymbol{\nu}^{\mathsf{T}}=\mathbf{0}^{\mathsf{T}}
+\quad\Longleftrightarrow\quad
+\boldsymbol{\nu}\,\zvec=\mathbf{0}.
+\]
+Essa identidade é satisfeita quando a estequiometria do banco de reações está eletricamente balanceada.
+
+\section{Prova: o algoritmo preserva a carga total}
+
+Partindo de \(\mathbf{F}_{\mathrm{esp}}=\mathbf{0}\),
+\[
+\mathbf{t}+\boldsymbol{\nu}\,\boldsymbol{\xi}-\nvec^{L}-\mathbf{E}\nvec^{V}=\mathbf{0}.
+\]
+Multiplique à esquerda por \(\zvec^{\mathsf{T}}\):
+\[
+\zvec^{\mathsf{T}}\mathbf{t}
++\zvec^{\mathsf{T}}\boldsymbol{\nu}\,\boldsymbol{\xi}
+-\zvec^{\mathsf{T}}\nvec^{L}
+-\zvec^{\mathsf{T}}\mathbf{E}\nvec^{V}
+=0.
+\]
+Usando conservação de carga das reações,
+\[
+\zvec^{\mathsf{T}}\boldsymbol{\nu}^{\mathsf{T}}=\mathbf{0}^{\mathsf{T}},
+\]
+o termo reacional desaparece:
+\[
+\zvec^{\mathsf{T}}\mathbf{t}
+-\zvec^{\mathsf{T}}\nvec^{L}
+-\zvec^{\mathsf{T}}\mathbf{E}\nvec^{V}
+=0.
+\]
+Como \(\zvec^{\mathsf{T}}\mathbf{E}\nvec^{V}=0\), obtemos
+\[
+\zvec^{\mathsf{T}}\nvec^{L}=\zvec^{\mathsf{T}}\mathbf{t}.
+\]
+
+\paragraph{Interpretação.}
+O escalar \(\zvec^{\mathsf{T}}\mathbf{t}\) é a carga total alimentada no sistema (na base das espécies líquidas).
+O escalar \(\zvec^{\mathsf{T}}\nvec^{L}\) é a carga total na solução após a solução do sistema.
+Logo, a solução do solver preserva a carga global:
+\[
+\boxed{\ \zvec^{\mathsf{T}}\nvec^{L}=\zvec^{\mathsf{T}}\mathbf{t}\ }.
+\]
+Em particular, se a alimentação é eletroneutra (\(\zvec^{\mathsf{T}}\mathbf{t}=0\)), então qualquer solução convergida satisfaz
+\[
+\zvec^{\mathsf{T}}\nvec^{L}=0,
+\]
+isto é, eletroneutralidade no líquido.
+
+\section{Observação sobre o Newton}
+
+O método de Newton resolve \(\mathbf{F}(\mathbf{X})=\mathbf{0}\) incluindo explicitamente as equações de balanço por espécie.
+Portanto, ao convergir para uma raiz, a conservação de carga demonstrada acima é automaticamente satisfeita, desde que a estequiometria \(\boldsymbol{\nu}\) esteja eletricamente balanceada e que o vapor contenha apenas espécies neutras, como assumido no modelo.
