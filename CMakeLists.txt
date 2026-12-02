@@ -90,6 +90,14 @@ if(BUILD_TESTING)
     add_test(NAME direct_smoke COMMAND direct_smoke)
     set_tests_properties(direct_smoke PROPERTIES TIMEOUT 120 LABELS smoke)
 
+    # Exercise the local C++/Fortran ODRPACK bridge with exact analytic Jacobians.
+    add_executable(odrpack_smoke tests/odrpack_smoke.cpp)
+    target_link_libraries(odrpack_smoke PRIVATE odrpack)
+    add_test(NAME odrpack_smoke COMMAND odrpack_smoke)
+    set_tests_properties(odrpack_smoke PROPERTIES
+        TIMEOUT 120 LABELS smoke
+        ENVIRONMENT "PAPER_ODR_JACOBIAN_MODE=analytic;PAPER_ODR_JOB=00000;PAPER_ODR_MAXIT=100;PAPER_ODR_DEBUG=0")
+
     function(add_diagnostic name source)
         if(name STREQUAL "born_term")
             # Match the original Born Makefile and its regression reference.

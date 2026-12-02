@@ -6,7 +6,7 @@ Developed at UFRJ's Laboratory for Advanced Oil Recovery (LRAP). Project documen
 
 ## Build and run
 
-Install a C compiler, C++20 compiler, CMake, NLopt with its C++ headers, and Python 3 for the validation script. On Ubuntu, the relevant packages are `gcc`, `g++`, `cmake`, `libnlopt-cxx-dev`, and `python3`.
+Install a C compiler, C++20 compiler, Fortran compiler, CMake, NLopt with its C++ headers, and Python 3 for the validation script. On Ubuntu, the relevant packages are `gcc`, `g++`, `gfortran`, `cmake`, `libnlopt-cxx-dev`, and `python3`.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -25,7 +25,7 @@ Use `ctest --test-dir build -R born_term --output-on-failure` to run the Born-te
 
 The local DIRECT implementation is preserved in `Utilities/direct/` with its original AUTHORS, COPYING and README, and the [upstream NLopt copyright notice](Utilities/direct/NLOPT-COPYRIGHT). Its standalone smoke test checks a known convex objective. This is not a thermodynamic regression. The other deferred dependencies still require provenance and redistribution review.
 
-The project also builds the authorized local quadrature and ODRPACK variants. A Fortran compiler (GNU gfortran is tested) is required in addition to C and C++20. The quadrature smoke test checks the integral of x² over [0,1]. Original author notices and local modifications are retained; private repository authorization is not a public license.
+The project also builds the authorized local quadrature and ODRPACK variants. A Fortran compiler (GNU gfortran is tested) is required in addition to C and C++20. The quadrature smoke test checks the integral of x² over [0,1]. The ODRPACK smoke test exercises the local C++/Fortran bridge and analytic Jacobians on an exact linear fit; neither smoke test establishes thermodynamic equivalence. Original author notices and local modifications are retained; private repository authorization is not a public license.
 
 ## Portability
 

@@ -62,6 +62,12 @@ Os 14 arquivos candidatos de quadratura foram recuperados da origem Google Drive
 
 Os oito arquivos ODRPACK candidatos foram recuperados da árvore autorizada, com hashes calculados e sem modificações. São preservadas as variantes locais (incluindo interface IDX e callbacks), não substituídas pelo upstream. Quadratura e fontes Fortran do ODRPACK passaram pela compilação isolada com GCC/gfortran em ambiente auxiliar. A quadratura integrou x² em [0,1], retornando 0,333333333333333 e erro absoluto 3,88578058618805e-16. A integração CMake adiciona bibliotecas estáticas e o smoke da quadratura; o workflow instala gfortran. A checagem de caminhos foi ajustada para não interpretar delimitadores FORMAT Fortran como caminhos. ODRPACK ainda necessita teste funcional e integração com os casos de equilíbrio. A validação deste commit no Actions ainda não foi concluída.
 
+## Evidência remota e teste funcional ODRPACK — 2026-12-02
+
+A execução [46911487816](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46911487816), do commit `f4611532aeac95b6b73ee3fc27e7dea26b132fa2`, concluiu verificação dos fontes, configuração e compilação C/C++/Fortran em checkout com espaço. Cinco de seis testes passaram: quadratura, DIRECT, kij(T), derivadas eletrolíticas e sigma(T) smoke. Born foi a única falha, com as mesmas métricas. A compilação de ODRPACK não constituía teste funcional.
+
+Foi registrado um smoke adicional de ODRPACK por regressão linear sintética exata, usando a interface C++/Fortran original, índices por observação e Jacobianos analíticos de parâmetros e variáveis independentes. O teste verifica recuperação de beta=(2,3) a partir de (1,1), com tolerância própria de 1e-6, valores finitos e chamadas efetivas dos Jacobianos. A execução remota deste novo teste ainda deve ser conferida. Nenhum fonte original ou critério termodinâmico foi alterado.
+
 ## Retomada
 
 1. Integrar a quadratura e ODRPACK, cuja inclusão privada foi autorizada pelo pesquisador. Preservar avisos e rastreabilidade; conferir proveniência dos dados de terceiros. O caso água–tolueno–ácido acético e a variante experimental de NaHCO₃ aguardam essa verificação dos dados.
