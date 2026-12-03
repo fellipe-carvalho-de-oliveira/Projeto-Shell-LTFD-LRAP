@@ -1,13 +1,7 @@
 name: Experimental Gibbs SVD A-B comparison
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/logk_svd/prepare_integration.py'
-      - 'research/logk_svd/candidate.cpp'
-      - 'research/logk_svd/bridge.f90'
-      - '.github/workflows/gibbs-svd-comparison.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:
@@ -52,7 +46,7 @@ jobs:
           git diff -- Utilities/equilibrium/reaction.cpp CMakeLists.txt
       - name: Configure and build only selected case
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DPCSAFT_USE_SYSTEM_NLOPT=ON
           cmake --build build --target "$CASE_NAME" --parallel 2
           git rev-parse HEAD
       - name: Execute complete case with unchanged strict comparator

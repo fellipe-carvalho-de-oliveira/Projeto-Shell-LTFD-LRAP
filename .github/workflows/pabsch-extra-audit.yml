@@ -1,11 +1,7 @@
 name: Experimental Pabsch binary and sweep audit
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/pabsch_stopping/prepare_extra_cases.py'
-      - '.github/workflows/pabsch-extra-audit.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:
@@ -43,7 +39,7 @@ jobs:
           git diff --stat
       - name: Compile two selected cases
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DPCSAFT_USE_SYSTEM_NLOPT=ON
           cmake --build build --parallel 2 --target pabsch_co2_solubility pabsch_water_co2
       - name: Run historical comparators and final-state diagnostics
         run: ctest --test-dir build -R '^pabsch_(co2_solubility|water_co2)$' --no-tests=error --verbose

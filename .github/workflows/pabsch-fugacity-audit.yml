@@ -1,11 +1,7 @@
 name: Experimental Pabsch final fugacity audit
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/pabsch_stopping/prepare_isofugacity.py'
-      - '.github/workflows/pabsch-fugacity-audit.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:
@@ -43,7 +39,7 @@ jobs:
           git diff --stat
       - name: Compile all eight salted cases
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DPCSAFT_USE_SYSTEM_NLOPT=ON
           cmake --build build --parallel 2 --target pabsch_water_co2_na_cl pabsch_water_co2_k_cl pabsch_water_co2_mg_cl2 pabsch_water_co2_ca_cl2 pabsch_water_co2_na_no3 pabsch_water_co2_k_no3 pabsch_water_co2_mg_no3 pabsch_water_co2_na_hco3
       - name: Strict regressions and independent final-state residuals
         run: ctest --test-dir build -R '^pabsch_water_co2_(na_cl|k_cl|mg_cl2|ca_cl2|na_no3|k_no3|mg_no3|na_hco3)$' --no-tests=error --verbose

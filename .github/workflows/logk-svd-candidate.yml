@@ -1,11 +1,7 @@
 name: Experimental logK SVD candidate
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/logk_svd/**'
-      - '.github/workflows/logk-svd-candidate.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:

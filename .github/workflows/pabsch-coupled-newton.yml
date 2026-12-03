@@ -1,12 +1,7 @@
 name: Experimental Pabsch coupled Newton
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/pabsch_stopping/coupled_newton.inc'
-      - 'research/pabsch_stopping/prepare_coupled_newton.py'
-      - '.github/workflows/pabsch-coupled-newton.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:
@@ -37,7 +32,7 @@ jobs:
           git diff --stat
       - name: Compile both affected cases
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DPCSAFT_USE_SYSTEM_NLOPT=ON
           cmake --build build --parallel 2 --target pabsch_water_co2_na_cl pabsch_water_co2_k_cl
       - name: Check original regressions and strict outer convergence
         run: ctest --test-dir build -R '^pabsch_water_co2_(na_cl|k_cl)$' --no-tests=error --verbose

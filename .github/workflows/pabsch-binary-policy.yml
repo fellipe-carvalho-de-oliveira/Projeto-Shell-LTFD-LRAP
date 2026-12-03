@@ -1,11 +1,7 @@
 name: Experimental Pabsch binary physical convergence
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/pabsch_stopping/prepare_binary_policy.py'
-      - '.github/workflows/pabsch-binary-policy.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:
@@ -52,7 +48,7 @@ jobs:
           git diff --stat
       - name: Compile binary flash
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DPCSAFT_USE_SYSTEM_NLOPT=ON
           cmake --build build --parallel 2 --target pabsch_water_co2
       - name: Run experimental policy and preserved reference comparison
         run: ctest --test-dir build -R '^pabsch_water_co2$' --no-tests=error --verbose
