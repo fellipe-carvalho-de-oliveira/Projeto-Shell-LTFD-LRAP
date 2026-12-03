@@ -5,6 +5,7 @@ NLopt and a C/C++/Fortran toolchain. System variants are optional historical
 controls and must be explicitly selected.
 """
 import argparse
+import ctypes
 import hashlib
 import json
 from pathlib import Path
@@ -72,6 +73,16 @@ def binary_metadata(executable, outfile, bundled, build):
     inside_build = library.is_relative_to(build.resolve())
     if bundled != inside_build:
         raise ValueError(f"wrong NLopt provider: {library}")
+    handle = ctypes.CDLL(str(library))
+    version = [ctypes.c_int() for _ in range(3)]
+    handle.nlopt_version.argtypes = [ctypes.POINTER(ctypes.c_int)] * 3
+    handle.nlopt_version.restype = None
+    handle.nlopt_version(*(ctypes.byref(v) for v in version))
+    numbers = tuple(v.value for v in version)
+    if bundled and numbers != (2, 7, 1):
+        raise ValueError(f"unexpected bundled NLopt version: {numbers}")
+    with outfile.open("a") as log:
+        log.write(f"\nNLopt version: {numbers}\nSHA-256: {hashlib.sha256(library.read_bytes()).hexdigest()}\n")
 
 
 # Preserve numeric-regression and scientific statuses independently of process exit.
@@ -157,7 +168,11 @@ def main():
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     results = []
     for variant in variants:
-        result = run_variant(variant, commit, output, args.jobs, args.cxx, args.cc, args.fortran)
+        try:
+            result = run_variant(variant, commit, output, args.jobs, args.cxx, args.cc, args.fortran)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            result = {"variant": variant, "commit": commit, "cases": {}, "operational_error": str(error)}
+            print(f"{variant}: operational error: {error}", file=sys.stderr, flush=True)
         results.append(result)
         (output / "summary.json").write_text(json.dumps(results, indent=2) + "\n")
     complete = all(len(x["cases"]) == len(CASES) for x in results)

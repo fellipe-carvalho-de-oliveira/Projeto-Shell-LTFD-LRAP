@@ -4,6 +4,9 @@ The generated CMake inventory is authoritative for executable/source pairing.
 The output tree is isolated from sources and kept for the user to inspect.
 """
 import argparse
+import ctypes
+import re
+import sys
 import hashlib
 import json
 from pathlib import Path
@@ -74,7 +77,6 @@ def stage(source, destination, feeds):
 
 # Check the staged tree for all original declared data paths, including relative parents.
 def verify_inputs(source, case, feeds):
-    import re
     text = (ROOT / source).read_text()
     for value in re.findall(r'"([^"\n]+\.(?:yaml|yml|json))"', text):
         if not (case / value).is_file():
@@ -88,6 +90,29 @@ def verify_inputs(source, case, feeds):
             raise ValueError("staged CCE input differs")
 
 
+# On Linux, verify that the representative Gibbs target actually resolves bundled NLopt.
+def verify_nlopt(build, executable, system):
+    if sys.platform != "linux":
+        print("NLopt dynamic-link verification is implemented for Linux.")
+        return
+    result = subprocess.run(["ldd", str(executable)], capture_output=True, text=True, check=True)
+    match = re.search(r"libnlopt[^\s]*\s+=>\s+(\S+)", result.stdout)
+    if not match or match.group(1) == "not":
+        raise ValueError("NLopt shared library is not resolved")
+    library = Path(match.group(1)).resolve()
+    if library.is_relative_to(build.resolve()) == system:
+        raise ValueError(f"incorrect NLopt provider: {library}")
+    handle = ctypes.CDLL(str(library))
+    version = [ctypes.c_int() for _ in range(3)]
+    handle.nlopt_version.argtypes = [ctypes.POINTER(ctypes.c_int)] * 3
+    handle.nlopt_version.restype = None
+    handle.nlopt_version(*(ctypes.byref(v) for v in version))
+    numbers = tuple(v.value for v in version)
+    if not system and numbers != (2, 7, 1):
+        raise ValueError(f"unexpected bundled NLopt version: {numbers}")
+    print(f"Verified {'system' if system else 'bundled'} NLopt linkage/version: {numbers}")
+
+
 # Verify every original example in a temporary tree, or run one and preserve its outputs.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -96,6 +121,7 @@ def main():
     parser.add_argument("--config")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--system-nlopt", action="store_true", help="explicit historical system-library control")
     args = parser.parse_args()
     build = args.build.resolve()
     rows = inventory(build, args.config)
@@ -110,6 +136,7 @@ def main():
             with tempfile.TemporaryDirectory(prefix="pcsaft portable ") as tmp:
                 case = stage(source, Path(tmp), feeds)
                 verify_inputs(source, case, feeds)
+        verify_nlopt(build, rows["gibbs_k_no3"][1], args.system_nlopt)
         print(f"Verified executable inventory and bundled data staging for {len(rows)} examples.")
         return 0
     if args.example not in rows:

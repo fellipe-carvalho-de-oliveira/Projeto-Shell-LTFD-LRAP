@@ -57,7 +57,7 @@ python3 tools/run_example.py --build build gibbs_k_no3
 python3 tools/run_example.py --build build cce_methanol_isobutane
 ```
 
-Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. No claim of scientific approval follows from this structural check.
+Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. On Linux the check also confirms the actual dynamic NLopt provider and version. No claim of scientific approval follows from this structural check. The checked-in upstream blob and data hashes require original line endings; Git attributes disable checkout line-ending conversion.
 
 ## Portability
 
@@ -110,6 +110,10 @@ ctest --test-dir build -R '^gibbs_.*_historical$' --output-on-failure
 ```
 
 The eight original Gibbs input tables are included in `tests/fixtures/gibbs/` and verified against their historical SHA-256 hashes. The historical replay compares the same-input results and original scientific criteria separately. It does not replace the integrated tests with fresh flash outputs. No raw historical reports are necessary for executing these tests. The separate optional raw-report audit still requires the archival report.
+
+## Experimental archives
+
+The separate experimental SVD workflows under `research/` use optional BLAS/LAPACK system libraries, and older historical research workflow recipes install system NLopt. They are not required for any of the 35 original examples or their default CTest suite. They are retained for scientific traceability, not claimed as part of the self-contained original migration. The controlled Gibbs matrix can use system NLopt only when explicitly requested as a historical comparison. Do not confuse these optional controls with mandatory project dependencies.
 
 ## Project handoff
 

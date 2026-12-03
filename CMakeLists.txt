@@ -391,9 +391,13 @@ if(BUILD_TESTING)
     endforeach()
     file(GENERATE OUTPUT "${PROJECT_BINARY_DIR}/example-runtime-$<CONFIG>.tsv"
         CONTENT "${example_runtime_manifest}")
+    set(nlopt_check_option "")
+    if(PCSAFT_USE_SYSTEM_NLOPT)
+        set(nlopt_check_option --system-nlopt)
+    endif()
     add_test(NAME bundled_example_inputs COMMAND "${Python3_EXECUTABLE}"
         "${PROJECT_SOURCE_DIR}/tools/run_example.py" --build "${PROJECT_BINARY_DIR}"
-        --config "$<CONFIG>" --check)
+        --config "$<CONFIG>" --check ${nlopt_check_option})
     set_tests_properties(bundled_example_inputs PROPERTIES
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 120 LABELS "engineering;smoke")
 endif()
