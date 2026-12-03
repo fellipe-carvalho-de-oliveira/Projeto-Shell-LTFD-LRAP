@@ -1,47 +1,7 @@
 name: Scientific investigations - unresolved discrepancies
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'PCSAFT/**'
-      - 'third_party/**'
-      - 'Utilities/**'
-      - 'databases/**'
-      - 'examples/pcsaft/cpp/verificacaoTermoBorn/**'
-      - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/**'
-      - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/**'
-      - 'tests/check_diagnostic.py'
-      - 'tests/check_water_co2.py'
-      - 'tests/check_co2_reservoir.py'
-      - 'tests/check_cce_logk.py'
-      - 'tests/check_external_standard_props.py'
-      - 'tests/references/gibbs_binary.partial.json'
-      - 'tests/references/cce_logk.partial.json'
-      - 'examples/pcsaft/cpp/Chemical_potencial_from_logK/**'
-      - 'examples/pcsaft/cpp/Implementation_tests/CCE/**'
-      - 'tests/check_ci_partitions.py'
-      - 'tests/local-results.json'
-      - 'tests/local-source-sha256.json'
-      - 'tests/references/water_co2_NaHCO3.current.json'
-      - 'tests/references/water_co2_minG.current.json'
-      - 'examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/**'
-      - 'tests/references/water_co2_NaHCO3_minG.current.json'
-      - 'examples/pcsaft/cpp/electrolytes_pabsch_et_al/**'
-      - 'tests/references/pabsch_*.current.json'
-      - 'tests/check_pabsch_nacl.py'
-      - 'tests/check_pabsch_solubility.py'
-      - 'tests/check_pabsch_binary.py'
-      - 'tests/references/pabsch_water_co2.partial.json'
-      - 'examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/**'
-      - 'tests/check_gibbs_kno3.py'
-      - 'tests/replay_gibbs_historical.py'
-      - 'tests/fixtures/gibbs/**'
-      - 'tests/check_gibbs_derivatives.py'
-      - 'tests/gibbs_case_config.json'
-      - 'tests/references/gibbs_*.historical.json'
-      - 'CMakeLists.txt'
-      - '.github/workflows/scientific-investigations.yml'
+  # Explicit dispatch only: conserve Actions minutes without hiding failures.
   workflow_dispatch:
 
 permissions:

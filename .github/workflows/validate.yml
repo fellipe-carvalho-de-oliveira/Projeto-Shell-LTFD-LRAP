@@ -12,9 +12,21 @@ on:
       - 'tests/**'
       - 'tools/**'
       - 'CMakeLists.txt'
+      - '.gitattributes'
+      - 'docs/import-manifest.json'
       - '.github/workflows/validate.yml'
       - '.github/workflows/scientific-investigations.yml'
   workflow_dispatch:
+    inputs:
+      full_regressions:
+        description: 'Also run the full consolidated PC regression suite'
+        type: boolean
+        default: true
+
+# Cancel superseded push builds; keep manual runs independent.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
   contents: read
@@ -39,6 +51,8 @@ jobs:
           sudo apt-get install -y cmake g++-13 python3 gfortran
       - name: Verify transferred sources
         run: python3 tests/check_diagnostic.py --check-sources
+      - name: Verify standalone input staging
+        run: python3 tools/run_example.py --check-inputs
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
       - name: Verify complete and disjoint test categories
@@ -51,6 +65,8 @@ jobs:
   consolidated:
     name: Consolidated PC regressions
     needs: engineering
+    # Long regressions are explicitly requested to conserve the private Actions quota.
+    if: github.event_name == 'workflow_dispatch' && inputs.full_regressions
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     defaults:
@@ -68,6 +84,8 @@ jobs:
           sudo apt-get install -y cmake g++-13 python3 gfortran
       - name: Verify transferred sources
         run: python3 tests/check_diagnostic.py --check-sources
+      - name: Verify standalone input staging
+        run: python3 tools/run_example.py --check-inputs
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
       - name: Verify complete and disjoint test categories
