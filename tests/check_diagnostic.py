@@ -62,6 +62,15 @@ def check_sources():
         if actual != checksums["transferred"]:
             raise ValueError(f"source checksum differs: {filename}")
     print(f"Verified {len(manifest)} transferred source and data files.")
+    # Verify the approved candidate inventory against the source checksum manifest.
+    inventory = json.loads((ROOT / "docs/import-manifest.json").read_text())
+    candidates = [name for group in inventory["source_files_by_group"].values() for name in group]
+    if len(candidates) != inventory["candidate_file_count"] or len(set(candidates)) != len(candidates):
+        raise ValueError("duplicate or inconsistent original candidate inventory")
+    missing = set(candidates) - manifest.keys()
+    if missing:
+        raise ValueError(f"original candidate absent from checksum manifest: {sorted(missing)}")
+    print(f"Verified coverage of all {len(candidates)} original candidates.")
     # Verify the byte identity and complete selection of the bundled NLopt source.
     vendor = ROOT / "third_party/nlopt"
     upstream = json.loads((vendor / "upstream-blob-sha1.json").read_text())

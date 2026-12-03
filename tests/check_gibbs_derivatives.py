@@ -29,6 +29,8 @@ def main():
         database = scratch / "databases/pcsaft"
         database.mkdir(parents=True)
         shutil.copy2(ROOT / "databases/pcsaft/pabsch_et_al.yml", database)
+        # Preserve the declared original standard-property input in the isolated tree.
+        shutil.copy2(ROOT / "databases/pcsaft/standardProps.yaml", database)
         run = subprocess.run([str(args.executable.resolve())], cwd=cwd, capture_output=True,
                              text=True, timeout=280)
         print(run.stdout)

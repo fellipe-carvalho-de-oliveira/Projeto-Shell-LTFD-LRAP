@@ -64,8 +64,12 @@ def stage(source, destination, feeds):
     db.mkdir(parents=True)
     for name in DB_FILES:
         shutil.copy2(ROOT / DATABASES / name, db / name)
-    for data in (ROOT / source.parent).glob("*.json"):
-        shutil.copy2(data, case / data.name)
+    # Copy declared JSON inputs only; never reuse generated or untracked data.
+    for name in sorted(set(re.findall(r'"([^"\n]+\.json)"', (ROOT / source).read_text()))):
+        relative = Path(name)
+        if relative.is_absolute() or relative.parent != Path("."):
+            raise ValueError(f"unexpected JSON input path: {name}")
+        shutil.copy2(ROOT / source.parent / relative, case / relative)
     if source.parent in feeds:
         shutil.copy2(feeds[source.parent], case / "molFracEquilibrium.dat")
     if source.parent == CCE:
@@ -120,9 +124,22 @@ def main():
     parser.add_argument("--build", type=Path, default=ROOT / "build")
     parser.add_argument("--config")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check-inputs", action="store_true", help="stage all source inputs without a build")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--system-nlopt", action="store_true", help="explicit historical system-library control")
     args = parser.parse_args()
+    # Input-only checking is independent of compilers and generated inventory.
+    if args.check_inputs:
+        feeds = gibbs_inputs()
+        sources = sorted(p.relative_to(ROOT) for p in (ROOT / "examples").rglob("*.cpp"))
+        if len(sources) != 35:
+            raise ValueError("unexpected original example count")
+        for source in sources:
+            with tempfile.TemporaryDirectory(prefix="pcsaft inputs ") as tmp:
+                case = stage(source, Path(tmp), feeds)
+                verify_inputs(source, case, feeds)
+        print(f"Verified bundled input staging for {len(sources)} sources (no executable run).")
+        return 0
     build = args.build.resolve()
     rows = inventory(build, args.config)
     if args.list:

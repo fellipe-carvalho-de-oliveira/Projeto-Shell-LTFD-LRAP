@@ -115,7 +115,9 @@ target_link_libraries(statistical_analysis PUBLIC pcsaft)
 # Register the diagnostics with their original database lookup directories.
 include(CTest)
 if(BUILD_TESTING)
-    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+    # Run legacy tests in fresh runtime trees rather than writing into source directories.
+    set(staged_test "${PROJECT_SOURCE_DIR}/tools/run_staged_test.py")
 
     # Check quadrature against the analytic integral of x squared.
     add_executable(quadrature_smoke tests/quadrature_smoke.c)
@@ -141,9 +143,10 @@ if(BUILD_TESTING)
     add_executable(water_co2 "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2/main.cpp")
     target_link_libraries(water_co2 PRIVATE equilibrium)
     add_test(NAME water_co2 COMMAND "${Python3_EXECUTABLE}"
-        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" "$<TARGET_FILE:water_co2>")
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2/main.cpp" --
+        "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" "$<TARGET_FILE:water_co2>")
     set_tests_properties(water_co2 PROPERTIES
-        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2"
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
         TIMEOUT 3600 LABELS regression)
 
     # Reuse the reactive-equilibrium comparator for the published salt cases.
@@ -153,9 +156,10 @@ if(BUILD_TESTING)
         add_executable(${case_name} "${case_dir}/main.cpp")
         target_link_libraries(${case_name} PRIVATE equilibrium)
         add_test(NAME ${case_name} COMMAND "${Python3_EXECUTABLE}"
-            "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case "${case_name}" "$<TARGET_FILE:${case_name}>")
+            "${staged_test}" "${case_dir}/main.cpp" --
+            "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case "${case_name}" "$<TARGET_FILE:${case_name}>")
         set_tests_properties(${case_name} PROPERTIES
-            WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/${case_dir}"
+            WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
             TIMEOUT 1800 LABELS regression)
     endforeach()
 
@@ -163,9 +167,10 @@ if(BUILD_TESTING)
     add_executable(water_co2_NaHCO3 "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp")
     target_link_libraries(water_co2_NaHCO3 PRIVATE equilibrium)
     add_test(NAME water_co2_NaHCO3 COMMAND "${Python3_EXECUTABLE}"
-        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3 "$<TARGET_FILE:water_co2_NaHCO3>")
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/main.cpp" --
+        "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3 "$<TARGET_FILE:water_co2_NaHCO3>")
     set_tests_properties(water_co2_NaHCO3 PROPERTIES
-        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3"
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
         TIMEOUT 1800 LABELS investigation
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;USE_NUMERICAL_JACOBIAN=0;COMPARE_JACOBIANS=0;ENABLE_THERMO_DEBUG=0;MAX_OUTER_ITER=100;MAX_INNER_ITER=100;Z_CO2_OVERALL=0.1")
 
@@ -182,18 +187,20 @@ if(BUILD_TESTING)
     add_executable(water_co2_minG "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp")
     target_link_libraries(water_co2_minG PRIVATE equilibrium)
     add_test(NAME water_co2_minG COMMAND "${Python3_EXECUTABLE}"
-        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_minG "$<TARGET_FILE:water_co2_minG>")
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp" --
+        "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_minG "$<TARGET_FILE:water_co2_minG>")
     set_tests_properties(water_co2_minG PROPERTIES
-        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG"
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
         TIMEOUT 1800 LABELS investigation)
 
     # Preserve the salted Gibbs variant and its own strict local reference.
     add_executable(water_co2_NaHCO3_minG "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp")
     target_link_libraries(water_co2_NaHCO3_minG PRIVATE equilibrium)
     add_test(NAME water_co2_NaHCO3_minG COMMAND "${Python3_EXECUTABLE}"
-        "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3_minG "$<TARGET_FILE:water_co2_NaHCO3_minG>")
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp" --
+        "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3_minG "$<TARGET_FILE:water_co2_NaHCO3_minG>")
     set_tests_properties(water_co2_NaHCO3_minG PROPERTIES
-        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG"
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
         TIMEOUT 3600 LABELS investigation
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;ENABLE_THERMO_DEBUG=0;Z_CO2_OVERALL=0.1")
 
@@ -350,11 +357,12 @@ if(BUILD_TESTING)
         endif()
         get_filename_component(case_dir "${source}" DIRECTORY)
         add_test(NAME ${name}
-            COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_diagnostic.py"
+            COMMAND "${Python3_EXECUTABLE}" "${staged_test}" "${source}" --
+                    "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_diagnostic.py"
                     "${name}" "$<TARGET_FILE:${name}>"
         )
         set_tests_properties(${name} PROPERTIES
-            WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/${case_dir}"
+            WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
             TIMEOUT 120
         )
     endfunction()
@@ -370,9 +378,11 @@ if(BUILD_TESTING)
     # The original sigma case only initializes inputs; keep it a smoke test, not a regression.
     add_executable(sigma_temperature "examples/pcsaft/cpp/teste_sigma_as_T_func/main.cpp")
     target_link_libraries(sigma_temperature PRIVATE pcsaft)
-    add_test(NAME sigma_temperature_smoke COMMAND $<TARGET_FILE:sigma_temperature>)
+    add_test(NAME sigma_temperature_smoke COMMAND "${Python3_EXECUTABLE}"
+        "${staged_test}" "examples/pcsaft/cpp/teste_sigma_as_T_func/main.cpp" --
+        "$<TARGET_FILE:sigma_temperature>")
     set_tests_properties(sigma_temperature_smoke PROPERTIES
-        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/teste_sigma_as_T_func"
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
         TIMEOUT 120 LABELS "engineering;smoke"
     )
 

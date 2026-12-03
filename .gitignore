@@ -18,3 +18,11 @@ __pycache__/
 otimizacao_*.txt
 nlopt_log_otimizacao_*.txt
 
+# Generated outputs from manual runs of the original examples.
+/examples/**/output.dat
+/examples/**/compat_test_caseA.dat
+/examples/**/mu_aparentes.txt
+/build-*/
+*.so.*
+*.dll
+*.pyc
