@@ -2,8 +2,25 @@ cmake_minimum_required(VERSION 3.22)
 project(pcsaft_electrolytes LANGUAGES C CXX Fortran)
 
 # Build the thermodynamic core once and use it for every diagnostic.
-find_path(NLOPT_INCLUDE_DIR NAMES nlopt.hpp REQUIRED)
-find_library(NLOPT_LIBRARY NAMES nlopt REQUIRED)
+# Default to the versioned NLopt source; the system library is an explicit comparison mode.
+option(PCSAFT_USE_SYSTEM_NLOPT "Use installed NLopt for controlled comparisons" OFF)
+add_library(pcsaft_nlopt INTERFACE)
+if(PCSAFT_USE_SYSTEM_NLOPT)
+    find_path(NLOPT_INCLUDE_DIR NAMES nlopt.hpp REQUIRED)
+    find_library(NLOPT_LIBRARY NAMES nlopt REQUIRED)
+    target_include_directories(pcsaft_nlopt SYSTEM INTERFACE "${NLOPT_INCLUDE_DIR}")
+    target_link_libraries(pcsaft_nlopt INTERFACE "${NLOPT_LIBRARY}")
+else()
+    # Keep the LGPL library replaceable and disable unused language bindings.
+    set(BUILD_SHARED_LIBS ON CACHE BOOL "Build shared NLopt" FORCE)
+    set(NLOPT_CXX ON CACHE BOOL "" FORCE)
+    foreach(option IN ITEMS NLOPT_FORTRAN NLOPT_PYTHON NLOPT_OCTAVE NLOPT_MATLAB NLOPT_GUILE NLOPT_SWIG NLOPT_TESTS)
+        set(${option} OFF CACHE BOOL "" FORCE)
+    endforeach()
+    add_subdirectory(third_party/nlopt EXCLUDE_FROM_ALL)
+    target_link_libraries(pcsaft_nlopt INTERFACE nlopt)
+    add_dependencies(pcsaft_nlopt generate-cpp)
+endif()
 find_package(Threads REQUIRED)
 add_library(pcsaft STATIC
     PCSAFT/density.cpp
@@ -17,8 +34,7 @@ add_library(pcsaft STATIC
     databases/pcsaft/reading.cpp
 )
 target_compile_features(pcsaft PUBLIC cxx_std_20)
-target_include_directories(pcsaft SYSTEM PUBLIC "${NLOPT_INCLUDE_DIR}")
-target_link_libraries(pcsaft PUBLIC "${NLOPT_LIBRARY}" Threads::Threads)
+target_link_libraries(pcsaft PUBLIC pcsaft_nlopt Threads::Threads)
 
 # Keep compiler warnings enabled for the library and its callers.
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
@@ -326,8 +342,7 @@ if(BUILD_TESTING)
             set_target_properties(${name} PROPERTIES
                 CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF
             )
-            target_include_directories(${name} SYSTEM PRIVATE "${NLOPT_INCLUDE_DIR}")
-            target_link_libraries(${name} PRIVATE m)
+            target_link_libraries(${name} PRIVATE pcsaft_nlopt m)
             target_compile_options(${name} PRIVATE -O2 -UNDEBUG -Wall -Wextra -Wpedantic)
         else()
             add_executable(${name} "${source}")

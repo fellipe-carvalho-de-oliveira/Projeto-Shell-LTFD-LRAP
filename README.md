@@ -6,7 +6,7 @@ The repository contains the thermodynamic core, parameter readers, numerical lib
 
 ## Build and run
 
-Install C, C++20 and Fortran compilers, CMake, NLopt with its C++ headers, and Python 3. On Ubuntu, the relevant packages are gcc, g++, gfortran, cmake, libnlopt-cxx-dev and python3.
+Install C, C++20 and Fortran compilers, CMake, and Python 3. On Ubuntu, the relevant packages are gcc, g++, gfortran, cmake, and python3.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -40,6 +40,8 @@ ctest --test-dir build -L '^investigation$' --no-tests=error --output-on-failure
 The investigations currently include Born, NaHCO3, both reactive Gibbs variants and the Pabsch flash cases. They are not marked expected-fail, skipped or allowed to fail silently. New tests without remote approval evidence remain in the investigation category. Promotion requires documented evidence under the original acceptance criteria and resolution of relevant scientific issues.
 
 ## Third-party components
+
+NLopt 2.7.1 is bundled under `third_party/nlopt` (upstream commit `09b3c2a6da71cabcb98d2c8facc6b83d2321ed71`). CMake builds the shared library locally, with C++ algorithms enabled and unused language bindings disabled. No package installation or network fetch of NLopt is required. The optional `-DPCSAFT_USE_SYSTEM_NLOPT=ON` is reserved for controlled comparison with the previous installed library. See `third_party/nlopt/IMPORT.md` for source identity, selection and licensing. The combined upstream library is LGPL-2.1-or-later; the project is not thereby relicensed. Preserve all upstream notices and review distribution obligations before public release.
 
 The local DIRECT implementation is preserved in Utilities/direct/ with its original AUTHORS, COPYING and README, and the [upstream NLopt copyright notice](Utilities/direct/NLOPT-COPYRIGHT). Its standalone smoke test checks a known convex objective.
 

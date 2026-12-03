@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'PCSAFT/**'
+      - 'third_party/**'
       - 'Utilities/**'
       - 'databases/**'
       - 'examples/pcsaft/cpp/verificacaoTermoBorn/**'
@@ -76,7 +77,7 @@ jobs:
       - name: Install toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake g++-13 libnlopt-cxx-dev python3 gfortran
+          sudo apt-get install -y cmake g++-13 python3 gfortran
       - name: Verify transferred sources
         run: python3 tests/check_diagnostic.py --check-sources
       - name: Configure
