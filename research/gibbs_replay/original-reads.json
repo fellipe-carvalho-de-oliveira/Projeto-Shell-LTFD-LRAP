@@ -1,0 +1,205 @@
+{
+  "source_commit": "65ab9b407b32d360eb92cce753da4d2a4a061eb0",
+  "cases": {
+    "na_cl": {
+      "path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp",
+      "migrated_sha256": "2488beee161d1104d71adae810d16a6e450be7e6dd8fe76360ca38f65843628d",
+      "original_sha256": "00c8e1f01ea36a209b941ed4853f25b2f8cd458d2a61563f756c494fe5c2993e",
+      "edits": [
+        {
+          "line": 413,
+          "remove": [],
+          "insert": [
+            "  auto standardPropsPath = \"../../../../../databases/pcsaft/standardProps.yaml\";"
+          ]
+        },
+        {
+          "line": 416,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Liq_with_phase{\"Water2B(l)\", \"CO2_induced(l)\", \"Cl-(aq)\", \"Na+(aq)\"}; //to get standard properties at Tr Pr"
+          ]
+        },
+        {
+          "line": 432,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Vap_with_phase{\"Water2B(g)\", \"CO2_induced(g)\"};"
+          ]
+        },
+        {
+          "line": 446,
+          "remove": [
+            "  // Legacy reference uses zero standard Gibbs terms; unused database reads removed."
+          ],
+          "insert": [
+            "  // Propriedades padrão",
+            "  Vec<StandardProperties> liquid_props, vapor_props;",
+            "  read_standard_properties(standardPropsPath, species_names_Liq_with_phase, liquid_props);",
+            "  read_standard_properties(standardPropsPath, species_names_Vap_with_phase, vapor_props);"
+          ]
+        }
+      ]
+    },
+    "k_cl": {
+      "path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization/main.cpp",
+      "migrated_sha256": "5c2547c0e2082ccbb20d0bea36d352a0ed55279189b37249cf3b2273c1442087",
+      "original_sha256": "8e72f937db18cbf9d489398ed769374e7ec9a01e849b964b7ab36c5bb432bd5e",
+      "edits": [
+        {
+          "line": 467,
+          "remove": [],
+          "insert": [
+            "  auto standardPropsPath = \"../../../../../databases/pcsaft/standardProps.yaml\";"
+          ]
+        },
+        {
+          "line": 470,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Liq_with_phase{\"Water2B(l)\", \"CO2_induced(l)\", \"Cl-(aq)\", \"K+(aq)\"};"
+          ]
+        },
+        {
+          "line": 486,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Vap_with_phase{\"Water2B(g)\", \"CO2_induced(g)\"};"
+          ]
+        },
+        {
+          "line": 500,
+          "remove": [
+            "  // Legacy reference uses zero standard Gibbs terms; unused database reads removed."
+          ],
+          "insert": [
+            "  // Propriedades padrão",
+            "  Vec<StandardProperties> liquid_props, vapor_props;",
+            "  read_standard_properties(standardPropsPath, species_names_Liq_with_phase, liquid_props);",
+            "  read_standard_properties(standardPropsPath, species_names_Vap_with_phase, vapor_props);"
+          ]
+        }
+      ]
+    },
+    "na_no3": {
+      "path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp",
+      "migrated_sha256": "1f70bc80d345383f75499657b962bafe66140754762703abc4b1ab0f24d51853",
+      "original_sha256": "68274bd3968b0ef49d754677c014faf218484bff4a6d2782b24404b4783f6034",
+      "edits": [
+        {
+          "line": 440,
+          "remove": [],
+          "insert": [
+            "  auto standardPropsPath = \"../../../../../databases/pcsaft/standardProps.yaml\";"
+          ]
+        },
+        {
+          "line": 443,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Liq_with_phase{\"Water2B(l)\", \"CO2_induced(l)\", \"NO3-(aq)\", \"Na+(aq)\"}; //to get standard properties at Tr Pr"
+          ]
+        },
+        {
+          "line": 459,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Vap_with_phase{\"Water2B(g)\", \"CO2_induced(g)\"};"
+          ]
+        },
+        {
+          "line": 473,
+          "remove": [
+            "  // Legacy reference uses zero standard Gibbs terms; unused database reads removed."
+          ],
+          "insert": [
+            "  // Propriedades padrão",
+            "  Vec<StandardProperties> liquid_props, vapor_props;",
+            "  read_standard_properties(standardPropsPath, species_names_Liq_with_phase, liquid_props);",
+            "  read_standard_properties(standardPropsPath, species_names_Vap_with_phase, vapor_props);"
+          ]
+        }
+      ]
+    },
+    "k_no3": {
+      "path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp",
+      "migrated_sha256": "b6bf5041df062c483117a84564d7d1c22bec4c05610f86b68ef814f2bb0115af",
+      "original_sha256": "d63204081590bece753a6fc9b406872060078f95b0122f77aa301e9f25b4fdc0",
+      "edits": [
+        {
+          "line": 467,
+          "remove": [],
+          "insert": [
+            "  auto standardPropsPath = \"../../../../../databases/pcsaft/standardProps.yaml\";"
+          ]
+        },
+        {
+          "line": 470,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Liq_with_phase{\"Water2B(l)\", \"CO2_induced(l)\", \"NO3-(aq)\", \"K+(aq)\"}; //to get standard properties at Tr Pr"
+          ]
+        },
+        {
+          "line": 486,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Vap_with_phase{\"Water2B(g)\", \"CO2_induced(g)\"};"
+          ]
+        },
+        {
+          "line": 500,
+          "remove": [
+            "  // Legacy reference uses zero standard Gibbs terms; unused database reads removed."
+          ],
+          "insert": [
+            "  // Propriedades padrão",
+            "  Vec<StandardProperties> liquid_props, vapor_props;",
+            "  read_standard_properties(standardPropsPath, species_names_Liq_with_phase, liquid_props);",
+            "  read_standard_properties(standardPropsPath, species_names_Vap_with_phase, vapor_props);"
+          ]
+        }
+      ]
+    },
+    "mg_no3": {
+      "path": "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp",
+      "migrated_sha256": "95ce99873d0baf0bfbe6baceba2aa4177c6c21351f705c7b4e95d7bb4c0a1f25",
+      "original_sha256": "d7137c0d31f2cc56942fc58407cd17d6a4cb17f6331f7bd682180da826e22b4b",
+      "edits": [
+        {
+          "line": 494,
+          "remove": [],
+          "insert": [
+            "  auto standardPropsPath = \"../../../../../databases/pcsaft/standardProps.yaml\";"
+          ]
+        },
+        {
+          "line": 497,
+          "remove": [],
+          "insert": [
+            "Vec<String> species_names_Liq_with_phase{\"Water2B(l)\", \"CO2_induced(l)\", \"NO3-(aq)\", \"Mg+2(aq)\"}; //to get standard properties at Tr Pr"
+          ]
+        },
+        {
+          "line": 513,
+          "remove": [],
+          "insert": [
+            "  Vec<String> species_names_Vap_with_phase{\"Water2B(g)\", \"CO2_induced(g)\"};"
+          ]
+        },
+        {
+          "line": 527,
+          "remove": [
+            "  // Legacy reference uses zero standard Gibbs terms; unused database reads removed."
+          ],
+          "insert": [
+            "  // Propriedades padrão",
+            "  Vec<StandardProperties> liquid_props, vapor_props;",
+            "  read_standard_properties(standardPropsPath, species_names_Liq_with_phase, liquid_props);",
+            "  read_standard_properties(standardPropsPath, species_names_Vap_with_phase, vapor_props);"
+          ]
+        }
+      ]
+    }
+  }
+}
