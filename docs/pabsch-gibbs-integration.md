@@ -1,5 +1,7 @@
 # Pabsch–Gibbs integration audit — 2026-12-02
 
+> Reconciliation note (2026-12-03): this report preserves the original sequence of experiments. Statements about external historical feeds and pending execution in earlier sections describe the state at that time. All eight feeds are now bundled; current replay results and pending work are summarized in [the audit](audit-2026-12-03.md) and [the controlled comparison](../research/gibbs_replay/README.md).
+
 Commit fc5877feb691c191abdafb9c53dc355805ffef78: engineering/regressions 9/9 ([run 46941231015](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46941231015)); scientific 6/12 ([run 46941230889](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46941230889)). All 211 flash points and 1266 fractions pass the original numeric tolerances. NaCl has 8/47 and KCl 11/37 points failing squared change. KCl points 3,10,12,13,14,15,19,20,21,22,29; maximum squared change 1.33778e-22 against 1e-30, maximum count 300. The six successive-substitution tests passed their table and declared-convergence checks, but the documented dy0 stopping-condition finding remains. Do not promote yet.
 
 ## Pairing audit

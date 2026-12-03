@@ -6,7 +6,7 @@ The repository contains the thermodynamic core, parameter readers, numerical lib
 
 ## Build and run
 
-Install C, C++20 and Fortran compilers, CMake, and Python 3. On Ubuntu, the relevant packages are gcc, g++, gfortran, cmake, and python3.
+Install C, C++20 and Fortran compilers, CMake 3.22+ and Python 3.9+. Use an out-of-source build. On Ubuntu, the relevant packages are gcc, g++, gfortran, cmake, and python3.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -27,7 +27,7 @@ The unfiltered CTest command runs every test, including unresolved investigation
 
 Every CTest test must belong to exactly one CI category. The engineering workflow checks integrity, portable configuration, compilation and linking of all targets and functional smoke tests; its second job runs the consolidated PC regressions. The separate scientific workflow runs unresolved tests with their original strict failure behavior.
 
-Both workflows run automatically on relevant changes and can be launched manually in Actions. Documentation-only changes do not start them. A red scientific workflow does not imply a failed engineering workflow, and a green engineering workflow does not establish scientific correctness.
+Only the engineering build and smoke tests run automatically on relevant changes; superseded push builds are cancelled. Full consolidated regressions are available through an explicit dispatch of the engineering workflow (full_regressions enabled). Scientific investigations and archived experiments are manual-only. This scheduling policy conserves the private repository Actions quota without changing test criteria. Documentation-only changes do not normally start CI. The last executed full CI used the installed Ubuntu NLopt before vendoring; the current bundled build still requires execution evidence. See [the reconciliation audit](docs/audit-2026-12-03.md). A red scientific workflow does not imply a failed engineering workflow, and a green engineering workflow does not establish scientific correctness.
 
 ```sh
 python3 tests/check_ci_partitions.py build
@@ -37,7 +37,7 @@ ctest --test-dir build -L '^investigation$' --no-tests=error --output-on-failure
 ```
 
 
-The investigations currently include Born, NaHCO3, both reactive Gibbs variants and the Pabsch flash cases. They are not marked expected-fail, skipped or allowed to fail silently. New tests without remote approval evidence remain in the investigation category. Promotion requires documented evidence under the original acceptance criteria and resolution of relevant scientific issues.
+The investigations include Born, NaHCO3, both reactive Gibbs variants, the Pabsch flash cases, the integrated and historical Gibbs series, CCE, logK and structural diagnostics. They are not marked expected-fail, skipped or allowed to fail silently. New tests without remote approval evidence remain in the investigation category. Promotion requires documented evidence under the original acceptance criteria and resolution of relevant scientific issues.
 
 ## Third-party components
 
@@ -57,13 +57,13 @@ python3 tools/run_example.py --build build gibbs_k_no3
 python3 tools/run_example.py --build build cce_methanol_isobutane
 ```
 
-Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. On Linux the check also confirms the actual dynamic NLopt provider and version. No claim of scientific approval follows from this structural check. The checked-in upstream blob and data hashes require original line endings; Git attributes disable checkout line-ending conversion.
+Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. Before building, `python3 tests/check_diagnostic.py --check-sources` verifies the original inventory and hashes, and `python3 tools/run_example.py --check-inputs` stages all 35 sources without running the solver. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. On Linux the check also confirms the actual dynamic NLopt provider and version. No claim of scientific approval follows from this structural check. The checked-in upstream blob and data hashes require original line endings; Git attributes disable checkout line-ending conversion.
 
 ## Portability
 
 The sigma_temperature_smoke test only exercises the original input initialization; the numerical derivative blocks in that source are commented out and a corresponding numerical reference is not yet verified.
 
-The checkout may be located in any directory, including a path containing spaces. Do not hardcode machine-specific absolute paths, usernames or installation locations in source files, build scripts, data references or examples. Use paths relative to the project or case directory, CMake dependency discovery and configurable inputs. CMake and runtime code may resolve absolute paths dynamically from the current checkout. Run diagnostics with CTest so their working directories are set correctly.
+The checkout may be located in any directory, including a path containing spaces. Do not hardcode machine-specific absolute paths, usernames or installation locations in source files, build scripts, data references or examples. Use paths relative to the project or case directory, CMake dependency discovery and configurable inputs. CMake and runtime code may resolve absolute paths dynamically from the current checkout. Run diagnostics with CTest so their working directories are set correctly. The legacy reactive and direct diagnostic tests now use fresh staged runtime directories as well; reports are not generated in the source folders. This isolation change is pending runtime verification.
 
 ## Water–CO₂ reactive equilibrium
 
@@ -92,13 +92,13 @@ NaCl reproduced all 282 saved values remotely, but eight of 47 points missed its
 
 All eight salted Gibbs consumers use actual fresh flash outputs in isolated runtime trees, not historical input. The 211 historical feed rows differ from the current producer reference; 69 exceed its original regression tolerance. All 211 historical consumer points fail the original local-vs-isofugacity criterion of 1e-12. Only unused standard-properties reads were removed; standard Gibbs terms remain zero, and objectives, constraints and algorithms are unchanged. The strict integrated investigations report chemical-potential differences. NaCl/KCl squared-change failures remain failures even when their otherwise verified feed continues to the consumer for investigation. See [the pairing audit](docs/pabsch-gibbs-integration.md).
 
-Run an individual case with `ctest --test-dir build -R '^gibbs_k_no3_integrated$' --output-on-failure`. To audit the historical files without executing the solver, run `python3 tests/check_gibbs_kno3.py --case k_no3 --historical-report PATH_TO_ORIGINAL_REPORT --historical-input PATH_TO_ORIGINAL_INPUT`. This checks exact file hashes and historical metrics, and returns failure for the original scientific discrepancy. Other salts are selected using the keys in `tests/gibbs_case_config.json`. The KNO3 pilot ran successfully end to end but all three points failed the original numerical criterion (Actions run 46949967018). Other new cases await remote confirmation.
+Run an individual case with `ctest --test-dir build -R '^gibbs_k_no3_integrated$' --output-on-failure`. To audit the historical files without executing the solver, run `python3 tests/check_gibbs_kno3.py --case k_no3 --historical-report PATH_TO_ORIGINAL_REPORT --historical-input PATH_TO_ORIGINAL_INPUT`. This checks exact file hashes and historical metrics, and returns failure for the original scientific discrepancy. Other salts are selected using the keys in `tests/gibbs_case_config.json`. All eight integrated series subsequently executed all 211 points (run 46955253660); the later run 46996129608 again reported 0/8 passing integrated CTests. The bundled historical-input replay completed all 211 points in that later run: 3/8 series passed numeric comparison, 5/8 diverged (25 of 1688 metrics); all 8/8 failed the original scientific criterion. These runs predate the bundled NLopt build. See [the controlled reconciliation](research/gibbs_replay/README.md).
 
 The two Gibbs/chemical-potential derivative diagnostics are included as structural investigations. They print four analytic-versus-numeric comparisons each, but no corresponding saved numerical baseline or original error threshold is established. Passing the structural check does not establish derivative accuracy.
 
 ## CCE and apparent standard chemical potentials
 
-The methanol/isobutane CCE example reads a single calculated bubble-point input, extracted from the source model output (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The historical values may be decimal logarithms, whereas the routine expects natural logarithms; their physical convention and provenance remain open. Both tests are structural investigations, not scientific approvals.
+The methanol/isobutane CCE example reads the first calculated bubble-point row from the complete original versioned input (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The historical values may be decimal logarithms, whereas the routine expects natural logarithms; their physical convention and provenance remain open. Both tests are structural investigations, not scientific approvals.
 
 ## Bundled standard-property database and historical replay
 
@@ -113,11 +113,11 @@ The eight original Gibbs input tables are included in `tests/fixtures/gibbs/` an
 
 ## Experimental archives
 
-The separate experimental SVD workflows under `research/` use optional BLAS/LAPACK system libraries, and older historical research workflow recipes install system NLopt. They are not required for any of the 35 original examples or their default CTest suite. They are retained for scientific traceability, not claimed as part of the self-contained original migration. The controlled Gibbs matrix can use system NLopt only when explicitly requested as a historical comparison. Do not confuse these optional controls with mandatory project dependencies.
+The separate experimental SVD workflows in `.github/workflows/` use candidate sources under `research/` and optional BLAS/LAPACK system libraries. Archived experiment recipes that historically used installed NLopt now select `PCSAFT_USE_SYSTEM_NLOPT=ON` explicitly, rather than silently changing their control. All archived experiments require manual dispatch. They are not required for any of the 35 original examples or their default CTest suite. They are retained for scientific traceability, not claimed as part of the self-contained original migration. The controlled Gibbs matrix can use system NLopt only when explicitly requested as a historical comparison. Do not confuse these optional controls with mandatory project dependencies.
 
 ## Project handoff
 
-Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
+Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints, [the reconciliation audit](docs/audit-2026-12-03.md) for the latest evidence, and [PROJECT_HISTORY.md](PROJECT_HISTORY.md) for the preserved prior chronology. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
 
 ## References
 
@@ -127,4 +127,4 @@ Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and worki
 - Duan and Li (2008), [10.1016/j.gca.2008.07.025](https://doi.org/10.1016/j.gca.2008.07.025)
 - Leal et al. (2016), [10.1016/j.chemgeo.2016.05.029](https://doi.org/10.1016/j.chemgeo.2016.05.029)
 
-All rights reserved until release.
+Project-owned code: all rights reserved until an authorized release. Third-party code remains under its own applicable licenses and notices.

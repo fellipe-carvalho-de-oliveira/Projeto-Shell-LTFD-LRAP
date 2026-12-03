@@ -1,5 +1,7 @@
 # Plano de implementação e validação PC-SAFT e ePC-SAFT
 
+> Historical plan (2026-12-02). The unchecked items below preserve the planning snapshot, not the current completion status. Consult [PROJECT_STATE.md](../../../PROJECT_STATE.md) and [the reconciliation audit](../../audit-2026-12-03.md) for current evidence.
+
 **Objetivo** — disponibilizar a biblioteca C++ e os exemplos aprovados e comprovar, no GitHub Actions, a correspondência com os arquivos e resultados do PC.
 
 **Execução** — manter o repositório na conta pessoal e trabalhar em `main` com commits de avanço normal. Preparar o envio em memória. Ler a árvore de origem sem modificá-la. Compilar e executar os casos em um runner limpo do GitHub.
