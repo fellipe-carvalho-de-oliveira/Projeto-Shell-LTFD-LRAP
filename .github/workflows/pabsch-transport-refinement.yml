@@ -1,11 +1,7 @@
 name: Experimental Pabsch transport refinement
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/pabsch_stopping/prepare_transport_refinement.py'
-      - '.github/workflows/pabsch-transport-refinement.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:
@@ -50,7 +46,7 @@ jobs:
           git diff --stat
       - name: Compile both selected cases
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DPCSAFT_USE_SYSTEM_NLOPT=ON
           cmake --build build --parallel 2 --target pabsch_water_co2_na_cl pabsch_water_co2_k_cl
       - name: Run original convergence criteria and final-state audit
         run: ctest --test-dir build -R '^pabsch_water_co2_(na_cl|k_cl)$' --no-tests=error --verbose

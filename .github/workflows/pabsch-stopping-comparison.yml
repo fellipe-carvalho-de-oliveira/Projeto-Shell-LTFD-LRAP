@@ -1,11 +1,7 @@
 name: Experimental Pabsch stopping criterion A-B
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/pabsch_stopping/prepare_experiment.py'
-      - '.github/workflows/pabsch-stopping-comparison.yml'
+  # Historical experiment: explicit dispatch only.
   workflow_dispatch:
 
 permissions:
@@ -43,7 +39,7 @@ jobs:
           git diff -- Utilities/equilibrium/equilibrium.cpp tests/check_pabsch_nacl.py
       - name: Compile six selected cases
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DPCSAFT_USE_SYSTEM_NLOPT=ON
           cmake --build build --parallel 2 --target pabsch_water_co2_mg_cl2 pabsch_water_co2_ca_cl2 pabsch_water_co2_na_no3 pabsch_water_co2_k_no3 pabsch_water_co2_mg_no3 pabsch_water_co2_na_hco3
       - name: Run strict original comparators with additional exit diagnostics
         run: ctest --test-dir build -R '^pabsch_water_co2_(mg_cl2|ca_cl2|na_no3|k_no3|mg_no3|na_hco3)$' --no-tests=error --verbose
