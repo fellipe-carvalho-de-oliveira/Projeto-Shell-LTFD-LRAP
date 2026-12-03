@@ -96,7 +96,7 @@ def verify_nlopt(build, executable, system):
         print("NLopt dynamic-link verification is implemented for Linux.")
         return
     result = subprocess.run(["ldd", str(executable)], capture_output=True, text=True, check=True)
-    match = re.search(r"libnlopt[^\s]*\s+=>\s+(\S+)", result.stdout)
+    match = re.search(r"libnlopt[^\s]*\s+=>\s+(.+?)\s+\(0x[0-9a-fA-F]+\)", result.stdout)
     if not match or match.group(1) == "not":
         raise ValueError("NLopt shared library is not resolved")
     library = Path(match.group(1)).resolve()

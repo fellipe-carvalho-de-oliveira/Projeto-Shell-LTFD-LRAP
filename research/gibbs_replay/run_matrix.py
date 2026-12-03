@@ -66,7 +66,7 @@ def binary_metadata(executable, outfile, bundled, build):
     outfile.write_text(result.stdout + result.stderr)
     if result.returncode:
         raise ValueError("ldd failed")
-    match = re.search(r"libnlopt[^\s]*\s+=>\s+(\S+)", result.stdout)
+    match = re.search(r"libnlopt[^\s]*\s+=>\s+(.+?)\s+\(0x[0-9a-fA-F]+\)", result.stdout)
     if not match or match.group(1) == "not":
         raise ValueError("NLopt shared library is not resolved")
     library = Path(match.group(1)).resolve()
