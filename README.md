@@ -47,6 +47,18 @@ The local DIRECT implementation is preserved in Utilities/direct/ with its origi
 
 The project also builds the authorized local quadrature and ODRPACK variants. A GNU Fortran compiler is tested in addition to C and C++20. The quadrature smoke test checks the integral of x² over [0,1]. The ODRPACK smoke test exercises the local C++/Fortran bridge and analytic Jacobians on an exact linear fit. These are functional tests, not thermodynamic regressions. Original author notices and local modifications are retained; private repository authorization is not a public license. Deferred dependencies and data still require provenance review as applicable.
 
+## Running individual examples without external data
+
+After the normal build, list and run the original examples with the standard-library-only launcher:
+
+```sh
+python3 tools/run_example.py --build build --list
+python3 tools/run_example.py --build build gibbs_k_no3
+python3 tools/run_example.py --build build cce_methanol_isobutane
+```
+
+Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. No claim of scientific approval follows from this structural check.
+
 ## Portability
 
 The sigma_temperature_smoke test only exercises the original input initialization; the numerical derivative blocks in that source are commented out and a corresponding numerical reference is not yet verified.

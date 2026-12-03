@@ -375,4 +375,25 @@ if(BUILD_TESTING)
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/examples/pcsaft/cpp/teste_sigma_as_T_func"
         TIMEOUT 120 LABELS "engineering;smoke"
     )
+
+    # Generate the complete runtime inventory from the actual CMake executable targets.
+    get_property(example_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    set(example_runtime_manifest "")
+    foreach(target IN LISTS example_targets)
+        get_target_property(target_type ${target} TYPE)
+        if(target_type STREQUAL "EXECUTABLE")
+            get_target_property(target_sources ${target} SOURCES)
+            list(GET target_sources 0 first_source)
+            if(first_source MATCHES "^examples/")
+                string(APPEND example_runtime_manifest "${target}\t${first_source}\t$<TARGET_FILE:${target}>\n")
+            endif()
+        endif()
+    endforeach()
+    file(GENERATE OUTPUT "${PROJECT_BINARY_DIR}/example-runtime-$<CONFIG>.tsv"
+        CONTENT "${example_runtime_manifest}")
+    add_test(NAME bundled_example_inputs COMMAND "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/tools/run_example.py" --build "${PROJECT_BINARY_DIR}"
+        --config "$<CONFIG>" --check)
+    set_tests_properties(bundled_example_inputs PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 120 LABELS "engineering;smoke")
 endif()

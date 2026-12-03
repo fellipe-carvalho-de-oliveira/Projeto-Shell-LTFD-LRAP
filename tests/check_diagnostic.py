@@ -62,6 +62,20 @@ def check_sources():
         if actual != checksums["transferred"]:
             raise ValueError(f"source checksum differs: {filename}")
     print(f"Verified {len(manifest)} transferred source and data files.")
+    # Verify the byte identity and complete selection of the bundled NLopt source.
+    vendor = ROOT / "third_party/nlopt"
+    upstream = json.loads((vendor / "upstream-blob-sha1.json").read_text())
+    expected = set(upstream["files"])
+    metadata = {"IMPORT.md", "LGPL-2.1.txt", "upstream-blob-sha1.json"}
+    actual = {p.relative_to(vendor).as_posix() for p in vendor.rglob("*") if p.is_file()}
+    if actual != expected | metadata:
+        raise ValueError(f"vendor inventory mismatch: missing={expected-actual}, extra={actual-expected-metadata}")
+    for filename, blob in upstream["files"].items():
+        data = (vendor / filename).read_bytes()
+        digest = hashlib.sha1(f"blob {len(data)}".encode() + bytes([0]) + data).hexdigest()
+        if digest != blob:
+            raise ValueError(f"upstream blob mismatch: {filename}")
+    print(f"Verified {len(expected)} bundled NLopt upstream blobs.")
     # Remove web URLs before matching filesystem paths; require a drive-letter boundary.
     url = re.compile(r"\b(?:https?|ftp)://[^\s\"'<>]+", re.I)
     absolute_literal = re.compile(

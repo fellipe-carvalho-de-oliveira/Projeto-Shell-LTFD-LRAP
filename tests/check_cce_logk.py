@@ -1,5 +1,6 @@
 """Structural CCE and logK diagnostics; historical outputs have no saved tolerances."""
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -94,10 +95,14 @@ def cce(exe, root):
     ref = REFERENCE["cce"]
     bubble = case.parent / "Bubble P"
     bubble.mkdir()
-    # The unchanged reader skips exactly four lines and reads exactly one calculated row.
-    (bubble / "Bubble_P_met_isob.dat").write_text(
-        "Calculated bubble point: methanol/isobutane\nGross and Sadowski (2001)\n"
-        "Gross and Sadowski (2002)\nx0 x1 y0 y1 T P\n" + " ".join(ref["input_first_row"]) + "\n")
+    # Copy the full original calculated input, rather than reconstructing a partial file.
+    original = ROOT / CCE.parent / "Bubble P" / "Bubble_P_met_isob.dat"
+    data = original.read_bytes()
+    if hashlib.sha256(data).hexdigest() != ref["input_sha256"]:
+        raise ValueError("CCE original bubble-point input hash mismatch")
+    if data.decode().splitlines()[4].split() != ref["input_first_row"]:
+        raise ValueError("CCE original first input row differs")
+    (bubble / "Bubble_P_met_isob.dat").write_bytes(data)
     run(exe, case)
     lines = (case / "cce.out").read_text().splitlines()
     if not lines or lines[0].split() != ["T(K)", "P(Pa)", "betaMol", "betaVol", "Vrel", "Vtotal(m3/mol)", "rhoTotal(mol/m3)"]:
