@@ -78,6 +78,8 @@ def main():
         db = scratch / "databases/pcsaft"
         db.mkdir(parents=True)
         shutil.copy2(ROOT / "databases/pcsaft/pabsch_et_al.yml", db)
+        # The original consumer loaded standard properties even though its Gibbs terms stay zero.
+        shutil.copy2(ROOT / "databases/pcsaft/standardProps.yaml", db)
         # Reproduce the input bytes exactly, including the original precision.
         (case / "molFracEquilibrium.dat").write_bytes(raw)
         run = subprocess.run([str(args.gibbs.resolve())], cwd=case, capture_output=True,

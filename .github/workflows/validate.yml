@@ -10,6 +10,7 @@ on:
       - 'databases/**'
       - 'examples/**'
       - 'tests/**'
+      - 'tools/**'
       - 'CMakeLists.txt'
       - '.github/workflows/validate.yml'
       - '.github/workflows/scientific-investigations.yml'

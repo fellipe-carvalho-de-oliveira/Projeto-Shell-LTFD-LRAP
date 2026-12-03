@@ -76,3 +76,7 @@ A nonzero result is retained when either regression or scientific criteria fail;
 ## Bundled historical inputs — 2026-12-02
 
 The researcher required a self-contained repository. The eight exact historical input files are now under tests/fixtures/gibbs/<case>/molFracEquilibrium.dat, with SHA-256 values unchanged from tests/gibbs_case_config.json. These are calculated model inputs, not laboratory data. The replay wrapper defaults to these files; the original scientific failure exit behavior and metric comparisons are unchanged. CTest registers eight historical tests separately from the eight integrated cases. The raw report archive remains external and is not required by the replay. CI results pending.
+
+## Same-input replay results and controlled comparison
+
+See [the reconciliation record](../research/gibbs_replay/README.md). All 211 points executed in run 46996129608, with 25 metrics out of tolerance across five series. The original scientific discrepancies remain. A disposable-worktree matrix is prepared to test optimization profile, NLopt provider and exact original standard-property reads without changing equations or tolerances. No result from the new profiles is available yet.

@@ -160,6 +160,8 @@ def main():
             db = scratch / "databases/pcsaft"
             db.mkdir(parents=True)
             shutil.copy2(ROOT / "databases/pcsaft/pabsch_et_al.yml", db)
+            # Preserve the original runtime data layout, including the bundled standard properties.
+            shutil.copy2(ROOT / "databases/pcsaft/standardProps.yaml", db)
             result = subprocess.run([str(flash)], cwd=scratch / producer,
                                     capture_output=True, text=True, timeout=1700)
             if result.returncode != 0:
