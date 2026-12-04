@@ -1,6 +1,6 @@
 # Estado canônico — Projeto Shell LTFD LRAP
 
-Atualização: 2026-12-03. O histórico anterior foi preservado integralmente em [PROJECT_HISTORY.md](PROJECT_HISTORY.md) (blob Git 62e2e056e3d7da5d8a0228be2c6690bec0dd409d). Este arquivo substitui os estados antigos como ponto de retomada. Relatório de reconciliação: [docs/audit-2026-12-03.md](docs/audit-2026-12-03.md).
+Atualização: 2026-12-04. O histórico anterior foi preservado integralmente em [PROJECT_HISTORY.md](PROJECT_HISTORY.md) (blob Git `62e2e056e3d7da5d8a0228be2c6690bec0dd409d`, acrescido do registro de 2026-12-04). Este arquivo substitui os estados antigos como ponto de retomada. Relatório vigente de reconciliação e validação: [docs/audit-2026-12-04.md](docs/audit-2026-12-04.md) (auditoria anterior: [docs/audit-2026-12-03.md](docs/audit-2026-12-03.md)).
 
 ## Regras vigentes
 
@@ -15,31 +15,31 @@ Atualização: 2026-12-03. O histórico anterior foi preservado integralmente em
 | Item | Situação |
 |---|---|
 | Manifesto original | 127/127 candidatos presentes, todos registrados |
-| Registro SHA-256 original/dados | 159 entradas: 133 idênticas, 26 com ajustes documentados |
-| NLopt upstream | 162/162 blobs idênticos ao commit 09b3c2a6da71cabcb98d2c8facc6b83d2321ed71 |
-| Exemplos | 35 fontes C++ com alvo previsto; 13 documentos LaTeX/BibTeX de referência |
-| Dados | bancos, JSON, 8 feeds Gibbs (211 linhas) e arquivo CCE original presentes |
-| Artefatos de compilação/relatórios | nenhum binário ou log versionado na árvore auditada |
+| Registro SHA-256 original/dados | 159 entradas: 133 idênticas, 26 com ajustes documentados (159/159 verificadas localmente) |
+| NLopt upstream | 162/162 blobs idênticos ao commit `09b3c2a6da71cabcb98d2c8facc6b83d2321ed71` (v2.7.1) |
+| Exemplos e smoke targets | 35 fontes C++ originais + 3 alvos de smoke compilados e verificados |
+| Dados | bancos, JSON, 8 feeds Gibbs (211 linhas) e arquivo CCE integral original presentes |
+| Artefatos de compilação/relatórios | nenhum binário, log ou saída gerado na árvore de fontes |
 
-A evidência SHA-256 de 158 entradas vem do último CI executado; a comparação de árvores comprovou sua identidade até a base de auditoria. O 159º arquivo CCE foi conferido em bytes, SHA-256 e blob Git. A checagem do upstream NLopt é por identidade dos blobs. O launcher e os testes foram ajustados para preparar árvores isoladas. A verificação estática não substitui build/teste da revisão nova.
+## Última execução verificada (ambiente local, revisão `0d9a9474ec3dfc41398ce4b773cf4e1e71a696f3`)
 
-## Última execução com evidência científica
+Execução integral realizada exclusivamente no ambiente computacional local (Ubuntu 24.04 `x86_64`, GCC/G++/GFortran `13.3.0`, CMake `3.28.3`, Python `3.13.9`) em clone limpo com espaços nos caminhos de origem e de compilação, utilizando `third_party/nlopt` 2.7.1 sem acesso ao Drive:
 
-Revisão `1f3a6d687e9f55d90f077ba3bda414935a7b4475`, anterior à incorporação de NLopt. Usou Ubuntu NLopt 2.7.1-5build2. [Engenharia e regressões 46996129675](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46996129675): 4/4 engenharia e 5/5 regressões, 35 executáveis compilados. [Investigações 46996129608](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46996129608): 14/21 núcleo/flash, 0/8 Gibbs integrado e 0/8 replay histórico. Total 23/46; reprovações restritas às investigações. Não usar isso como aprovação científica global. A configuração atual acrescenta o teste de staging/ligação (47 esperados; registro real pendente).
+- **Integridade e staging**: `check_diagnostic.py --check-sources` (159/159 hashes, 127/127 candidatos, 162/162 blobs NLopt, 162 verificações de portabilidade), `tools/run_example.py --check-inputs` (35/35 fontes), `check_ci_partitions.py` (47/47 testes em partições disjuntas).
+- **Engenharia (`ctest -L '^engineering$'`)**: **5/5 aprovados** (`quadrature_smoke`, `direct_smoke`, `odrpack_smoke`, `sigma_temperature_smoke`, `bundled_example_inputs`). Verificação de `ldd` em todos os 35 executáveis confirmou uso exclusivo da `libnlopt.so.0` (v2.7.1) empacotada no build; execução direta via `tools/run_example.py` validada em diretórios isolados; árvore de fontes limpa após todos os testes.
+- **Regressões consolidadas (`ctest -L '^regression$'`)**: **5/5 aprovados** (`water_co2`, `water_co2_NaCl`, `water_co2_KCl`, `kij_temperature`, `electrolyte_derivatives`), dentro das tolerâncias originais.
+- **Investigações (`ctest -L '^investigation$'`)**: **14/37 aprovados, 23/37 reprovados** — exatamente equivalente à linha de base pré-empacotamento (`1f3a6d6`: `14/21` núcleo/flash, `0/8` Gibbs integrado, `0/8` Gibbs histórico). Total geral: **24/47 aprovados** (acréscimo do novo teste `bundled_example_inputs`). Nenhuma regressão introduzida.
+- **Reconciliação Gibbs (`research/gibbs_replay/run_matrix.py`)**: executados os três perfis padrão (`bundled-o3`, `bundled-o2`, `restored-bundled-o2`) e os dois controles opcionais com biblioteca do sistema (`system-o2`, `restored-system-o2`) sobre `na_cl`, `k_cl`, `na_no3`, `k_no3` e `mg_no3`. Todos os 5 perfis produziram resultados **bit a bit idênticos** nas 25 métricas divergentes (20 pontos; máximas idênticas ao CI anterior `46996129608`). Os demais 3 sistemas (`mg_cl2`, `ca_cl2`, `na_hco3`) passaram a regressão numérica com mesma entrada; todos os 8/8 permanecem reprovados no critério científico original `1e-12`. **Conclusão**: perfil `-O2`/`-O3`, provedor NLopt e leituras removidas de `standardProps.yaml` não causam as 25 diferenças; nenhum defeito de migração foi identificado.
 
-Replay histórico: 211 pontos, 1688 métricas, 25 fora dos limites (20 max_abs_delta e 5 beta), 20 pontos afetados; três séries aprovadas numericamente (MgCl2, CaCl2, NaHCO3). Cinco divergentes (NaCl, KCl, NaNO3, KNO3, Mg(NO3)2). Todas as oito falham o critério científico original; os 211 casos históricos já falhavam local/flash 1e-12. A causa da divergência de reprodução não foi demonstrada. A matriz `research/gibbs_replay/run_matrix.py` usa worktrees e perfis O2/O3, NLopt interno/sistema e restauração exata das leituras de propriedades padrão; não executada. [Relatório](research/gibbs_replay/README.md).
+## Situação das etapas e política de CI
 
-Pabsch legado: NaCl 8/47 e KCl 11/37 não atingiram o critério quadrático original; demais casos passaram seus comparadores disponíveis. Candidatos experimentais 249/249 condições locais aprovadas, não promovidos, não equivalem a estabilidade global. TPD exploratório não é requisito de encerramento. Born, NaHCO3 reativo, dois Gibbs reativos e logK mantêm discrepâncias registradas. Os dois testes com standardProps.yaml passaram estruturalmente; a origem bibliográfica por coeficiente permanece desconhecida. Não há licença pública confirmada para o projeto próprio; preserve LGPL e avisos NLopt/DIRECT, e lacunas de proveniência ODRPACK/quadratura.
+- **Etapa 3 (autossuficiência integral)**: **concluída e verificada** ([docs/audit-2026-12-04.md](docs/audit-2026-12-04.md)).
+- **Etapa 4 (reconciliação numérica)**: **concluída e documentada** ([research/gibbs_replay/README.md](research/gibbs_replay/README.md), [docs/audit-2026-12-04.md](docs/audit-2026-12-04.md)).
+- **CI remoto**: franquia mensal de 2000 minutos de Actions esgotada; não disparar reexecuções remotas nem alterar orçamento sem autorização. Runs após `1f3a6d6` falharam antes das etapas de compilação por bloqueio de cota, não por defeito de código.
+- **Falhas científicas preexistentes (fora do escopo de correção sem autorização)**: `born_term`, `water_co2_NaHCO3` (caso 23 eletroneutralidade), `water_co2_minG`, `water_co2_NaHCO3_minG`, `pabsch_water_co2_na_cl` (8/47), `pabsch_water_co2_k_cl` (11/37), 8/8 Gibbs integrado (`1e-12`), 8/8 Gibbs histórico (`1e-12` científico em 8/8; 5/8 replay numérico histórico), `chemical_potential_from_logk` (12 modos ativos / convenção log10 vs ln), ressalva `dy0` na série Pabsch, ausência de baseline/tolerância em `cce_methanol_isobutane`, `gibbs_total_derivatives`, `chemical_potential_derivatives`, `gibbs_standard_tp`, `gibbs_binary` e `water_co2_NaHCO3_reservoir`.
 
-## Bloqueio e política de CI
+## Pendências exclusivas de governança/coordenação
 
-Franquia mensal de 2000 minutos de Actions integralmente consumida, confirmada por notificação do GitHub. Runs posteriores a 1f3a6d6 terminam em poucos segundos antes das etapas de compilação; não são evidência de defeito científico ou de compilação. Não repetir dispatch/reexecuções nem aumentar orçamento sem autorização. O workflow de engenharia automática limita-se ao build/smoke, cancela pushes superados; regressões completas e investigação são explícitas, e os 14 workflows experimentais são manuais. Seus controles antigos usam NLopt do sistema explicitamente; não promovem mudanças ao núcleo. Testes e tolerâncias permanecem.
-
-## Retomada obrigatória, na ordem
-
-1. Em clone limpo, sem Drive nem NLopt instalado, executar `python3 tests/check_diagnostic.py --check-sources` e `python3 tools/run_example.py --check-inputs`; configurar em diretório com espaços e compilar. Executar CTest engenharia, conferir 35 exemplos, 47 testes esperados e ligação NLopt 2.7.1; executar as 5 regressões consolidadas e comparar sem flexibilizar critérios.
-2. Confirmar os 37 testes de investigação na nova revisão e executar matriz local de Gibbs conforme README em research/gibbs_replay; separar efeitos O2/O3, biblioteca e leituras. Não atribuir causa sem resultados. Corrigir apenas falhas de migração comprovadas.
-3. Consolidar resultados por executável, proveniência/licenças e manual de execução; confirmar que nenhum arquivo de saída foi gerado na árvore de fontes. Preservar o recorte original e documentar falhas científicas preexistentes. Não declarar etapas 3/4 ou projeto concluídos enquanto faltarem as verificações.
-4. Entrega/coordenação: acesso do coordenador quando seu login for informado; licença pública e revisão de redistribuição pendentes.
-
-O relatório da auditoria lista alterações e limites; as referências originais não foram modificadas.
+1. Acesso do coordenador ao repositório privado quando seu login GitHub for informado.
+2. Definição de licença pública para o código próprio e revisão de redistribuição de terceiros/dados (`Utilities/odrpack` wrappers locais, `Utilities/ortho_poly_routines`, `databases/pcsaft/standardProps.yaml`, além dos avisos LGPL de NLopt e MIT de DIRECT) antes de qualquer abertura de visibilidade.
+3. Os dois casos adiados no manifesto (`water_toluene_acetic_acid` e `water_co2_NaHCO3_expe_data`) permanecem excluídos até autorização de redistribuição dos dados externos.
