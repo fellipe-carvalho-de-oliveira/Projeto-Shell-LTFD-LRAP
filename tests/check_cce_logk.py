@@ -41,7 +41,12 @@ def logk(exe, root):
         if int(row[0]) != i or int(row[1]) != i+1:
             raise ValueError("wrong reaction order")
         provided, reconstructed, delta = map(float, row[2:])
-        if provided != ref["reported_input"][i] or provided != reconstructed or delta != 0.0:
+        # The historical constants are decimal logarithms (PHREEQC log_k); the executable
+        # converts them to natural logarithms, printed with six decimals.
+        expected_ln = round(ref["reported_input"][i] * math.log(10.0), 6)
+        if abs(provided - expected_ln) > 1.5e-6:
+            raise ValueError(f"reaction {i+1}: input is not log10 K * ln(10): {provided} vs {expected_ln}")
+        if provided != reconstructed or delta != 0.0:
             raise ValueError(f"reaction {i+1}: reconstruction differs at printed precision")
     # The current C++ labels encode charge as sign then magnitude; the
     # historical report used a caret and magnitude then sign. Restrict aliases
@@ -71,19 +76,23 @@ def logk(exe, root):
     print("Max difference in printed potentials (J/mol):", max(abs(mu[k]-v) for k, v in ref["species_mu_J_mol"].items()))
     print("Norm of printed potentials (J/mol):", math.hypot(*mu.values()))
     print("Historical norm (J/mol):", math.hypot(*ref["species_mu_J_mol"].values()))
-    print("Reconstruction is algebraic only; log10 versus ln convention remains unresolved.")
-    # Check the rank bound using the cutoff already present in solve_linear_svd.
-    # A 9 x 16 matrix cannot have more than 9 nonzero singular values.
+    print("Reconstruction is algebraic; inputs are log10 K converted to ln K (convention unified).")
+    # Check the rank bound: a 9 x 16 matrix has at most 9 nonzero singular values. The solver
+    # uses a relative cutoff on the eigenvalues of A^T A and reports the rank it applied.
     spectrum = re.search(r"^Singular values \(desc\): (.+)$", stdout, re.M)
     if not spectrum:
         raise ValueError("missing singular-value diagnostic")
     singular = [float(v) for v in spectrum.group(1).split()]
     if len(singular) != 16 or not all(math.isfinite(v) and v >= 0 for v in singular):
         raise ValueError("invalid singular-value diagnostic")
-    active = sum(v > 1e-15 for v in singular)
-    if active > 9:
-        raise ValueError(f"pseudoinverse rank bound violated: {active} active modes for 9 reactions "
-                         "(original solver cutoff 1e-15)")
+    reported = re.search(r"^Numerical rank: (\d+) of (\d+)", stdout, re.M)
+    if not reported:
+        raise ValueError("missing numerical-rank diagnostic")
+    rank = int(reported[1])
+    # Independent count: singular values above 1e-6 of the largest (noise sits near 1e-8).
+    expected_rank = sum(v > 1e-6 * singular[0] for v in singular)
+    if rank > 9 or rank != expected_rank:
+        raise ValueError(f"pseudoinverse rank {rank} (expected {expected_rank}, bound 9 for 9 reactions)")
 
 
 def cce(exe, root):

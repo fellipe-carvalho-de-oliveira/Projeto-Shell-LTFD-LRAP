@@ -201,9 +201,11 @@
     "transferred": "a3f457f84aa0d16f414eb1fb351ee11bb8e82e5e597b874fc839b57ef038e0ec"
   },
   "Utilities/equilibrium/reaction.cpp": {
-    "edits": [],
+    "edits": [
+      "SVD rank cutoff made relative (1e-14 of largest eigenvalue of A^T A) and numerical rank reported (finalization plan phase 2.1, 2026-12-05)"
+    ],
     "original": "5649531d053a4a43c423b2f6374a4bd7a1f0ec5ead7aba7a47031b4fd86ac21f",
-    "transferred": "5649531d053a4a43c423b2f6374a4bd7a1f0ec5ead7aba7a47031b4fd86ac21f"
+    "transferred": "9df3ed253e567959501246207253221c1e5e49c84ad2fd074a4b0ec07a63045a"
   },
   "Utilities/equilibrium/reaction.hpp": {
     "edits": [],
@@ -503,10 +505,11 @@
   },
   "examples/pcsaft/cpp/Chemical_potencial_from_logK/main.cpp": {
     "edits": [
-      "converted one absolute include to relative path"
+      "converted one absolute include to relative path",
+      "log10 K constants converted to ln K before computing apparent potentials (finalization plan phase 2.1, 2026-12-05)"
     ],
     "original": "5e751ba45e6d11530c1aef87b85aebdbbe410b2bf60449d10bd805c11118975b",
-    "transferred": "9cd5f30c62a1b11d655aad8cf4740a2e85d5ccf047c76b3347e5d5b44f1a4684"
+    "transferred": "e4b9cb9f354457ac34d9605646a063b824c7d13ac76ca39a6655db061dfedef7"
   },
   "examples/pcsaft/cpp/Chemical_potencial_from_logK/reactions_ex3.json": {
     "edits": [],

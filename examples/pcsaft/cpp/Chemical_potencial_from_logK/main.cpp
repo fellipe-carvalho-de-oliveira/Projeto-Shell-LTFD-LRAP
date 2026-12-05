@@ -113,6 +113,8 @@ HISTÓRICO DE ALTERAÇÕES
 - 0.1.0 (2025-10-16): criação da seção de comentários, licença e transcrição
   do caso PHREEQC (Example 3 — Listing 1). Implementação a ser adicionada.
 - 0.1.1 (2025-10-17): ajustes na implementação da função de cálculo de mu aparentes.
+- 0.1.2 (2026-12-05): constantes PHREEQC (log10 K) convertidas para ln K antes de
+  chamar compute_apparent_mu_from_lnK; corte de posto da SVD tornado relativo.
 ===============================================================================
 */
 #include "../../../../Utilities/equilibrium/reaction.hpp"
@@ -122,7 +124,11 @@ int main()
   auto database_path = "reactions_ex3.json";
   double T = 298.15; // Pressão é irrelevante para o cálculo de mu aparentes a partir de lnK, o SUPCRT92 já vai me fornecer os lnK corretos para T e P desejadas.
 
-  Vec<double> lnK = {-13.99480, 10.33930, 16.68070, 1.97894, -11.80900, 2.92810, -9.83136, -22.99870, -8.50143};
+  // The listed constants are PHREEQC log_k values (decimal logarithms; e.g. -13.9948 is log10 Kw at 25 C).
+  // compute_apparent_mu_from_lnK expects natural logarithms, so convert explicitly: ln K = log10 K * ln(10).
+  const Vec<double> log10K = {-13.99480, 10.33930, 16.68070, 1.97894, -11.80900, 2.92810, -9.83136, -22.99870, -8.50143};
+  Vec<double> lnK(log10K.size());
+  for (std::size_t i = 0; i < log10K.size(); ++i) lnK[i] = log10K[i] * std::log(10.0);
   
   auto reactionSet = load_reaction_database(database_path);
 

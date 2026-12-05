@@ -607,10 +607,16 @@ DVec solve_linear_svd(const DMat& A, const DVec& C, bool verbose, std::ostream& 
         y[j] = dot;
     }
 
-    const double tol = 1e-15; // mais permissivo; ajuste conforme necessidade
+    // Rank cutoff on the eigenvalues of A^T A, relative to the largest one. Eigenvalues of the
+    // null space come out as ~1e-16 noise, i.e. singular values ~1e-8 after the square root, so
+    // an absolute cutoff on s (previously 1e-15) kept them as active modes and amplified noise.
+    // The relative cutoff 1e-14 matches the Jacobi convergence tolerance used above.
+    const double eig_max = s.empty() ? 0.0 : s[0]*s[0];
+    const double eig_cut = 1e-14*eig_max;
+    size_t rank = 0;
     for (size_t j=0;j<n;++j) {
-        if (s[j] > tol) y[j] /= (s[j]*s[j]);
-        else            y[j]  = 0.0;
+        if (s[j]*s[j] > eig_cut) { y[j] /= (s[j]*s[j]); ++rank; }
+        else                     y[j]  = 0.0;
     }
 
     DVec x(n, 0.0);
@@ -625,6 +631,8 @@ DVec solve_linear_svd(const DMat& A, const DVec& C, bool verbose, std::ostream& 
         os << "Singular values (desc):";
         for (double si : s) os << " " << std::setprecision(6) << std::scientific << si;
         os << "\n";
+        // Report the numerical rank actually used by the pseudoinverse (modes above the cutoff).
+        os << "Numerical rank: " << rank << " of " << std::min(m, n) << " (max possible)\n";
         DVec Ax = mat_vec_mul(A, x);
         DVec r(m,0.0); for (size_t i=0;i<m;++i) r[i] = Ax[i] - C[i];
         os << "||Ax - C||2 = " << std::setprecision(6) << std::scientific << vec_norm2(r) << "\n";
