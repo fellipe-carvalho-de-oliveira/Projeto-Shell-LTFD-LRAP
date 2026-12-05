@@ -180,10 +180,11 @@
   },
   "Utilities/equilibrium/equilibrium.cpp": {
     "edits": [
-      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change"
+      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change",
+      "electroneutrality added to the reactive Newton convergence criteria (finalization plan phase 2.2, 2026-12-05)"
     ],
     "original": "1cc8ec59e750b63be5fec7fd089b032393a3a9ff38068b78d2018d884c78c15e",
-    "transferred": "087f18dbf9a7827c4e2a4013183783f24c17cdd4d74f7b02e594f586ac81c08e"
+    "transferred": "58df3234278c83fd4e5dd71940f69385e08596a00a45c562d98ad3013dd36196"
   },
   "Utilities/equilibrium/equilibrium.hpp": {
     "edits": [],

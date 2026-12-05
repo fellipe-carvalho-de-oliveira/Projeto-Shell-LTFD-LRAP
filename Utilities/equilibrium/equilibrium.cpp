@@ -931,6 +931,20 @@ auto solve_water_co2_phase_chemical_equilibrium(
 
   Vec<double> prev_state = state;
 
+  // Electroneutrality test used by the convergence criteria. It mirrors the tolerance applied by the
+  // example reports (max(1e-10, 1e-8 * sum|q_i| n_i)), so a state is never declared converged by the
+  // equation norm alone while violating the charge check (case 23 of water_co2_NaHCO3 ended at 1.3x tol).
+  auto liquid_charge_is_neutral = [&](const Vec<double>& current) -> bool
+  {
+    Vec<double> nL(n_liq_vars, 0.0);
+    for (std::size_t i = 0; i < n_liq_vars; ++i) nL[i] = current[i];
+    double charge_scale = 0.0;
+    for (std::size_t i = 0; i < n_liq_vars; ++i)
+      charge_scale += std::abs(static_cast<double>(solver_species_charge(components_Liq[i]))) * nL[i];
+    const auto charge = charge_of_species_in_solver_order(components_Liq, nL);
+    return std::abs(charge) <= std::max(1.e-10, 1.e-8 * charge_scale);
+  };
+
   // resolução do sistema de equações não lineares usando fugacidades congeladas e jacobiano numérico
   for (auto outer = 0; outer < max_outer_iterations; ++outer)
   {
@@ -960,7 +974,8 @@ auto solve_water_co2_phase_chemical_equilibrium(
         evaluator.log_reaction_diagnostics(props_diag.activities, equation_residuals, 2);
       }
       os.flush();
-      if (norm_eq < tolerance) break;
+      // Stop only when the equations are satisfied and the liquid is electroneutral.
+      if (norm_eq < tolerance && liquid_charge_is_neutral(state)) break;
 
       // Jacobiana numérica
       Vec<Vec<double>> J(n_total_vars, Vec<double>(n_total_vars, 0.0));
@@ -1319,7 +1334,7 @@ auto solve_water_co2_phase_chemical_equilibrium(
       //   (b) após pelo menos duas iterações, o passo ficou pequeno E o
       //       resíduo caiu de forma relevante em relação ao início da
       //       iteração atual.
-      const bool equations_converged = inner_eq_norm < tolerance;
+      const bool equations_converged = inner_eq_norm < tolerance && liquid_charge_is_neutral(state);
       const bool step_is_small = inner_var_norm < tolerance;
       const bool equations_improved = inner_eq_norm < current_norm_eq * 0.5;
       os << "[Equilibrio] outer=" << outer + 1
@@ -1370,7 +1385,7 @@ auto solve_water_co2_phase_chemical_equilibrium(
 
     prev_state = state;
 
-	    if (norm_vars < tolerance && norm_eq < tolerance)
+	    if (norm_vars < tolerance && norm_eq < tolerance && liquid_charge_is_neutral(state))
 	    {
 	      os << "[Equilibrio] Convergencia atingida em " << outer + 1 << " iteracoes externas.\n";
 	      result.converged = true;
