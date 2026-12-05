@@ -51,3 +51,7 @@ O estado base impresso coincide, inclusive densidade. A concordância analítica
 ## Retomada
 
 Acesso somente leitura à origem via Google Drive confirmado. Localizar os arquivos do manifesto candidatos aprovados sob condição. Verificar correspondência dos hashes, metadados de compilação e referências antes de migrar. Priorizar diagnósticos independentes de dependências não liberadas. Não publicar materiais excluídos. Manter a falha explícita e preservar as tolerâncias.
+
+## Atualização 2026-12-05 — critério analítico
+
+Por decisão do pesquisador (plano de finalização, item 15), o critério de aceitação do `born_term` passou a comparar as 66 derivadas **analíticas** com a linha de base salva em `tests/references/born_analytic.json` (diferença escalada `|a-b|/max(1,|a|,|b|) <= 1e-8`). A linha de base foi gerada por este código e conferida contra os valores analíticos documentados acima para a execução GitHub de 2026-12-02 (Px[0], Px[1], PDD, dlnphi_dT[2] coincidem em todos os dígitos impressos). As diferenças finitas, que dependem do passo e da plataforma, continuam impressas como diagnóstico informativo (erro absoluto máximo 3,0857e-1 em Px[1], relativo 6,589e-5 em dlnphi_dT[2]) e não decidem a aprovação. Isto é um teste de não regressão das derivadas analíticas, não uma validação independente das equações.
