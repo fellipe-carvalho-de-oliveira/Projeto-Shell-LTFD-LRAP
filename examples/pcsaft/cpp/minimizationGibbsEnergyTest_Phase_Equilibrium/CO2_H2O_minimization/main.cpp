@@ -159,8 +159,9 @@ int main() {
     // Dados para a otimização
     auto chemical_reaction = false; // Não há reação química neste caso
     auto debug_nlopt = true; // Flag to enable/disable NLOPT debugging
-    double bestFobj;
-    int bestIter; // Iteração com melhor função objetivo
+    // Zero-initialized: the report below may run before the optimizer assigns them.
+    double bestFobj = 0.0;
+    int bestIter = 0; // Iteração com melhor função objetivo
     auto temp = T[k];
     auto press = P[k];
 

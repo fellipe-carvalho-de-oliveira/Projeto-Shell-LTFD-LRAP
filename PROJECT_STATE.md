@@ -1,6 +1,6 @@
 # Estado canônico — Projeto Shell LTFD LRAP
 
-Atualização: 2026-12-04. O histórico anterior foi preservado integralmente em [PROJECT_HISTORY.md](PROJECT_HISTORY.md) (blob Git `62e2e056e3d7da5d8a0228be2c6690bec0dd409d`, acrescido dos registros de 2026-12-04). Este arquivo substitui os estados antigos como ponto de retomada. Relatório final de auditoria e reconciliação: [docs/audit-2026-12-04.md](docs/audit-2026-12-04.md); evidências estruturadas: [ctest-validation-2026-12-04.json](docs/evidence/ctest-validation-2026-12-04.json) e [gibbs-replay-matrix-2026-12-04.json](docs/evidence/gibbs-replay-matrix-2026-12-04.json) (auditoria anterior: [docs/audit-2026-12-03.md](docs/audit-2026-12-03.md)).
+Atualização: 2026-12-04. O histórico anterior foi preservado integralmente em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md) (blob Git `62e2e056e3d7da5d8a0228be2c6690bec0dd409d`, acrescido dos registros de 2026-12-04). Este arquivo substitui os estados antigos como ponto de retomada. Relatório final de auditoria e reconciliação: [docs/audit-2026-12-04.md](docs/audit-2026-12-04.md); evidências estruturadas: [ctest-validation-2026-12-04.json](docs/evidence/ctest-validation-2026-12-04.json) e [gibbs-replay-matrix-2026-12-04.json](docs/evidence/gibbs-replay-matrix-2026-12-04.json) (auditoria anterior: [docs/audit-2026-12-03.md](docs/audit-2026-12-03.md)).
 
 ## Regras vigentes
 

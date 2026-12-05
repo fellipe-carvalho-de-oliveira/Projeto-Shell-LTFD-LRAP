@@ -40,8 +40,8 @@ auto get_param(std::ifstream &file) -> double
 auto read_pcsaft_database(int nspecies, Vec<String> species, String file,
   Map<String,PcsaftEOSModel> types,Vec<String> &pcsaft_type, param &parameters) -> void
 {
-  // The number of parameters of pcsaft
-  int n_param;  
+  // The number of parameters of pcsaft; zero keeps an unknown model type from skipping lines.
+  int n_param = 0;
 
   auto& m = parameters.m;
   auto& sigma = parameters.sigma;
@@ -61,7 +61,8 @@ auto read_pcsaft_database(int nspecies, Vec<String> species, String file,
   }
 
   auto i = 0;
-  bool test;
+  // Whether the current database entry was consumed; defined for every switch branch.
+  bool test = false;
   String line;
   for (auto i=0;i<2;i++) input_file.ignore(100,'\n'); // skipping 2 first lines of Pcsaft database file    
   while(getline (input_file,line))
@@ -140,6 +141,9 @@ auto read_pcsaft_database(int nspecies, Vec<String> species, String file,
       break;           
     default:
       //not working
+      // Unknown model type: no parameter count is known, so no lines are skipped.
+      n_param = 0;
+      test = false;
       std::cout << "Not available pcsaft model named " << pcsaft_type[i] << std::endl;
       break;
     }

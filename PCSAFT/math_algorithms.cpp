@@ -87,7 +87,8 @@ auto lubksb(Vec<double> &a, int n, Vec<int> &idx, Vec<double> &b) -> void
 auto ludcmp(Vec<double> &a, int n, Vec<int> &idx, double &d) -> void
 {
 	const double TINY = 1.0e-20;
-	int i,imax,j,k;
+	// imax starts at the diagonal so a NaN pivot column never leaves it undefined.
+	int i,imax=0,j,k;
 	double big,dum,sum,temp;
 
 	static Vec<double> vv; // different values of n can be used in the same run
@@ -107,6 +108,8 @@ auto ludcmp(Vec<double> &a, int n, Vec<int> &idx, double &d) -> void
 			a[j+n*i]=sum;
 		}
 		big=0.0;
+		// Default pivot is the diagonal element; replaced when a valid larger pivot exists.
+		imax=j;
 		for (i=j;i<n;i++) {
 			sum=a[j+n*i];
 			for (k=0;k<j;k++) sum -= a[k+n*i]*a[j+n*k];

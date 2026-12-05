@@ -1,0 +1,36 @@
+Projeto Shell LTFD LRAP — Proprietary License
+
+Copyright (c) 2026 Fellipe Carvalho de Oliveira and LRAP-UFRJ
+(Laboratory for Advanced Oil Recovery, Federal University of Rio de Janeiro).
+All rights reserved.
+
+1. Project-owned material. The source code, scripts, documentation, tests and
+   reference data authored for this project (everything in this repository that
+   is not listed in section 2) is proprietary. No right to use, copy, modify,
+   merge, publish, distribute, sublicense, sell or create derivative works is
+   granted, except with prior written permission of the copyright holders. Access
+   to this private repository, including collaborator access granted to a named
+   person, is not a license to redistribute the material.
+
+2. Third-party material. Components originating from other authors remain under
+   their own licenses and notices, which are preserved unchanged in the
+   repository and are not affected by this file. This file does not relicense
+   them. Examples (not an exhaustive list):
+   - third_party/nlopt: NLopt 2.7.1, LGPL-2.1-or-later as a combined work
+     (see third_party/nlopt/COPYING, LGPL-2.1.txt and IMPORT.md);
+   - Utilities/direct: DIRECT implementation, MIT-style notice (see
+     Utilities/direct/COPYING, AUTHORS and NLOPT-COPYRIGHT);
+   - Utilities/odrpack and Utilities/ortho_poly_routines: original author
+     notices retained in the respective directories;
+   - databases/pcsaft/standardProps.yaml: standard-property data whose
+     bibliographic provenance and redistribution terms were not confirmed.
+
+3. No warranty. The material is provided "as is", without warranty of any kind,
+   express or implied, including merchantability, fitness for a particular
+   purpose and non-infringement. Scientific results produced by this code carry
+   the limitations documented in README.md, docs/relatorio-final.md and
+   docs/audit-final.md.
+
+4. Status. This is a provisional license chosen for the hand-over of the
+   project. The recipient who decides the future of the project may replace it
+   with a definitive license, subject to the obligations in section 2.

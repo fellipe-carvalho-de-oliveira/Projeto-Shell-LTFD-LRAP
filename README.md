@@ -113,11 +113,11 @@ The eight original Gibbs input tables are included in `tests/fixtures/gibbs/` an
 
 ## Experimental archives
 
-The separate experimental SVD workflows in `.github/workflows/` use candidate sources under `research/` and optional BLAS/LAPACK system libraries. Archived experiment recipes that historically used installed NLopt now select `PCSAFT_USE_SYSTEM_NLOPT=ON` explicitly, rather than silently changing their control. All archived experiments require manual dispatch. They are not required for any of the 35 original examples or their default CTest suite. They are retained for scientific traceability, not claimed as part of the self-contained original migration. The controlled Gibbs matrix can use system NLopt only when explicitly requested as a historical comparison. Do not confuse these optional controls with mandatory project dependencies.
+The 14 experimental GitHub workflows (SVD, Pabsch policy and transport studies) were removed at hand-over (decision of 2026-12-05); their recipes remain available in the Git history before the hand-over commit. Candidate sources under `research/` are retained for scientific traceability. They are not required for any of the 35 original examples or their default CTest suite. The controlled Gibbs matrix (`research/gibbs_replay/run_matrix.py`) can use system NLopt only when explicitly requested as a historical comparison. Do not confuse these optional controls with mandatory project dependencies.
 
 ## Project handoff
 
-Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints, [the latest audit](docs/audit-2026-12-04.md) and [the prior reconciliation audit](docs/audit-2026-12-03.md) for verified evidence, and [PROJECT_HISTORY.md](PROJECT_HISTORY.md) for the preserved prior chronology. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
+Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints, [the latest audit](docs/audit-2026-12-04.md) and [the prior reconciliation audit](docs/audit-2026-12-03.md) for verified evidence, and [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md) for the preserved prior chronology. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
 
 ## References
 
@@ -127,4 +127,4 @@ Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and worki
 - Duan and Li (2008), [10.1016/j.gca.2008.07.025](https://doi.org/10.1016/j.gca.2008.07.025)
 - Leal et al. (2016), [10.1016/j.chemgeo.2016.05.029](https://doi.org/10.1016/j.chemgeo.2016.05.029)
 
-Project-owned code: all rights reserved until an authorized release. Third-party code remains under its own applicable licenses and notices.
+Project-owned code: proprietary, all rights reserved (see [LICENSE](LICENSE)). Third-party code remains under its own applicable licenses and notices.

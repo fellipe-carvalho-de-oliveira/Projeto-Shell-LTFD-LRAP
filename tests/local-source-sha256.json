@@ -52,9 +52,11 @@
     "transferred": "1cd2001805f1691ee8415e7db5b73a8264650ce9e9412263157fbc4526f1902a"
   },
   "PCSAFT/math_algorithms.cpp": {
-    "edits": [],
+    "edits": [
+      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change"
+    ],
     "original": "8d27a679a4fff39cd89c2d6399d05221269bac8d95e451606a3d2d5e347bf7e7",
-    "transferred": "8d27a679a4fff39cd89c2d6399d05221269bac8d95e451606a3d2d5e347bf7e7"
+    "transferred": "30b43f7786b4598fdf952a258808eb86312459f58968a59e4cb3705930f4be80"
   },
   "PCSAFT/math_algorithms.hpp": {
     "edits": [],
@@ -177,9 +179,11 @@
     "transferred": "a3f457f84aa0d16f414eb1fb351ee11bb8e82e5e597b874fc839b57ef038e0ec"
   },
   "Utilities/equilibrium/equilibrium.cpp": {
-    "edits": [],
+    "edits": [
+      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change"
+    ],
     "original": "1cc8ec59e750b63be5fec7fd089b032393a3a9ff38068b78d2018d884c78c15e",
-    "transferred": "1cc8ec59e750b63be5fec7fd089b032393a3a9ff38068b78d2018d884c78c15e"
+    "transferred": "087f18dbf9a7827c4e2a4013183783f24c17cdd4d74f7b02e594f586ac81c08e"
   },
   "Utilities/equilibrium/equilibrium.hpp": {
     "edits": [],
@@ -361,9 +365,11 @@
     "transferred": "c914ecf1802a20fdce19afc2c549caab7e2fd7ff121b551123985ed22e693c15"
   },
   "databases/pcsaft/reading.cpp": {
-    "edits": [],
+    "edits": [
+      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change"
+    ],
     "original": "01f8445999fa3f48b73e2d115376dea8d359fd9d0a4ef74437df778161968398",
-    "transferred": "01f8445999fa3f48b73e2d115376dea8d359fd9d0a4ef74437df778161968398"
+    "transferred": "4e7a1646c516de17047188f7b4dfc36a24573aa0dc1aec88dbbe260984afe781"
   },
   "databases/pcsaft/reading.hpp": {
     "edits": [],
@@ -649,9 +655,11 @@
     "transferred": "1b0549fe617ad8637fe99866cef3c8dfd9ab31a4e8552b05f6129f5f37e42907"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_minimization/main.cpp": {
-    "edits": [],
+    "edits": [
+      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change"
+    ],
     "original": "bc096eb22bf4866240c46d5ee3941b03b765a3336865d422a68958a36554dab0",
-    "transferred": "bc096eb22bf4866240c46d5ee3941b03b765a3336865d422a68958a36554dab0"
+    "transferred": "5ce4b148d6e4275799d952d1132c7f66e9b8e31678bf90890f4646138fcf7e54"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp": {
     "edits": [

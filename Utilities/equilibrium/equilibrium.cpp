@@ -3770,7 +3770,8 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
   kij_as_func_of_T kij_function_of_T,
   const Vec<String> &components) -> void
 {
-  int newtIter, k, i, j, count = 0, count_newton, max_iter = opts.MaxNewtonIter, max_iter_newton = opts.MaxNewtonIter;
+  // newtIter is zero-initialized so the iteration report is defined on every exit path.
+  int newtIter = 0, k, i, j, count = 0, count_newton, max_iter = opts.MaxNewtonIter, max_iter_newton = opts.MaxNewtonIter;
   auto dim = parameters.m.size();
   static Vec<double> K(dim), ln_fug_coeff_liq(dim), ln_fug_coeff_vap(dim), DlnFugDT(dim),
       DlnFugDP(dim), DlnFugDx(dim * dim), x_liq0(dim), x_vap0(dim), lnErrL(dim), lnErrV(dim);
@@ -3783,7 +3784,8 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
   x_vap0.resize(dim);
   lnErrL.resize(dim);
   lnErrV.resize(dim);
-  bool testBubPoint, testDewPoint, testSubCooled, testSupHeated;
+  // Saturation-state flags start false and are set once the equilibrium type is known.
+  bool testBubPoint = false, testDewPoint = false, testSubCooled = false, testSupHeated = false;
   static double maxlnErrLiq, maxlnErrVap;
 
   // lambda function that calculates the rachford-rice equation and its derivative
@@ -4933,7 +4935,8 @@ auto computeIsocurve(std::ofstream &file, double T0, double P0, double &beta,
   for (i = 0; i < ncomp; i++)
     z[i] /= sumZ;
 
-  double Tc, Pc;
+  // Critical properties are only meaningful when a critical point is found; start at zero.
+  double Tc = 0., Pc = 0.;
   if (opts.CalculateCritPoint)
   {
     Vec<double> TcInitGuess, RhocInitGuess;
