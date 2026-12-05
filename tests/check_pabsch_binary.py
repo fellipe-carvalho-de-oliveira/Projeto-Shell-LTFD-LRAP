@@ -1,7 +1,7 @@
-"""Check a binary flash output; report comparison with a partial historical worksheet.
+"""Check a binary flash output against the physical policy and a partial historical worksheet.
 
-The worksheet has no beta reference, verified source revision or acceptance
-tolerance. A successful structural test is not a scientific approval.
+The worksheet has no beta reference, verified source revision or acceptance tolerance, so the
+xCO2 comparison is informative; acceptance rests on the physical criteria (tests/pabsch_policy.py).
 """
 import json
 import math
@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 from check_diagnostic import ROOT
+from pabsch_policy import check_binary_points, diagnostics_env
 
 
 def check_output(output, reference):
@@ -58,11 +59,15 @@ def main():
         db = root / "databases/pcsaft"
         db.mkdir(parents=True)
         shutil.copy2(ROOT / "databases/pcsaft/pabsch_et_al.yml", db)
-        result = subprocess.run([str(executable)], cwd=cwd, capture_output=True,
-                                text=True, timeout=1700)
+        result = subprocess.run([str(executable)], cwd=cwd, env=diagnostics_env(),
+                                capture_output=True, text=True, timeout=1700)
         if result.returncode != 0:
             raise ValueError(f"binary flash exit {result.returncode}: {result.stderr}")
         check_output(result.stdout, reference)
+        # Physical acceptance of every binary flash point (historical comparison stays separate).
+        policy_errors = check_binary_points(result.stdout, 18)
+        if policy_errors:
+            raise ValueError("\n".join(policy_errors))
 
 
 if __name__ == "__main__":

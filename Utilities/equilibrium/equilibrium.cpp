@@ -2161,6 +2161,106 @@ auto calculate_absolute_chemical_potentials
     
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// Physical stopping policy of the Pabsch flash solvers (docs/pabsch-convergence-policy.md).
+// A state is accepted when, with fresh EOS evaluations at that very state: the volatile
+// isofugacity residuals are <= 1e-10, normalization/molality/stoichiometry closures are <= 1e-12,
+// both density roots reproduce the pressure within 1e-9 and are mechanically stable (dP/drho > 0).
+// The legacy composition-step norms are kept as diagnostics only.
+// ---------------------------------------------------------------------------------------------
+namespace
+{
+constexpr double pabsch_fugacity_tol = 1.e-10;
+constexpr double pabsch_closure_tol = 1.e-12;
+constexpr double pabsch_pressure_tol = 1.e-9;
+constexpr double pabsch_M_H2O = 0.01801528; // kg/mol
+
+// Root of one phase: found, finite pressure error within tolerance and mechanically stable.
+inline auto pabsch_root_is_valid(const PhaseRootQuality &root) noexcept -> bool
+{
+  return root.ok && std::isfinite(root.pressure_error) && std::abs(root.pressure_error) <= pabsch_pressure_tol &&
+         std::isfinite(root.density) && root.density > 0.0 && std::isfinite(root.pd) && root.pd > 0.0;
+}
+
+// Physical acceptance test of a salted-water + volatile state (x liquid, y vapor, lp/vp ln phi).
+auto pabsch_physical_state(const Vec<double> &x, const Vec<double> &y, const Vec<double> &lp, const Vec<double> &vp,
+  const PhaseRootQuality &root_liq, const PhaseRootQuality &root_vap, int h, int c, int cat, int an, int vh, int vc,
+  double molality, const Vec<double> &nu) -> bool
+{
+  if (!pabsch_root_is_valid(root_liq) || !pabsch_root_is_valid(root_vap)) return false;
+
+  // Fractions in [0,1] and their sums.
+  double sum_x = 0.0, sum_y = 0.0;
+  for (const auto &value : x)
+  {
+    if (!std::isfinite(value) || value < 0.0 || value > 1.0) return false;
+    sum_x += value;
+  }
+  for (const auto &value : y)
+  {
+    if (!std::isfinite(value) || value < 0.0 || value > 1.0) return false;
+    sum_y += value;
+  }
+  if (x[h] <= 0.0 || x[c] <= 0.0 || y[vh] <= 0.0 || y[vc] <= 0.0 || !std::isfinite(molality) || molality < 0.0 ||
+      !(nu[0] > 0.0) || !(nu[1] > 0.0))
+    return false;
+
+  // Isofugacity of both volatiles at the current state.
+  const auto res_h = std::log(x[h]) + lp[h] - std::log(y[vh]) - vp[vh];
+  const auto res_c = std::log(x[c]) + lp[c] - std::log(y[vc]) - vp[vc];
+  return std::isfinite(res_h) && std::isfinite(res_c) && std::abs(res_h) <= pabsch_fugacity_tol &&
+         std::abs(res_c) <= pabsch_fugacity_tol && std::abs(sum_x - 1.0) <= pabsch_closure_tol &&
+         std::abs(sum_y - 1.0) <= pabsch_closure_tol && std::abs(nu[1] * x[cat] - nu[0] * x[an]) <= pabsch_closure_tol &&
+         std::abs(x[cat] - nu[0] * molality * pabsch_M_H2O * x[h]) <= pabsch_closure_tol &&
+         std::abs(x[an] - nu[1] * molality * pabsch_M_H2O * x[h]) <= pabsch_closure_tol;
+}
+
+// Diagnostic lines are only produced when the regression checkers request them.
+inline auto pabsch_diagnostics_enabled() -> bool
+{
+  static const bool enabled = std::getenv("PCSAFT_PABSCH_DIAGNOSTICS") != nullptr;
+  return enabled;
+}
+
+// Re-evaluate the returned state independently of the solver iteration and print the diagnostics
+// PABSCH_FUG (residuals) and PABSCH_PHYS (stop status and root quality) for the checkers.
+void pabsch_print_final_state(double T, double P, const Vec<double> &x, const Vec<double> &y, param &parameters_Liq,
+  param &parameters_Vap, const Vec<Pair<String, int>> &SigmaComponents_Liq, const Vec<String> &components_Liq,
+  const Vec<Pair<String, int>> &SigmaComponents_Vap, const Vec<String> &components_Vap,
+  pcsaft_par_as_func_of_T sigma_function_of_T, kij_as_func_of_T kij_function_of_T, int h, int c, int cat, int an,
+  int vh, int vc, double molality, const Vec<double> &nu, double tol, bool physical_stop, bool legacy_step,
+  double count, double max_iter)
+{
+  auto check_x = x;
+  auto check_y = y;
+  auto check_pl = parameters_Liq;
+  auto check_pv = parameters_Vap;
+  Vec<double> lp, vp, ldp, ldt, ldx, vdp, vdt, vdx;
+  bool liquid_root = false, vapor_root = false;
+  PhaseRootQuality root_liq, root_vap;
+  getlnFugAndDerivfromTP(0, lp, ldp, ldt, ldx, T, P, check_x, check_pl, true, false, liquid_root, sigma_function_of_T,
+                         SigmaComponents_Liq, kij_function_of_T, components_Liq, &root_liq);
+  getlnFugAndDerivfromTP(1, vp, vdp, vdt, vdx, T, P, check_y, check_pv, true, false, vapor_root, sigma_function_of_T,
+                         SigmaComponents_Vap, kij_function_of_T, components_Vap, &root_vap);
+  double sum_x = 0.0, sum_y = 0.0;
+  for (const auto &value : x) sum_x += value;
+  for (const auto &value : y) sum_y += value;
+  const auto final_pass = pabsch_physical_state(x, y, lp, vp, root_liq, root_vap, h, c, cat, an, vh, vc, molality, nu);
+  std::ostringstream line;
+  line << std::scientific << std::setprecision(17) << "PABSCH_FUG " << liquid_root << ' ' << vapor_root << ' ' << tol
+       << ' ' << std::log(x[h]) + lp[h] - std::log(y[vh]) - vp[vh] << ' '
+       << std::log(x[c]) + lp[c] - std::log(y[vc]) - vp[vc] << ' ' << sum_x - 1.0 << ' ' << sum_y - 1.0 << ' '
+       << x[cat] - nu[0] * molality * x[h] * pabsch_M_H2O << ' ' << x[an] - nu[1] * molality * x[h] * pabsch_M_H2O
+       << '\n'
+       << "PABSCH_PHYS " << physical_stop << ' ' << legacy_step << ' ' << final_pass << ' ' << count << ' ' << max_iter
+       << ' ' << root_liq.ok << ' ' << root_vap.ok << ' ' << root_liq.pressure_error << ' ' << root_vap.pressure_error
+       << ' ' << root_liq.density << ' ' << root_vap.density << ' ' << root_liq.pd << ' ' << root_vap.pd << ' '
+       << nu[1] * x[cat] - nu[0] * x[an] << '\n';
+  std::cout << line.str();
+}
+} // namespace
+
 auto equilibrium_H2O_otherVolatileComponent_and_electrolytes3(double T, double P, 
   double molality, int nMaxIter, double tol, Vec<double> &x, Vec<double> &y,
   param &parameters_Liq, param &parameters_Vap, Vec<int> &liq_indx, Vec<int> &vap_indx,
@@ -2224,12 +2324,23 @@ auto equilibrium_H2O_otherVolatileComponent_and_electrolytes3(double T, double P
   auto yh2o_aux = yh2o;
   static double err2;
   auto tol2 = tol*tol; // tolerance squared
+  // Root quality of the last EOS evaluation of each phase, and the physical stop flag.
+  PhaseRootQuality root_Liq, root_Vap;
+  bool physical_stop = false;
   do
   {
     // Newton displacement
-    getlnFugAndDerivfromTP(1, ln_fug_coeff_Vap, DlnFugDP_Vap, DlnFugDT_Vap, DlnFugDx_Vap, T, P, y, parameters_Vap, true, true, convergeDensity,sigma_function_of_T,SigmaComponents_Vap,kij_function_of_T,components_Vap);
-    getlnFugAndDerivfromTP(0, ln_fug_coeff_Liq, DlnFugDP_Liq, DlnFugDT_Liq, DlnFugDx_Liq, T, P, x, parameters_Liq, true, true, convergeDensity,sigma_function_of_T,SigmaComponents_Liq,kij_function_of_T,components_Liq);
-    
+    getlnFugAndDerivfromTP(1, ln_fug_coeff_Vap, DlnFugDP_Vap, DlnFugDT_Vap, DlnFugDx_Vap, T, P, y, parameters_Vap, true, true, convergeDensity,sigma_function_of_T,SigmaComponents_Vap,kij_function_of_T,components_Vap,&root_Vap);
+    getlnFugAndDerivfromTP(0, ln_fug_coeff_Liq, DlnFugDP_Liq, DlnFugDT_Liq, DlnFugDx_Liq, T, P, x, parameters_Liq, true, true, convergeDensity,sigma_function_of_T,SigmaComponents_Liq,kij_function_of_T,components_Liq,&root_Liq);
+
+    // Stop on the physical equations evaluated at the current state, not on a small composition change.
+    if (count > 0 && pabsch_physical_state(x, y, ln_fug_coeff_Liq, ln_fug_coeff_Vap, root_Liq, root_Vap,
+          idxH2O_L, idxCO2_L, idxCation_L, idxAnion_L, idxH2O_V, idxCO2_V, molality, ElecEstechiCoeff))
+    {
+      physical_stop = true;
+      break;
+    }
+
     Kh2o = exp(ln_fug_coeff_Liq[idxH2O_L] - ln_fug_coeff_Vap[idxH2O_V]); // fugacity coefficient of H2O
     Kco2 = exp(ln_fug_coeff_Liq[idxCO2_L] - ln_fug_coeff_Vap[idxCO2_V]); // fugacity coefficient of CO2
     aux = Kco2-Kh2o+Kco2*molality*M_H2O*(ElecEstechiCoeff[0]+ElecEstechiCoeff[1]);
@@ -2271,8 +2382,15 @@ auto equilibrium_H2O_otherVolatileComponent_and_electrolytes3(double T, double P
    
   //}while ((count < nMaxIter) && (abs(delta) > tol)); //while ((count < nMaxIter) && (abs(delta) > tol));
   //std::cout << xco2 << "\t\t" << delta << "\t\t" << count << std::endl;
-  }while ((count < nMaxIter) && (err2 > tol2)); 
+  }while (count < nMaxIter);
+  // The legacy squared-change criterion is reported as a diagnostic only.
+  const bool legacy_step = std::isfinite(err2) && err2 <= tol2;
   std::cout << xco2 << "\t\t" << err2 << "\t\t" << count << std::endl;
+  // Final-state diagnostics for the regression checkers (guarded by PCSAFT_PABSCH_DIAGNOSTICS).
+  if (pabsch_diagnostics_enabled())
+    pabsch_print_final_state(T, P, x, y, parameters_Liq, parameters_Vap, SigmaComponents_Liq, components_Liq,
+      SigmaComponents_Vap, components_Vap, sigma_function_of_T, kij_function_of_T, idxH2O_L, idxCO2_L, idxCation_L,
+      idxAnion_L, idxH2O_V, idxCO2_V, molality, ElecEstechiCoeff, tol, physical_stop, legacy_step, count, nMaxIter);
   //std::cout << std::setprecision(16) << std::scientific << P/1.e5 << "  " << T << "  " << molality << "  " << xh2o << "  " << xco2 << "  " << xani << "  " << xcat << "  " << xh2o << "  " << xco2 << "  " << err2 << "  " << count << std::endl;
 
 
@@ -2626,13 +2744,23 @@ auto equilibrium_H2O_otherVolatileComponent_and_electrolytes(double T, double P,
 
   // Solving for x0, y0 and x_electrolytes
   auto countSuccSubs = 0;
+  // Root quality of the last EOS evaluation of each phase, and the physical stop flags.
+  PhaseRootQuality root_Liq, root_Vap;
+  bool physical_stop = false, legacy_step = false;
   auto x0_aux = x0;
   auto y0_aux = y0;
   auto xElec_aux = xElec;
   for (auto j = 0; j < nMaxIter; j++)
   {
-    getlnFugAndDerivfromTP(1, ln_fug_coeff_Vap, DlnFugDP_Vap, DlnFugDT_Vap, DlnFugDx_Vap, T, P, y, parameters_Vap, true, false, convergeDensity,sigma_function_of_T,SigmaComponents_Vap,kij_function_of_T,components_Vap);
-    getlnFugAndDerivfromTP(0, ln_fug_coeff_Liq, DlnFugDP_Liq, DlnFugDT_Liq, DlnFugDx_Liq, T, P, x, parameters_Liq, true, false, convergeDensity,sigma_function_of_T,SigmaComponents_Liq,kij_function_of_T,components_Liq);
+    getlnFugAndDerivfromTP(1, ln_fug_coeff_Vap, DlnFugDP_Vap, DlnFugDT_Vap, DlnFugDx_Vap, T, P, y, parameters_Vap, true, false, convergeDensity,sigma_function_of_T,SigmaComponents_Vap,kij_function_of_T,components_Vap,&root_Vap);
+    getlnFugAndDerivfromTP(0, ln_fug_coeff_Liq, DlnFugDP_Liq, DlnFugDT_Liq, DlnFugDx_Liq, T, P, x, parameters_Liq, true, false, convergeDensity,sigma_function_of_T,SigmaComponents_Liq,kij_function_of_T,components_Liq,&root_Liq);
+    // Stop on the physical equations evaluated at the current state, not on a small composition change.
+    if (countSuccSubs > 0 && pabsch_physical_state(x, y, ln_fug_coeff_Liq, ln_fug_coeff_Vap, root_Liq, root_Vap,
+          idxH2O_L, idxCO2_L, idxCation_L, idxAnion_L, idxH2O_V, idxCO2_V, molality, ElecEstechiCoeff))
+    {
+      physical_stop = true;
+      break;
+    }
     K0 = std::exp(ln_fug_coeff_Liq[idxH2O_L]-ln_fug_coeff_Vap[idxH2O_V]);
     K1 = std::exp(ln_fug_coeff_Liq[idxCO2_L]-ln_fug_coeff_Vap[idxCO2_V]);
     //for (auto i = 0; i < ncomp_Liq; i++) x_aux[i] = x[i];
@@ -2664,13 +2792,20 @@ auto equilibrium_H2O_otherVolatileComponent_and_electrolytes(double T, double P,
     
     auto dx0 = x0-x0_aux;
     auto dy0 = y0-y0_aux;
-    if ((std::fabs(dx0) < tol) && (std::fabs(dy0)) && (norm(diffElec,0) < tol)) break;   
+    // Legacy step criterion (dy0 now compared with tol; it used to be a bare truth test of dy0) is
+    // reported as a diagnostic only; the loop stops on the physical state test above.
+    legacy_step = (std::fabs(dx0) < tol) && (std::fabs(dy0) < tol) && (norm(diffElec,0) < tol);
 
     x0_aux = x0;  
     y0_aux = y0;
     for (auto i = 0; i < nElec; i++) xElec_aux[i] = xElec[i];   
     countSuccSubs++;
   }
+  // Final-state diagnostics for the regression checkers (guarded by PCSAFT_PABSCH_DIAGNOSTICS).
+  if (pabsch_diagnostics_enabled())
+    pabsch_print_final_state(T, P, x, y, parameters_Liq, parameters_Vap, SigmaComponents_Liq, components_Liq,
+      SigmaComponents_Vap, components_Vap, sigma_function_of_T, kij_function_of_T, idxH2O_L, idxCO2_L, idxCation_L,
+      idxAnion_L, idxH2O_V, idxCO2_V, molality, ElecEstechiCoeff, tol, physical_stop, legacy_step, countSuccSubs, nMaxIter);
   if (verbose)
   {
     if (countSuccSubs >= nMaxIter) std::cout << " Succ. substitution method did not converge in equilibrium_H2O_otherVolatileComponent_and_electrolytes()\nnº iterations = " << countSuccSubs << std::endl;
@@ -3824,8 +3959,13 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
   }
 
   static bool convergeDensity;
-  getlnFugAndDerivfromTP(1, ln_fug_coeff_vap, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_vap, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
-  getlnFugAndDerivfromTP(0, ln_fug_coeff_liq, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_liq, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+  // Quality of the roots of the last EOS evaluation and the physical stop flag (see pabsch policy).
+  PhaseRootQuality root_liq, root_vap;
+  bool physical_stop = false;
+  // Opt-in physical stopping policy (FlashOpts::PhysicalStopPolicy); legacy behavior otherwise.
+  const bool physical_policy = opts.PhysicalStopPolicy;
+  getlnFugAndDerivfromTP(1, ln_fug_coeff_vap, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_vap, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components,&root_vap);
+  getlnFugAndDerivfromTP(0, ln_fug_coeff_liq, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_liq, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components,&root_liq);
 
   // K initial guess
   for (i = 0; i < dim; i++)
@@ -3844,6 +3984,7 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
     testBubPoint = testDewPoint = testSubCooled = testSupHeated = false;
     // Newton's Method
     count_newton = 0;
+    double beta_lo = 0.0, beta_hi = 1.0; // bracket of the Rachford-Rice root
     for (i = 0; i < max_iter_newton; i++)
     {
       rachford_rice(F0, F_prime0, 0.);
@@ -3862,13 +4003,36 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
         testSubCooled = true;
 
       count_newton++;
+      if (!physical_policy)
+      {
+        // Legacy Newton step, stopped by the relative beta change.
+        rachford_rice(F, F_prime, beta);
+        dbeta = -F / F_prime;
+        beta_new = beta + dbeta;
+        if (beta_new > 1. || beta_new < 0.)
+          beta_new = beta * 0.5; // original line
+        errorbeta = abs(beta_new / beta - 1.);
+        if (errorbeta < tol) break;
+        beta = beta_new;
+        continue;
+      }
+      // Physical policy: bracketed Newton controlled by the Rachford-Rice residual.
       rachford_rice(F, F_prime, beta);
+      // The Rachford-Rice residual (material balance), not the beta step size, controls this loop.
+      if (std::isfinite(F) && std::abs(F) <= 1.e-13)
+      {
+        errorbeta = 0.0;
+        break;
+      }
+      // The RR function is monotone decreasing; anything else cannot be bracketed.
+      if (!std::isfinite(F) || !std::isfinite(F_prime) || F_prime >= 0.0) break;
+      if (F > 0.0) beta_lo = beta; else beta_hi = beta;
       dbeta = -F / F_prime;
       beta_new = beta + dbeta;
-      if (beta_new > 1. || beta_new < 0.)
-        beta_new = beta * 0.5; // original line
-      errorbeta = abs(beta_new / beta - 1.);
-      if (errorbeta < tol) break;
+      // Fall back to bisection when Newton leaves the current bracket.
+      if (!std::isfinite(beta_new) || beta_new <= beta_lo || beta_new >= beta_hi)
+        beta_new = beta_lo + (beta_hi - beta_lo) / 2.0;
+      errorbeta = std::abs(beta_new - beta);
       beta = beta_new;
     }
     // End Newton's Method
@@ -3921,12 +4085,36 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
       std::cout << "Nº of Newton iterations: " << newtIter << std::endl;
       std::cout << "Beta = " << beta << std::endl;
     }
-    if ((maxlnErrLiq < tol) && (maxlnErrVap < tol)) break;
+    // Legacy composition-step criterion; with the physical policy it is a diagnostic only.
+    if (!physical_policy && (maxlnErrLiq < tol) && (maxlnErrVap < tol)) break;
 
     // Updating K
     static bool convergeDensity;
-    getlnFugAndDerivfromTP(1, ln_fug_coeff_vap, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_vap, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
-    getlnFugAndDerivfromTP(0, ln_fug_coeff_liq, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_liq, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+    getlnFugAndDerivfromTP(1, ln_fug_coeff_vap, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_vap, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components,&root_vap);
+    getlnFugAndDerivfromTP(0, ln_fug_coeff_liq, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_liq, parameters, true, false, convergeDensity,sigma_function_of_T,SigmaComponents,kij_function_of_T,components,&root_liq);
+
+    // Accept only a state whose fresh fugacities, material balance, normalization and density roots
+    // satisfy the physical policy (isofugacity 1e-10, closures 1e-12, pressure 1e-9, dP/drho > 0).
+    if (physical_policy)
+    {
+      bool ok = std::isfinite(beta) && beta >= 0.0 && beta <= 1.0 && count_newton < max_iter_newton &&
+                pabsch_root_is_valid(root_liq) && pabsch_root_is_valid(root_vap);
+      double sum_x = 0.0, sum_y = 0.0;
+      for (i = 0; i < dim; ++i)
+      {
+        sum_x += x_liq[i];
+        sum_y += x_vap[i];
+        const auto fug = std::log(x_liq[i]) + ln_fug_coeff_liq[i] - std::log(x_vap[i]) - ln_fug_coeff_vap[i];
+        const auto balance = (1.0 - beta) * x_liq[i] + beta * x_vap[i] - z[i];
+        ok = ok && x_liq[i] > 0.0 && x_liq[i] <= 1.0 && x_vap[i] > 0.0 && x_vap[i] <= 1.0 && std::isfinite(fug) &&
+             std::abs(fug) <= pabsch_fugacity_tol && std::isfinite(balance) && std::abs(balance) <= pabsch_closure_tol;
+      }
+      if (ok && std::abs(sum_x - 1.0) <= pabsch_closure_tol && std::abs(sum_y - 1.0) <= pabsch_closure_tol)
+      {
+        physical_stop = true;
+        break;
+      }
+    }
 
     for (i = 0; i < dim; i++)
     {
@@ -3938,6 +4126,32 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
   }
 
   niterNewton = k;
+
+  // Final-state diagnostics for the regression checkers (guarded by PCSAFT_PABSCH_DIAGNOSTICS).
+  if (physical_policy && pabsch_diagnostics_enabled())
+  {
+    getlnFugAndDerivfromTP(1, ln_fug_coeff_vap, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_vap, parameters, true, false,
+      convergeDensity, sigma_function_of_T, SigmaComponents, kij_function_of_T, components, &root_vap);
+    getlnFugAndDerivfromTP(0, ln_fug_coeff_liq, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x_liq, parameters, true, false,
+      convergeDensity, sigma_function_of_T, SigmaComponents, kij_function_of_T, components, &root_liq);
+    std::ostringstream line;
+    line << std::scientific << std::setprecision(17) << "PABSCH_BINARY_PHYS " << physical_stop << ' ' << k << ' '
+         << max_iter << ' ' << root_liq.ok << ' ' << root_vap.ok << ' ' << root_liq.pressure_error << ' '
+         << root_vap.pressure_error << ' ' << root_liq.density << ' ' << root_vap.density << ' ' << root_liq.pd << ' '
+         << root_vap.pd << ' ' << beta;
+    double sum_x = 0.0, sum_y = 0.0;
+    for (i = 0; i < dim; ++i)
+    {
+      sum_x += x_liq[i];
+      sum_y += x_vap[i];
+    }
+    line << ' ' << sum_x - 1.0 << ' ' << sum_y - 1.0;
+    for (i = 0; i < dim; ++i)
+      line << ' ' << x_liq[i] << ' ' << x_vap[i] << ' '
+           << std::log(x_liq[i]) + ln_fug_coeff_liq[i] - std::log(x_vap[i]) - ln_fug_coeff_vap[i] << ' '
+           << (1.0 - beta) * x_liq[i] + beta * x_vap[i] - z[i];
+    std::cout << line.str() << '\n';
+  }
 
   // Keep terminal output quiet unless verbose mode is explicitly enabled.
   if (opts.Verbose)
@@ -4355,7 +4569,8 @@ auto getlnFugAndDerivfromTP(int flagPhase, Vec<double> &lnFug, Vec<double> &DlnF
   pcsaft_par_as_func_of_T sigma_function_of_T,
   const Vec<Pair<String, int>> &SigmaComponents,
   kij_as_func_of_T kij_function_of_T,
-  const Vec<String> &components) -> void
+  const Vec<String> &components,
+  PhaseRootQuality *out_root) -> void
 {
   // DlnFugDP derivative of lnFugCoeff wrt pressure at constant T and molar fractions
   // DlnFugDT derivative of lnFugCoeff wrt temperature at constant P and molar fractions
@@ -4387,29 +4602,59 @@ auto getlnFugAndDerivfromTP(int flagPhase, Vec<double> &lnFug, Vec<double> &DlnF
   pcsaftProp propsTrho;*/
 
   convergeDensity = true;
-  if (flagPhase == 0)
+  if (out_root != nullptr) *out_root = PhaseRootQuality{};
+
+  // Both phases use the same density search: the liquid takes the densest root, the vapor the lightest.
+  pcsaft_T_P(propsTP, T, P, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+  if (propsTP.rho.empty())
   {
-    pcsaft_T_P(propsTP, T, P, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
-    if (propsTP.rho.empty())
-    {
-      convergeDensity = false;
-      return;
-    }
-    auto idx = std::max_element(propsTP.rho.begin(), propsTP.rho.end()) - propsTP.rho.begin();
-    auto rho = propsTP.rho[idx];
-    pcsaft_T_rho(propsTrho, T, rho, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+    convergeDensity = false;
+    return;
   }
-  else
+  const auto idx = (flagPhase == 0)
+    ? std::max_element(propsTP.rho.begin(), propsTP.rho.end()) - propsTP.rho.begin()
+    : std::min_element(propsTP.rho.begin(), propsTP.rho.end()) - propsTP.rho.begin();
+  auto rho = propsTP.rho[idx];
+  pcsaft_T_rho(propsTrho, T, rho, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+
+  // Local Newton polish of the selected root, only when its pressure error exceeds 1e-9. It uses the
+  // analytic dP/drho, stays within 1e-5 of the original density (same density branch), needs dP/drho > 0
+  // and keeps the best density actually evaluated by the EOS (no extrapolated fugacity).
+  if (P > 0.0 && std::isfinite(propsTrho.P) && std::isfinite(propsTrho.PD) && propsTrho.PD > 0.0 &&
+      std::abs(propsTrho.P / P - 1.0) > 1.e-9)
   {
-    pcsaft_T_P(propsTP, T, P, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
-    if (propsTP.rho.empty())
+    const auto original_rho = rho;
+    auto best_rho = original_rho;
+    auto best_error = std::abs(propsTrho.P / P - 1.0);
+    auto trial_rho = original_rho;
+    for (auto step = 0; step < 8 && best_error > 1.e-9; ++step)
     {
-      convergeDensity = false;
-      return;
+      if (!std::isfinite(propsTrho.PD) || propsTrho.PD <= 0.0 || !std::isfinite(propsTrho.P)) break;
+      const auto next = trial_rho + (P - propsTrho.P) / propsTrho.PD;
+      if (!std::isfinite(next) || next <= 0.0 || next == trial_rho ||
+          std::abs(next - original_rho) > 1.e-5 * original_rho) break;
+      trial_rho = next;
+      pcsaft_T_rho(propsTrho, T, trial_rho, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+      const auto error = std::abs(propsTrho.P / P - 1.0);
+      if (std::isfinite(error) && std::isfinite(propsTrho.PD) && propsTrho.PD > 0.0 && error < best_error)
+      {
+        best_error = error;
+        best_rho = trial_rho;
+      }
     }
-    auto idx = std::min_element(propsTP.rho.begin(), propsTP.rho.end()) - propsTP.rho.begin();
-    auto rho = propsTP.rho[idx];
-    pcsaft_T_rho(propsTrho, T, rho, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+    // Restore the best actual EOS evaluation when the last trial was not the best one.
+    if (trial_rho != best_rho)
+      pcsaft_T_rho(propsTrho, T, best_rho, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+    rho = best_rho;
+  }
+
+  // Report the quality of the root used for the fugacities below.
+  if (out_root != nullptr)
+  {
+    out_root->ok = true;
+    out_root->pressure_error = propsTrho.P / P - 1.0;
+    out_root->pd = propsTrho.PD;
+    out_root->density = rho;
   }
 
   if (calc_lnFug)

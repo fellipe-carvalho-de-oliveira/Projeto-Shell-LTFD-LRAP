@@ -219,13 +219,27 @@ auto Dew_T(Vec<double> &lnK, double &T,double P, Vec<double> &x_liq, Vec<double>
   kij_as_func_of_T kij_function_of_T = nullptr,
   const Vec<String> &components = Vec<String> {}) -> void;
 
+// Quality of the density root used by one EOS evaluation at (T, P, x). Filled by
+// getlnFugAndDerivfromTP when requested and consumed by the physical stopping policy
+// of the Pabsch flash solvers and of the binary flash.
+struct PhaseRootQuality
+{
+  bool ok = false;                                             // a density root was found and evaluated
+  double pressure_error = std::numeric_limits<double>::quiet_NaN(); // Pcalc/P - 1 at the returned density
+  double pd = std::numeric_limits<double>::quiet_NaN();             // dP/drho (> 0 for a mechanically stable root)
+  double density = std::numeric_limits<double>::quiet_NaN();        // returned molar density (mol/m3)
+};
+
+// If the selected root misses the pressure by more than 1e-9 (relative), it is polished locally with
+// the analytic derivative dP/drho (see getlnFugAndDerivfromTP). out_root (optional) receives its quality.
 auto getlnFugAndDerivfromTP(int flagPhase, Vec<double> &lnFug, Vec<double> &DlnFugDP,
   Vec<double> &DlnFugDT, Vec<double> &DlnFugDx, double T, double P, Vec<double> &x, 
   param &parameters, bool calc_lnFug, bool calc_DlnFug, bool &convergeDensity, 
   pcsaft_par_as_func_of_T sigma_function_of_T = nullptr,
   const Vec<Pair<String, int>> &SigmaComponents = Vec<Pair<String, int>>{},
   kij_as_func_of_T kij_function_of_T = nullptr,
-  const Vec<String> &components = Vec<String> {}) -> void;
+  const Vec<String> &components = Vec<String> {},
+  PhaseRootQuality *out_root = nullptr) -> void;
 
 // Detect incipient liquid in vapor if flag = 1, or
 // to detect incipient vapor in liquid if flag = 0.

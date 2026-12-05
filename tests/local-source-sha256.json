@@ -12,9 +12,11 @@
     "transferred": "04d81179b5c1df872b2effcc8bded700c0c99fc60996d16f858f3ea991e09b98"
   },
   "PCSAFT/definitions.hpp": {
-    "edits": [],
+    "edits": [
+      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)"
+    ],
     "original": "0e50c3e83bd5012f4ebbfad5e3ee1fda4898ccb02f78a7dd53b6104bdadf1d2f",
-    "transferred": "0e50c3e83bd5012f4ebbfad5e3ee1fda4898ccb02f78a7dd53b6104bdadf1d2f"
+    "transferred": "4582a0aff5f0fe8827ffb591c88b5be06ee2eabcca928b9a0dc85aaf1a3733aa"
   },
   "PCSAFT/density.cpp": {
     "edits": [],
@@ -181,15 +183,18 @@
   "Utilities/equilibrium/equilibrium.cpp": {
     "edits": [
       "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change",
-      "electroneutrality added to the reactive Newton convergence criteria (finalization plan phase 2.2, 2026-12-05)"
+      "electroneutrality added to the reactive Newton convergence criteria (finalization plan phase 2.2, 2026-12-05)",
+      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)"
     ],
     "original": "1cc8ec59e750b63be5fec7fd089b032393a3a9ff38068b78d2018d884c78c15e",
-    "transferred": "58df3234278c83fd4e5dd71940f69385e08596a00a45c562d98ad3013dd36196"
+    "transferred": "15f44df016501b2e60837e3e42646a128d09f7d77344c480613ab5ed9b790e12"
   },
   "Utilities/equilibrium/equilibrium.hpp": {
-    "edits": [],
+    "edits": [
+      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)"
+    ],
     "original": "098ced734d34a2bf01f9cdbc745c78ac3d6cf1b90a50ba3dc2290100b08a1933",
-    "transferred": "098ced734d34a2bf01f9cdbc745c78ac3d6cf1b90a50ba3dc2290100b08a1933"
+    "transferred": "85d62dfd02a227a5e7df0227b6f035d6a3315070a99daaf11489e35b40e07141"
   },
   "Utilities/equilibrium/flash_parameter_derivatives.cpp": {
     "edits": [],
@@ -538,10 +543,11 @@
   },
   "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2/main.cpp": {
     "edits": [
-      "converted three absolute includes and one database path to project-relative paths"
+      "converted three absolute includes and one database path to project-relative paths",
+      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)"
     ],
     "original": "3dd65967dbb216244444653a825cd7c4a3313a74663c08ffb79b656dbfbf7e80",
-    "transferred": "cf6668c778802b2ca9f8b5bb1525eb2d702f64e4d0cc56d0de8b12823b97e9fe"
+    "transferred": "dda67b996b9d1e78e28fea73d1b3a14b3c9c62c599b67f71a6e4ea89a0f25a6c"
   },
   "examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_ca+2_cl-/main.cpp": {
     "edits": [

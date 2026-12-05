@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 
 from check_diagnostic import ROOT, normalized_hash
+from pabsch_policy import check_salt_points, diagnostics_env
 
 REF = ROOT / "tests/references/pabsch_co2_solubility.current.json"
 
@@ -56,7 +57,7 @@ def check_output(output, reference):
             if not 0 < int(count) <= 100:
                 errors.append(f"case {i+1}: unexpected iteration count")
     print(f"{len(rows)} rows, {len(rows)*2} values, maximum absolute difference {max_diff}")
-    print("Declared convergence only: original dy0 caveat remains unresolved.")
+    print("Convergence is verified by the physical policy (tests/pabsch_policy.py); dy0 stopping condition corrected.")
     if errors:
         raise ValueError("\n".join(errors))
     return rows
@@ -92,11 +93,15 @@ def main():
         db = root / "databases/pcsaft"
         db.mkdir(parents=True)
         shutil.copy2(ROOT / "databases/pcsaft/pabsch_et_al.yml", db)
-        run = subprocess.run([str(args.executable.resolve())], cwd=cwd,
+        run = subprocess.run([str(args.executable.resolve())], cwd=cwd, env=diagnostics_env(),
                              capture_output=True, text=True, timeout=1700)
         if run.returncode != 0:
             raise ValueError(f"executable failed: {run.returncode}: {run.stderr}")
         check_output(run.stdout, reference)
+        # Physical acceptance of every sweep point.
+        policy_errors = check_salt_points(run.stdout, 20)
+        if policy_errors:
+            raise ValueError("\n".join(policy_errors))
 
 
 if __name__ == "__main__":

@@ -34,6 +34,8 @@ int main ()
   
   FlashOpts opts;
   createFlashOpts(opts,true,50,1.e-9,false);
+  // Stop on the physical equations (isofugacity, balance, pressure roots) instead of the composition step.
+  opts.PhysicalStopPolicy = true;
 
   std::vector<double> x_liq(ncomp),x_liq_CO2(npoints),beta(npoints), x_vap(ncomp),z{0.9,0.1}, lnK(ncomp);
   int idx = ncomp,nIterNewton; // temperature

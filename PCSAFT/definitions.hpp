@@ -279,6 +279,12 @@ struct FlashOpts
 
   // Set verbosity
   bool Verbose;  
+
+  // Opt-in physical stopping policy of flashAtConst_T_and_P_finding_beta (docs/pabsch-convergence-policy.md):
+  // Rachford-Rice solved to a residual of 1e-13, and acceptance only when fresh fugacities satisfy
+  // isofugacity 1e-10, material balance and normalization 1e-12 and both density roots reproduce P within 1e-9.
+  // When false the legacy composition-step criterion is used (CCE and other consumers keep their results).
+  bool PhysicalStopPolicy = false;
 };
 
 

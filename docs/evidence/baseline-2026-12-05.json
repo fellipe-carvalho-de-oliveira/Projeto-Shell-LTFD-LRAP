@@ -1,0 +1,360 @@
+{
+  "audit_date": "2026-12-05",
+  "base_commit": "a4d0d0c",
+  "note": "Baseline of base commit a4d0d0c, clean clone with spaces in source and build paths, Release, GCC 13.3.0. Full ctest -j4 run plus an isolated rerun of water_co2. Matches docs/evidence/ctest-validation-2026-12-04.json (24/47).",
+  "summary": {
+    "total": 47,
+    "passed": 24,
+    "failed": 23,
+    "by_category": {
+      "engineering": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "regression": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "investigation": {
+        "total": 37,
+        "passed": 14,
+        "failed": 23
+      }
+    }
+  },
+  "tests": [
+    {
+      "id": 1,
+      "name": "quadrature_smoke",
+      "category": "engineering",
+      "status": "Passed",
+      "duration_s": 0.02
+    },
+    {
+      "id": 2,
+      "name": "direct_smoke",
+      "category": "engineering",
+      "status": "Passed",
+      "duration_s": 0.02
+    },
+    {
+      "id": 3,
+      "name": "odrpack_smoke",
+      "category": "engineering",
+      "status": "Passed",
+      "duration_s": 0.02
+    },
+    {
+      "id": 4,
+      "name": "water_co2",
+      "category": "regression",
+      "status": "Passed",
+      "duration_s": 1193.24,
+      "note": "first run under ctest -j4 hit the checker operational limit of 3500 s (load); rerun alone passed in 1193.24 s"
+    },
+    {
+      "id": 5,
+      "name": "water_co2_NaCl",
+      "category": "regression",
+      "status": "Passed",
+      "duration_s": 1279.67
+    },
+    {
+      "id": 6,
+      "name": "water_co2_KCl",
+      "category": "regression",
+      "status": "Passed",
+      "duration_s": 526.57
+    },
+    {
+      "id": 7,
+      "name": "water_co2_NaHCO3",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 1156.69
+    },
+    {
+      "id": 8,
+      "name": "water_co2_NaHCO3_reservoir",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 1164.48
+    },
+    {
+      "id": 9,
+      "name": "water_co2_minG",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 1701.14
+    },
+    {
+      "id": 10,
+      "name": "water_co2_NaHCO3_minG",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 1901.91
+    },
+    {
+      "id": 11,
+      "name": "pabsch_water_co2_na_cl",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 145.57
+    },
+    {
+      "id": 12,
+      "name": "pabsch_water_co2_k_cl",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 398.91
+    },
+    {
+      "id": 13,
+      "name": "pabsch_water_co2_mg_cl2",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 6.54
+    },
+    {
+      "id": 14,
+      "name": "pabsch_water_co2_ca_cl2",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 20.31
+    },
+    {
+      "id": 15,
+      "name": "pabsch_water_co2_na_no3",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 40.84
+    },
+    {
+      "id": 16,
+      "name": "pabsch_water_co2_k_no3",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 3.16
+    },
+    {
+      "id": 17,
+      "name": "pabsch_water_co2_mg_no3",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 13.72
+    },
+    {
+      "id": 18,
+      "name": "pabsch_water_co2_na_hco3",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 61.34
+    },
+    {
+      "id": 19,
+      "name": "pabsch_co2_solubility",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 20.21
+    },
+    {
+      "id": 20,
+      "name": "pabsch_water_co2",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 4.25
+    },
+    {
+      "id": 21,
+      "name": "gibbs_k_no3_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 157.94
+    },
+    {
+      "id": 22,
+      "name": "gibbs_na_cl_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 861.21
+    },
+    {
+      "id": 23,
+      "name": "gibbs_k_cl_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 851.44
+    },
+    {
+      "id": 24,
+      "name": "gibbs_mg_cl2_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 57.31
+    },
+    {
+      "id": 25,
+      "name": "gibbs_ca_cl2_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 110.8
+    },
+    {
+      "id": 26,
+      "name": "gibbs_na_no3_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 436.05
+    },
+    {
+      "id": 27,
+      "name": "gibbs_mg_no3_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 221.78
+    },
+    {
+      "id": 28,
+      "name": "gibbs_na_hco3_integrated",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 1778.91
+    },
+    {
+      "id": 29,
+      "name": "gibbs_total_derivatives",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 0.27
+    },
+    {
+      "id": 30,
+      "name": "chemical_potential_derivatives",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 0.22
+    },
+    {
+      "id": 31,
+      "name": "cce_methanol_isobutane",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 0.59
+    },
+    {
+      "id": 32,
+      "name": "chemical_potential_from_logk",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 0.21
+    },
+    {
+      "id": 33,
+      "name": "gibbs_standard_tp_bundled",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 20.69
+    },
+    {
+      "id": 34,
+      "name": "gibbs_binary_bundled",
+      "category": "investigation",
+      "status": "Passed",
+      "duration_s": 5.26
+    },
+    {
+      "id": 35,
+      "name": "gibbs_k_no3_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 85.48
+    },
+    {
+      "id": 36,
+      "name": "gibbs_na_cl_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 917.4
+    },
+    {
+      "id": 37,
+      "name": "gibbs_k_cl_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 747.62
+    },
+    {
+      "id": 38,
+      "name": "gibbs_mg_cl2_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 72.99
+    },
+    {
+      "id": 39,
+      "name": "gibbs_ca_cl2_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 127.26
+    },
+    {
+      "id": 40,
+      "name": "gibbs_na_no3_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 450.8
+    },
+    {
+      "id": 41,
+      "name": "gibbs_mg_no3_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 218.74
+    },
+    {
+      "id": 42,
+      "name": "gibbs_na_hco3_historical",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 1133.8
+    },
+    {
+      "id": 43,
+      "name": "kij_temperature",
+      "category": "regression",
+      "status": "Passed",
+      "duration_s": 0.34
+    },
+    {
+      "id": 44,
+      "name": "electrolyte_derivatives",
+      "category": "regression",
+      "status": "Passed",
+      "duration_s": 0.34
+    },
+    {
+      "id": 45,
+      "name": "born_term",
+      "category": "investigation",
+      "status": "Failed",
+      "duration_s": 0.53
+    },
+    {
+      "id": 46,
+      "name": "sigma_temperature_smoke",
+      "category": "engineering",
+      "status": "Passed",
+      "duration_s": 0.2
+    },
+    {
+      "id": 47,
+      "name": "bundled_example_inputs",
+      "category": "engineering",
+      "status": "Passed",
+      "duration_s": 0.41
+    }
+  ],
+  "status_differences_vs_2026-12-04": []
+}
