@@ -2095,7 +2095,10 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
   opt.set_lower_bounds(lb);
   opt.set_upper_bounds(ub);
   opt.set_min_objective(gibbs_objective_Ions_salt, &ctx);
-  opt.set_ftol_abs(1e-12);
+  // G is of order 1e4 J, so an absolute ftol of 1e-12 is below double precision (relative 5e-17)
+  // and made SLSQP stop as "roundoff-limited" (status -4) at an already optimal feasible point.
+  // Use a relative function tolerance that is attainable in double precision.
+  opt.set_ftol_rel(1e-12);
   opt.set_xtol_abs(1e-12);
   opt.set_maxeval(100000);
 

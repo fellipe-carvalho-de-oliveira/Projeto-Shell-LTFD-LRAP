@@ -490,9 +490,11 @@
     "transferred": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp": {
-    "edits": [],
+    "edits": [
+      "SLSQP function tolerance changed from absolute 1e-12 to relative 1e-12 so roundoff-limited status -4 no longer occurs at optimal feasible points (finalization plan phase 2.3, 2026-12-05)"
+    ],
     "original": "5ab41ac0d942e5322031574a7201f6cf7c31bec9c63efb94a86d4fb2f0aca48f",
-    "transferred": "5ab41ac0d942e5322031574a7201f6cf7c31bec9c63efb94a86d4fb2f0aca48f"
+    "transferred": "c1fd0b77fc5803f48acb4226e367f27c8a188e52e010a1882ba9ce22cf1017d7"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/WaterCo2Equilibrium.json": {
     "edits": [],
