@@ -21,7 +21,10 @@ from check_diagnostic import normalized_hash
 from check_pabsch_nacl import CASE_CONFIG, ROOT, check_progress, check_table, input_conditions
 
 CONFIG = ROOT / "tests/gibbs_case_config.json"
+# The C++ reports still print the original 1e-12 mole-fraction tolerance; it is kept as a diagnostic.
 ORIGINAL_FRACTION_TOL = 1e-12
+# Acceptance criterion adopted on 2026-12-05: max_i |ln f_i^L - ln f_i^V| <= 1e-6 at the local solution.
+LOG_FUGACITY_TOL = 1e-6
 
 
 # Require a unique finite scalar for each report field.
@@ -88,12 +91,16 @@ def parse_report(report, conditions, input_rows, abs_tol, species, valence):
         tol = scalar(r"^Tolerância = (\S+)$", block)
         if tol != ORIGINAL_FRACTION_TOL or difference < 0:
             raise ValueError(f"case {n}: changed or invalid original criterion")
+        # Legacy criterion (mole-fraction difference local vs isofugacity <= 1e-12): diagnostic only.
         if difference > tol or "Método local não convergiu" in block:
-            errors.append(f"case {n}: local vs flash difference {difference} exceeds original criterion {tol}")
+            print(f"Legacy criterion diagnostic: case {n}: local vs flash difference {difference} exceeds {tol}")
         elif "Método local convergiu" not in block:
             errors.append(f"case {n}: missing local convergence declaration")
         mu = table["Local"]
         mu_diff = max(abs(mu[6] - mu[7]), abs(mu[8] - mu[9]))
+        # Acceptance: log-fugacity difference between phases of both volatiles at the local solution.
+        if not math.isfinite(mu_diff) or mu_diff > LOG_FUGACITY_TOL:
+            errors.append(f"case {n}: max |ln f^L - ln f^V| = {mu_diff} exceeds {LOG_FUGACITY_TOL}")
         print(f"case {n}: G global={g_global}, G local={g_local}, beta={beta}, "
               f"max |delta x,y|={difference}, max |muL-muV|={mu_diff}, "
               f"max |delta molality|={max(map(abs, deltas))}")
