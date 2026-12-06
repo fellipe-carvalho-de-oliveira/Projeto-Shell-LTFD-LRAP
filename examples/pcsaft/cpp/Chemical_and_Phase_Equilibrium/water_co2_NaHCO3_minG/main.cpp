@@ -2095,10 +2095,7 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
   opt.set_lower_bounds(lb);
   opt.set_upper_bounds(ub);
   opt.set_min_objective(gibbs_objective_Ions_salt, &ctx);
-  // G is of order 1e4 J, so an absolute ftol of 1e-12 is below double precision (relative 5e-17)
-  // and made SLSQP stop as "roundoff-limited" (status -4) at an already optimal feasible point.
-  // Use a relative function tolerance that is attainable in double precision.
-  opt.set_ftol_rel(1e-12);
+  opt.set_ftol_abs(1e-12);
   opt.set_xtol_abs(1e-12);
   opt.set_maxeval(100000);
 
@@ -2153,6 +2150,64 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
     // refinamento sem derivadas e mantém o estado factível de menor Gibbs.
     if (is_roundoff_limited)
     {
+      // G is of order 1e4 J, so ftol_abs = 1e-12 is a relative 5e-17, below double precision: SLSQP can end
+      // "roundoff-limited" (status -4) at a point that is already optimal. If the recovered point is feasible,
+      // restart SLSQP from it with an attainable relative tolerance (same algorithm, bounds and constraints)
+      // and accept it only when it terminates successfully, stays feasible and does not raise G.
+      auto retry_accepted = false;
+      if (std::isfinite(slsqp_G) && slsqp_max_abs_eq <= 1e-9)
+      {
+        try
+        {
+          nlopt::opt retry_opt(nlopt::LD_SLSQP, nvar);
+          retry_opt.set_lower_bounds(lb);
+          retry_opt.set_upper_bounds(ub);
+          retry_opt.set_min_objective(gibbs_objective_Ions_salt, &ctx);
+          retry_opt.set_ftol_rel(1e-12);
+          retry_opt.set_xtol_abs(1e-12);
+          retry_opt.set_maxeval(100000);
+          {
+            std::vector<double> ineq_tol{1e-12};
+            retry_opt.add_inequality_mconstraint(xH2O_ge_50pct_full_salt, &ctx, ineq_tol);
+          }
+          if (!active_balance_rows.empty())
+          {
+            std::vector<double> eq_tol(active_balance_rows.size(), 1e-12);
+            retry_opt.add_equality_mconstraint(balance_and_charge_constraints_salt, &cdata, eq_tol);
+          }
+          auto retry_var = slsqp_var;
+          auto retry_G = 0.0;
+          const auto retry_status = retry_opt.optimize(retry_var, retry_G);
+          auto retry_max_abs_eq = 0.0;
+          if (!active_balance_rows.empty())
+          {
+            std::vector<double> eq_resid(active_balance_rows.size(), 0.0);
+            balance_and_charge_constraints_salt(static_cast<unsigned>(eq_resid.size()), eq_resid.data(),
+              static_cast<unsigned>(retry_var.size()), retry_var.data(), nullptr, &cdata);
+            for (double value : eq_resid) retry_max_abs_eq = std::max(retry_max_abs_eq, std::abs(value));
+          }
+          if (retry_status > 0 && std::isfinite(retry_G) && retry_max_abs_eq <= 1e-9 &&
+              retry_G <= slsqp_G + 1e-9 * std::abs(slsqp_G))
+          {
+            var = retry_var;
+            G = retry_G;
+            assign_solution();
+            diagnostics.nlopt_status = static_cast<int>(retry_status);
+            diagnostics.nlopt_numevals = opt.get_numevals() + retry_opt.get_numevals();
+            res.converged = true;
+            res.equation_norm = retry_G;
+            retry_accepted = true;
+            os << "[INFO] SLSQP roundoff-limited; reiniciado do ponto recuperado com ftol_rel=1e-12"
+               << " | G_slsqp=" << slsqp_G << " | G_retry=" << retry_G
+               << " | maxAbsEq_retry=" << retry_max_abs_eq << " | status_retry=" << retry_status << "\n";
+          }
+        }
+        catch (const std::exception&)
+        {
+          // The retry is optional; fall through to the COBYLA recovery below.
+        }
+      }
+      if (!retry_accepted)
       try
       {
         nlopt::opt fallback_opt(nlopt::LN_COBYLA, nvar);
