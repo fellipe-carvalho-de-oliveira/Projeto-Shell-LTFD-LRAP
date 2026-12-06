@@ -1,0 +1,23 @@
+{
+ "label": "baseline de n\u00e3o regress\u00e3o, n\u00e3o valida\u00e7\u00e3o cient\u00edfica",
+ "name": "chemical_potential_derivatives",
+ "note": "Local output of the Release build on 2026-12-05; it is not an independent reference.",
+ "tolerances": {
+  "abs": 1e-08,
+  "rel": 1e-06
+ },
+ "values": {
+  "derivatives[0][0]": -1.8418326672010388,
+  "derivatives[0][1]": -1.8418326795721638,
+  "derivatives[0][2]": 6.7167475273898985e-09,
+  "derivatives[1][0]": 0.460458166800254,
+  "derivatives[1][1]": 0.46045816625706054,
+  "derivatives[1][2]": 1.179680313743501e-09,
+  "derivatives[2][0]": 0.46045816680025964,
+  "derivatives[2][1]": 0.4604581569089827,
+  "derivatives[2][2]": 2.148138023676019e-08,
+  "derivatives[3][0]": -0.11511454170006355,
+  "derivatives[3][1]": -0.11511454560686472,
+  "derivatives[3][2]": 3.3938380994604375e-08
+ }
+}

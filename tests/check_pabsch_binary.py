@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 from check_diagnostic import ROOT
+from baseline import compare_or_freeze, flatten
 from pabsch_policy import check_binary_points, diagnostics_env
 
 
@@ -43,6 +44,8 @@ def check_output(output, reference):
         diffs.append(delta)
         print(f"case {i}: beta={beta}, xCO2={x}, worksheet={x_pc}, |difference|={delta}")
     print(f"Maximum absolute xCO2 difference against historical worksheet: {max(diffs)}")
+    # Freeze the P, T, beta and xCO2 table as a local non-regression baseline.
+    compare_or_freeze("pabsch_water_co2", flatten("table", rows))
     print("No historical beta, acceptance tolerance or solver status: comparison only.")
 
 

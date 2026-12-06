@@ -7,9 +7,12 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from baseline import compare_or_freeze, flatten  # noqa: E402
 BASE = Path("examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium")
 DB = Path("databases/pcsaft/pabsch_et_al.yml")
 REF = json.loads((ROOT / "tests/references/gibbs_binary.partial.json").read_text())
@@ -45,7 +48,9 @@ def main():
                 raise ValueError("missing or duplicate standard Gibbs property")
             if any(float(t) != 300 or float(p) != 1e6 or not math.isfinite(float(g)) for _, t, p, g in matches):
                 raise ValueError("wrong standard property conditions or nonfinite value")
-            print("No historical output available.")
+            # Freeze the four standard Gibbs energies as a local non-regression baseline.
+            compare_or_freeze("gibbs_standard_tp", {f"{m[0]}": float(m[3]) for m in matches})
+            print("No historical output available; local non-regression baseline compared.")
         else:
             if "NLOPT failed" in result.stdout:
                 raise ValueError("optimizer reported failure")
@@ -60,6 +65,8 @@ def main():
                     raise ValueError("invalid binary Gibbs phase fractions")
             print("Historical max absolute differences per column:",
                   [max(abs(row[i]-old[i]) for row, old in zip(rows, REF["rows"])) for i in range(8)])
+            # Freeze the 18x8 output table as a local non-regression baseline.
+            compare_or_freeze("gibbs_binary", flatten("output", rows))
             print("Source version of historical output and acceptance tolerances not established.")
         print("Structural investigation only; no scientific validation of the bundled database.")
 

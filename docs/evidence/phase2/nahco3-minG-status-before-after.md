@@ -8,3 +8,5 @@ Antes, ponto 9: Status -4, G=-1.933067366935e+04, Max|restricao|=2.2e-16, pH 4.1
 Depois, ponto 9: Status 3, G=-1.933067366935e+04, Max|restricao|=2.2e-16, pH 4.131114624129 (37 avaliações; antes 151)
 Depois, ponto 20: Status 3, G=-2.003918219477e+04, Max|restricao|=2.2e-16, pH 5.887243353571 (105 avaliações)
 ```
+
+> **Superado em 2026-12-05:** a mudança global para `ftol_rel` descrita acima foi substituída por um reinício do SLSQP apenas após parada por arredondamento; ver [naHCO3-minG-before-after.md](naHCO3-minG-before-after.md).

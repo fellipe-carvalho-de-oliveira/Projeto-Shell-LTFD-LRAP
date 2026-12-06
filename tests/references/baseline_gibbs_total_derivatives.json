@@ -1,0 +1,23 @@
+{
+ "label": "baseline de n\u00e3o regress\u00e3o, n\u00e3o valida\u00e7\u00e3o cient\u00edfica",
+ "name": "gibbs_total_derivatives",
+ "note": "Local output of the Release build on 2026-12-05; it is not an independent reference.",
+ "tolerances": {
+  "abs": 1e-08,
+  "rel": 1e-06
+ },
+ "values": {
+  "derivatives[0][0]": -3.1207498724771083,
+  "derivatives[0][1]": -3.1207498500274156,
+  "derivatives[0][2]": 7.193685392546932e-09,
+  "derivatives[1][0]": 3.968669337891038,
+  "derivatives[1][1]": 3.9686693347573687,
+  "derivatives[1][2]": 7.896020195258653e-10,
+  "derivatives[2][0]": -0.7560029602181464,
+  "derivatives[2][1]": -0.7560029614223085,
+  "derivatives[2][2]": 1.5928007782081914e-09,
+  "derivatives[3][0]": -0.6802137967642203,
+  "derivatives[3][1]": -0.680213797967788,
+  "derivatives[3][2]": 1.7693961746750094e-09
+ }
+}

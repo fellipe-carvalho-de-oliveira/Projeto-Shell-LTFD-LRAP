@@ -6,9 +6,12 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from baseline import compare_or_freeze, flatten  # noqa: E402
 CASES = {
     "gibbs_total_derivatives": ("test_derivatives_of_Gtotal", ["n[0]", "n[1]", "n[2]", "n[3]"], "Var"),
     "chemical_potential_derivatives": ("teste_derivatives_of_chemical_potencial", ["0", "0", "1", "1"], "Componente"),
@@ -51,7 +54,9 @@ def main():
         if any(r[2] < 0 for r in values):
             raise ValueError("negative reported relative error")
         print("Maximum reported relative error:", max(r[2] for r in values))
-        print("Structural diagnostic only: no saved numerical baseline or original acceptance tolerance.")
+        # Compare with the frozen local output (non-regression baseline, not a scientific validation).
+        compare_or_freeze(args.case, flatten("derivatives", values))
+        print("Structural diagnostic plus local non-regression baseline; no original acceptance tolerance.")
 
 
 if __name__ == "__main__":

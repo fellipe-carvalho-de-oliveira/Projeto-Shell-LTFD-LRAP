@@ -1,0 +1,15 @@
+{
+ "label": "baseline de n\u00e3o regress\u00e3o, n\u00e3o valida\u00e7\u00e3o cient\u00edfica",
+ "name": "gibbs_standard_tp",
+ "note": "Local output of the Release build on 2026-12-05; it is not an independent reference.",
+ "tolerances": {
+  "abs": 1e-08,
+  "rel": 1e-06
+ },
+ "values": {
+  "CO2_induced(g)": -157.799058,
+  "CO2_induced(l)": -154.469645,
+  "Water2B(g)": -92.802821,
+  "Water2B(l)": -96.357059
+ }
+}

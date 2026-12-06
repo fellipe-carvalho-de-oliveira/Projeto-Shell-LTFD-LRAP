@@ -10,6 +10,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from baseline import compare_or_freeze, flatten  # noqa: E402
 CASE = Path("examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3")
 DB = Path("databases/pcsaft/pabsch_et_al.yml")
 
@@ -61,6 +63,10 @@ def check(report):
                               not all(math.isfinite(float(v)) for v in row)
                               for i, row in enumerate(rows)):
         raise ValueError("invalid final pH table")
+    # Freeze the final pH table and the diagnostic maxima as a local non-regression baseline.
+    values = flatten("table", [[float(v) for v in row] for row in rows])
+    values.update({"max_equation_norm": maxima[0], "max_reaction_residual": maxima[1], "max_fugacity_residual": maxima[2]})
+    compare_or_freeze("water_co2_NaHCO3_reservoir", values)
     print("29 cases: solver status, open-system balance, finite pH and diagnostics checked")
     print("Max equation norm, reaction residual, fugacity residual:", maxima)
     print("No matching historical open-system output or independent numerical acceptance threshold.")

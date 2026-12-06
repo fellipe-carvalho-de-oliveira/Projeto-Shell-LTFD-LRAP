@@ -7,9 +7,13 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from baseline import compare_or_freeze, flatten  # noqa: E402
+
 REFERENCE = json.loads((ROOT / "tests/references/cce_logk.partial.json").read_text())
 LOGK = Path("examples/pcsaft/cpp/Chemical_potencial_from_logK")
 CCE = Path("examples/pcsaft/cpp/Implementation_tests/CCE")
@@ -127,6 +131,8 @@ def cce(exe, root):
             raise ValueError("unphysical CCE value")
     print("Historical max absolute difference per column:", [
         max(abs(row[i]-old[i]) for row, old in zip(rows, ref["rows"])) for i in range(7)])
+    # Freeze the CCE table as a local non-regression baseline (the historical comparison above is informative).
+    compare_or_freeze("cce_methanol_isobutane", flatten("cce", rows))
     print("No saved numerical tolerance; the historical near-zero beta below P_ref also requires investigation.")
 
 
