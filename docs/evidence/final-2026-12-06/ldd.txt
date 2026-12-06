@@ -1,0 +1,312 @@
+== water_co2
+	linux-vdso.so.1 (0x00007b9b082ab000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007b9b080e6000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b9b07e00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b9b07d17000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b9b080a2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b9b07a00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b9b082ad000)
+
+== water_co2_NaCl
+	linux-vdso.so.1 (0x0000732a4f59b000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x0000732a4f412000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000732a4f000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000732a4f313000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000732a4f2e5000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000732a4ec00000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000732a4f59d000)
+
+== water_co2_KCl
+	linux-vdso.so.1 (0x00007f319d3bf000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007f319d236000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f319ce00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f319d137000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f319d109000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f319ca00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f319d3c1000)
+
+== water_co2_NaHCO3
+	linux-vdso.so.1 (0x000070612b2a2000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x000070612b0d8000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000070612ae00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070612ad17000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070612b094000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070612aa00000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070612b2a4000)
+
+== water_toluene_acetic_acid
+	linux-vdso.so.1 (0x000074c4e5aef000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000074c4e5600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074c4e58da000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000074c4e58ac000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074c4e5200000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074c4e5af1000)
+
+== water_co2_NaHCO3_expe_data
+	linux-vdso.so.1 (0x00007bc2764cf000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007bc276305000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007bc276000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007bc275f17000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007bc2762c1000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007bc275c00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007bc2764d1000)
+
+== water_co2_NaHCO3_reservoir
+	linux-vdso.so.1 (0x000075412fa43000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x000075412f870000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000075412f400000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000075412f771000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000075412f743000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000075412f000000)
+	/lib64/ld-linux-x86-64.so.2 (0x000075412fa45000)
+
+== water_co2_minG
+	linux-vdso.so.1 (0x00007caff4d5e000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007caff4b8f000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007caff4800000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007caff4a90000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007caff47d2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007caff4400000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007caff4d60000)
+
+== water_co2_NaHCO3_minG
+	linux-vdso.so.1 (0x00007d4314c26000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007d4314a54000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007d4314600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007d4314955000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007d4314927000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007d4314200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007d4314c28000)
+
+== pabsch_water_co2_na_cl
+	linux-vdso.so.1 (0x00007ce8c0052000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ce8bfc00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ce8bfe85000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ce8bfbd2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ce8bf800000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ce8c0054000)
+
+== pabsch_water_co2_k_cl
+	linux-vdso.so.1 (0x0000781fcc590000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000781fcc200000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000781fcc117000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000781fcc0e9000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000781fcbe00000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000781fcc592000)
+
+== pabsch_water_co2_mg_cl2
+	linux-vdso.so.1 (0x00007e76b8e6d000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007e76b8a00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e76b8ca1000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e76b89d2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e76b8600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e76b8e6f000)
+
+== pabsch_water_co2_ca_cl2
+	linux-vdso.so.1 (0x0000744b949dd000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000744b94600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000744b94517000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000744b948cb000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000744b94200000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000744b949df000)
+
+== pabsch_water_co2_na_no3
+	linux-vdso.so.1 (0x00007e8e7fdd7000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007e8e7fa00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e8e7f917000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e8e7fcc6000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e8e7f600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e8e7fdd9000)
+
+== pabsch_water_co2_k_no3
+	linux-vdso.so.1 (0x00007bda0eab2000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007bda0e600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007bda0e8e6000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007bda0e8b8000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007bda0e200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007bda0eab4000)
+
+== pabsch_water_co2_mg_no3
+	linux-vdso.so.1 (0x00007279b5690000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007279b5200000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007279b54c4000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007279b5496000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007279b4e00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007279b5692000)
+
+== pabsch_water_co2_na_hco3
+	linux-vdso.so.1 (0x000077ca574c3000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000077ca57000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000077ca572f5000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000077ca572c7000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000077ca56c00000)
+	/lib64/ld-linux-x86-64.so.2 (0x000077ca574c5000)
+
+== pabsch_co2_solubility
+	linux-vdso.so.1 (0x00007ab04b5bd000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ab04b200000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ab04b117000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ab04b4ac000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ab04ae00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ab04b5bf000)
+
+== pabsch_water_co2
+	linux-vdso.so.1 (0x000077695fce3000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000077695f800000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000077695fb18000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000077695faea000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000077695f400000)
+	/lib64/ld-linux-x86-64.so.2 (0x000077695fce5000)
+
+== gibbs_k_no3
+	linux-vdso.so.1 (0x00007cf331adb000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007cf331956000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007cf331600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007cf331517000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007cf331912000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007cf331200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007cf331add000)
+
+== gibbs_na_cl
+	linux-vdso.so.1 (0x00007cca6feed000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007cca6fd68000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007cca6fa00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007cca6f917000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007cca6fd24000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007cca6f600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007cca6feef000)
+
+== gibbs_k_cl
+	linux-vdso.so.1 (0x0000721ff5351000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x0000721ff51cc000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000721ff4e00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000721ff50cd000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000721ff509f000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000721ff4a00000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000721ff5353000)
+
+== gibbs_mg_cl2
+	linux-vdso.so.1 (0x0000733d208d2000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x0000733d2074d000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000733d20400000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000733d20317000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000733d20709000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000733d20000000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000733d208d4000)
+
+== gibbs_ca_cl2
+	linux-vdso.so.1 (0x0000716cc5516000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x0000716cc5390000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000716cc5000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000716cc5291000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000716cc4fd2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000716cc4c00000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000716cc5518000)
+
+== gibbs_na_no3
+	linux-vdso.so.1 (0x00007b0ebfc13000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007b0ebfa8e000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b0ebf600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b0ebf98f000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b0ebf961000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b0ebf200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b0ebfc15000)
+
+== gibbs_mg_no3
+	linux-vdso.so.1 (0x00007c62d6c66000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x00007c62d6ae1000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007c62d6800000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007c62d6717000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007c62d6a9d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c62d6400000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007c62d6c68000)
+
+== gibbs_na_hco3
+	linux-vdso.so.1 (0x0000776df690d000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x0000776df6787000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000776df6400000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000776df6688000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000776df63d2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000776df6000000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000776df690f000)
+
+== gibbs_total_derivatives
+	linux-vdso.so.1 (0x00007bde52670000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007bde52200000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007bde524a5000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007bde521d2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007bde51e00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007bde52672000)
+
+== chemical_potential_derivatives
+	linux-vdso.so.1 (0x00007fd37f9de000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fd37f600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fd37f517000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fd37f8ce000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fd37f200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fd37f9e0000)
+
+== cce_methanol_isobutane
+	linux-vdso.so.1 (0x000072a8ae151000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000072a8adc00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000072a8adf7a000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000072a8adf4c000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000072a8ad800000)
+	/lib64/ld-linux-x86-64.so.2 (0x000072a8ae153000)
+
+== chemical_potential_from_logk
+	linux-vdso.so.1 (0x00007db71e983000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007db71e600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007db71e517000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007db71e8f3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007db71e200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007db71e985000)
+
+== gibbs_standard_tp
+	linux-vdso.so.1 (0x000070d0fa0d5000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000070d0f9c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070d0f9f54000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070d0f9f26000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070d0f9800000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070d0fa0d7000)
+
+== gibbs_binary
+	linux-vdso.so.1 (0x000074054e9b1000)
+	libnlopt.so.0 => <BUILD>/third_party/nlopt/libnlopt.so.0 (0x000074054e837000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000074054e400000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074054e738000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000074054e70a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074054e000000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074054e9b3000)
+
+== kij_temperature
+	linux-vdso.so.1 (0x000076444201f000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000764441c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000764441eb2000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000764441e84000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000764441800000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000764442021000)
+
+== electrolyte_derivatives
+	linux-vdso.so.1 (0x00007b47211e9000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b4720e00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b4720d17000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b4721137000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b4720a00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b47211eb000)
+
+== born_term
+	linux-vdso.so.1 (0x0000784c6f162000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000784c6eff5000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000784c6ec00000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000784c6efc7000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000784c6e800000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000784c6f164000)
+
+== sigma_temperature
+	linux-vdso.so.1 (0x00007126d82d8000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007126d8000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007126d7f17000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007126d7ee9000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007126d7c00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007126d82da000)

@@ -2,7 +2,7 @@
 
 A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state developed at UFRJ's Laboratory for Advanced Oil Recovery (LRAP). Project documentation credits Fellipe Carvalho de Oliveira.
 
-The repository contains the thermodynamic core, parameter readers, numerical libraries, diagnostics and reactive equilibrium examples. The migration and scientific validation are ongoing.
+The repository contains the thermodynamic core, parameter readers, numerical libraries, diagnostics and reactive equilibrium examples. Version 1.0 was handed over on 2026-12-06; see [the final report](docs/relatorio-final.md) (Portuguese) and [the final audit](docs/audit-final.md). Remaining scientific limitations are documented there.
 
 ## Build and run
 
@@ -23,11 +23,9 @@ The unfiltered CTest command runs every test, including unresolved investigation
 - examples/pcsaft/cpp/ contains diagnostic and equilibrium executables.
 - tests/ contains output checks and saved local regression summaries.
 
-## CI categories and open investigations
+## Test categories and validation
 
-Every CTest test must belong to exactly one CI category. The engineering workflow checks integrity, portable configuration, compilation and linking of all targets and functional smoke tests; its second job runs the consolidated PC regressions. The separate scientific workflow runs unresolved tests with their original strict failure behavior.
-
-Only the engineering build and smoke tests run automatically on relevant changes; superseded push builds are cancelled. Full consolidated regressions are available through an explicit dispatch of the engineering workflow (full_regressions enabled). Scientific investigations and archived experiments are manual-only. This scheduling policy conserves the private repository Actions quota without changing test criteria. Documentation-only changes do not normally start CI. Because the monthly Actions quota was exhausted after commit `1f3a6d6`, full validation of the self-contained bundled build (`third_party/nlopt` 2.7.1, full CCE input, and isolated runtime staging) was executed locally on Ubuntu 24.04 (GCC/GFortran 13.3.0, CMake 3.28.3) in a clean clone with spaces in both source and build paths: 5/5 engineering, 5/5 consolidated regressions, and 14/37 investigations passed (23/37 unresolved investigation failures match the prior baseline). See [the reconciliation audit](docs/audit-2026-12-04.md), [structured CTest evidence](docs/evidence/ctest-validation-2026-12-04.json), and [the prior audit](docs/audit-2026-12-03.md). A red scientific workflow does not imply a failed engineering workflow, and a green engineering workflow does not establish scientific correctness.
+Every CTest test belongs to exactly one category (`engineering`, `regression`, `investigation`). Validation is local: the GitHub Actions quota was exhausted and no remote CI is used (the two remaining workflow files are optional and manual). The final validation of `v1.0` ran in a clean clone with spaces in the source and build paths: 49 tests, 5/5 engineering, 5/5 consolidated regressions, 22/39 investigations (32/49 overall; 24/47 at the start of the finalization). The 17 failing investigations are documented scientific limitations: `water_co2_minG` and the 16 Gibbs series under the log-fugacity criterion `max_i |ln f_i^L - ln f_i^V| <= 1e-6`. See [the final audit](docs/audit-final.md) and [the evidence](docs/evidence/final-2026-12-06/). Seven structural cases without an original reference are frozen as non-regression baselines (`tests/references/baseline_*.json`), which detect changes but are not scientific validation.
 
 ```sh
 python3 tests/check_ci_partitions.py build
@@ -57,21 +55,21 @@ python3 tools/run_example.py --build build gibbs_k_no3
 python3 tools/run_example.py --build build cce_methanol_isobutane
 ```
 
-Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. Before building, `python3 tests/check_diagnostic.py --check-sources` verifies the original inventory and hashes, and `python3 tools/run_example.py --check-inputs` stages all 35 sources without running the solver. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. On Linux the check also confirms the actual dynamic NLopt provider and version. No claim of scientific approval follows from this structural check. The checked-in upstream blob and data hashes require original line endings; Git attributes disable checkout line-ending conversion.
+Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. Before building, `python3 tests/check_diagnostic.py --check-sources` verifies the original inventory and hashes, and `python3 tools/run_example.py --check-inputs` stages all 37 sources without running the solver. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. On Linux the check also confirms the actual dynamic NLopt provider and version. No claim of scientific approval follows from this structural check. The checked-in upstream blob and data hashes require original line endings; Git attributes disable checkout line-ending conversion.
 
 ## Portability
 
 The sigma_temperature_smoke test only exercises the original input initialization; the numerical derivative blocks in that source are commented out and a corresponding numerical reference is not yet verified.
 
-The checkout may be located in any directory, including a path containing spaces. Do not hardcode machine-specific absolute paths, usernames or installation locations in source files, build scripts, data references or examples. Use paths relative to the project or case directory, CMake dependency discovery and configurable inputs. CMake and runtime code may resolve absolute paths dynamically from the current checkout. Run diagnostics with CTest so their working directories are set correctly. All legacy reactive, Pabsch, Gibbs, CCE, logK, and direct diagnostic tests run in fresh staged runtime directories without writing outputs into the source tree; this isolation and space-path build were runtime-verified across all 47 CTest targets.
+The checkout may be located in any directory, including a path containing spaces. Do not hardcode machine-specific absolute paths, usernames or installation locations in source files, build scripts, data references or examples. Use paths relative to the project or case directory, CMake dependency discovery and configurable inputs. CMake and runtime code may resolve absolute paths dynamically from the current checkout. Run diagnostics with CTest so their working directories are set correctly. All legacy reactive, Pabsch, Gibbs, CCE, logK, and direct diagnostic tests run in fresh staged runtime directories without writing outputs into the source tree; this isolation and space-path build were runtime-verified across all 49 CTest targets.
 
 ## Water–CO₂ reactive equilibrium
 
 The original salt-free case uses the published 37-point series from Ascani et al. (2022), supporting information, Table 7, pp. 12–14, with experimental data attributed to Peng et al. (2013), Journal of Supercritical Fluids 82, 129–137. The reaction JSON cites Duan (2008). NaCl and KCl follow Tables 9 and 10, with experimental data attributed to Li et al. and Mutailipu et al., respectively. All 42 points passed the original local regression tolerances in Actions run 46915575473.
 
-The NaHCO3 series follows Table 8. All 29 points reproduce the saved PC metrics within the original tolerances, but case 23 fails the original electroneutrality check both locally and remotely. The Gibbs-minimization variant uses its own 37-point PC reference; its pH regression and thermodynamic consistency remain unresolved (Actions run 46919239402). Neither is a scientific approval.
+The NaHCO3 series follows Table 8. All 29 points reproduce the saved PC metrics within the original tolerances; the electroneutrality violation of case 23 was fixed (the reactive solver now also requires a neutral liquid, see [the evidence](docs/evidence/phase2/nahco3-case23-before-after.md)). The Gibbs-minimization variant uses its own 37-point PC reference; its pH regression and thermodynamic consistency remain unresolved (Actions run 46919239402). Neither is a scientific approval.
 
-The salted Gibbs variant uses the same 29 published points with its own PC reference. Its reference field norm_equations stores the objective G, not a residual norm. The saved run reported convergence and electroneutrality for all points, but point 20 returned NLopt status -4 and chemical equilibrium residuals were substantial. The strict investigation checks the original metrics and rejects a non-success optimizer status. This does not establish thermodynamic validity.
+The salted Gibbs variant uses the same 29 published points with its own PC reference. Its reference field norm_equations stores the objective G, not a residual norm. The `nlopt_status=-4` stops are removed by restarting SLSQP after a roundoff stop ([the evidence](docs/evidence/phase2/naHCO3-minG-before-after.md)); chemical equilibrium residuals (up to |ln Q - ln K| = 9.6) remain a documented limitation, and the reference is a local non-regression baseline. The strict investigation checks the original metrics and rejects a non-success optimizer status. This does not establish thermodynamic validity.
 
 The open CO2 reservoir variant uses the same 29 input conditions but a distinct fixed-fugacity boundary condition. Its structural investigation does not compare outputs against the closed-system reference; a matching historical baseline remains pending.
 
@@ -96,9 +94,13 @@ Run an individual case with `ctest --test-dir build -R '^gibbs_k_no3_integrated$
 
 The two Gibbs/chemical-potential derivative diagnostics are included as structural investigations. They print four analytic-versus-numeric comparisons each, but no corresponding saved numerical baseline or original error threshold is established. Passing the structural check does not establish derivative accuracy.
 
+## Imported cases
+
+`water_toluene_acetic_acid` (19 tie-line points, Ziegenfuss and Maurer 1994, compared with the original report) and `water_co2_NaHCO3_expe_data` (84 experimental conditions, compared with the original regression summary) were imported on 2026-12-05 together with `databases/pcsaft/ascani2022.yaml`. The toluene example's original segmentation fault at process exit was fixed by restoring `std::clog` before its log stream is destroyed.
+
 ## CCE and apparent standard chemical potentials
 
-The methanol/isobutane CCE example reads the first calculated bubble-point row from the complete original versioned input (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The historical values may be decimal logarithms, whereas the routine expects natural logarithms; their physical convention and provenance remain open. Both tests are structural investigations, not scientific approvals.
+The methanol/isobutane CCE example reads the first calculated bubble-point row from the complete original versioned input (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The inputs are decimal logarithms (log10 K) that the example now converts to natural logarithms, and the pseudoinverse reports a numerical rank of 9 ([the evidence](docs/evidence/phase2/logk-before-after.md)). Both tests are structural investigations, not scientific approvals.
 
 ## Bundled standard-property database and historical replay
 
@@ -113,11 +115,11 @@ The eight original Gibbs input tables are included in `tests/fixtures/gibbs/` an
 
 ## Experimental archives
 
-The 14 experimental GitHub workflows (SVD, Pabsch policy and transport studies) were removed at hand-over (decision of 2026-12-05); their recipes remain available in the Git history before the hand-over commit. Candidate sources under `research/` are retained for scientific traceability. They are not required for any of the 35 original examples or their default CTest suite. The controlled Gibbs matrix (`research/gibbs_replay/run_matrix.py`) can use system NLopt only when explicitly requested as a historical comparison. Do not confuse these optional controls with mandatory project dependencies.
+The 14 experimental GitHub workflows (SVD, Pabsch policy and transport studies) were removed at hand-over (decision of 2026-12-05); their recipes remain available in the Git history before the hand-over commit. Candidate sources under `research/` are retained for scientific traceability. They are not required for any of the 37 original examples or their default CTest suite. The controlled Gibbs matrix (`research/gibbs_replay/run_matrix.py`) can use system NLopt only when explicitly requested as a historical comparison. Do not confuse these optional controls with mandatory project dependencies.
 
 ## Project handoff
 
-Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints, [the latest audit](docs/audit-2026-12-04.md) and [the prior reconciliation audit](docs/audit-2026-12-03.md) for verified evidence, and [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md) for the preserved prior chronology. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import and the deferred cases.
+Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and working constraints, [the final audit](docs/audit-final.md), [the previous audit](docs/audit-2026-12-04.md) and [the earlier reconciliation audit](docs/audit-2026-12-03.md) for verified evidence, and [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md) for the preserved prior chronology. The [implementation and validation plan](docs/superpowers/plans/2026-12-02-pcsaft-implementation-validation.md) lists planned executables and checks. The [source manifest](docs/import-manifest.json) records the files considered for import; the two previously deferred cases were imported on 2026-12-05.
 
 ## References
 
