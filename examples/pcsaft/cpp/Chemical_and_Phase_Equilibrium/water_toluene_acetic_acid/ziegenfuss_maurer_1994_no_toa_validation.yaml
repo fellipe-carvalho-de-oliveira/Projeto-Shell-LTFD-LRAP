@@ -1,0 +1,287 @@
+# This dataset stores the 19 experimental tie-lines for water + toluene + acetic acid extracted from
+# Ziegenfuss and Maurer (1994), Table 3, restricted to the rows with mTOA = 0 so they match the Ascani 2022 SI.
+metadata:
+  source_article: "H. Ziegenfuss and G. Maurer, Fluid Phase Equilibria 102 (1994) 211-255"
+  source_pdf: "Ziegenfuss e Maurer.pdf"
+  source_table: "Table 3"
+  restricted_system: "water + toluene + acetic acid"
+  filter:
+    m_TOA_org_mol_per_kg_toluene: 0.0
+  temperature_K: 298.15
+  pressure_bar: 1.0
+  notes:
+    - "The aqueous molalities and pH values are read from Table 3."
+    - "1 bar is the condition reported by Ascani for the corresponding validation system; it is not explicitly tabulated in Table 3 of the original experimental source."
+    - "The same 19 amine-free tie-lines were used in Ascani 2022 SI Tables 11 and 12; the derived mole fractions and partition coefficients reported here are reconstructed from the original experimental molalities and may differ slightly from the SI due to conversion conventions."
+    - "The experimental pH sequence follows Ziegenfuss and Maurer (1994) Table 3."
+    - "Ascani 2022 SI Table 12 contains a transcription inconsistency in the pH ordering around the points near x_HAc_aq ~ 0.009 to 0.012."
+    - "x_HAc_aq is computed from molalities as m_HAc / (55.5084350618 + m_HAc + m_Toluene)."
+    - "Kaq_org_exp is reconstructed from aqueous and organic mole fractions computed from the experimental molalities. It is therefore internally consistent with this dataset, but may differ slightly from the SI values because of molar-mass choices and rounding conventions used during the conversion."
+
+# This block records the 19 validation points in the same ordering used by the Ascani 2022 SI.
+points:
+  - id: 1
+    aqueous:
+      pH_exp: 2.48
+      m_hac_mol_per_kg_water: 0.173
+      m_toluene_mol_per_kg_water: 0.005
+      x_hac: 0.0031066811838113173
+    organic:
+      m_hac_mol_per_kg_toluene: 0.002
+      m_water_mol_per_kg_toluene: 0.034
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0001836724340610637
+    derived:
+      Kaq_org_exp: 16.91431143498988
+
+  - id: 2
+    aqueous:
+      pH_exp: 2.48
+      m_hac_mol_per_kg_water: 0.172
+      m_toluene_mol_per_kg_water: 0.008
+      x_hac: 0.0030886125603843684
+    organic:
+      m_hac_mol_per_kg_toluene: 0.003
+      m_water_mol_per_kg_toluene: 0.034
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0002754820867200277
+    derived:
+      Kaq_org_exp: 11.211654136336366
+
+  - id: 3
+    aqueous:
+      pH_exp: 2.54
+      m_hac_mol_per_kg_water: 0.379
+      m_toluene_mol_per_kg_water: 0.005
+      x_hac: 0.0067808818775026685
+    organic:
+      m_hac_mol_per_kg_toluene: 0.006
+      m_water_mol_per_kg_toluene: 0.030
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0005510149638375307
+    derived:
+      Kaq_org_exp: 12.30616007788086
+
+  - id: 4
+    aqueous:
+      pH_exp: 2.54
+      m_hac_mol_per_kg_water: 0.379
+      m_toluene_mol_per_kg_water: 0.005
+      x_hac: 0.0067808818775026685
+    organic:
+      m_hac_mol_per_kg_toluene: 0.005
+      m_water_mol_per_kg_toluene: 0.034
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0004590527739540588
+    derived:
+      Kaq_org_exp: 14.771460622892358
+
+  - id: 5
+    aqueous:
+      pH_exp: 2.21
+      m_hac_mol_per_kg_water: 0.531
+      m_toluene_mol_per_kg_water: 0.009
+      x_hac: 0.00947394872692852
+    organic:
+      m_hac_mol_per_kg_toluene: 0.008
+      m_water_mol_per_kg_toluene: 0.033
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0007343495152483971
+    derived:
+      Kaq_org_exp: 12.901138799340226
+
+  - id: 6
+    aqueous:
+      pH_exp: 2.20
+      m_hac_mol_per_kg_water: 0.528
+      m_toluene_mol_per_kg_water: 0.009
+      x_hac: 0.00942092784930409
+    organic:
+      m_hac_mol_per_kg_toluene: 0.011
+      m_water_mol_per_kg_toluene: 0.030
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0010097305613139016
+    derived:
+      Kaq_org_exp: 9.330136495312858
+
+  - id: 7
+    aqueous:
+      pH_exp: 2.40
+      m_hac_mol_per_kg_water: 0.698
+      m_toluene_mol_per_kg_water: 0.005
+      x_hac: 0.012417402246228084
+    organic:
+      m_hac_mol_per_kg_toluene: 0.014
+      m_water_mol_per_kg_toluene: 0.034
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0012842866727274962
+    derived:
+      Kaq_org_exp: 9.66871341474487
+
+  - id: 8
+    aqueous:
+      pH_exp: 2.40
+      m_hac_mol_per_kg_water: 0.697
+      m_toluene_mol_per_kg_water: 0.005
+      x_hac: 0.012399832864374552
+    organic:
+      m_hac_mol_per_kg_toluene: 0.014
+      m_water_mol_per_kg_toluene: 0.034
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0012842866727274962
+    derived:
+      Kaq_org_exp: 9.655033152885186
+
+  - id: 9
+    aqueous:
+      pH_exp: 2.03
+      m_hac_mol_per_kg_water: 1.042
+      m_toluene_mol_per_kg_water: 0.013
+      x_hac: 0.01842179490799455
+    organic:
+      m_hac_mol_per_kg_toluene: 0.025
+      m_water_mol_per_kg_toluene: 0.031
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.002291687616969912
+    derived:
+      Kaq_org_exp: 8.038527655524721
+
+  - id: 10
+    aqueous:
+      pH_exp: 2.31
+      m_hac_mol_per_kg_water: 1.111
+      m_toluene_mol_per_kg_water: 0.006
+      x_hac: 0.01962015830496722
+    organic:
+      m_hac_mol_per_kg_toluene: 0.026
+      m_water_mol_per_kg_toluene: 0.036
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0023820445858130736
+    derived:
+      Kaq_org_exp: 8.236686448341696
+
+  - id: 11
+    aqueous:
+      pH_exp: 2.32
+      m_hac_mol_per_kg_water: 1.110
+      m_toluene_mol_per_kg_water: 0.006
+      x_hac: 0.019602844580942864
+    organic:
+      m_hac_mol_per_kg_toluene: 0.026
+      m_water_mol_per_kg_toluene: 0.035
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0023822627069681747
+    derived:
+      Kaq_org_exp: 8.228664063530348
+
+  - id: 12
+    aqueous:
+      pH_exp: 2.25
+      m_hac_mol_per_kg_water: 1.524
+      m_toluene_mol_per_kg_water: 0.007
+      x_hac: 0.026718357191809837
+    organic:
+      m_hac_mol_per_kg_toluene: 0.042
+      m_water_mol_per_kg_toluene: 0.033
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.003843341071207034
+    derived:
+      Kaq_org_exp: 6.951856236094723
+
+  - id: 13
+    aqueous:
+      pH_exp: 2.24
+      m_hac_mol_per_kg_water: 1.524
+      m_toluene_mol_per_kg_water: 0.007
+      x_hac: 0.026718357191809837
+    organic:
+      m_hac_mol_per_kg_toluene: 0.042
+      m_water_mol_per_kg_toluene: 0.037
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.0038419348249717345
+    derived:
+      Kaq_org_exp: 6.954400841869948
+
+  - id: 14
+    aqueous:
+      pH_exp: 1.91
+      m_hac_mol_per_kg_water: 1.616
+      m_toluene_mol_per_kg_water: 0.012
+      x_hac: 0.028283178645155692
+    organic:
+      m_hac_mol_per_kg_toluene: 0.055
+      m_water_mol_per_kg_toluene: 0.033
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.005026967033034735
+    derived:
+      Kaq_org_exp: 5.626290867795833
+
+  - id: 15
+    aqueous:
+      pH_exp: 1.90
+      m_hac_mol_per_kg_water: 1.614
+      m_toluene_mol_per_kg_water: 0.012
+      x_hac: 0.028249163543044194
+    organic:
+      m_hac_mol_per_kg_toluene: 0.054
+      m_water_mol_per_kg_toluene: 0.041
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.004932412353284847
+    derived:
+      Kaq_org_exp: 5.727251536250164
+
+  - id: 16
+    aqueous:
+      pH_exp: 2.18
+      m_hac_mol_per_kg_water: 1.914
+      m_toluene_mol_per_kg_water: 0.008
+      x_hac: 0.03332727669467663
+    organic:
+      m_hac_mol_per_kg_toluene: 0.061
+      m_water_mol_per_kg_toluene: 0.035
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.005571290068231385
+    derived:
+      Kaq_org_exp: 5.981967972864077
+
+  - id: 17
+    aqueous:
+      pH_exp: 2.20
+      m_hac_mol_per_kg_water: 1.914
+      m_toluene_mol_per_kg_water: 0.008
+      x_hac: 0.03332727669467663
+    organic:
+      m_hac_mol_per_kg_toluene: 0.061
+      m_water_mol_per_kg_toluene: 0.034
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.005571798756329814
+    derived:
+      Kaq_org_exp: 5.981421623567739
+
+  - id: 18
+    aqueous:
+      pH_exp: 1.84
+      m_hac_mol_per_kg_water: 2.068
+      m_toluene_mol_per_kg_water: 0.016
+      x_hac: 0.035907493714777035
+    organic:
+      m_hac_mol_per_kg_toluene: 0.079
+      m_water_mol_per_kg_toluene: 0.033
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.007204747823841201
+    derived:
+      Kaq_org_exp: 4.983865047208923
+
+  - id: 19
+    aqueous:
+      pH_exp: 1.83
+      m_hac_mol_per_kg_water: 2.083
+      m_toluene_mol_per_kg_water: 0.017
+      x_hac: 0.03615789940771229
+    organic:
+      m_hac_mol_per_kg_toluene: 0.079
+      m_water_mol_per_kg_toluene: 0.035
+      m_toa_mol_per_kg_toluene: 0.0
+      x_hac: 0.007203435382727111
+    derived:
+      Kaq_org_exp: 5.019536083590535

@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Water-Toluene-Acetic acid reactive set (Kw, Ka1)",
+    "units": { "charge": "elementary charge", "stoich": "moles" },
+    "notes": "Etapa 1 da reproducao do Ascani 2022. Apenas a primeira dissociacao do acido acetico e considerada. As especies ionicas ficam restritas a fase aquosa."
+  },
+  "reactions": [
+    {
+      "id": 1,
+      "equation": "H2O(l) <=> H+(aq) + OH-(aq)",
+      "reactants": [
+        { "species": "H2O", "phase": "l", "charge": 0, "nu": 1.0, "elements": { "H": 2, "O": 1 } }
+      ],
+      "products": [
+        { "species": "H", "phase": "aq", "charge": 1, "nu": 1.0, "elements": { "H": 1 } },
+        { "species": "OH", "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "O": 1, "H": 1 } }
+      ]
+    },
+    {
+      "id": 2,
+      "equation": "HAc(aq) <=> H+(aq) + Ac-(aq)",
+      "reactants": [
+        { "species": "HAc", "phase": "aq", "charge": 0, "nu": 1.0, "elements": { "C": 2, "H": 4, "O": 2 } }
+      ],
+      "products": [
+        { "species": "H", "phase": "aq", "charge": 1, "nu": 1.0, "elements": { "H": 1 } },
+        { "species": "Ac", "phase": "aq", "charge": -1, "nu": 1.0, "elements": { "C": 2, "H": 3, "O": 2 } }
+      ]
+    }
+  ]
+}
+

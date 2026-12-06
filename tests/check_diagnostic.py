@@ -99,7 +99,7 @@ def check_sources():
     # Remove web URLs before matching filesystem paths; require a drive-letter boundary.
     url = re.compile(r"\b(?:https?|ftp)://[^\s\"'<>]+", re.I)
     absolute_literal = re.compile(
-        r'''(?:["']/(?=[\w.~+-])|(?<!\w)[A-Za-z]:[\\/]|#\s*include\s*[<"]/|["']\\{2,}[A-Za-z0-9])'''
+        r'''(?:["']/(?=[\w.~+-])|(?<!\w)[A-Za-z]:(?:\\{2}|/|\\(?=[\w.-]+[\\/]))|#\s*include\s*[<"]/|["']\\{2,}[A-Za-z0-9])'''
     )
     machine_path = re.compile(
         r"/(?:home|Users|root|mnt|media|opt|usr|tmp|var|run|workspace)/"
@@ -117,6 +117,8 @@ def check_sources():
         ('path = "C:/Users/name"', True),
         (r'path = "\\\\server\\share"', True),
         ('path = "${PROJECT_SOURCE_DIR}/examples"', False),
+        (r'os << "Active rules at T=" << T << " K:\n";', False),
+        (r'path = "C:\Users\name"', True),
     ):
         if contains_fixed_path(sample) != expected:
             raise ValueError("fixed-path detector self-test failed")

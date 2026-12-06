@@ -362,6 +362,11 @@
     "original": "56c917160ca62b57e1bbb890559f9e6e6641bbe91e6a483190b284fae0acb398",
     "transferred": "56c917160ca62b57e1bbb890559f9e6e6641bbe91e6a483190b284fae0acb398"
   },
+  "databases/pcsaft/ascani2022.yaml": {
+    "edits": [],
+    "original": "af2c9a3a33ec2098d7a55ceeceb2d9d47be6bbcaa0328bb766c7449db3707391",
+    "transferred": "af2c9a3a33ec2098d7a55ceeceb2d9d47be6bbcaa0328bb766c7449db3707391"
+  },
   "databases/pcsaft/pabsch_et_al.yml": {
     "edits": [],
     "original": "5374527b8a8d159bbcbe471950fd7b12c3d3bef8fac4a75fd9eca5694ffe4400",
@@ -489,6 +494,16 @@
     "original": "75b41ee80bd71b11a17f1067a2355e0c19faa29fcc2322b6a7beb786c993404f",
     "transferred": "75b41ee80bd71b11a17f1067a2355e0c19faa29fcc2322b6a7beb786c993404f"
   },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/WaterCo2Equilibrium.json": {
+    "edits": [],
+    "original": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f",
+    "transferred": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f"
+  },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/main.cpp": {
+    "edits": [],
+    "original": "d19a88b1594a4d85432fd0c4a239717193be5d0feb058f0ee0843ec12ec317a2",
+    "transferred": "d19a88b1594a4d85432fd0c4a239717193be5d0feb058f0ee0843ec12ec317a2"
+  },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/WaterCo2Equilibrium.json": {
     "edits": [],
     "original": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f",
@@ -510,6 +525,23 @@
     "edits": [],
     "original": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed",
     "transferred": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed"
+  },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/WaterTolueneAceticAcidEquilibrium.json": {
+    "edits": [],
+    "original": "abab5c71e81bc609bd45de90f2adcdd4a149f4691fce4a1cbb22b52f605311ee",
+    "transferred": "abab5c71e81bc609bd45de90f2adcdd4a149f4691fce4a1cbb22b52f605311ee"
+  },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/main.cpp": {
+    "edits": [
+      "restore std::clog buffer before the local log stream is destroyed; the original crashed with SIGSEGV at process exit (original baseline recorded return code -11) (finalization plan phase 6, 2026-12-05)"
+    ],
+    "original": "ea1bfa17b890280fb1ed7b4407046a2598226a6b2d1620997352af6ee488da82",
+    "transferred": "3ebd1b37640b14837e65f061f91effd02e137cabfc2c1bdc1a4b1f224be872fa"
+  },
+  "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/ziegenfuss_maurer_1994_no_toa_validation.yaml": {
+    "edits": [],
+    "original": "22b27e442e0700c40daebe861f770f95f0581eb44a67bf7ab51908c2d68932d8",
+    "transferred": "22b27e442e0700c40daebe861f770f95f0581eb44a67bf7ab51908c2d68932d8"
   },
   "examples/pcsaft/cpp/Chemical_potencial_from_logK/main.cpp": {
     "edits": [
@@ -856,10 +888,17 @@
     "original": "238d5830d7e32311dc8bfaa541737e4845b1b32a1d208a0e9cfa156f44a2e4a0",
     "transferred": "238d5830d7e32311dc8bfaa541737e4845b1b32a1d208a0e9cfa156f44a2e4a0"
   },
-  "tests/references/water_co2_NaHCO3_minG.current.json": {
+  "tests/references/water_co2_NaHCO3_expe_data.current.json": {
     "edits": [],
+    "original": "7fb01021e833b9fd9faa0f411994fa8aef4cce5a62b8cffd9d0b78b44283af5b",
+    "transferred": "7fb01021e833b9fd9faa0f411994fa8aef4cce5a62b8cffd9d0b78b44283af5b"
+  },
+  "tests/references/water_co2_NaHCO3_minG.current.json": {
+    "edits": [
+      "reference refreshed to the local post-retry output as a non-regression baseline (finalization plan phase 2.3, 2026-12-05; previous reference in Git history)"
+    ],
     "original": "90ea9c48fffbf7331db3f88fc7415272c501710c361c251f22e42aac93c3fd8a",
-    "transferred": "90ea9c48fffbf7331db3f88fc7415272c501710c361c251f22e42aac93c3fd8a"
+    "transferred": "bbe412e302f6786371cd681772899859ea7b57ddc012b7f01085f9a15a0f21ce"
   },
   "tests/references/water_co2_minG.current.json": {
     "edits": [],

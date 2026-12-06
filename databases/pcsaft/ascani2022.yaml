@@ -1,0 +1,172 @@
+Params:
+  PCSAFT:
+  - Name: H2O
+    PCSAFT_Type: A_PCSAFT
+      m: 1.2047
+      sigma: 2.7927
+      epsilon: 353.95
+      kappa: 0.04510
+      eassoc: 2425.7
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: CO2
+    PCSAFT_Type: A_PCSAFT
+      m: 2.0729
+      sigma: 2.7852
+      epsilon: 169.21
+      kappa: 0.04510
+      eassoc: 0.0
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: MIBK
+    PCSAFT_Type: A_PCSAFT
+      m: 3.6799
+      sigma: 3.3628
+      epsilon: 259.89
+      kappa: 0.04510
+      eassoc: 0.0
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: Toluene
+    PCSAFT_Type: PCSAFT
+      m: 2.8149
+      sigma: 3.7169
+      epsilon: 285.69
+  - Name: AceticAcid
+    PCSAFT_Type: A_PCSAFT
+      m: 1.3403
+      sigma: 3.8582
+      epsilon: 211.59
+      kappa: 0.07555
+      eassoc: 3044.4
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: OxalicAcid
+    PCSAFT_Type: A_PCSAFT
+      m: 3.3585
+      sigma: 2.7486
+      epsilon: 180.14
+      kappa: 0.02000
+      eassoc: 1654.78
+      n_donor_sites: 1
+      n_acceptor_sites: 1
+  - Name: CitricAcid
+    PCSAFT_Type: A_PCSAFT
+      m: 8.5460
+      sigma: 2.7230
+      epsilon: 227.18
+      kappa: 0.04400
+      eassoc: 2488.0
+      n_donor_sites: 4
+      n_acceptor_sites: 4
+  - Name: Na+
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 2.8232
+      epsilon: 230.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 1
+      dielectric: 8.0
+  - Name: K+
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 3.3417
+      epsilon: 200.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 1
+      dielectric: 8.0
+  - Name: Cl-
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 2.7560
+      epsilon: 170.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+  - Name: HCO3-
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 2.9296
+      epsilon: 70.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+  - Name: CO3-2
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 2.4422
+      epsilon: 249.26
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -2
+      dielectric: 8.0
+  - Name: H+
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 3.4656
+      epsilon: 500.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: 1
+      dielectric: 8.0
+  - Name: OH-
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 2.0177
+      epsilon: 650.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+  - Name: Ac-
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 3.9328
+      epsilon: 150.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+  - Name: Ox-
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 2.7486
+      epsilon: 180.14
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+  - Name: Cit-
+    PCSAFT_Type: E_PCSAFT
+      m: 1.0
+      sigma: 4.4600
+      epsilon: 250.00
+      kappa: 0.0
+      eassoc: 0.0
+      n_donor_sites: 0
+      n_acceptor_sites: 0
+      charge: -1
+      dielectric: 8.0
+

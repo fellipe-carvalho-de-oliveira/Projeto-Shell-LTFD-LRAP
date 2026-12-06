@@ -19,6 +19,8 @@ CASE_CONFIG = {
     "water_co2_KCl": ("KCl", [2.0, 4.0]),
     "water_co2_NaHCO3": ("NaHCO3", [0, .01, .1, 1, .01, .1, 1, 0, .01, .1, 1] + [.01, .1, 1] * 6),
     "water_co2_NaHCO3_minG": ("NaHCO3", [0, .01, .1, 1, .01, .1, 1, 0, .01, .1, 1] + [.01, .1, 1] * 6),
+    # 84 experimental conditions embedded in the source: 28 each at 1.0, 0.1 and 0.01 mol/kg NaHCO3.
+    "water_co2_NaHCO3_expe_data": ("NaHCO3", [1.0] * 28 + [0.1] * 28 + [0.01] * 28),
 }
 METRICS = {
     "temperature_K": r"^  T = (\S+) K",
@@ -74,7 +76,9 @@ def parse_report(report, case_name):
         if len(rows) != len(molalities):
             raise ValueError("incomplete bicarbonate final table")
         for i, row in enumerate(rows):
-            if len(row) != 9 or int(row[0]) != i + 1 or float(row[3]) != molalities[i]:
+            # The experimental-data variant has no pH_adv column (8 columns instead of 9).
+            columns = 8 if case_name == "water_co2_NaHCO3_expe_data" else 9
+            if len(row) != columns or int(row[0]) != i + 1 or float(row[3]) != molalities[i]:
                 raise ValueError(f"wrong bicarbonate table row {i + 1}")
     for i in range(1, len(parts), 2):
         case, block = parts[i:i + 2]
@@ -162,7 +166,7 @@ def compare(report, reference, case_name):
 
 # Monitor the original output file while it runs without editing the solver.
 def run_monitored(executable, case_name):
-    deadline = time.monotonic() + (3500 if case_name in ("water_co2", "water_co2_NaHCO3_minG") else 1700)
+    deadline = time.monotonic() + (3500 if case_name in ("water_co2", "water_co2_NaHCO3_minG", "water_co2_NaHCO3_expe_data") else 1700)
     before = set(Path.cwd().glob("otimizacao_*.txt"))
     last_progress = None
     # Use inherited stdout/stderr; never buffer the entire run until termination.

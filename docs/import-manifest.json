@@ -2,7 +2,7 @@
   "source_root": "Programas_posdoc",
   "candidate_status": "Recorte inicial aprovado sob condição de verificar proveniência, redistribuição, dependências e referências de validação de cada caso.",
   "selection_rule": "Arquivos candidatos e casos adiados ficam sujeitos aos critérios do plano. O conteúdo publicado é identificado pelo Git e pelos hashes verificados em tests/local-source-sha256.json.",
-  "candidate_file_count": 127,
+  "candidate_file_count": 133,
   "source_files_by_group": {
     "PCSAFT": [
       "PCSAFT/PCSAFT.hpp",
@@ -152,16 +152,15 @@
       "documentation/Chemical and Phase Equilibria/chapters/07_conservacao.tex",
       "documentation/Chemical and Phase Equilibria/chapters/08_gibbs_duhem_consistencia.tex",
       "documentation/Chemical and Phase Equilibria/referencias.bib"
+    ],
+    "Casos adiados importados (2026-12-05)": [
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/main.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/WaterTolueneAceticAcidEquilibrium.json",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/ziegenfuss_maurer_1994_no_toa_validation.yaml",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/main.cpp",
+      "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/WaterCo2Equilibrium.json",
+      "databases/pcsaft/ascani2022.yaml"
     ]
   },
-  "deferred_cases": [
-    {
-      "source": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/main.cpp",
-      "reason": "Redistribuição do YAML de linhas de amarração pendente."
-    },
-    {
-      "source": "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/main.cpp",
-      "reason": "Origem e redistribuição das medições experimentais embutidas pendentes."
-    }
-  ]
+  "deferred_cases_resolution": "Os dois casos adiados foram importados em 2026-12-05 por decisão do pesquisador (docs/plano-finalizacao.md, item 8); hashes em tests/local-source-sha256.json."
 }

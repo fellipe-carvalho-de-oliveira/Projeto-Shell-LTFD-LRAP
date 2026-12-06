@@ -175,6 +175,27 @@ if(BUILD_TESTING)
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;USE_NUMERICAL_JACOBIAN=0;COMPARE_JACOBIANS=0;ENABLE_THERMO_DEBUG=0;MAX_OUTER_ITER=100;MAX_INNER_ITER=100;Z_CO2_OVERALL=0.1")
 
 
+    # Deferred cases imported on 2026-12-05: the toluene/acetic-acid ternary and the bicarbonate series
+    # that embeds its experimental measurements. Tests are registered below.
+    add_executable(water_toluene_acetic_acid "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/main.cpp")
+    target_link_libraries(water_toluene_acetic_acid PRIVATE equilibrium)
+    add_executable(water_co2_NaHCO3_expe_data "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/main.cpp")
+    target_link_libraries(water_co2_NaHCO3_expe_data PRIVATE equilibrium)
+
+    add_test(NAME water_co2_NaHCO3_expe_data COMMAND "${Python3_EXECUTABLE}"
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_expe_data/main.cpp" --
+        "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_water_co2.py" --case water_co2_NaHCO3_expe_data "$<TARGET_FILE:water_co2_NaHCO3_expe_data>")
+    set_tests_properties(water_co2_NaHCO3_expe_data PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
+        TIMEOUT 3600 LABELS investigation
+        ENVIRONMENT "CASE_START=0;CASE_COUNT=84;USE_NUMERICAL_JACOBIAN=0;COMPARE_JACOBIANS=0;ENABLE_THERMO_DEBUG=0;MAX_OUTER_ITER=100;MAX_INNER_ITER=100;Z_CO2_OVERALL=0.1")
+
+    add_test(NAME water_toluene_acetic_acid COMMAND "${Python3_EXECUTABLE}"
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/main.cpp" --
+        "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/check_toluene.py" "$<TARGET_FILE:water_toluene_acetic_acid>")
+    set_tests_properties(water_toluene_acetic_acid PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 3600 LABELS investigation)
+
     # Open CO2 reservoir: structural investigation, not a closed-system regression.
     add_executable(water_co2_NaHCO3_reservoir "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3/mainCo2reservoir.cpp")
     target_link_libraries(water_co2_NaHCO3_reservoir PRIVATE equilibrium)
