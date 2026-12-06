@@ -1,0 +1,210 @@
+{
+ "gibbs_k_no3_integrated": {
+  "status": "fail",
+  "time_s": 43.6449,
+  "cases": 3,
+  "exceeding_1e-6": 3,
+  "max_lnf_diff": 0.00017001075500000518,
+  "other": [
+   "Compared 3 rows x 6 columns; max absolute differences: [0.0, 9.999997791637627e-14, 0.0, 0.0, 1.9999987777019612e-11, 2.000000165480742e-11]",
+   "Legacy criterion diagnostic: case 1: local vs flash difference 6.4857657955e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 8.9056087338e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 2.8035898736e-07 exceeds 1e-12"
+  ]
+ },
+ "gibbs_na_cl_integrated": {
+  "status": "fail",
+  "time_s": 563.755,
+  "cases": 47,
+  "exceeding_1e-6": 32,
+  "max_lnf_diff": 0.000341349479999975,
+  "other": [
+   "Compared 47 rows x 6 columns; max absolute differences: [1.000000082740371e-11, 9.000000397718644e-12, 1.0000056338554941e-12, 1.0000056338554941e-12,",
+   "Legacy criterion diagnostic: point 1: squared change 6.97157e-24 exceeds 1e-28",
+   "Legacy criterion diagnostic: point 2: squared change 4.84914e-23 exceeds 1e-28",
+   "Legacy criterion diagnostic: point 3: squared change 3.59727e-24 exceeds 1e-28"
+  ]
+ },
+ "gibbs_k_cl_integrated": {
+  "status": "fail",
+  "time_s": 487.944,
+  "cases": 37,
+  "exceeding_1e-6": 26,
+  "max_lnf_diff": 0.00021498662999999696,
+  "other": [
+   "Compared 37 rows x 6 columns; max absolute differences: [1.376321279167314e-11, 1.505536667556484e-11, 6.865688573221007e-13, 6.865688573221007e-13, 4",
+   "Legacy criterion diagnostic: point 1: squared change 1.98415e-23 exceeds 1e-30",
+   "Legacy criterion diagnostic: point 2: squared change 9.599e-23 exceeds 1e-30",
+   "Legacy criterion diagnostic: point 3: squared change 2.64624e-23 exceeds 1e-30"
+  ]
+ },
+ "gibbs_mg_cl2_integrated": {
+  "status": "fail",
+  "time_s": 42.0481,
+  "cases": 4,
+  "exceeding_1e-6": 1,
+  "max_lnf_diff": 1.8098999996496445e-06,
+  "other": [
+   "Compared 4 rows x 6 columns; max absolute differences: [1.000000082740371e-11, 1.000000082740371e-11, 9.999917560676863e-13, 9.999986949615902e-13, 3.",
+   "Legacy criterion diagnostic: case 1: local vs flash difference 7.1672409119e-09 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 3.2254410406e-08 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 1.8423953113e-08 exceeds 1e-12"
+  ]
+ },
+ "gibbs_ca_cl2_integrated": {
+  "status": "fail",
+  "time_s": 85.9221,
+  "cases": 8,
+  "exceeding_1e-6": 4,
+  "max_lnf_diff": 7.147099999826878e-06,
+  "other": [
+   "Compared 8 rows x 6 columns; max absolute differences: [1.000000082740371e-11, 9.999999092680234e-12, 0.0, 9.999986949615902e-13, 4.299999939449961e-1",
+   "Legacy criterion diagnostic: case 1: local vs flash difference 1.6325546102e-08 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 2.2032375924e-12 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 3.9163976007e-08 exceeds 1e-12"
+  ]
+ },
+ "gibbs_na_no3_integrated": {
+  "status": "fail",
+  "time_s": 303.934,
+  "cases": 24,
+  "exceeding_1e-6": 22,
+  "max_lnf_diff": 6.891951299999727e-05,
+  "other": [
+   "Compared 24 rows x 6 columns; max absolute differences: [1.000000082740371e-11, 1.09999995223653e-11, 1.0000056338554941e-12, 1.0000056338554941e-12, ",
+   "Legacy criterion diagnostic: case 1: local vs flash difference 7.056756601e-08 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 1.5451922519e-08 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 4.3050167257e-08 exceeds 1e-12"
+  ]
+ },
+ "gibbs_mg_no3_integrated": {
+  "status": "fail",
+  "time_s": 123.832,
+  "cases": 8,
+  "exceeding_1e-6": 7,
+  "max_lnf_diff": 0.000402641322999997,
+  "other": [
+   "Compared 8 rows x 6 columns; max absolute differences: [0.0, 6.999999538348511e-14, 0.0, 0.0, 1.000000082740371e-11, 1.000000082740371e-11]",
+   "Legacy criterion diagnostic: case 1: local vs flash difference 6.9424884908e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 4.0946987523e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 5.7616541715e-07 exceeds 1e-12"
+  ]
+ },
+ "gibbs_na_hco3_integrated": {
+  "status": "fail",
+  "time_s": 1001.47,
+  "cases": 80,
+  "exceeding_1e-6": 71,
+  "max_lnf_diff": 0.00034000242300000205,
+  "other": [
+   "Compared 80 rows x 6 columns; max absolute differences: [1.0399999750276834e-09, 1.0538999998220555e-09, 9.300000006207121e-12, 9.300000006207121e-12,",
+   "Legacy criterion diagnostic: case 1: local vs flash difference 4.4299622193e-08 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 6.6544779078e-08 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 7.4096643344e-09 exceeds 1e-12"
+  ]
+ },
+ "gibbs_k_no3_historical": {
+  "status": "fail",
+  "time_s": 33.61,
+  "cases": 3,
+  "exceeding_1e-6": 3,
+  "max_lnf_diff": 6.622579699999687e-05,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 1.0148495468e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 1.2962877598e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 2.5152079582e-06 exceeds 1e-12",
+   "Maximum metric differences: {\"beta\": 3.136999999764356e-07, \"delta_count\": 0.0, \"g_global\": 1.000000082740371e-10, \"g_local\": 1.000000082740371e-10, \""
+  ]
+ },
+ "gibbs_na_cl_historical": {
+  "status": "fail",
+  "time_s": 440.014,
+  "cases": 47,
+  "exceeding_1e-6": 35,
+  "max_lnf_diff": 0.0004668379699999947,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 1.2663167676e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 3.1638955282e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 5.2532500367e-05 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 4: local vs flash difference 7.9254266621e-07 exceeds 1e-12"
+  ]
+ },
+ "gibbs_k_cl_historical": {
+  "status": "fail",
+  "time_s": 387.902,
+  "cases": 37,
+  "exceeding_1e-6": 30,
+  "max_lnf_diff": 0.00043424293499999544,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 3.4645954143e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 1.6167947249e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 4.6749299132e-05 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 4: local vs flash difference 1.2616039521e-06 exceeds 1e-12"
+  ]
+ },
+ "gibbs_mg_cl2_historical": {
+  "status": "fail",
+  "time_s": 39.2203,
+  "cases": 4,
+  "exceeding_1e-6": 2,
+  "max_lnf_diff": 1.2388799999762945e-06,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 2.6901954881e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 3.3238805116e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 4.6079194009e-05 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 4: local vs flash difference 7.2622350046e-05 exceeds 1e-12"
+  ]
+ },
+ "gibbs_ca_cl2_historical": {
+  "status": "fail",
+  "time_s": 64.5328,
+  "cases": 8,
+  "exceeding_1e-6": 4,
+  "max_lnf_diff": 5.093200000416687e-06,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 2.8099990437e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 3.2268547501e-06 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 4.6975861094e-05 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 4: local vs flash difference 7.0565329898e-05 exceeds 1e-12"
+  ]
+ },
+ "gibbs_na_no3_historical": {
+  "status": "fail",
+  "time_s": 238.119,
+  "cases": 24,
+  "exceeding_1e-6": 21,
+  "max_lnf_diff": 5.4569506000003154e-05,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 7.4426900998e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 3.7105926221e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 7.0287201222e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 4: local vs flash difference 1.2568257027e-06 exceeds 1e-12"
+  ]
+ },
+ "gibbs_mg_no3_historical": {
+  "status": "fail",
+  "time_s": 100.602,
+  "cases": 8,
+  "exceeding_1e-6": 7,
+  "max_lnf_diff": 0.0002940333749999885,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 1.9795399014e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 5.4326260757e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 4.0398973367e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 4: local vs flash difference 1.6180012663e-07 exceeds 1e-12"
+  ]
+ },
+ "gibbs_na_hco3_historical": {
+  "status": "fail",
+  "time_s": 759.938,
+  "cases": 80,
+  "exceeding_1e-6": 70,
+  "max_lnf_diff": 0.0004209687309999974,
+  "other": [
+   "Legacy criterion diagnostic: case 1: local vs flash difference 1.0433978664e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 2: local vs flash difference 2.6275415706e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 3: local vs flash difference 1.2928329096e-07 exceeds 1e-12",
+   "Legacy criterion diagnostic: case 4: local vs flash difference 2.0770060768e-08 exceeds 1e-12"
+  ]
+ }
+}

@@ -1,0 +1,120 @@
+[
+ {
+  "variant": "bundled-o3",
+  "commit": "a4d0d0c96ae7f691ef9ff1b7becf8d90000044fe",
+  "cases": {
+   "na_cl": {
+    "numeric_regression": "FAIL",
+    "scientific_criteria": "FAIL",
+    "maximum_metric_differences": {
+     "beta": 2.129200000033915e-06,
+     "delta_count": 0.0,
+     "g_global": 1.4100000056416206e-09,
+     "g_local": 1.400000004814217e-09,
+     "max_abs_delta": 1.11219e-05,
+     "pressure_Pa": 0.0,
+     "pressure_bar": 0.0,
+     "temperature_K": 0.0
+    },
+    "regression_failures": [
+     "case 9: max_abs_delta: actual=6.5934e-06 historical=5.5581e-06 difference=1.0353e-06",
+     "case 10: max_abs_delta: actual=1.3297e-05 historical=1.5119e-05 difference=1.8220000000000005e-06",
+     "case 11: max_abs_delta: actual=5.3094e-06 historical=3.4016e-06 difference=1.9078e-06",
+     "case 13: beta: actual=0.495358776 historical=0.495356998 difference=1.7780000000078289e-06",
+     "case 13: max_abs_delta: actual=1.3939e-06 historical=3.2672e-06 difference=1.8733e-06",
+     "case 14: max_abs_delta: actual=1.29116e-05 historical=9.6339e-06 difference=3.277700000000001e-06",
+     "case 15: beta: actual=0.4784524432 historical=0.478450314 difference=2.129200000033915e-06",
+     "case 15: max_abs_delta: actual=6.005e-06 historical=1.71269e-05 difference=1.11219e-05",
+     "case 16: max_abs_delta: actual=2.56741e-05 historical=2.68871e-05 difference=1.213e-06",
+     "case 17: max_abs_delta: actual=2.57722e-05 historical=2.4086e-05 difference=1.686200000000001e-06"
+    ],
+    "exit_code": 1
+   },
+   "k_cl": {
+    "numeric_regression": "FAIL",
+    "scientific_criteria": "FAIL",
+    "maximum_metric_differences": {
+     "beta": 2.281699999995279e-06,
+     "delta_count": 0.0,
+     "g_global": 2.3999999765322855e-09,
+     "g_local": 2.3999999765322855e-09,
+     "max_abs_delta": 1.55591e-05,
+     "pressure_Pa": 0.0,
+     "pressure_bar": 0.0,
+     "temperature_K": 0.0
+    },
+    "regression_failures": [
+     "case 10: max_abs_delta: actual=7.12e-07 historical=2.3579e-06 difference=1.6458999999999998e-06",
+     "case 16: beta: actual=0.4955349262 historical=0.4955364393 difference=1.5131000000168093e-06",
+     "case 16: max_abs_delta: actual=2.0908e-06 historical=5.586e-07 difference=1.5322e-06",
+     "case 17: beta: actual=0.4911517022 historical=0.4911539839 difference=2.281699999995279e-06",
+     "case 17: max_abs_delta: actual=4.5902e-06 historical=1.543e-07 difference=4.435899999999999e-06",
+     "case 19: max_abs_delta: actual=1.18756e-05 historical=9.3474e-06 difference=2.5282000000000006e-06",
+     "case 21: max_abs_delta: actual=2.47861e-05 historical=1.83025e-05 difference=6.4836e-06",
+     "case 22: beta: actual=0.4663929256 historical=0.4663911205 difference=1.8051000000296469e-06",
+     "case 22: max_abs_delta: actual=1.7731e-05 historical=3.32901e-05 difference=1.55591e-05"
+    ],
+    "exit_code": 1
+   },
+   "na_no3": {
+    "numeric_regression": "FAIL",
+    "scientific_criteria": "FAIL",
+    "maximum_metric_differences": {
+     "beta": 1.2719999997745646e-07,
+     "delta_count": 0.0,
+     "g_global": 6.000000496442226e-10,
+     "g_local": 6.000000496442226e-10,
+     "max_abs_delta": 2.0137e-06,
+     "pressure_Pa": 0.0,
+     "pressure_bar": 0.0,
+     "temperature_K": 0.0
+    },
+    "regression_failures": [
+     "case 1: max_abs_delta: actual=7.5482e-06 historical=5.5345e-06 difference=2.0137e-06",
+     "case 12: max_abs_delta: actual=5.8189e-06 historical=4.8049e-06 difference=1.014e-06"
+    ],
+    "exit_code": 1
+   },
+   "k_no3": {
+    "numeric_regression": "FAIL",
+    "scientific_criteria": "FAIL",
+    "maximum_metric_differences": {
+     "beta": 3.136999999764356e-07,
+     "delta_count": 0.0,
+     "g_global": 1.000000082740371e-10,
+     "g_local": 1.000000082740371e-10,
+     "max_abs_delta": 1.9490999999999997e-06,
+     "pressure_Pa": 0.0,
+     "pressure_bar": 0.0,
+     "temperature_K": 0.0
+    },
+    "regression_failures": [
+     "case 3: max_abs_delta: actual=8.1055e-06 historical=1.00546e-05 difference=1.9490999999999997e-06"
+    ],
+    "exit_code": 1
+   },
+   "mg_no3": {
+    "numeric_regression": "FAIL",
+    "scientific_criteria": "FAIL",
+    "maximum_metric_differences": {
+     "beta": 9.441000000109945e-07,
+     "delta_count": 0.0,
+     "g_global": 5.000000413701855e-10,
+     "g_local": 5.000000413701855e-10,
+     "max_abs_delta": 1.1906e-05,
+     "pressure_Pa": 0.0,
+     "pressure_bar": 0.0,
+     "temperature_K": 0.0
+    },
+    "regression_failures": [
+     "case 3: max_abs_delta: actual=1.6625e-06 historical=1.224e-07 difference=1.5400999999999999e-06",
+     "case 7: max_abs_delta: actual=1.5226e-05 historical=9.7812e-06 difference=5.444799999999999e-06",
+     "case 8: max_abs_delta: actual=2.5674e-05 historical=1.3768e-05 difference=1.1906e-05"
+    ],
+    "exit_code": 1
+   }
+  },
+  "configure_exit": 0,
+  "build_exit": 0
+ }
+]
