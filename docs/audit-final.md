@@ -40,3 +40,7 @@ Os três perfis padrão (`bundled-o3`, `bundled-o2`, `restored-bundled-o2`) fora
 ## Limitações e decisões do destinatário
 
 Ver as seções 8 e 10 de [relatorio-final.md](relatorio-final.md).
+
+## ctest completo no HEAD final
+
+O `ctest` completo foi repetido no commit `9695040` (HEAD da tag `v1.0`), em clone limpo com espaços nos caminhos: 32/49 aprovados, 17 reprovados, com o mesmo status por teste da validação de `9798d6e` ([resumo](evidence/final-2026-12-06/summary-final-head.json)). Árvore de fontes limpa após os testes.
