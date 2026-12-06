@@ -42,6 +42,10 @@ Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs
 * Sem análise de estabilidade global (TPD).
 * Procedência e redistribuição de `databases/pcsaft/standardProps.yaml` não confirmadas.
 
+## Acesso
+
+Em 2026-12-06 foi enviado convite a `plclage` com permissão `write`. O papel `admin` pedido pelo pesquisador não pode ser atribuído a colaborador em repositório de conta pessoal (a API retorna 422 também para `maintain`); obter `admin` exige transferir a propriedade do repositório ou movê-lo para uma organização, ações que não foram executadas por alterarem acesso além do convite.
+
 ## Pendências do destinatário
 
 Ver a seção 10 do [relatório final](docs/relatorio-final.md).

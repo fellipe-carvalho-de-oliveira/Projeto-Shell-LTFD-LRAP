@@ -111,6 +111,8 @@ A reprodução com a entrada histórica do flash produzia 25 métricas fora de t
 5. A origem bibliográfica por coeficiente e os termos de redistribuição do banco de propriedades padrão não foram confirmados; a licença do projeto é provisória.
 6. Os 35 exemplos originais foram preservados sem adequação às regras de desempenho do arquivo de instruções do projeto, que valem para código novo.
 
+Acesso ao repositório: foi enviado convite de colaborador a `plclage` com permissão de escrita. A permissão de administração, definida no plano, não pode ser concedida a colaborador em repositório de conta pessoal; ela exigiria transferir a propriedade ou mover o repositório para uma organização, o que o destinatário e o pesquisador podem decidir.
+
 ## 9. Como compilar e executar
 
 Requisitos: compiladores C, C++20 e Fortran, CMake 3.22 ou superior e Python 3.9 ou superior. Em um diretório de compilação separado:
