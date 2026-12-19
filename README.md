@@ -104,7 +104,7 @@ The methanol/isobutane CCE example reads the first calculated bubble-point row f
 
 ## Bundled standard-property database and historical replay
 
-The original database is included at `databases/pcsaft/standardProps.yaml` (SHA-256 checked against the historical reference). Both standard-property examples are registered by default; neither requires a file from another machine. The original file was recovered from the authorized source tree, but its coefficient-level bibliographic provenance and public redistribution license remain unconfirmed. These tests are structural investigations, not scientific validation.
+The original database is included at `databases/pcsaft/standardProps.yaml` (SHA-256 checked against the historical reference). Both standard-property examples are registered by default; neither requires a file from another machine. Its coefficients come from Table 3 of Leal et al. (2024), the Extended UNIQUAC standard-state parameters (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). These tests are structural investigations, not scientific validation.
 
 ```sh
 ctest --test-dir build -R 'gibbs_(standard_tp|binary)_bundled' --output-on-failure
@@ -128,5 +128,6 @@ Start with [PROJECT_STATE.md](PROJECT_STATE.md) for the current status and worki
 - Ascani et al. (2022), [10.1039/D2CC02943J](https://doi.org/10.1039/D2CC02943J)
 - Duan and Li (2008), [10.1016/j.gca.2008.07.025](https://doi.org/10.1016/j.gca.2008.07.025)
 - Leal et al. (2016), [10.1016/j.chemgeo.2016.05.029](https://doi.org/10.1016/j.chemgeo.2016.05.029)
+- Leal et al. (2024), [10.26434/chemrxiv-2024-b2hhb](https://doi.org/10.26434/chemrxiv-2024-b2hhb)
 
-Project-owned code: proprietary, all rights reserved (see [LICENSE](LICENSE)). Third-party code remains under its own applicable licenses and notices.
+Project-owned code is released under the BSD 3-Clause License (see [LICENSE](LICENSE)). Third-party code and data remain under their own licenses and notices (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

@@ -15,7 +15,7 @@ Entregar o repositório o mais rápido possível a uma pessoa que decidirá o fu
 | 3 | Acesso | Convidar `plclage` com permissão `admin` |
 | 4 | Proteção de branch | Nenhuma. Não ativar nada |
 | 5 | Visibilidade | Privado; destinatário decide |
-| 6 | Licença | Proprietária (todos os direitos reservados), arquivo `LICENSE` explícito |
+| 6 | Licença | BSD 3-Clause, arquivo `LICENSE` explícito |
 | 7 | Terceiros/dados | Manter tudo; origem considerada pública, sem restrição |
 | 8 | Casos adiados | Autorização total: importar `water_toluene_acetic_acid` e `water_co2_NaHCO3_expe_data` |
 | 9 | 25 divergências Gibbs | Investigação simples e limitada; se inconclusiva, documentar como indeterminada. Não ampliar escopo |
@@ -56,7 +56,7 @@ Verificação: números idênticos a `docs/evidence/ctest-validation-2026-12-04.
 ### Fase 1 — Limpeza sem efeito numérico
 1. Remover os 14 workflows experimentais de `.github/workflows/`; atualizar referências no README e docs.
 2. Mover `PROJECT_HISTORY.md` para `docs/archive/PROJECT_HISTORY.md`; ajustar links.
-3. Adicionar `LICENSE` proprietário (todos os direitos reservados, Fellipe Carvalho de Oliveira / LRAP-UFRJ), preservando os avisos de terceiros existentes.
+3. Adicionar `LICENSE` BSD 3-Clause (Fellipe Carvalho de Oliveira / LRAP-UFRJ), preservando os avisos de terceiros existentes.
 4. Corrigir não inicialização em `reading.cpp:147` (`test`, `n_param`) e `math_algorithms.cpp:119` (`imax`) com valores seguros e tratamento explícito do ramo `default`/pivô inválido.
 
 Verificação: `ctest` completo com resultados e métricas idênticos à Fase 0; nenhum aviso novo.

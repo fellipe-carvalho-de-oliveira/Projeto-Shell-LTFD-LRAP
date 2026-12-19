@@ -36,7 +36,7 @@ A referência de comparação é a linha de base medida em 5 de dezembro de 2026
 
 ### 4.1 Limpeza sem efeito numérico
 
-Foram removidos 14 fluxos de trabalho experimentais de integração contínua; permaneceram os dois fluxos oficiais. O histórico longo do projeto foi movido para uma pasta de arquivo. Foi adicionada uma licença proprietária (todos os direitos reservados), que preserva os avisos das bibliotecas de terceiros. Também foram corrigidas três variáveis possivelmente não inicializadas, em um leitor de bancos de parâmetros e em uma rotina de eliminação gaussiana com pivô. Os resultados dos testes permaneceram idênticos aos da linha de base.
+Foram removidos 14 fluxos de trabalho experimentais de integração contínua; permaneceram os dois fluxos oficiais. O histórico longo do projeto foi movido para uma pasta de arquivo. Foi adicionada a licença BSD 3-Clause, que preserva os avisos das bibliotecas de terceiros (ver `THIRD_PARTY_NOTICES.md`). Também foram corrigidas três variáveis possivelmente não inicializadas, em um leitor de bancos de parâmetros e em uma rotina de eliminação gaussiana com pivô. Os resultados dos testes permaneceram idênticos aos da linha de base.
 
 ### 4.2 Constantes de equilíbrio no cálculo dos potenciais químicos aparentes
 
@@ -127,7 +127,7 @@ A suíte completa leva várias horas, porque os casos de Gibbs e o caso reativo 
 
 ## 10. Decisões que ficam para o destinatário
 
-1. Visibilidade do repositório (hoje privado) e licença definitiva (hoje proprietária e provisória).
+1. Visibilidade do repositório (publicação autorizada pelo financiador; licença BSD 3-Clause).
 2. Proteção de branch e eventual retomada da integração contínua remota.
 3. Implementar a análise de estabilidade global (TPD).
 4. Reformular as variáveis do minimizador de Gibbs, por exemplo com variáveis em escala logarítmica, para impor a isofugacidade e o equilíbrio químico ao nível dos critérios adotados.

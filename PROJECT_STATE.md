@@ -1,11 +1,11 @@
 # Estado canônico — Projeto Shell LTFD LRAP
 
-Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md) e [PDF](docs/relatorio-final.pdf). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
+Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
 
 ## Regras vigentes
 
 - Repositório privado `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP`, branch `main`, commits diretos, sem proteção de branch (decisão do pesquisador). Visibilidade, licença definitiva, proteção de branch e retomada da CI remota ficam para o destinatário.
-- Licença provisória proprietária ([LICENSE](LICENSE)), preservando os avisos de terceiros.
+- Licença BSD 3-Clause ([LICENSE](LICENSE)), decidida em 2026-12-19 após autorização da Shell para tornar o repositório público; avisos de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Validação local (sem GitHub Actions): clone limpo com espaços nos caminhos, `cmake` Release e `ctest` completo. Sem caminhos absolutos/pessoais em arquivos versionados.
 - Mudança de cálculo: commit próprio, evidência antes/depois em `docs/evidence/` e critérios físicos (isofugacidade, balanços, carga, pressão) sem piora.
 - Código novo segue `AGENTS.md`; os exemplos originais foram preservados.
@@ -40,7 +40,6 @@ Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs
 * Resíduos de equilíbrio químico na minimização de Gibbs com NaHCO3 (até 9,6): exigem reformular as variáveis do minimizador.
 * 25 divergências históricas da reprodução de Gibbs: reproduzíveis, causa indeterminada ([evidência](docs/evidence/phase4/gibbs-criterion-and-divergences.md)).
 * Sem análise de estabilidade global (TPD).
-* Procedência e redistribuição de `databases/pcsaft/standardProps.yaml` não confirmadas.
 
 ## Acesso
 
