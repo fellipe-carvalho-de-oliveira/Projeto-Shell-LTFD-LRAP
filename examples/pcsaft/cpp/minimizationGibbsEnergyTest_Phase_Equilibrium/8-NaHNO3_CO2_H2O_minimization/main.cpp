@@ -1,6 +1,7 @@
 #include "../../../../../PCSAFT/PCSAFT.hpp"
 #include "../../../../../databases/pcsaft/reading.hpp"
 #include "../../../../../Utilities/equilibrium/equilibrium.hpp"
+#include "../../../../../Utilities/equilibrium/gibbs_polish.hpp"
 
 // Impõe x_H2O^L >= 0.5:  0.5*(nH2O + nCO2 + Nion) - nH2O <= 0
 static void xH2O_ge_50pct(unsigned m, double* result, unsigned n,
@@ -31,9 +32,9 @@ static void xH2O_ge_50pct(unsigned m, double* result, unsigned n,
   }
 }
 
-std::pair<double, String> comparar_fracoes_convergencia(Vec<double>& x_loc,
-  Vec<double>& y_loc, Vec<double>& x_iso,
-  Vec<double>& y_iso, double tol)
+std::pair<double, String> comparar_fracoes_convergencia(const Vec<double>& x_loc,
+  const Vec<double>& y_loc, const Vec<double>& x_iso,
+  const Vec<double>& y_iso, double tol)
 {
     // Verificação de tamanhos compatíveis
     std::size_t n_local  = x_loc.size() + y_loc.size();
@@ -552,6 +553,10 @@ int main() {
   Map<String,PcsaftEOSModel> types_Vap{{"PCSAFT", PCSAFT},{"A_PCSAFT", A_PCSAFT},{"E_PCSAFT", E_PCSAFT}};
   read_pcsaft_database(ncomp_Vap, species_names_Vap, databasePath, types_Vap, pcsaft_type_Vap, parameters_Vap);
 
+  // Wrap the EOS setup for the post-SLSQP Gibbs polish.
+  const GibbsPolishPhase liquid_model{parameters_Liq, SigmaComponents_Liq, species_names_Liq};
+  const GibbsPolishPhase vapor_model{parameters_Vap, SigmaComponents_Vap, species_names_Vap};
+
   // Legacy reference uses zero standard Gibbs terms; unused database reads removed.
 
   // Condições (mantidas)
@@ -701,8 +706,7 @@ int main() {
 
     auto G_glob = 0.0, G_loc = 0.0, G_iso = 0.0;
     Vec<double> x_liq_glob(ncomp_Liq, 0.0), x_vap_glob(ncomp_Vap, 0.0);
-    Vec<double> x_liq_loc(ncomp_Liq, 0.0), x_vap_loc(ncomp_Vap, 0.0), n_vap_calc(ncomp_Vap, 0.0);
-    auto n_liq_total_loc = 0.0, n_vap_total_loc = 0.0;    
+    Vec<double> n_vap_calc(ncomp_Vap, 0.0);
     auto n_liq_total_glob = 0.0, n_vap_total_glob = 0.0;
 
     try {
@@ -732,6 +736,8 @@ int main() {
       // ===== Relatório Global =====
       out << "==================== GLOBAL ====================\n";
       out << "Algoritmo: " << glob.get_algorithm_name() << "\n";
+      // Record the optimizer's return code in the report.
+      out << "NLopt global status: " << static_cast<int>(res_glob) << '\n';
       out << "xtol_abs: " << std::scientific << tol_abs_glob << " | ftol_abs: " << std::scientific << glob.get_ftol_abs() << "\n";
       out << "Max eval: " << glob.get_maxeval() << " | Num evals: " << glob.get_numevals() << "\n";
       out << "Tempo: " << duration << " s\n";
@@ -765,28 +771,42 @@ int main() {
 
       auto start_loc = std::clock();
       G_loc = G_glob; // começa do global
-      nlopt::result res_loc = loc.optimize(n, G_loc);
+      // NLopt preserves its best point on a roundoff stop, which can still be polished.
+      nlopt::result res_loc;
+      try {
+        res_loc = loc.optimize(n, G_loc);
+      } catch (const nlopt::roundoff_limited &) {
+        res_loc = loc.last_optimize_result();
+      }
       auto duration_loc = (std::clock() - start_loc) / (double) CLOCKS_PER_SEC;
 
-      for (auto i = 0; i < nEquiComp; i++)
-        n_vap_calc[i] = n_feed[i] + n_feed[i + ncomp_Liq] - n[i];
-
-      // totais pós-local
-      for (int i = 0; i < nEquiComp; ++i) {
-        n_liq_total_loc += n[i];
-        n_vap_total_loc += n_vap_calc[i];
+      // Verify isofugacity and refine the SLSQP split on the original feed basis.
+      const GibbsPolishProblem problem{temp, press, {N_H2O_T, N_CO2_T}, min_data.n_ion_fixed,
+        liquid_model, vapor_model, sigma_function_of_T, kij_function_of_T};
+      const auto polish = polish_gibbs_split(problem, {n[0], n[1]});
+      const auto &local = polish.state;
+      out << std::scientific << std::setprecision(17)
+          << "GIBBS_POLISH nlopt=" << static_cast<int>(res_loc)
+          << " status=" << gibbs_polish_status_name(polish.status)
+          << " iterations=" << polish.iterations
+          << " r_before=" << polish.residual_before << " r_after=" << local.residual_norm
+          << " g_before=" << polish.gibbs_before << " g_after=" << local.gibbs
+          << " beta_before=" << polish.beta_before << " beta_after=" << local.beta()
+          << " water_before=" << n[0] << " water_after=" << local.liquid_moles[0]
+          << '\n' << std::fixed << std::setprecision(10);
+      if (polish.status != GibbsPolishStatus::converged && polish.status != GibbsPolishStatus::already_converged) {
+        out << "[ERRO] Polimento de Gibbs sem estado local aceito.\n";
+        return 1;
       }
-      for (int i = 0; i < nIonicSpecies; ++i) n_liq_total_loc += min_data.n_ion_fixed[i];
 
-      // frações pós-local
-      for (int i = 0; i < nEquiComp; ++i)
-        x_liq_loc[i] = n[i] / n_liq_total_loc;
-      for (int i = 0; i < nIonicSpecies; ++i)
-        x_liq_loc[i + nEquiComp] = min_data.n_ion_fixed[i] / n_liq_total_loc;
-      for (int i = 0; i < nEquiComp; ++i)
-        x_vap_loc[i] = n_vap_calc[i] / n_vap_total_loc;
-
-      auto beta_loc = n_vap_total_loc / (n_liq_total_loc + n_vap_total_loc);
+      // Report all local thermodynamic quantities from the accepted EOS evaluation.
+      const auto &x_liq_loc = local.x;
+      const auto &x_vap_loc = local.y;
+      const auto n_liq_total_loc = local.liquid_total;
+      const auto n_vap_total_loc = local.vapor_total;
+      const auto beta_loc = local.beta();
+      G_loc = local.gibbs;
+      CO2molFrac[k] = x_liq_loc[1];
 
       // ===== Relatório Local =====
       out << "==================== LOCAL ====================\n";
@@ -829,11 +849,9 @@ int main() {
       };
 
       Vec<double> muL_glob(ncomp_Liq), muV_glob(ncomp_Vap);
-      Vec<double> muL_loc(ncomp_Liq),  muV_loc(ncomp_Vap);
       Vec<double> muL_iso(ncomp_Liq),  muV_iso(ncomp_Vap);
 
       compute_mu(x_liq_glob, x_vap_glob, muL_glob, muV_glob);
-      compute_mu(x_liq_loc,  x_vap_loc,  muL_loc,  muV_loc);
 
       // composições do flash/isofug
       Vec<double> xL_iso = xliqEqui;
@@ -898,7 +916,8 @@ int main() {
       };
 
       print_row("Global", x_liq_glob, x_vap_glob, muL_glob, muV_glob, G_glob);
-      print_row("Local",  x_liq_loc,  x_vap_loc,  muL_loc,  muV_loc,  G_loc);
+      // Use the potentials evaluated on the accepted density roots.
+      print_row("Local", x_liq_loc, x_vap_loc, local.mu_liquid, local.mu_vapor, G_loc);
       print_row("Isofug", xL_iso,     yV_iso,     muL_iso,  muV_iso,  G_iso);
       compMolFrac_loc_isofug = comparar_fracoes_convergencia(x_liq_loc,x_vap_loc,xL_iso,yV_iso,tolCompLocIsofug);
 
@@ -911,7 +930,7 @@ int main() {
       //            Portanto, m_i_final pode diferir de mfix. Aqui comparamos m_i_final vs alvo mfix*nu_i.
 
       // 2) n_H2O^L final: no seu caso, a água é a 1ª variável (waterIdx = 0)
-      auto nH2O_L_final = n[0];
+      const auto nH2O_L_final = local.liquid_moles[0];
 
       // 3) Massa de solvente (água) no líquido
       auto mass_H2O_L_kg = M_H2O * nH2O_L_final;
@@ -961,7 +980,6 @@ int main() {
     out << "Elapsed Time: " << (now - start_time) << " s\n";
     out << "==========================================================\n\n";
       
-    CO2molFrac[k] = x_liq_loc[1];
   }
   
   // ==================== SUMÁRIO FINAL: x_CO2 (líquido) e molalidade dos íons ====================

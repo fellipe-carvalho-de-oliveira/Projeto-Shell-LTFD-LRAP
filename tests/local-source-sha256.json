@@ -644,17 +644,19 @@
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/1-NaCl_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change",
+      "Apply analytical post-SLSQP Gibbs polishing to the reported local state."
     ],
     "original": "00c8e1f01ea36a209b941ed4853f25b2f8cd458d2a61563f756c494fe5c2993e",
-    "transferred": "2488beee161d1104d71adae810d16a6e450be7e6dd8fe76360ca38f65843628d"
+    "transferred": "290146d6aba1712f0d5ffa83288926cae047bd9664ac150416a6b99dfd05c545"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/2-KCl_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change",
+      "Apply analytical post-SLSQP Gibbs polishing to the reported local state."
     ],
     "original": "8e72f937db18cbf9d489398ed769374e7ec9a01e849b964b7ab36c5bb432bd5e",
-    "transferred": "5c2547c0e2082ccbb20d0bea36d352a0ed55279189b37249cf3b2273c1442087"
+    "transferred": "6da48c776d2f71903f6d8968c588a9f62f3436510d75dc768ac557fa9dd6d924"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp": {
     "edits": [
@@ -666,38 +668,43 @@
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change",
+      "Apply analytical post-SLSQP Gibbs polishing to the reported local state."
     ],
     "original": "e1ba904cfae03be838e6be050e5ee680b421208a849847b021a18d769563b4f3",
-    "transferred": "4cbf82c7afd63c06ad116c0821ae93105f24f6007ec70081b63fc302ce49a547"
+    "transferred": "e38b8bb16112b6338cc6f951f83c67fbed0ec2d365743697f9e273964e7b036d"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/5-NaNO3_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change",
+      "Apply analytical post-SLSQP Gibbs polishing to the reported local state."
     ],
     "original": "68274bd3968b0ef49d754677c014faf218484bff4a6d2782b24404b4783f6034",
-    "transferred": "1f70bc80d345383f75499657b962bafe66140754762703abc4b1ab0f24d51853"
+    "transferred": "fe22cdd56d9f54f866062b2cbcfdcc646d8e95b2745774493b0eb69c58b64faa"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "removed six unused standard-property loader declarations/calls; replaced preceding comment; original zero Gibbs-standard vectors unchanged"
+      "removed six unused standard-property loader declarations/calls; replaced preceding comment; original zero Gibbs-standard vectors unchanged",
+      "Apply analytical post-SLSQP Gibbs polishing to the reported local state."
     ],
     "original": "d63204081590bece753a6fc9b406872060078f95b0122f77aa301e9f25b4fdc0",
-    "transferred": "b6bf5041df062c483117a84564d7d1c22bec4c05610f86b68ef814f2bb0115af"
+    "transferred": "b79f68240611c2bcf49b40873d85714eda64c3218a18d9b93846443e2e1a7ee5"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/7-Mg(NO3)2_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change",
+      "Apply analytical post-SLSQP Gibbs polishing to the reported local state."
     ],
     "original": "d7137c0d31f2cc56942fc58407cd17d6a4cb17f6331f7bd682180da826e22b4b",
-    "transferred": "95ce99873d0baf0bfbe6baceba2aa4177c6c21351f705c7b4e95d7bb4c0a1f25"
+    "transferred": "d538e502d4dfb54110028779d1e5eeae311e1eb46b47a9ea9a6c46e9a99d1c43"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/8-NaHNO3_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change",
+      "Apply analytical post-SLSQP Gibbs polishing to the reported local state."
     ],
     "original": "1bf5595ff5865da4cdcd02602d6a616d4753fb841e808ba2ea919cdeedadece3",
-    "transferred": "904a48ac459be473b7e396083c410e37a7eeb2bc7066c53a1e22c795dbc8d0e9"
+    "transferred": "8c56c5ea8c6d7f1e5db1c68fe1b2e32f83e415104176ee03343083e741bf3996"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/CO2_H2O_G_standard_at_T_and_P/main.cpp": {
     "edits": [],
