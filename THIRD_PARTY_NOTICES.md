@@ -8,8 +8,10 @@ The project-owned code is distributed under the BSD 3-Clause License ([LICENSE](
 |---|---|---|---|
 | NLopt 2.7.1 (upstream commit `09b3c2a6da71cabcb98d2c8facc6b83d2321ed71`) | `third_party/nlopt/` | LGPL-2.1-or-later (combined library) | `third_party/nlopt/COPYING`, `LGPL-2.1.txt`, `IMPORT.md` |
 | DIRECT global optimizer | `Utilities/direct/` | MIT-style notice | `Utilities/direct/COPYING`, `AUTHORS`, `NLOPT-COPYRIGHT` |
-| ODRPACK | `Utilities/odrpack/` | Original author notices | Files in the directory |
+| ODRPACK 2.01 (NIST): `d_odr.f`, `d_lpkbls.f`, `d_mprec.f` | `Utilities/odrpack/` | Public-domain NIST software; original author notices | Files in the directory |
 | Orthogonal polynomial / quadrature routines | `Utilities/ortho_poly_routines/` | Original author notices | Files in the directory |
+
+The ODRPACK wrappers in the same directory (`odrfit.f`, `odrpack.cpp`, `odrpack.hpp`, `odrpack_user_jacobian.cpp`, `odrpack_user_jacobian.hpp`) were written by Fellipe Carvalho de Oliveira and are covered by the project's BSD 3-Clause License.
 
 NLopt is built as a separate shared library and linked dynamically, which keeps the LGPL obligations limited to the NLopt sources themselves.
 
