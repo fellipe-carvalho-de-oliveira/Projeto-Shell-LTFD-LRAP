@@ -1008,6 +1008,9 @@ auto ionic(double T, double rho,
   static Vec<double> F_Dx_local;
   static Vec<double> F_x_local;
   static Vec<double> F_xD_local;
+
+  // Reuse storage for the ionic diameters and their temperature derivatives in SI units.
+  static Vec<double> d_aux, dDT_aux, dDTT_aux;
   if (a_ionDx.size() != static_cast<size_t>(ncomp))
   {
     a_ionDx.resize(ncomp);
@@ -1027,6 +1030,9 @@ auto ionic(double T, double rho,
     F_Dx_local.resize(ncomp);
     F_x_local.resize(ncomp);
     F_xD_local.resize(ncomp);
+    d_aux.resize(ncomp);
+    dDT_aux.resize(ncomp);
+    dDTT_aux.resize(ncomp);
   }
 
   const auto ionic_model = parameters.ionic_model;
@@ -1171,8 +1177,13 @@ auto ionic(double T, double rho,
       //return;
 
     // Derivatives of chi
-    auto d_aux = d, dDT_aux = dDT, dDTT_aux = dDTT;
-    for (auto i = 0; i < ncomp; i++) {d_aux[i] = d[i]/1.e10; dDT_aux[i] = dDT[i]/1.e10; dDTT_aux[i] = dDTT[i]/1.e10;} //The 1e10 converts Ans into m, kappa_ion*d[i] should be dimensionless
+    // Convert angstroms to meters before multiplying diameters by the inverse screening length.
+    for (auto i = 0; i < ncomp; ++i)
+    {
+      d_aux[i] = d[i] / 1.e10;
+      dDT_aux[i] = dDT[i] / 1.e10;
+      dDTT_aux[i] = dDTT[i] / 1.e10;
+    }
     //for (auto i = 0; i < ncomp; i++) {d_aux[i] = sigma(i)/1.e10; dDT_aux[i] = sigmaNewT[i]/1.e10; dDTT_aux[i] = sigmaNewTT[i]/1.e10;} //The 1e10 converts Ans into m, kappa_ion*d[i] should be dimensionless
     for (auto i = 0; i < ncomp; i++) 
     {

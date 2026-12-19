@@ -1,5 +1,7 @@
 #include "equilibrium.hpp"
 
+#include <numeric>
+
 namespace
 {
 constexpr double phase_equilibrium_min_moles = 1e-20;
@@ -1860,13 +1862,25 @@ double gibbs_objective(const Vec<double> &n, Vec<double> &grad, void *data) {
   for(auto i = 0; i < ncompLiq; i++) x_liq[i] = n_liq[i]/sum_liq;
   for(auto i = 0; i < ncompVap; i++) x_vap[i] = n_vap[i]/sum_vap;
 
+  // The binary Gibbs–Duhem contraction vanishes on any mole basis. Use the fixed
+  // liquid feed basis for both binary phases to preserve the SLSQP rounding path.
+  double derivative_total_liq = sum_liq;
+  double derivative_total_vap = sum_vap;
+  if (!min_data->has_electrolytes && min_data->n_total.size() >= static_cast<std::size_t>(ncompEqui))
+  {
+    const double feed_liq_total = std::accumulate(min_data->n_total.begin(),
+      min_data->n_total.begin() + ncompEqui, 0.0);
+    if (std::isfinite(feed_liq_total) && feed_liq_total > 0.0)
+      derivative_total_liq = derivative_total_vap = feed_liq_total;
+  }
+
   // Calcular potenciais químicos absolutos para fase líquida e suas derivadas com relação
   // a número de mols
   calculate_absolute_chemical_potentials
   (
     mu_liq,
     dmu_i_liq_dnj,
-    sum_liq,
+    derivative_total_liq,
     0, // flag para fase líquida
     min_data->G_std_Liq,
     x_liq,
@@ -1887,7 +1901,7 @@ double gibbs_objective(const Vec<double> &n, Vec<double> &grad, void *data) {
   (
     mu_vap,
     dmu_i_vap_dnj,
-    sum_vap,
+    derivative_total_vap,
     1, // flag para fase vapor
     min_data->G_std_Vap,
     x_vap,
@@ -2127,9 +2141,9 @@ auto calculate_absolute_chemical_potentials
   kij_as_func_of_T kij_function_of_T, 
   const Vec<String> &components) -> void
 {
-  static double N = std::max(nmol, 1e-30);
-
-  static bool convergeDensity;  
+  // Convert the composition derivatives using this call's phase total.
+  const double N = std::max(nmol, 1e-30);
+  bool convergeDensity = false;
   static int ncomp0;
   static Vec<double> lnFugCoeff, DlnFugCoeffDT, DlnFugCoeffDP, DlnFugCoeffDx;
   if (ncomp0 != ncomp)
@@ -2169,26 +2183,27 @@ auto calculate_absolute_chemical_potentials
 // both density roots reproduce the pressure within 1e-9 and are mechanically stable (dP/drho > 0).
 // The legacy composition-step norms are kept as diagnostics only.
 // ---------------------------------------------------------------------------------------------
+// Root of one phase: found, finite pressure error within tolerance and mechanically stable.
+auto phase_root_is_valid(const PhaseRootQuality &root) noexcept -> bool
+{
+  return root.ok && std::isfinite(root.pressure_error) &&
+         std::abs(root.pressure_error) <= phase_root_pressure_tolerance &&
+         std::isfinite(root.density) && root.density > 0.0 && std::isfinite(root.pd) && root.pd > 0.0;
+}
+
+// Pabsch-specific tolerances for phase equilibrium and closure.
 namespace
 {
 constexpr double pabsch_fugacity_tol = 1.e-10;
 constexpr double pabsch_closure_tol = 1.e-12;
-constexpr double pabsch_pressure_tol = 1.e-9;
 constexpr double pabsch_M_H2O = 0.01801528; // kg/mol
-
-// Root of one phase: found, finite pressure error within tolerance and mechanically stable.
-inline auto pabsch_root_is_valid(const PhaseRootQuality &root) noexcept -> bool
-{
-  return root.ok && std::isfinite(root.pressure_error) && std::abs(root.pressure_error) <= pabsch_pressure_tol &&
-         std::isfinite(root.density) && root.density > 0.0 && std::isfinite(root.pd) && root.pd > 0.0;
-}
 
 // Physical acceptance test of a salted-water + volatile state (x liquid, y vapor, lp/vp ln phi).
 auto pabsch_physical_state(const Vec<double> &x, const Vec<double> &y, const Vec<double> &lp, const Vec<double> &vp,
   const PhaseRootQuality &root_liq, const PhaseRootQuality &root_vap, int h, int c, int cat, int an, int vh, int vc,
   double molality, const Vec<double> &nu) -> bool
 {
-  if (!pabsch_root_is_valid(root_liq) || !pabsch_root_is_valid(root_vap)) return false;
+  if (!phase_root_is_valid(root_liq) || !phase_root_is_valid(root_vap)) return false;
 
   // Fractions in [0,1] and their sums.
   double sum_x = 0.0, sum_y = 0.0;
@@ -4098,7 +4113,7 @@ auto flashAtConst_T_and_P_finding_beta(Vec<double> &lnK, double T, double P, Vec
     if (physical_policy)
     {
       bool ok = std::isfinite(beta) && beta >= 0.0 && beta <= 1.0 && count_newton < max_iter_newton &&
-                pabsch_root_is_valid(root_liq) && pabsch_root_is_valid(root_vap);
+                phase_root_is_valid(root_liq) && phase_root_is_valid(root_vap);
       double sum_x = 0.0, sum_y = 0.0;
       for (i = 0; i < dim; ++i)
       {
@@ -4563,14 +4578,27 @@ auto Dew_T(Vec<double> &lnK, double &T, double P, Vec<double> &x_liq, Vec<double
   }
 }
 
+// Preserve the existing fugacity entry point and Pabsch root-selection defaults.
 auto getlnFugAndDerivfromTP(int flagPhase, Vec<double> &lnFug, Vec<double> &DlnFugDP,
+  Vec<double> &DlnFugDT, Vec<double> &DlnFugDx, double T, double P, Vec<double> &x,
+  param &parameters, bool calc_lnFug, bool calc_DlnFug, bool &convergeDensity,
+  pcsaft_par_as_func_of_T sigma_function_of_T, const Vec<Pair<String, int>> &SigmaComponents,
+  kij_as_func_of_T kij_function_of_T, const Vec<String> &components, PhaseRootQuality *out_root) -> void
+{
+  evaluate_phase_fugacity(flagPhase, lnFug, DlnFugDP, DlnFugDT, DlnFugDx, T, P, x, parameters,
+    calc_lnFug, calc_DlnFug, convergeDensity, sigma_function_of_T, SigmaComponents,
+    kij_function_of_T, components, out_root, {});
+}
+
+// Share the same EOS evaluation and derivative extraction with seeded density continuation.
+auto evaluate_phase_fugacity(int flagPhase, Vec<double> &lnFug, Vec<double> &DlnFugDP,
   Vec<double> &DlnFugDT, Vec<double> &DlnFugDx, double T, double P, Vec<double> &x,
   param &parameters, bool calc_lnFug, bool calc_DlnFug, bool &convergeDensity, 
   pcsaft_par_as_func_of_T sigma_function_of_T,
   const Vec<Pair<String, int>> &SigmaComponents,
   kij_as_func_of_T kij_function_of_T,
   const Vec<String> &components,
-  PhaseRootQuality *out_root) -> void
+  PhaseRootQuality *out_root, PhaseRootControl root_control) -> void
 {
   // DlnFugDP derivative of lnFugCoeff wrt pressure at constant T and molar fractions
   // DlnFugDT derivative of lnFugCoeff wrt temperature at constant P and molar fractions
@@ -4604,30 +4632,32 @@ auto getlnFugAndDerivfromTP(int flagPhase, Vec<double> &lnFug, Vec<double> &DlnF
   convergeDensity = true;
   if (out_root != nullptr) *out_root = PhaseRootQuality{};
 
-  // Both phases use the same density search: the liquid takes the densest root, the vapor the lightest.
-  pcsaft_T_P(propsTP, T, P, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
-  if (propsTP.rho.empty())
+  // Select the densest liquid or lightest vapor root when there is no continuation seed.
+  auto rho = root_control.density_seed;
+  if (rho == 0.0)
   {
-    convergeDensity = false;
-    return;
+    pcsaft_T_P(propsTP, T, P, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+    if (propsTP.rho.empty())
+    {
+      convergeDensity = false;
+      return;
+    }
+    rho = flagPhase == 0 ? *std::max_element(propsTP.rho.begin(), propsTP.rho.end())
+                         : *std::min_element(propsTP.rho.begin(), propsTP.rho.end());
   }
-  const auto idx = (flagPhase == 0)
-    ? std::max_element(propsTP.rho.begin(), propsTP.rho.end()) - propsTP.rho.begin()
-    : std::min_element(propsTP.rho.begin(), propsTP.rho.end()) - propsTP.rho.begin();
-  auto rho = propsTP.rho[idx];
   pcsaft_T_rho(propsTrho, T, rho, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
 
-  // Local Newton polish of the selected root, only when its pressure error exceeds 1e-9. It uses the
+  // Local Newton polish of the selected root when its pressure error exceeds the target. It uses the
   // analytic dP/drho, stays within 1e-5 of the original density (same density branch), needs dP/drho > 0
   // and keeps the best density actually evaluated by the EOS (no extrapolated fugacity).
   if (P > 0.0 && std::isfinite(propsTrho.P) && std::isfinite(propsTrho.PD) && propsTrho.PD > 0.0 &&
-      std::abs(propsTrho.P / P - 1.0) > 1.e-9)
+      std::abs(propsTrho.P / P - 1.0) > root_control.pressure_tolerance)
   {
     const auto original_rho = rho;
     auto best_rho = original_rho;
     auto best_error = std::abs(propsTrho.P / P - 1.0);
     auto trial_rho = original_rho;
-    for (auto step = 0; step < 8 && best_error > 1.e-9; ++step)
+    for (auto step = 0; step < 8 && best_error > root_control.pressure_tolerance; ++step)
     {
       if (!std::isfinite(propsTrho.PD) || propsTrho.PD <= 0.0 || !std::isfinite(propsTrho.P)) break;
       const auto next = trial_rho + (P - propsTrho.P) / propsTrho.PD;

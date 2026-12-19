@@ -92,6 +92,7 @@ endif()
 # Compile the original equilibrium, reaction and standard-property implementation.
 add_library(equilibrium STATIC
     Utilities/equilibrium/equilibrium.cpp
+    Utilities/equilibrium/gibbs_polish.cpp
     Utilities/equilibrium/bubble_parameter_derivatives.cpp
     Utilities/equilibrium/flash_parameter_derivatives.cpp
     Utilities/equilibrium/reaction.cpp
@@ -287,6 +288,12 @@ if(BUILD_TESTING)
     add_gibbs_case(na_no3 "5-NaNO3_CO2_H2O_minimization" 3500)
     add_gibbs_case(mg_no3 "7-Mg(NO3)2_CO2_H2O_minimization" 3500)
     add_gibbs_case(na_hco3 "8-NaHNO3_CO2_H2O_minimization" 6200)
+
+    # Compare the MgCl2 Gibbs Jacobian with centered finite differences in two-phase states.
+    add_test(NAME gibbs_polish_jacobian COMMAND gibbs_mg_cl2 --check-polish-jacobian
+        "${PROJECT_SOURCE_DIR}/databases/pcsaft/pabsch_et_al.yml")
+    set_tests_properties(gibbs_polish_jacobian PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 60 LABELS investigation)
 
     # Diagnostics without historical numeric baselines; structural checks only.
     add_executable(gibbs_total_derivatives "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/test_derivatives_of_Gtotal/main.cpp")

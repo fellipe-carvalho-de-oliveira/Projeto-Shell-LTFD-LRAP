@@ -94,6 +94,8 @@ Run an individual case with `ctest --test-dir build -R '^gibbs_k_no3_integrated$
 
 The two Gibbs/chemical-potential derivative diagnostics are included as structural investigations. They print four analytic-versus-numeric comparisons each, but no corresponding saved numerical baseline or original error threshold is established. Passing the structural check does not establish derivative accuracy.
 
+The MgCl2 consumer reevaluates the SLSQP split with PC-SAFT and, when required, applies a damped Newton step in the liquid H2O and CO2 mole amounts. It publishes the local split once the maximum absolute log-fugacity difference is at most `1e-6`, with fixed liquid ion moles and stable pressure roots. The `GIBBS_POLISH` line in each timestamped report records the NLopt and Newton statuses, iteration count and before/after metrics. Run the two MgCl2 cases and the centered-difference Jacobian diagnostic with `ctest --test-dir build -V -R '^gibbs_(mg_cl2_(integrated|historical)|polish_jacobian)$'`. See the [per-point results](docs/evidence/gibbs-mgcl2-polish.md).
+
 ## Imported cases
 
 `water_toluene_acetic_acid` (19 tie-line points, Ziegenfuss and Maurer 1994, compared with the original report) and `water_co2_NaHCO3_expe_data` (84 experimental conditions, compared with the original regression summary) were imported on 2026-12-05 together with `databases/pcsaft/ascani2022.yaml`. The toluene example's original segmentation fault at process exit was fixed by restoring `std::clog` before its log stream is destroyed.

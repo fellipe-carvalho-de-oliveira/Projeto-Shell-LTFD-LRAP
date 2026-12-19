@@ -76,9 +76,11 @@
     "transferred": "ada4a4bae79ade528596ff0e9fe9fdbd753cb86e3fb1ef5523f5f0ddba0aa38e"
   },
   "PCSAFT/pcsaft_association.cpp": {
-    "edits": [],
+    "edits": [
+      "Reuse pre-sized ionic diameter conversion buffers during EOS evaluation for allocation-free Gibbs polishing."
+    ],
     "original": "b5e14ecaf38d6cbd96497248a48899188bdf583b1c4c0b719b315260a792acf0",
-    "transferred": "b5e14ecaf38d6cbd96497248a48899188bdf583b1c4c0b719b315260a792acf0"
+    "transferred": "2db12433099e06ebf00d6b9bc179854f2ab4c972da6eea11722f8a48734a3c98"
   },
   "PCSAFT/pcsaft_association.hpp": {
     "edits": [],
@@ -184,17 +186,20 @@
     "edits": [
       "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change",
       "electroneutrality added to the reactive Newton convergence criteria (finalization plan phase 2.2, 2026-12-05)",
-      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)"
+      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)",
+      "Recompute the phase mole total for chemical-potential derivatives and share density-root refinement with Gibbs polishing.",
+      "Use the fixed feed basis for the binary Gibbs\u2013Duhem contraction to preserve the legacy SLSQP trajectory."
     ],
     "original": "1cc8ec59e750b63be5fec7fd089b032393a3a9ff38068b78d2018d884c78c15e",
-    "transferred": "15f44df016501b2e60837e3e42646a128d09f7d77344c480613ab5ed9b790e12"
+    "transferred": "78b394fec05d791d80d31bc40bcf695ad896d50ffec05bb72909410fe38e4be1"
   },
   "Utilities/equilibrium/equilibrium.hpp": {
     "edits": [
-      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)"
+      "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)",
+      "Use the shared phase-root declarations without changing the Pabsch fugacity entry point."
     ],
     "original": "098ced734d34a2bf01f9cdbc745c78ac3d6cf1b90a50ba3dc2290100b08a1933",
-    "transferred": "85d62dfd02a227a5e7df0227b6f035d6a3315070a99daaf11489e35b40e07141"
+    "transferred": "081564eec49aa4cfc9741d197759f65fcb77d988450cb778d1e4243eeaade481"
   },
   "Utilities/equilibrium/flash_parameter_derivatives.cpp": {
     "edits": [],
@@ -653,10 +658,11 @@
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/3-MgCl2_CO2_H2O_minimization/main.cpp": {
     "edits": [
-      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change"
+      "Removed six unused standard-property input declarations/reads; G_std vectors remain zero; no algorithm or tolerance change",
+      "Apply analytical post-SLSQP Gibbs polishing and add a standalone centered-difference Jacobian diagnostic."
     ],
     "original": "26084e06557ce2b0a5d82039abf3c170e5b0e34e9795b64ba09fba22bf372896",
-    "transferred": "5cac70cff25741130d85141387916a30c537631184131b512fc4dedec64f29ba"
+    "transferred": "e913d6cb35a2303160708400cafba90712cadcc4fdb5f5530179e0b39cfc10d7"
   },
   "examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/4-CaCl2_CO2_H2O_minimization/main.cpp": {
     "edits": [
