@@ -170,6 +170,98 @@ auto compute_liquid_activities(
   }
 }
 
+// Convert fugacity derivatives with either caller-owned or one-shot composition storage.
+static auto fugacity_from_moles(
+  int flagPhase,
+  bool calculate_derivatives,
+  const Vec<double> &n,
+  double T,
+  double P,
+  Vec<double> &lnFugCoeff,
+  Vec<double> &DlnFugCoeffDT,
+  Vec<double> &DlnFugCoeffDP,
+  Vec<double> &DlnFugCoeffDx,
+  Vec<double> &DlnFugCoeffDn,
+  param &parameters,
+  pcsaft_par_as_func_of_T sigma_function_of_T,
+  const Vec<Pair<String, int>> &SigmaComponents,
+  kij_as_func_of_T kij_function_of_T,
+  const Vec<String> &components, Vec<double> &out_x, bool log_density_failures) -> const char*
+{
+  const auto ncomp = n.size();
+  if (out_x.size() != ncomp) out_x.resize(ncomp);
+  if (lnFugCoeff.size() != ncomp) lnFugCoeff.resize(ncomp, 0.0);
+  if (DlnFugCoeffDT.size() != ncomp) DlnFugCoeffDT.resize(ncomp, 0.0);
+  if (DlnFugCoeffDP.size() != ncomp) DlnFugCoeffDP.resize(ncomp, 0.0);
+  if (DlnFugCoeffDx.size() != ncomp * ncomp) DlnFugCoeffDx.resize(ncomp * ncomp, 0.0);
+  if (DlnFugCoeffDn.size() != ncomp * ncomp) DlnFugCoeffDn.resize(ncomp * ncomp, 0.0);
+
+  double n_total = 0.0;
+  for (const auto &ni : n) n_total += ni;
+  if (n_total <= 0.0)
+  {
+    return "Total de moles deve ser positivo em calculate_fugCoeff_from_moles.";
+  }
+  const double inv_n_total = 1.0 / n_total;
+  for (std::size_t i = 0; i < ncomp; ++i) out_x[i] = n[i] * inv_n_total;
+
+  bool convergeDensity = true;
+  evaluate_phase_fugacity(flagPhase, lnFugCoeff, DlnFugCoeffDP, DlnFugCoeffDT, DlnFugCoeffDx,
+    T, P, out_x, parameters, true, calculate_derivatives, convergeDensity,
+    sigma_function_of_T, SigmaComponents, kij_function_of_T, components, nullptr, {.log_density_failures = log_density_failures});
+
+  const char* const phase_name = flagPhase == 0 ? "liquid" : "vapor";
+  auto* const debug_monitor = get_equilibrium_debug_monitor();
+
+  if (!convergeDensity) 
+  {
+    if (debug_monitor != nullptr && debug_monitor->on_pcsaft_fallback != nullptr)
+    {
+      debug_monitor->on_pcsaft_fallback(
+        phase_name, "density_failure", T, P, &out_x, debug_monitor->user_data);
+    }
+    return "Density did not converge in calculate_fugCoeff_from_moles.";
+  }
+
+  const auto has_non_finite = [](const Vec<double>& values) -> bool
+  {
+    return std::any_of(values.begin(), values.end(),
+      [](double v){ return !std::isfinite(v); });
+  };
+
+  if (has_non_finite(lnFugCoeff) ||
+      (calculate_derivatives && (has_non_finite(DlnFugCoeffDx) ||
+                                 has_non_finite(DlnFugCoeffDP) ||
+                                 has_non_finite(DlnFugCoeffDT))))
+  {
+    if (debug_monitor != nullptr && debug_monitor->on_pcsaft_fallback != nullptr)
+    {
+      debug_monitor->on_pcsaft_fallback(
+        phase_name, "non_finite_fugacity", T, P, &out_x, debug_monitor->user_data);
+    }
+    return "Non-finite fugacity data in calculate_fugCoeff_from_moles.";
+  }
+
+  if (!calculate_derivatives) return nullptr;
+
+  std::fill(DlnFugCoeffDn.begin(), DlnFugCoeffDn.end(), 0.0);
+  for (std::size_t i = 0; i < ncomp; ++i)
+  {
+    for (std::size_t j = 0; j < ncomp; ++j)
+    {
+      double derivative = 0.0;
+      for (std::size_t k = 0; k < ncomp; ++k)
+      {
+        const double dxdnj = ((k == j ? 1.0 : 0.0) - out_x[k]) * inv_n_total;
+        derivative += DlnFugCoeffDx[k + i * ncomp] * dxdnj;
+      }
+      DlnFugCoeffDn[j + i * ncomp] = derivative;
+    }
+  }
+  return nullptr;
+}
+
+// Retain the existing entry point and its error diagnostics for one-shot evaluations.
 auto calculate_fugCoeff_from_moles(
   int flagPhase,
   bool calculate_derivatives,
@@ -187,76 +279,33 @@ auto calculate_fugCoeff_from_moles(
   kij_as_func_of_T kij_function_of_T,
   const Vec<String> &components) -> void
 {
-  const auto ncomp = n.size();
-  Vec<double> x(ncomp, 0.0);
-  if (lnFugCoeff.size() != ncomp) lnFugCoeff.resize(ncomp, 0.0);
-  if (DlnFugCoeffDT.size() != ncomp) DlnFugCoeffDT.resize(ncomp, 0.0);
-  if (DlnFugCoeffDP.size() != ncomp) DlnFugCoeffDP.resize(ncomp, 0.0);
-  if (DlnFugCoeffDx.size() != ncomp * ncomp) DlnFugCoeffDx.resize(ncomp * ncomp, 0.0);
-  if (DlnFugCoeffDn.size() != ncomp * ncomp) DlnFugCoeffDn.resize(ncomp * ncomp, 0.0);
+  Vec<double> x(n.size());
+  const auto* error = fugacity_from_moles(flagPhase, calculate_derivatives, n, T, P,
+    lnFugCoeff, DlnFugCoeffDT, DlnFugCoeffDP, DlnFugCoeffDx, DlnFugCoeffDn,
+    parameters, sigma_function_of_T, SigmaComponents, kij_function_of_T, components, x, true);
+  if (error) throw std::runtime_error(error);
+}
 
-  double n_total = 0.0;
-  for (const auto &ni : n) n_total += ni;
-  if (n_total <= 0.0)
-  {
-    throw std::runtime_error("Total de moles deve ser positivo em calculate_fugCoeff_from_moles.");
-  }
-  const double inv_n_total = 1.0 / n_total;
-  for (std::size_t i = 0; i < ncomp; ++i) x[i] = n[i] * inv_n_total;
-
-  bool convergeDensity = true;
-  getlnFugAndDerivfromTP(flagPhase, lnFugCoeff, DlnFugCoeffDP, DlnFugCoeffDT, DlnFugCoeffDx,
-    T, P, x, parameters, true, calculate_derivatives, convergeDensity,
-    sigma_function_of_T, SigmaComponents, kij_function_of_T, components);
-
-  const char* const phase_name = flagPhase == 0 ? "liquid" : "vapor";
-  auto* const debug_monitor = get_equilibrium_debug_monitor();
-
-  if (!convergeDensity) 
-  {
-    if (debug_monitor != nullptr && debug_monitor->on_pcsaft_fallback != nullptr)
-    {
-      debug_monitor->on_pcsaft_fallback(
-        phase_name, "density_failure", T, P, &x, debug_monitor->user_data);
-    }
-    throw std::runtime_error("Density did not converge in calculate_fugCoeff_from_moles.");
-  }
-
-  const auto has_non_finite = [](const Vec<double>& values) -> bool
-  {
-    return std::any_of(values.begin(), values.end(),
-      [](double v){ return !std::isfinite(v); });
-  };
-
-  if (has_non_finite(lnFugCoeff) ||
-      (calculate_derivatives && (has_non_finite(DlnFugCoeffDx) ||
-                                 has_non_finite(DlnFugCoeffDP) ||
-                                 has_non_finite(DlnFugCoeffDT))))
-  {
-    if (debug_monitor != nullptr && debug_monitor->on_pcsaft_fallback != nullptr)
-    {
-      debug_monitor->on_pcsaft_fallback(
-        phase_name, "non_finite_fugacity", T, P, &x, debug_monitor->user_data);
-    }
-    throw std::runtime_error("Non-finite fugacity data in calculate_fugCoeff_from_moles.");
-  }
-
-  if (!calculate_derivatives) return;
-
-  std::fill(DlnFugCoeffDn.begin(), DlnFugCoeffDn.end(), 0.0);
-  for (std::size_t i = 0; i < ncomp; ++i)
-  {
-    for (std::size_t j = 0; j < ncomp; ++j)
-    {
-      double derivative = 0.0;
-      for (std::size_t k = 0; k < ncomp; ++k)
-      {
-        const double dxdnj = ((k == j ? 1.0 : 0.0) - x[k]) * inv_n_total;
-        derivative += DlnFugCoeffDx[k + i * ncomp] * dxdnj;
-      }
-      DlnFugCoeffDn[j + i * ncomp] = derivative;
-    }
-  }
+// Reuse caller-owned buffers and return EOS failure to the optimizer without throwing.
+auto try_calculate_fugCoeff_from_moles(
+  int flagPhase,
+  const Vec<double> &n,
+  double T,
+  double P,
+  Vec<double> &lnFugCoeff,
+  Vec<double> &DlnFugCoeffDT,
+  Vec<double> &DlnFugCoeffDP,
+  Vec<double> &DlnFugCoeffDx,
+  Vec<double> &DlnFugCoeffDn,
+  param &parameters,
+  pcsaft_par_as_func_of_T sigma_function_of_T,
+  const Vec<Pair<String, int>> &SigmaComponents,
+  kij_as_func_of_T kij_function_of_T,
+  const Vec<String> &components, Vec<double> &out_x) -> bool
+{
+  return fugacity_from_moles(flagPhase, true, n, T, P, lnFugCoeff, DlnFugCoeffDT,
+    DlnFugCoeffDP, DlnFugCoeffDx, DlnFugCoeffDn, parameters, sigma_function_of_T,
+    SigmaComponents, kij_function_of_T, components, out_x, false) == nullptr;
 }
 
 auto calculate_pH(double &pH, double T, double P, const DVec &n, int HplusIdx, int WaterIdx,

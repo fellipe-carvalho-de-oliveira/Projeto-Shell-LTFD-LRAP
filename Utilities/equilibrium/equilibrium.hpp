@@ -633,6 +633,23 @@ auto calculate_fugCoeff_from_moles(
   kij_as_func_of_T kij_function_of_T,
   const Vec<String> &components) -> void;
 
+// Evaluate analytical mole derivatives with reusable composition and output buffers.
+auto try_calculate_fugCoeff_from_moles(
+  int flagPhase,
+  const Vec<double> &n,
+  double T,
+  double P,
+  Vec<double> &lnFugCoeff,
+  Vec<double> &DlnFugCoeffDT,
+  Vec<double> &DlnFugCoeffDP,
+  Vec<double> &DlnFugCoeffDx,
+  Vec<double> &DlnFugCoeffDn,
+  param &parameters,
+  pcsaft_par_as_func_of_T sigma_function_of_T,
+  const Vec<Pair<String, int>> &SigmaComponents,
+  kij_as_func_of_T kij_function_of_T,
+  const Vec<String> &components, Vec<double> &out_x) -> bool;
+
 auto calculate_pH(double &pH, double T, double P, const DVec &n, int HplusIdx, int WaterIdx,
   const DVec &infinite_dilution_ln_fugacities,
   param &parameters,

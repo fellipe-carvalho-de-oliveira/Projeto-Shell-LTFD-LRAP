@@ -1,0 +1,141 @@
+Release -O3. Filtro ctest -R 'water_co2|polish|gibbs|pabsch'. 41/41 CTests distintos aprovados em grupos.
+
+ctest --test-dir <BUILD> -j 2 -R '^gibbs' --output-on-failure
+Internal ctest changing into directory: <BUILD>
+Test project <BUILD>
+      Start 26: gibbs_k_no3_integrated
+      Start 27: gibbs_na_cl_integrated
+ 1/20 Test #26: gibbs_k_no3_integrated ...........   Passed   93.67 sec
+      Start 28: gibbs_k_cl_integrated
+ 2/20 Test #28: gibbs_k_cl_integrated ............   Passed  761.03 sec
+      Start 29: gibbs_mg_cl2_integrated
+ 3/20 Test #27: gibbs_na_cl_integrated ...........   Passed  868.39 sec
+      Start 30: gibbs_ca_cl2_integrated
+ 4/20 Test #29: gibbs_mg_cl2_integrated ..........   Passed   53.54 sec
+      Start 31: gibbs_na_no3_integrated
+ 5/20 Test #30: gibbs_ca_cl2_integrated ..........   Passed   89.17 sec
+      Start 32: gibbs_mg_no3_integrated
+ 6/20 Test #32: gibbs_mg_no3_integrated ..........   Passed  151.54 sec
+      Start 33: gibbs_na_hco3_integrated
+ 7/20 Test #31: gibbs_na_no3_integrated ..........   Passed  299.29 sec
+      Start 34: gibbs_polish_jacobian
+ 8/20 Test #34: gibbs_polish_jacobian ............   Passed    0.38 sec
+      Start 35: gibbs_total_derivatives
+ 9/20 Test #35: gibbs_total_derivatives ..........   Passed    0.18 sec
+      Start 39: gibbs_standard_tp_bundled
+10/20 Test #39: gibbs_standard_tp_bundled ........   Passed   13.09 sec
+      Start 40: gibbs_binary_bundled
+11/20 Test #40: gibbs_binary_bundled .............   Passed    3.43 sec
+      Start 41: gibbs_k_no3_historical
+12/20 Test #41: gibbs_k_no3_historical ...........   Passed   51.31 sec
+      Start 42: gibbs_na_cl_historical
+13/20 Test #42: gibbs_na_cl_historical ...........   Passed  547.65 sec
+      Start 43: gibbs_k_cl_historical
+14/20 Test #43: gibbs_k_cl_historical ............   Passed  386.97 sec
+      Start 44: gibbs_mg_cl2_historical
+15/20 Test #44: gibbs_mg_cl2_historical ..........   Passed   41.43 sec
+      Start 45: gibbs_ca_cl2_historical
+16/20 Test #33: gibbs_na_hco3_integrated .........   Passed  1161.14 sec
+      Start 46: gibbs_na_no3_historical
+17/20 Test #45: gibbs_ca_cl2_historical ..........   Passed   67.00 sec
+      Start 47: gibbs_mg_no3_historical
+18/20 Test #47: gibbs_mg_no3_historical ..........   Passed   92.53 sec
+      Start 48: gibbs_na_hco3_historical
+19/20 Test #46: gibbs_na_no3_historical ..........   Passed  174.39 sec
+20/20 Test #48: gibbs_na_hco3_historical .........   Passed  706.84 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Label Time Summary:
+investigation    = 5562.97 sec*proc (20 tests)
+
+Total Test time (real) = 3118.34 sec
+
+ctest --test-dir <BUILD> -j 2 -R '^pabsch' --output-on-failure
+Internal ctest changing into directory: <BUILD>
+Test project <BUILD>
+      Start 16: pabsch_water_co2_na_cl
+      Start 17: pabsch_water_co2_k_cl
+ 1/10 Test #17: pabsch_water_co2_k_cl ............   Passed   21.89 sec
+      Start 18: pabsch_water_co2_mg_cl2
+ 2/10 Test #18: pabsch_water_co2_mg_cl2 ..........   Passed    2.61 sec
+      Start 19: pabsch_water_co2_ca_cl2
+ 3/10 Test #16: pabsch_water_co2_na_cl ...........   Passed   26.40 sec
+      Start 20: pabsch_water_co2_na_no3
+ 4/10 Test #19: pabsch_water_co2_ca_cl2 ..........   Passed    3.87 sec
+      Start 21: pabsch_water_co2_k_no3
+ 5/10 Test #21: pabsch_water_co2_k_no3 ...........   Passed    2.13 sec
+      Start 22: pabsch_water_co2_mg_no3
+ 6/10 Test #22: pabsch_water_co2_mg_no3 ..........   Passed    6.17 sec
+      Start 23: pabsch_water_co2_na_hco3
+ 7/10 Test #20: pabsch_water_co2_na_no3 ..........   Passed   18.46 sec
+      Start 24: pabsch_co2_solubility
+ 8/10 Test #24: pabsch_co2_solubility ............   Passed   10.89 sec
+      Start 25: pabsch_water_co2
+ 9/10 Test #25: pabsch_water_co2 .................   Passed    3.48 sec
+10/10 Test #23: pabsch_water_co2_na_hco3 .........   Passed   34.07 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Label Time Summary:
+investigation    = 129.97 sec*proc (10 tests)
+
+Total Test time (real) =  70.75 sec
+
+ctest --test-dir <BUILD> -j 1 -R '^water_co2$' --output-on-failure
+Internal ctest changing into directory: <BUILD>
+Test project <BUILD>
+    Start 4: water_co2
+1/1 Test #4: water_co2 ........................   Passed  2152.44 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+regression    = 2152.44 sec*proc (1 test)
+
+Total Test time (real) = 2152.44 sec
+
+ctest --test-dir <BUILD> -j 2 -R '^(water_co2_NaHCO3(_minG)?|water_co2_minG|.*polish.*)$' --output-on-failure
+Internal ctest changing into directory: <BUILD>
+Test project <BUILD>
+    Start  7: water_co2_NaHCO3
+    Start 11: water_co2_minG
+1/7 Test  #7: water_co2_NaHCO3 ........................   Passed  537.14 sec
+    Start 12: reactive_gibbs_polish_jacobian
+2/7 Test #12: reactive_gibbs_polish_jacobian ..........   Passed   44.48 sec
+    Start 13: reactive_gibbs_polish_allocations
+3/7 Test #13: reactive_gibbs_polish_allocations .......   Passed    0.28 sec
+    Start 14: water_co2_NaHCO3_minG
+4/7 Test #11: water_co2_minG ..........................   Passed  867.31 sec
+    Start 15: water_co2_NaHCO3_minG_polish_jacobian
+5/7 Test #15: water_co2_NaHCO3_minG_polish_jacobian ...   Passed   31.82 sec
+    Start 34: gibbs_polish_jacobian
+6/7 Test #34: gibbs_polish_jacobian ...................   Passed    0.54 sec
+7/7 Test #14: water_co2_NaHCO3_minG ...................   Passed  491.79 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+investigation    = 1973.36 sec*proc (7 tests)
+
+Total Test time (real) = 1073.70 sec
+
+ctest --test-dir <BUILD> -j 1 -R '^water_co2_(NaCl|KCl|NaHCO3_expe_data|NaHCO3_reservoir)$' --output-on-failure
+Internal ctest changing into directory: <BUILD>
+Test project <BUILD>
+    Start  5: water_co2_NaCl
+1/4 Test  #5: water_co2_NaCl ...................   Passed  610.71 sec
+    Start  6: water_co2_KCl
+2/4 Test  #6: water_co2_KCl ....................   Passed  275.50 sec
+    Start  8: water_co2_NaHCO3_expe_data
+3/4 Test  #8: water_co2_NaHCO3_expe_data .......   Passed  850.80 sec
+    Start 10: water_co2_NaHCO3_reservoir
+4/4 Test #10: water_co2_NaHCO3_reservoir .......   Passed  261.99 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+investigation    = 1112.79 sec*proc (2 tests)
+regression       = 886.21 sec*proc (2 tests)
+
+Total Test time (real) = 1999.01 sec

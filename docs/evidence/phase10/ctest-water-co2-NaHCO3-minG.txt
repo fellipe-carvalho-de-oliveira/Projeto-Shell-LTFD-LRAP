@@ -1,0 +1,114 @@
+ctest --test-dir <BUILD> -j 2 -R 'water_co2|polish|gibbs|pabsch' --output-on-failure
+Internal ctest changing into directory: <BUILD>
+Test project <BUILD>
+      Start  4: water_co2
+      Start  5: water_co2_NaCl
+ 1/41 Test  #5: water_co2_NaCl ..........................   Passed  225.27 sec
+      Start  6: water_co2_KCl
+ 2/41 Test  #6: water_co2_KCl ...........................   Passed  110.17 sec
+      Start  7: water_co2_NaHCO3
+ 3/41 Test  #7: water_co2_NaHCO3 ........................   Passed  185.44 sec
+      Start  8: water_co2_NaHCO3_expe_data
+ 4/41 Test  #8: water_co2_NaHCO3_expe_data ..............   Passed  461.69 sec
+      Start 10: water_co2_NaHCO3_reservoir
+ 5/41 Test  #4: water_co2 ...............................   Passed  998.29 sec
+      Start 11: water_co2_minG
+ 6/41 Test #10: water_co2_NaHCO3_reservoir ..............   Passed  156.98 sec
+      Start 12: reactive_gibbs_polish_jacobian
+ 7/41 Test #12: reactive_gibbs_polish_jacobian ..........   Passed   15.72 sec
+      Start 13: reactive_gibbs_polish_allocations
+ 8/41 Test #13: reactive_gibbs_polish_allocations .......   Passed    0.09 sec
+      Start 14: water_co2_NaHCO3_minG
+ 9/41 Test #11: water_co2_minG ..........................   Passed  290.47 sec
+      Start 15: water_co2_NaHCO3_minG_polish_jacobian
+10/41 Test #15: water_co2_NaHCO3_minG_polish_jacobian ...   Passed   11.07 sec
+      Start 16: pabsch_water_co2_na_cl
+11/41 Test #16: pabsch_water_co2_na_cl ..................   Passed    6.71 sec
+      Start 17: pabsch_water_co2_k_cl
+12/41 Test #17: pabsch_water_co2_k_cl ...................   Passed    5.40 sec
+      Start 18: pabsch_water_co2_mg_cl2
+13/41 Test #18: pabsch_water_co2_mg_cl2 .................   Passed    0.66 sec
+      Start 19: pabsch_water_co2_ca_cl2
+14/41 Test #19: pabsch_water_co2_ca_cl2 .................   Passed    1.16 sec
+      Start 20: pabsch_water_co2_na_no3
+15/41 Test #20: pabsch_water_co2_na_no3 .................   Passed    5.38 sec
+      Start 21: pabsch_water_co2_k_no3
+16/41 Test #21: pabsch_water_co2_k_no3 ..................   Passed    0.58 sec
+      Start 22: pabsch_water_co2_mg_no3
+17/41 Test #22: pabsch_water_co2_mg_no3 .................   Passed    1.70 sec
+      Start 23: pabsch_water_co2_na_hco3
+18/41 Test #23: pabsch_water_co2_na_hco3 ................   Passed   11.61 sec
+      Start 24: pabsch_co2_solubility
+19/41 Test #24: pabsch_co2_solubility ...................   Passed    3.52 sec
+      Start 25: pabsch_water_co2
+20/41 Test #25: pabsch_water_co2 ........................   Passed    0.91 sec
+      Start 26: gibbs_k_no3_integrated
+21/41 Test #14: water_co2_NaHCO3_minG ...................   Passed  185.91 sec
+      Start 27: gibbs_na_cl_integrated
+22/41 Test #26: gibbs_k_no3_integrated ..................   Passed   31.90 sec
+      Start 28: gibbs_k_cl_integrated
+23/41 Test #28: gibbs_k_cl_integrated ...................   Passed  267.73 sec
+      Start 29: gibbs_mg_cl2_integrated
+24/41 Test #27: gibbs_na_cl_integrated ..................   Passed  309.39 sec
+      Start 30: gibbs_ca_cl2_integrated
+25/41 Test #29: gibbs_mg_cl2_integrated .................   Passed   27.40 sec
+      Start 31: gibbs_na_no3_integrated
+26/41 Test #30: gibbs_ca_cl2_integrated .................   Passed   44.97 sec
+      Start 32: gibbs_mg_no3_integrated
+27/41 Test #32: gibbs_mg_no3_integrated .................   Passed   81.30 sec
+      Start 33: gibbs_na_hco3_integrated
+28/41 Test #31: gibbs_na_no3_integrated .................   Passed  162.11 sec
+      Start 34: gibbs_polish_jacobian
+29/41 Test #34: gibbs_polish_jacobian ...................   Passed    0.21 sec
+      Start 35: gibbs_total_derivatives
+30/41 Test #35: gibbs_total_derivatives .................   Passed    0.11 sec
+      Start 39: gibbs_standard_tp_bundled
+31/41 Test #39: gibbs_standard_tp_bundled ...............   Passed    7.07 sec
+      Start 40: gibbs_binary_bundled
+32/41 Test #40: gibbs_binary_bundled ....................   Passed    1.93 sec
+      Start 41: gibbs_k_no3_historical
+33/41 Test #41: gibbs_k_no3_historical ..................   Passed   28.27 sec
+      Start 42: gibbs_na_cl_historical
+34/41 Test #42: gibbs_na_cl_historical ..................   Passed  300.95 sec
+      Start 43: gibbs_k_cl_historical
+35/41 Test #43: gibbs_k_cl_historical ...................   Passed  265.86 sec
+      Start 44: gibbs_mg_cl2_historical
+36/41 Test #44: gibbs_mg_cl2_historical .................   Passed   24.06 sec
+      Start 45: gibbs_ca_cl2_historical
+37/41 Test #33: gibbs_na_hco3_integrated ................   Passed  715.23 sec
+      Start 46: gibbs_na_no3_historical
+38/41 Test #45: gibbs_ca_cl2_historical .................   Passed   44.43 sec
+      Start 47: gibbs_mg_no3_historical
+39/41 Test #47: gibbs_mg_no3_historical .................   Passed   81.91 sec
+      Start 48: gibbs_na_hco3_historical
+40/41 Test #46: gibbs_na_no3_historical .................   Passed  161.38 sec
+41/41 Test #48: gibbs_na_hco3_historical ................   Passed  704.88 sec
+
+100% tests passed, 0 tests failed out of 41
+
+Label Time Summary:
+investigation    = 4606.07 sec*proc (38 tests)
+regression       = 1333.72 sec*proc (3 tests)
+
+Total Test time (real) = 3286.29 sec
+
+ctest --test-dir <BUILD> -j 2 -R 'water_co2_NaHCO3_minG|polish' --output-on-failure   # after the independent-review fixes
+Internal ctest changing into directory: <BUILD>
+Test project <BUILD>
+    Start 14: water_co2_NaHCO3_minG
+    Start 12: reactive_gibbs_polish_jacobian
+1/5 Test #12: reactive_gibbs_polish_jacobian ..........   Passed   15.75 sec
+    Start 15: water_co2_NaHCO3_minG_polish_jacobian
+2/5 Test #15: water_co2_NaHCO3_minG_polish_jacobian ...   Passed   11.94 sec
+    Start 34: gibbs_polish_jacobian
+3/5 Test #34: gibbs_polish_jacobian ...................   Passed    0.23 sec
+    Start 13: reactive_gibbs_polish_allocations
+4/5 Test #13: reactive_gibbs_polish_allocations .......   Passed    0.09 sec
+5/5 Test #14: water_co2_NaHCO3_minG ...................   Passed  185.57 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Label Time Summary:
+investigation    = 213.58 sec*proc (5 tests)
+
+Total Test time (real) = 185.58 sec

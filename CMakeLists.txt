@@ -243,6 +243,15 @@ if(BUILD_TESTING)
         TIMEOUT 3600 LABELS investigation
         ENVIRONMENT "CASE_START=0;CASE_COUNT=29;ENABLE_THERMO_DEBUG=0;Z_CO2_OVERALL=0.1")
 
+    # Exercise both the zero-sodium and positive-sodium analytic coordinate maps.
+    add_test(NAME water_co2_NaHCO3_minG_polish_jacobian COMMAND "${Python3_EXECUTABLE}"
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp" --
+        "$<TARGET_FILE:water_co2_NaHCO3_minG>")
+    set_tests_properties(water_co2_NaHCO3_minG_polish_jacobian PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
+        TIMEOUT 300 LABELS investigation
+        ENVIRONMENT "CASE_START=0;CASE_COUNT=2;CHECK_POLISH_JACOBIAN=1;ENABLE_THERMO_DEBUG=0;Z_CO2_OVERALL=0.1")
+
     # Register all published salted Pabsch flash cases with isolated runtime trees.
     function(add_pabsch_case name directory)
         add_executable(${name} "examples/pcsaft/cpp/electrolytes_pabsch_et_al/${directory}/main.cpp")

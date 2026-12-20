@@ -2777,18 +2777,30 @@ auto dispersion(double T, double rho,
       m2epsilon2sigma3TT += 6.*aux2/T/T;     
       //SummingVector5[5][idx] = m2epsilon2sigma3TT;
 
+      // Cancel the mole-fraction product analytically when either species is absent.
+      // This keeps first and second derivatives finite at the exact dilute limit.
+      auto divisor = x[i] * x[j];
+      auto derivative_weight = aux;
+      auto derivative_weight2 = aux2;
+      if (x[i] == 0.0 || x[j] == 0.0)
+      {
+        const auto sigma3 = sigma_ij[idx]*sigma_ij[idx]*sigma_ij[idx];
+        derivative_weight = m(i)*m(j)*epsilon_ij[idx]*sigma3/T;
+        derivative_weight2 = m(i)*m(j)*((epsilon_ij[idx]/T)*(epsilon_ij[idx]/T))*sigma3;
+        divisor = 1.0;
+      }
       auto idxm = -1;
       for (auto k = 0; k < ncomp; k++)
       {
         auto deltaik = 0.; auto deltajk = 0.;
         if (i==k) deltaik = 1.;
         if (j==k) deltajk = 1.;
-        auto aux3 = (deltaik*x[j]+x[i]*deltajk)/(x[i]*x[j]); 
+        auto aux3 = (deltaik*x[j]+x[i]*deltajk)/divisor;
         // 6 - Summing Analysis
-        m2epsilonsigma3Dxk[k] +=  aux*aux3; 
+        m2epsilonsigma3Dxk[k] += derivative_weight*aux3;
         //SummingVectork1[k][idx] = m2epsilonsigma3Dxk[k];
         // 7 - Summing Analysis
-        m2epsilon2sigma3Dxk[k] +=  aux2*aux3;  
+        m2epsilon2sigma3Dxk[k] += derivative_weight2*aux3;
         //SummingVectork2[k][idx] = m2epsilon2sigma3Dxk[k];
         for (auto mm = 0; mm < ncomp; mm++)
         {
@@ -2796,12 +2808,12 @@ auto dispersion(double T, double rho,
           auto deltaim = 0.; auto deltajm = 0.;
           if (i==mm) deltaim = 1.;
           if (j==mm) deltajm = 1.;
-          aux3 = (deltaik*deltajm+deltaim*deltajk)/(x[i]*x[j]);
+          aux3 = (deltaik*deltajm+deltaim*deltajk)/divisor;
           // 8 - Summing Analysis
-          m2epsilonsigma3D2xkxm(k,mm) +=  aux*aux3; 
+          m2epsilonsigma3D2xkxm(k,mm) += derivative_weight*aux3;
           //SummingVectorm1[idxm][idx] = m2epsilonsigma3D2xkxm(k,mm);
           // 9 - Summing Analysis
-          m2epsilon2sigma3D2xkxm(k,mm) +=  aux2*aux3;   
+          m2epsilon2sigma3D2xkxm(k,mm) += derivative_weight2*aux3;
           //SummingVectorm2[idxm][idx] = m2epsilon2sigma3D2xkxm(k,mm);                  
         }
       }          

@@ -6,10 +6,11 @@
   },
   "CMakeLists.txt": {
     "edits": [
-      "Register the reactive Gibbs polisher and investigation Jacobian and allocation tests."
+      "Register the reactive Gibbs polisher and investigation Jacobian and allocation tests.",
+      "Register the bicarbonate analytical polish Jacobian diagnostic."
     ],
     "original": "5af92ff3145e47f319d821a71be397e07408c6e70dc22caad1654afef429d942",
-    "transferred": "103132738ce99e362755838115601fe8aec5fcb1d733b22d9b9d016cf05a3f4a"
+    "transferred": "a0ba916a08d46cabe7ef3034f7648e49d044e71e283e08b70952fac384ea9bdd"
   },
   "PCSAFT/PCSAFT.hpp": {
     "edits": [
@@ -93,10 +94,12 @@
   "PCSAFT/pcsaft_association.cpp": {
     "edits": [
       "Reuse pre-sized ionic diameter conversion buffers during EOS evaluation for allocation-free Gibbs polishing.",
-      "Guard singular implicit pressure derivatives during density evaluation."
+      "Guard singular implicit pressure derivatives during density evaluation.",
+      "Evaluate the analytic dispersion composition derivatives at exactly zero mole fraction.",
+      "Retain the original fugacity derivative and limit the dispersion correction to exact zero fractions."
     ],
     "original": "b5e14ecaf38d6cbd96497248a48899188bdf583b1c4c0b719b315260a792acf0",
-    "transferred": "5969a708ef7a7ebb7cc66b370a3c97791871dad64a514192844aeaa410840560"
+    "transferred": "f372a8189cf33e150840512361151251f3a5bfb49e2c0b54cfa609180e48d82a"
   },
   "PCSAFT/pcsaft_association.hpp": {
     "edits": [],
@@ -130,20 +133,27 @@
   "PROJECT_STATE.md": {
     "edits": [
       "Record the current salt-free Gibbs cross-validation and reference regeneration.",
-      "recorded full ctest on HEAD (52/52) after Gibbs polish"
+      "recorded full ctest on HEAD (52/52) after Gibbs polish",
+      "Record the accepted bicarbonate minG cross-validation and resolve the residual limitation.",
+      "Record the 21 successful selected water CO2 and polishing CTests.",
+      "Record the 41 passing review CTests including all integrated and historical Gibbs series.",
+      "Record the bicarbonate minG checker binding, tamper tests and 41/41 CTest run."
     ],
     "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
-    "transferred": "8c5539b90364759603273878b84fe7b7b1747fce7139b79ca8b91570ab44216d"
+    "transferred": "4df7d00a699500654cd564b0f9b53fa6cc06a36d3ae31de694f581cc3f0f56b1"
   },
   "README.md": {
     "edits": [
       "Document reactive Gibbs polishing, input validation, feasible seeding, and the Jacobian diagnostic option.",
       "Document the selectable ionic model and unchanged default for each salt-free solver.",
       "Record same-model cross-validation and regenerated salt-free minG pH baseline.",
-      "recorded full ctest on HEAD (52/52) after Gibbs polish"
+      "recorded full ctest on HEAD (52/52) after Gibbs polish",
+      "Document the fixed-sodium Gibbs objective and analytical reactive polish.",
+      "Document roundoff-only optimizer recovery and the feed-based regression checks.",
+      "Document the summary-to-state binding and the bicarbonate minG tamper script."
     ],
     "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
-    "transferred": "e0a984bc347dda7180f854f624864ee49b2ca65cc9989971865165a83922d27b"
+    "transferred": "92b8578b322a440541801b6441bbe6521017f9b8ba7752fcb13ccb375fe3543a"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],
@@ -228,18 +238,20 @@
       "Recompute the phase mole total for chemical-potential derivatives and share density-root refinement with Gibbs polishing.",
       "Use the fixed feed basis for the binary Gibbs\u2013Duhem contraction to preserve the legacy SLSQP trajectory.",
       "Reserve root-dependent phase evaluation buffers and validate strict roots before implicit differentiation.",
-      "Apply the phase root diagnostics control during density bracketing."
+      "Apply the phase root diagnostics control during density bracketing.",
+      "Share the analytical mole derivative evaluation with allocation-free SLSQP phase buffers."
     ],
     "original": "1cc8ec59e750b63be5fec7fd089b032393a3a9ff38068b78d2018d884c78c15e",
-    "transferred": "6748579914a137d73304945b2175163454e5f5a6a81043b472fdf72552af2941"
+    "transferred": "c296b4835abf6768e363677d6c0ec40a1898d03126092354abd41ba8a7e84890"
   },
   "Utilities/equilibrium/equilibrium.hpp": {
     "edits": [
       "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)",
-      "Use the shared phase-root declarations without changing the Pabsch fugacity entry point."
+      "Use the shared phase-root declarations without changing the Pabsch fugacity entry point.",
+      "Expose the reusable analytical fugacity buffer entry point."
     ],
     "original": "098ced734d34a2bf01f9cdbc745c78ac3d6cf1b90a50ba3dc2290100b08a1933",
-    "transferred": "081564eec49aa4cfc9741d197759f65fcb77d988450cb778d1e4243eeaade481"
+    "transferred": "4be0ffde7d320f81446d3eb82666cfd8dad3ea2f65b071be445f1bfdb4e899d8"
   },
   "Utilities/equilibrium/flash_parameter_derivatives.cpp": {
     "edits": [],
@@ -276,17 +288,25 @@
       "Add the analytical feasible-coordinate reactive Gibbs Newton polisher, corrected Gibbs energy, per-balance acceptance and quiet density failures.",
       "Validate all EOS parameter dimensions and phase compositions, preserve converged states, and damp the trace seed within the original bounds.",
       "Compare the explicit Gibbs energy difference against the scaled tolerance.",
-      "require feed balances before accepting an already stationary state"
+      "require feed balances before accepting an already stationary state",
+      "Extend the feasible log-coordinate polisher to fixed Na and the complete nine-species Gibbs state.",
+      "Compare Gibbs at a feasible projection if the salted SLSQP state has balance roundoff.",
+      "Use separate salted result storage while preserving the original reactive Gibbs interface.",
+      "Comment the salted projection rejection blocks and shared coordinate directions.",
+      "Name the salted convergence tolerance."
     ],
     "original": null,
-    "transferred": "0acf5470fc22804984ae43962cd47e75c398504575ce2750f52a527466811051"
+    "transferred": "5bdb4bd2967619c16832a97fc871fee7f5d9580d244ec3265b1523d40224c4b0"
   },
   "Utilities/equilibrium/reactive_gibbs_polish.hpp": {
     "edits": [
-      "Add the carbonate polisher interface, diagnostic state, and rejected phase evaluation count."
+      "Add the carbonate polisher interface, diagnostic state, and rejected phase evaluation count.",
+      "Expose the bicarbonate problem and result types while preserving salt-free calls.",
+      "Record the Gibbs comparison state on the feasible feed.",
+      "Keep the original public aggregate layouts and give the salted variant its own entry points."
     ],
     "original": null,
-    "transferred": "c70c1492e40fe65ff23b317f9b66bcd5b852bbb0e0ec240cdfb9e32972c7fc4a"
+    "transferred": "4b9cdeb74cf154d86dc064601e0335763126379e9fbd920283ed31eeb16a8772"
   },
   "Utilities/odrpack/d_lpkbls.f": {
     "edits": [],
@@ -598,10 +618,15 @@
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp": {
     "edits": [
-      "restore ftol_abs=1e-12 and, after an SLSQP roundoff-limited stop at a feasible point, restart SLSQP from that point with ftol_rel=1e-12 (same algorithm, bounds, constraints); accepted only on success status, feasibility and non-increasing G; removes nlopt_status -4 (finalization plan phase 2.3, revised 2026-12-05)"
+      "restore ftol_abs=1e-12 and, after an SLSQP roundoff-limited stop at a feasible point, restart SLSQP from that point with ftol_rel=1e-12 (same algorithm, bounds, constraints); accepted only on success status, feasibility and non-increasing G; removes nlopt_status -4 (finalization plan phase 2.3, revised 2026-12-05)",
+      "Include sodium in Gibbs, fix sodium by bounds, and accept the analytical post-SLSQP polish.",
+      "Report the raw and feasible SLSQP energy states alongside the accepted state.",
+      "Reuse phase buffers in SLSQP callbacks and restrict recovery to roundoff-limited stops.",
+      "Comment the Jacobian-diagnostic early returns.",
+      "Comment the phase-total and solvent-mass checks in the activity routines."
     ],
     "original": "5ab41ac0d942e5322031574a7201f6cf7c31bec9c63efb94a86d4fb2f0aca48f",
-    "transferred": "e1a212df464aafda6ac237f15f7c02a30bb2730e6fb4343f9fe2733ad4f5135f"
+    "transferred": "f27b476fff0ce48530d8b6c02c17a47663533a005cbcda3dedf3951c8f08379d"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/WaterCo2Equilibrium.json": {
     "edits": [],
@@ -842,12 +867,33 @@
     "original": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6",
     "transferred": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6"
   },
-  "tests/check_water_co2_minG_polish.py": {
+  "tests/check_water_co2.py": {
     "edits": [
-      "Independently verify mole balances and check the reported Gibbs energy change."
+      "Require independent bicarbonate polish acceptance and retain the raw optimizer status.",
+      "Reject nonpositive optimizer statuses except for independently verified roundoff recovery."
     ],
     "original": null,
-    "transferred": "8363fa81839386adbe3e61605ee8e23fc25a3349e6d46d57909551c37c4c3f45"
+    "transferred": "e22e814544f96a3b18f44c1ebcd57df79d6fd2f45e860107fcc612698daa80bd"
+  },
+  "tests/check_water_co2_NaHCO3_minG_tamper.py": {
+    "edits": [
+      "Add adversarial report mutations that the bicarbonate minG checker and regeneration gate must reject.",
+      "Add energy-reference and copied-reference G/RT mutations."
+    ],
+    "original": null,
+    "transferred": "864383a9a27bc49ad86545799249a17092cd02c892e1bc54071072b773253450"
+  },
+  "tests/check_water_co2_minG_polish.py": {
+    "edits": [
+      "Independently verify mole balances and check the reported Gibbs energy change.",
+      "Independently verify the nine-species equilibrium, energy, roots and Na/charge conservation.",
+      "Require feasible energy-reference and final states with unchanged independent amounts.",
+      "Derive feed totals and mole bounds from the original CTest input.",
+      "Bind the salted summary amounts, fractions, molalities, pH and Gibbs energy to the reported polished state.",
+      "Bind every salted G/RT to its raw objective and the energy reference to the SLSQP state."
+    ],
+    "original": null,
+    "transferred": "fe1bb169ba36310f408ab90915eaf9a69b3f35ac9157cede58bfd1c7ce581a4c"
   },
   "tests/fixtures/gibbs/ca_cl2/molFracEquilibrium.dat": {
     "edits": [],
@@ -1020,10 +1066,13 @@
   },
   "tests/references/water_co2_NaHCO3_minG.current.json": {
     "edits": [
-      "reference refreshed to the local post-retry output as a non-regression baseline (finalization plan phase 2.3, 2026-12-05; previous reference in Git history)"
+      "reference refreshed to the local post-retry output as a non-regression baseline (finalization plan phase 2.3, 2026-12-05; previous reference in Git history)",
+      "Regenerate from all 29 polished points after same-model Newton cross-validation; preserve legacy_metrics and tolerances.",
+      "Record the reviewed 29-point report hash and keep the legacy report metadata.",
+      "Record base commit b64a33f, which exists in the repository history."
     ],
     "original": "90ea9c48fffbf7331db3f88fc7415272c501710c361c251f22e42aac93c3fd8a",
-    "transferred": "bbe412e302f6786371cd681772899859ea7b57ddc012b7f01085f9a15a0f21ce"
+    "transferred": "4d0b157e842233448ebc2fa9ab103edf093b17b4b0c26a43cf81196042d2d122"
   },
   "tests/references/water_co2_minG.current.json": {
     "edits": [
@@ -1031,6 +1080,17 @@
     ],
     "original": "7df6538d53697da995b38e6e5e0881074cc970eb1fe233a03c73802f34df4b02",
     "transferred": "1151dd7622b59d9e39e000b634963d503bc635420b5812a08d8e1c83b1ce0345"
+  },
+  "tests/regenerate_water_co2_NaHCO3_minG.py": {
+    "edits": [
+      "Validate the same-model bicarbonate results before regenerating the reference.",
+      "Verify ionic models, analytical Newton mode and compare the published molality conditions.",
+      "Refresh current report provenance and retain the legacy report metadata.",
+      "Refuse regeneration when a saved Gibbs objective differs from R*T*G/RT_raw of the polished state.",
+      "Refuse to record a base commit outside the repository history."
+    ],
+    "original": null,
+    "transferred": "c253dd9349e91b613c82e55ce0a2eb43caff9dc6b78a62046d8eb456e2d47596"
   },
   "tests/regenerate_water_co2_minG.py": {
     "edits": [

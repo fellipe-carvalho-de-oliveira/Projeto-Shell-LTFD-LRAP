@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from check_diagnostic import normalized_hash
+from check_water_co2_minG_polish import check_salted_case
 
 # Salt concentrations follow the verified local report and published input order.
 CASE_CONFIG = {
@@ -126,10 +127,22 @@ def parse_report(report, case_name):
             metrics[key] = float(matches[0])
             if not math.isfinite(metrics[key]):
                 raise ValueError(f"case {case}: non-finite {key}")
-        # A negative optimizer status is not a successful termination even if
-        # the legacy report prints "Convergencia: Sim".
-        if salted_gibbs and metrics["nlopt_status"] <= 0:
-            quality_errors.append(f"case {case}: non-success NLopt status {metrics['nlopt_status']:.0f}")
+        # Check physical acceptance against the configured feed and allow only roundoff recovery.
+        if salted_gibbs:
+            index = int(case) - 1
+            if not 0 <= index < len(molalities):
+                raise ValueError(f"case {case}: no configured feed")
+            try:
+                check_salted_case(block, molalities[index])
+            except ValueError as error:
+                quality_errors.append(f"case {case}: {error}")
+            # Cross-check the optimizer's raw code against the final summary.
+            raw_status = re.findall(r"^\[REACTIVE_POLISH\] nlopt_status=(-?\d+) ", block, re.M)
+            status = metrics["nlopt_status"]
+            if len(raw_status) != 1 or int(raw_status[0]) != status:
+                quality_errors.append(f"case {case}: inconsistent NLopt status")
+            if status <= 0 and status != -4:
+                quality_errors.append(f"case {case}: non-success NLopt status {status:.0f}")
         cases[case] = metrics
     if salted_gibbs:
         print("Reference field norm_equations denotes the Gibbs objective, not a norm.")
@@ -154,6 +167,9 @@ def compare(report, reference, case_name):
             remote = actual[case][key]
             diff = abs(value - remote)
             maximum[key] = max(maximum[key], diff)
+            # A verified roundoff recovery may have a different code from the saved run.
+            if key == "nlopt_status" and case_name == "water_co2_NaHCO3_minG" and remote == -4:
+                continue
             scaled = diff / max(abs(value), abs(remote), 1.0)
             if not (diff <= reference["tolerances"]["abs"] or scaled <= reference["tolerances"]["rel"]):
                 errors.append(f"case {case}: {key}: PC={value!r}, GitHub={remote!r}")

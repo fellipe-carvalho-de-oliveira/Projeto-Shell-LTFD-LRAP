@@ -2,6 +2,7 @@
 #include "../../../../../databases/pcsaft/reading.hpp"
 #include "../../../../../Utilities/equilibrium/equilibrium.hpp"
 #include "../../../../../Utilities/equilibrium/reaction.hpp"
+#include "../../../../../Utilities/equilibrium/reactive_gibbs_polish.hpp"
 
 /* Falta  implementar:
  - resolver sistema de equações lineares para equilíbrio químico e de fases dos artigos duan2008 
@@ -1495,12 +1496,25 @@ static void run_robustness_tests(std::ostream& os,
     os << "===========================================================================================\n\n";
 }
 
+// Reserve the phase mole, activity and fugacity buffers before SLSQP starts.
+struct SaltActivityWorkspace
+{
+  // Square buffers store row-major analytical composition and mole derivatives.
+  explicit SaltActivityWorkspace(std::size_t size)
+    : moles(size), activity(size), activity_dn(size * size), x(size), lnphi(size),
+      dt(size), dp(size), dx(size * size), dn(size * size) {}
+
+  Vec<double> moles, activity, activity_dn, x, lnphi, dt, dp, dx, dn;
+};
+
 // Contexto de dados compartilhado entre a função objetivo de Gibbs e as restrições do NLopt.
 struct MinGSaltConstraintData;
 
 struct MinGSaltData
 {
-  explicit MinGSaltData(std::ostream& os = std::cout) : out_file(os) {}
+  // Allocate separate phase buffers so evaluations can alternate liquid and vapor.
+  MinGSaltData(std::size_t liquid_count, std::size_t vapor_count, std::ostream& os)
+    : out_file(os), liquid(liquid_count), vapor(vapor_count) {}
 
   double T{298.15};
   double P{1.e5};
@@ -1528,6 +1542,7 @@ struct MinGSaltData
   int print_interval{};
   String algo_name;
   MinGSaltConstraintData* constraint_data{nullptr};
+  SaltActivityWorkspace liquid, vapor;
 };
 
 // Estrutura compacta para armazenar os totais-alvo e as restrições lineares ativas.
@@ -1568,45 +1583,35 @@ static void xH2O_ge_50pct_full_salt(unsigned m, double* result, unsigned n,
 }
 
 // Atividades da fase vapor em base de fugacidade com derivadas em relação aos mols.
-static void compute_vapor_activities_salt(
-  Vec<double>& activities,
-  Vec<double>& DactivitiesDn,
+static auto compute_vapor_activities_salt(
+  SaltActivityWorkspace& out_phase,
   const Vec<String>& components,
-  const Vec<double>& n_vap,
   double Pref,
   double T,
   double P,
   param& parameters_Vap,
   pcsaft_par_as_func_of_T sigma_function_of_T,
   const Vec<Pair<String, int>>& SigmaComponents_Vap,
-  kij_as_func_of_T kij_function_of_T)
+  kij_as_func_of_T kij_function_of_T) -> bool
 {
+  // Reuse the composition and all analytical derivative arrays across trial points.
+  const auto& n_vap = out_phase.moles;
   const auto ncomp_vap = static_cast<int>(n_vap.size());
-  activities.assign(ncomp_vap, 0.0);
-  DactivitiesDn.assign(ncomp_vap * ncomp_vap, 0.0);
+  auto& activities = out_phase.activity;
+  auto& DactivitiesDn = out_phase.activity_dn;
+  auto& x = out_phase.x;
+  const auto& ln_fug_coeff = out_phase.lnphi;
+  const auto& DlnFugCoeffDn = out_phase.dn;
+  if (!try_calculate_fugCoeff_from_moles(1, n_vap, T, P, out_phase.lnphi,
+    out_phase.dt, out_phase.dp, out_phase.dx, out_phase.dn, parameters_Vap, sigma_function_of_T,
+    SigmaComponents_Vap, kij_function_of_T, components, x)) return false;
 
-  Vec<double> x(ncomp_vap, 0.0);
-  Vec<double> ln_fug_coeff(ncomp_vap, 0.0), dummy_dt(ncomp_vap, 0.0), dummy_dp(ncomp_vap, 0.0);
-  Vec<double> dummy_dx(ncomp_vap * ncomp_vap, 0.0), DlnFugCoeffDn(ncomp_vap * ncomp_vap, 0.0);
-
-  const auto flagPhase = 1;
-  const auto calculate_derivatives = true;
-  calculate_fugCoeff_from_moles(flagPhase, calculate_derivatives, n_vap, T, P, ln_fug_coeff,
-    dummy_dt, dummy_dp, dummy_dx, DlnFugCoeffDn, parameters_Vap, sigma_function_of_T,
-    SigmaComponents_Vap, kij_function_of_T, components);
-
-  auto n_tot = 0.0;
-  for (double ni : n_vap) n_tot += ni;
-  if (!(n_tot > 0.0))
-  {
-    throw std::runtime_error("Total de moles na fase vapor nao pode ser nulo.");
-  }
-
+  // The EOS call accepted a positive phase total, so its reciprocal scales dx/dn below.
+  const double n_tot = std::accumulate(n_vap.begin(), n_vap.end(), 0.0);
   const auto inv_n_tot = 1.0 / n_tot;
   const auto pressure_ratio = P / Pref;
   for (auto i = 0; i < ncomp_vap; ++i)
   {
-    x[i] = n_vap[i] * inv_n_tot;
     activities[i] = std::exp(ln_fug_coeff[i]) * x[i] * pressure_ratio;
 
     for (auto j = 0; j < ncomp_vap; ++j)
@@ -1617,14 +1622,13 @@ static void compute_vapor_activities_salt(
       DactivitiesDn[j + i * ncomp_vap] = activities[i] * dln_activity_dn;
     }
   }
+  return true;
 }
 
 // Atividades líquidas em base mista: água por referência pura e solutos por molalidade.
 static auto compute_liquid_activities_salt(
-  Vec<double>& activities,
-  Vec<double>& DactivitiesDn,
+  SaltActivityWorkspace& out_phase,
   const Vec<String>& components_Liq,
-  const Vec<double>& n_liq,
   double lnphi_pure_water,
   const Vec<double>& infinite_dilution_ln_fugacity,
   int water_index,
@@ -1633,35 +1637,29 @@ static auto compute_liquid_activities_salt(
   param& parameters_Liq,
   pcsaft_par_as_func_of_T sigma_function_of_T,
   const Vec<Pair<String, int>>& SigmaComponents_Liq,
-  kij_as_func_of_T kij_function_of_T) -> void
+  kij_as_func_of_T kij_function_of_T) -> bool
 {
-  (void)T;
-  (void)P;
-
+  // Reuse the composition and all analytical derivative arrays across trial points.
+  const auto& n_liq = out_phase.moles;
   const auto ncomp_liq = static_cast<int>(n_liq.size());
-  activities.assign(ncomp_liq, 1.0);
-  DactivitiesDn.assign(ncomp_liq * ncomp_liq, 0.0);
+  auto& activities = out_phase.activity;
+  auto& DactivitiesDn = out_phase.activity_dn;
+  auto& x = out_phase.x;
+  const auto& ln_fug_coeff = out_phase.lnphi;
+  const auto& DlnFugCoeffDn = out_phase.dn;
+  if (!try_calculate_fugCoeff_from_moles(0, n_liq, T, P, out_phase.lnphi,
+    out_phase.dt, out_phase.dp, out_phase.dx, out_phase.dn, parameters_Liq, sigma_function_of_T,
+    SigmaComponents_Liq, kij_function_of_T, components_Liq, x)) return false;
 
-  Vec<double> x(ncomp_liq, 0.0);
-  Vec<double> ln_fug_coeff(ncomp_liq, 0.0), dummy_dt(ncomp_liq, 0.0), dummy_dp(ncomp_liq, 0.0);
-  Vec<double> dummy_dx(ncomp_liq * ncomp_liq, 0.0), DlnFugCoeffDn(ncomp_liq * ncomp_liq, 0.0);
-
-  const auto flagPhase = 0;
-  const auto calculate_derivatives = true;
-  calculate_fugCoeff_from_moles(flagPhase, calculate_derivatives, n_liq, T, P,
-    ln_fug_coeff, dummy_dt, dummy_dp, dummy_dx, DlnFugCoeffDn,
-    parameters_Liq, sigma_function_of_T, SigmaComponents_Liq, kij_function_of_T, components_Liq);
-
-  auto n_total = 0.0;
-  for (const auto& ni : n_liq) n_total += ni;
-  if (!(n_total > 0.0))
-  {
-    throw std::runtime_error("Total de moles na fase liquida nao pode ser nulo.");
-  }
-
+  // Recompute the liquid fractions from the same phase total used in the derivatives.
+  const double n_total = std::accumulate(n_liq.begin(), n_liq.end(), 0.0);
   for (auto i = 0; i < ncomp_liq; ++i) x[i] = n_liq[i] / n_total;
   const auto inv_n_total = 1.0 / n_total;
   constexpr double water_molar_mass = 0.01801528;
+  // Molalities need positive solvent mass; report failure so the objective returns its penalty.
+  const auto water_mass_kg = n_liq[water_index] * water_molar_mass;
+  if (!(water_mass_kg > 0.0)) return false;
+  const auto safe_x_water = std::max(x[water_index], 1e-30);
 
   for (auto i = 0; i < ncomp_liq; ++i)
   {
@@ -1674,13 +1672,7 @@ static auto compute_liquid_activities_salt(
     else
     {
       const auto lnphi_ref = infinite_dilution_ln_fugacity[i];
-      const auto water_mass_kg = n_liq[water_index] * water_molar_mass;
-      if (!(water_mass_kg > 0.0))
-      {
-        throw std::runtime_error("Massa de agua nao positiva ao calcular molalidades.");
-      }
       molality = n_liq[i] / water_mass_kg;
-      const auto safe_x_water = std::max(x[water_index], 1e-30);
       const auto ln_gamma = (ln_fug_coeff[i] - lnphi_ref) + std::log(safe_x_water);
       activities[i] = std::exp(ln_gamma) * molality;
     }
@@ -1696,12 +1688,10 @@ static auto compute_liquid_activities_salt(
       }
       else
       {
-        const auto safe_x_water = std::max(x[water_index], 1e-30);
         const auto dx_water_dnj = ((j == water_index ? 1.0 : 0.0) - x[water_index]) * inv_n_total;
         dln_activity_dn += dx_water_dnj / safe_x_water;
 
-        const auto denom = n_liq[water_index] * water_molar_mass;
-        const auto dmolality_dnj = ((j == i ? 1.0 : 0.0) / denom)
+        const auto dmolality_dnj = ((j == i ? 1.0 : 0.0) / water_mass_kg)
           - (n_liq[i] / (water_molar_mass * n_liq[water_index] * n_liq[water_index]))
           * (j == water_index ? 1.0 : 0.0);
         const auto dln_molality_dn = molality > 0.0 ? dmolality_dnj / molality : 0.0;
@@ -1710,6 +1700,7 @@ static auto compute_liquid_activities_salt(
       DactivitiesDn[j + i * ncomp_liq] = activities[i] * dln_activity_dn;
     }
   }
+  return true;
 }
 
 // Restrições lineares do problema: balanços elementares, eletroneutralidade e Na fixo.
@@ -1721,7 +1712,9 @@ static void balance_and_charge_constraints_salt(unsigned m, double* result, unsi
   const auto ncomp_liq = cdata->ctx->species_liq->size();
   const auto ncomp_vap = cdata->ctx->species_vap->size();
 
-  Vec<double> n_liq(ncomp_liq, 0.0), n_vap(ncomp_vap, 0.0);
+  // NLopt invokes the callbacks serially, so both can reuse these mole buffers.
+  auto& n_liq = cdata->ctx->liquid.moles;
+  auto& n_vap = cdata->ctx->vapor.moles;
   for (std::size_t i = 0; i < ncomp_liq; ++i) n_liq[i] = x[i];
   for (std::size_t i = 0; i < ncomp_vap; ++i) n_vap[i] = x[ncomp_liq + i];
 
@@ -1783,7 +1776,9 @@ static double gibbs_objective_Ions_salt(const Vec<double>& var, Vec<double>& gra
   const auto ncomp_liq = ctx->species_liq->size();
   const auto ncomp_vap = ctx->species_vap->size();
 
-  Vec<double> n_liq(ncomp_liq, 0.0), n_vap(ncomp_vap, 0.0);
+  // Split the trial amounts into the preallocated phase buffers.
+  auto& n_liq = ctx->liquid.moles;
+  auto& n_vap = ctx->vapor.moles;
   for (std::size_t i = 0; i < ncomp_liq; ++i) n_liq[i] = var[i];
   for (std::size_t i = 0; i < ncomp_vap; ++i) n_vap[i] = var[ncomp_liq + i];
 
@@ -1794,15 +1789,21 @@ static double gibbs_objective_Ions_salt(const Vec<double>& var, Vec<double>& gra
   for (double ni : n_liq) if (ni < -1e-16 || !std::isfinite(ni)) return 1e50;
   for (double ni : n_vap) if (ni < -1e-16 || !std::isfinite(ni)) return 1e50;
 
-  Vec<double> activities_liq(ncomp_liq, 0.0), Dactivities_liq(ncomp_liq * ncomp_liq, 0.0);
-  compute_liquid_activities_salt(activities_liq, Dactivities_liq, *ctx->species_liq, n_liq,
-    ctx->lnphi_pure_water, ctx->infinite_dilution_ln_fugacities, ctx->water_index, ctx->T, ctx->P,
-    *ctx->parameters_Liq, ctx->sigma_function_of_T, *ctx->SigmaComponents_Liq, ctx->kij_function_of_T);
-
-  Vec<double> activities_vap(ncomp_vap, 0.0), Dactivities_vap(ncomp_vap * ncomp_vap, 0.0);
-  compute_vapor_activities_salt(activities_vap, Dactivities_vap, *ctx->species_vap, n_vap,
-    ctx->Pref, ctx->T, ctx->P, *ctx->parameters_Vap, ctx->sigma_function_of_T,
-    *ctx->SigmaComponents_Vap, ctx->kij_function_of_T);
+  // Return a finite penalty for a failed EOS trial without throwing or allocating.
+  if (!compute_liquid_activities_salt(ctx->liquid, *ctx->species_liq,
+      ctx->lnphi_pure_water, ctx->infinite_dilution_ln_fugacities, ctx->water_index, ctx->T, ctx->P,
+      *ctx->parameters_Liq, ctx->sigma_function_of_T, *ctx->SigmaComponents_Liq, ctx->kij_function_of_T) ||
+      !compute_vapor_activities_salt(ctx->vapor, *ctx->species_vap,
+      ctx->Pref, ctx->T, ctx->P, *ctx->parameters_Vap, ctx->sigma_function_of_T,
+      *ctx->SigmaComponents_Vap, ctx->kij_function_of_T))
+  {
+    std::fill(grad.begin(), grad.end(), 0.0);
+    return 1e50;
+  }
+  const auto& activities_liq = ctx->liquid.activity;
+  const auto& Dactivities_liq = ctx->liquid.activity_dn;
+  const auto& activities_vap = ctx->vapor.activity;
+  const auto& Dactivities_vap = ctx->vapor.activity_dn;
 
   auto G = 0.0;
   const auto& muL = *ctx->mu_std_liq;
@@ -1812,9 +1813,7 @@ static double gibbs_objective_Ions_salt(const Vec<double>& var, Vec<double>& gra
 
   for (std::size_t i = 0; i < ncomp_liq; ++i)
   {
-    // O Na+ permanece como espécie espectadora fixa e afeta o equilíbrio apenas
-    // via coeficientes de atividade das espécies reativas.
-    if (static_cast<int>(i) == ctx->sodium_index) continue;
+    // Na+ has a fixed amount, but its chemical potential varies with composition.
     const auto mu = muL[i] + RT * std::log(std::max(activities_liq[i], a_floor));
     G += n_liq[i] * mu;
   }
@@ -1826,24 +1825,19 @@ static double gibbs_objective_Ions_salt(const Vec<double>& var, Vec<double>& gra
 
   if (!grad.empty())
   {
-    grad.assign(var.size(), 0.0);
     for (std::size_t j = 0; j < ncomp_liq; ++j)
     {
       const auto a_j = std::max(activities_liq[j], a_floor);
-      auto dG_dnj = 0.0;
-      if (static_cast<int>(j) != ctx->sodium_index)
-      {
-        dG_dnj = muL[j] + RT * std::log(a_j);
-      }
+      // Differentiate the complete Gibbs objective, including the spectator ion.
+      auto dG_dnj = muL[j] + RT * std::log(a_j);
       for (std::size_t i = 0; i < ncomp_liq; ++i)
       {
-        if (static_cast<int>(i) == ctx->sodium_index) continue;
         const auto a_i_raw = activities_liq[i];
         const auto a_i = std::max(a_i_raw, a_floor);
         const auto mask = (a_i_raw > a_floor) ? 1.0 : 0.0;
         dG_dnj += n_liq[i] * (RT * mask * Dactivities_liq[i * ncomp_liq + j] / a_i);
       }
-      grad[j] = dG_dnj;
+      grad[j] = dG_dnj / RT;
     }
     for (std::size_t j = 0; j < ncomp_vap; ++j)
     {
@@ -1856,47 +1850,12 @@ static double gibbs_objective_Ions_salt(const Vec<double>& var, Vec<double>& gra
         const auto mask = (a_i_raw > a_floor) ? 1.0 : 0.0;
         dG_dnj += n_vap[i] * (RT * mask * Dactivities_vap[i * ncomp_vap + j] / a_i);
       }
-      grad[ncomp_liq + j] = dG_dnj;
+      grad[ncomp_liq + j] = dG_dnj / RT;
     }
   }
 
-  return G;
-}
-
-// Seleção estável de restrições linearmente independentes para o sistema de igualdade.
-static auto select_independent_rows_salt(const std::vector<Vec<double>>& rows,
-  double tol = 1e-12) -> std::vector<int>
-{
-  std::vector<int> independent;
-  std::vector<Vec<double>> basis_rows;
-  std::vector<std::size_t> pivot_cols;
-
-  for (std::size_t i = 0; i < rows.size(); ++i)
-  {
-    auto r = rows[i];
-    for (std::size_t b = 0; b < basis_rows.size(); ++b)
-    {
-      const auto pivot_col = pivot_cols[b];
-      if (std::abs(r[pivot_col]) > tol)
-      {
-        const auto factor = r[pivot_col] / basis_rows[b][pivot_col];
-        for (std::size_t c = pivot_col; c < r.size(); ++c) r[c] -= factor * basis_rows[b][c];
-      }
-    }
-
-    const auto pivot_it = std::find_if(r.begin(), r.end(), [&](double v) { return std::abs(v) > tol; });
-    if (pivot_it == r.end()) continue;
-
-    const auto pivot_col = static_cast<std::size_t>(std::distance(r.begin(), pivot_it));
-    const auto pivot_val = *pivot_it;
-    for (std::size_t c = pivot_col; c < r.size(); ++c) r[c] /= pivot_val;
-
-    independent.push_back(static_cast<int>(i));
-    basis_rows.push_back(std::move(r));
-    pivot_cols.push_back(pivot_col);
-  }
-
-  return independent;
+  // Scale the objective and its gradient consistently for SLSQP.
+  return G / RT;
 }
 
 // Driver do NLopt para resolver o equilíbrio químico e de fases por minimização de Gibbs.
@@ -1919,7 +1878,6 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
   Vec<double>& n_liq,
   Vec<double>& n_vap,
   const CarbonateElementTotals& totals_target_system,
-  const std::vector<int>& active_balance_rows,
   double sodium_target,
   param& parameters_Liq,
   param& parameters_Vap,
@@ -1936,7 +1894,8 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
   int sodium_index,
   MinGSolverDiagnostics& diagnostics,
   std::ostream& os,
-  const String& out_filename) -> PhaseChemicalEquilibriumResult
+  const String& out_filename,
+  const Vec<Vec<double>>& stoich_matrix_solver_order, bool check_polish_jacobian) -> PhaseChemicalEquilibriumResult
 {
   PhaseChemicalEquilibriumResult res{};
 
@@ -2019,7 +1978,7 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
     - R * T * (infinite_dilution_ln_fugacity[static_cast<std::size_t>(co2_index)] + lnP_over_Pref + std::log(M_w));
 
   // Monta o contexto da minimização com os mesmos modelos de atividade/fugacidade do caso base.
-  MinGSaltData ctx{os};
+  MinGSaltData ctx{n_liq.size(), n_vap.size(), os};
   ctx.T = T;
   ctx.P = P;
   ctx.Pref = Pref;
@@ -2048,7 +2007,8 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
   MinGSaltConstraintData cdata;
   cdata.ctx = &ctx;
   cdata.totals_target = totals_target_system;
-  cdata.active_balance_rows = active_balance_rows;
+  // With Na fixed by bounds, C, H and charge form the independent equality system.
+  cdata.active_balance_rows = {0, 1, 3};
   cdata.sodium_target = sodium_target;
   ctx.constraint_data = &cdata;
 
@@ -2070,7 +2030,8 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
   ub[3] = safe(std::min(Htot, Otot));
   ub[4] = safe(std::min({Ctot, Htot, Otot / 3.0}));
   ub[5] = safe(std::min(Ctot, Otot / 3.0));
-  ub[6] = safe(sodium_target * 1.001 + 1e-12);
+  // Fix the spectator by bounds; C, H and charge imply O for this feed.
+  lb[6] = ub[6] = sodium_target;
   ub[offset_vap + 0] = safe(std::min(Htot / 2.0, Otot));
   ub[offset_vap + 1] = safe(std::min(Ctot, Otot / 2.0));
 
@@ -2089,12 +2050,34 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
     var[i] = std::clamp(var[i], lb[i], ub[i]);
   }
 
+  // Share the full nine-species feed, original bounds and standard states with Newton.
+  SaltedReactiveMoles lower{}, upper{}, initial{};
+  std::copy(lb.begin(), lb.end(), lower.begin());
+  std::copy(ub.begin(), ub.end(), upper.begin());
+  std::copy(var.begin(), var.end(), initial.begin());
+  const SaltedReactiveGibbsProblem polish_problem{T, P, {Ctot, Htot, Otot},
+    {parameters_Liq, SigmaComponents_Liq, components_Liq},
+    {parameters_Vap, SigmaComponents_Vap, components_Vap},
+    stoich_matrix_solver_order, lnK, mu_std_liq, mu_std_vap,
+    infinite_dilution_ln_fugacity, lnphi_pure_water, Pref, lower, upper,
+    sigma_function_of_T, kij_function_of_T, sodium_target};
+
+  // Check the analytic Jacobian at a feasible initial state in diagnostic mode.
+  if (check_polish_jacobian)
+  {
+    const double error = check_salted_reactive_gibbs_jacobian(polish_problem, initial);
+    os << "[POLISH_JACOBIAN] scaled_max_error=" << std::scientific << std::setprecision(16) << error << "\n";
+    res.converged = error <= 5.e-6;
+    return res;
+  }
+
   // Configura o SLSQP com gradientes analíticos e restrições lineares explícitas.
   nlopt::opt opt(nlopt::LD_SLSQP, nvar);
   diagnostics.algorithm_name = opt.get_algorithm_name();
   opt.set_lower_bounds(lb);
   opt.set_upper_bounds(ub);
   opt.set_min_objective(gibbs_objective_Ions_salt, &ctx);
+  // The objective is now dimensionless, so this tolerance resolves feasible energy changes.
   opt.set_ftol_abs(1e-12);
   opt.set_xtol_abs(1e-12);
   opt.set_maxeval(100000);
@@ -2103,212 +2086,92 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
     std::vector<double> ineq_tol{1e-12};
     opt.add_inequality_mconstraint(xH2O_ge_50pct_full_salt, &ctx, ineq_tol);
   }
-  if (!active_balance_rows.empty())
+  if (!cdata.active_balance_rows.empty())
   {
-    std::vector<double> eq_tol(active_balance_rows.size(), 1e-12);
+    std::vector<double> eq_tol(cdata.active_balance_rows.size(), 1e-12);
     opt.add_equality_mconstraint(balance_and_charge_constraints_salt, &cdata, eq_tol);
   }
 
-  // Copia a solução do vetor de decisão de volta para a estrutura usada pelo restante do caso.
-  const auto assign_solution = [&]()
-  {
-    for (std::size_t i = 0; i < n_liq.size(); ++i) n_liq[i] = var[i];
-    for (std::size_t i = 0; i < n_vap.size(); ++i) n_vap[i] = var[n_liq.size() + i];
-  };
+  // Prime both EOS dimensions before the first SLSQP callback.
+  Vec<double> warmup_gradient(nvar);
+  (void)gibbs_objective_Ions_salt(var, warmup_gradient, &ctx);
 
+  // Keep the SLSQP point even after roundoff-limited termination for physical polishing.
   auto G = 0.0;
   const auto start_clock = std::clock();
   try
   {
-    const auto status = opt.optimize(var, G);
-    assign_solution();
-    diagnostics.nlopt_status = static_cast<int>(status);
-    diagnostics.nlopt_numevals = opt.get_numevals();
-    res.converged = (status > 0);
-    res.equation_norm = G;
+    diagnostics.nlopt_status = static_cast<int>(opt.optimize(var, G));
   }
-  catch (const std::exception& e)
+  catch (const nlopt::roundoff_limited&)
   {
-    const String error_message = e.what();
-    const bool is_roundoff_limited = error_message.find("roundoff-limited") != String::npos;
-    Vec<double> dummy_grad;
-    const auto slsqp_var = var;
-    const auto slsqp_G = gibbs_objective_Ions_salt(slsqp_var, dummy_grad, &ctx);
-    auto slsqp_max_abs_eq = 0.0;
-    if (!active_balance_rows.empty())
-    {
-      std::vector<double> eq_resid(active_balance_rows.size(), 0.0);
-      balance_and_charge_constraints_salt(static_cast<unsigned>(eq_resid.size()), eq_resid.data(),
-        static_cast<unsigned>(slsqp_var.size()), slsqp_var.data(), nullptr, &cdata);
-      for (double value : eq_resid)
-      {
-        slsqp_max_abs_eq = std::max(slsqp_max_abs_eq, std::abs(value));
-      }
-    }
-
-    // Em falhas por roundoff do SLSQP, compara o ponto recuperado com um último
-    // refinamento sem derivadas e mantém o estado factível de menor Gibbs.
-    if (is_roundoff_limited)
-    {
-      // G is of order 1e4 J, so ftol_abs = 1e-12 is a relative 5e-17, below double precision: SLSQP can end
-      // "roundoff-limited" (status -4) at a point that is already optimal. If the recovered point is feasible,
-      // restart SLSQP from it with an attainable relative tolerance (same algorithm, bounds and constraints)
-      // and accept it only when it terminates successfully, stays feasible and does not raise G.
-      auto retry_accepted = false;
-      if (std::isfinite(slsqp_G) && slsqp_max_abs_eq <= 1e-9)
-      {
-        try
-        {
-          nlopt::opt retry_opt(nlopt::LD_SLSQP, nvar);
-          retry_opt.set_lower_bounds(lb);
-          retry_opt.set_upper_bounds(ub);
-          retry_opt.set_min_objective(gibbs_objective_Ions_salt, &ctx);
-          retry_opt.set_ftol_rel(1e-12);
-          retry_opt.set_xtol_abs(1e-12);
-          retry_opt.set_maxeval(100000);
-          {
-            std::vector<double> ineq_tol{1e-12};
-            retry_opt.add_inequality_mconstraint(xH2O_ge_50pct_full_salt, &ctx, ineq_tol);
-          }
-          if (!active_balance_rows.empty())
-          {
-            std::vector<double> eq_tol(active_balance_rows.size(), 1e-12);
-            retry_opt.add_equality_mconstraint(balance_and_charge_constraints_salt, &cdata, eq_tol);
-          }
-          auto retry_var = slsqp_var;
-          auto retry_G = 0.0;
-          const auto retry_status = retry_opt.optimize(retry_var, retry_G);
-          auto retry_max_abs_eq = 0.0;
-          if (!active_balance_rows.empty())
-          {
-            std::vector<double> eq_resid(active_balance_rows.size(), 0.0);
-            balance_and_charge_constraints_salt(static_cast<unsigned>(eq_resid.size()), eq_resid.data(),
-              static_cast<unsigned>(retry_var.size()), retry_var.data(), nullptr, &cdata);
-            for (double value : eq_resid) retry_max_abs_eq = std::max(retry_max_abs_eq, std::abs(value));
-          }
-          if (retry_status > 0 && std::isfinite(retry_G) && retry_max_abs_eq <= 1e-9 &&
-              retry_G <= slsqp_G + 1e-9 * std::abs(slsqp_G))
-          {
-            var = retry_var;
-            G = retry_G;
-            assign_solution();
-            diagnostics.nlopt_status = static_cast<int>(retry_status);
-            diagnostics.nlopt_numevals = opt.get_numevals() + retry_opt.get_numevals();
-            res.converged = true;
-            res.equation_norm = retry_G;
-            retry_accepted = true;
-            os << "[INFO] SLSQP roundoff-limited; reiniciado do ponto recuperado com ftol_rel=1e-12"
-               << " | G_slsqp=" << slsqp_G << " | G_retry=" << retry_G
-               << " | maxAbsEq_retry=" << retry_max_abs_eq << " | status_retry=" << retry_status << "\n";
-          }
-        }
-        catch (const std::exception&)
-        {
-          // The retry is optional; fall through to the COBYLA recovery below.
-        }
-      }
-      if (!retry_accepted)
-      try
-      {
-        nlopt::opt fallback_opt(nlopt::LN_COBYLA, nvar);
-        fallback_opt.set_lower_bounds(lb);
-        fallback_opt.set_upper_bounds(ub);
-        fallback_opt.set_min_objective(gibbs_objective_Ions_salt, &ctx);
-        fallback_opt.set_ftol_abs(1e-10);
-        fallback_opt.set_xtol_abs(1e-10);
-        fallback_opt.set_maxeval(200000);
-
-        // A fração mínima de água na fase líquida evita regiões fisicamente espúrias.
-        {
-          std::vector<double> ineq_tol{1e-10};
-          fallback_opt.add_inequality_mconstraint(xH2O_ge_50pct_full_salt, &ctx, ineq_tol);
-        }
-
-        // Os balanços e a eletroneutralidade permanecem explícitos no fallback.
-        if (!active_balance_rows.empty())
-        {
-          std::vector<double> eq_tol(active_balance_rows.size(), 1e-10);
-          fallback_opt.add_equality_mconstraint(balance_and_charge_constraints_salt, &cdata, eq_tol);
-        }
-
-        const auto cobyla_start_numevals = opt.get_numevals();
-        const auto fallback_status = fallback_opt.optimize(var, G);
-        auto cobyla_max_abs_eq = 0.0;
-        if (!active_balance_rows.empty())
-        {
-          std::vector<double> eq_resid(active_balance_rows.size(), 0.0);
-          balance_and_charge_constraints_salt(static_cast<unsigned>(eq_resid.size()), eq_resid.data(),
-            static_cast<unsigned>(var.size()), var.data(), nullptr, &cdata);
-          for (double value : eq_resid)
-          {
-            cobyla_max_abs_eq = std::max(cobyla_max_abs_eq, std::abs(value));
-          }
-        }
-
-        const auto slsqp_feasible = std::isfinite(slsqp_G) && (slsqp_max_abs_eq <= 1e-6);
-        const auto cobyla_feasible = std::isfinite(G) && (cobyla_max_abs_eq <= 1e-6);
-        const auto use_cobyla = cobyla_feasible && (!slsqp_feasible || (G < slsqp_G));
-
-        if (use_cobyla)
-        {
-          assign_solution();
-          diagnostics.algorithm_name = fallback_opt.get_algorithm_name();
-          diagnostics.nlopt_status = static_cast<int>(fallback_status);
-          diagnostics.nlopt_numevals = cobyla_start_numevals + fallback_opt.get_numevals();
-          res.converged = (fallback_status > 0);
-          res.equation_norm = G;
-          os << "[WARN] SLSQP retornou roundoff-limited; usando fallback COBYLA"
-             << " | G_slsqp=" << slsqp_G
-             << " | G_cobyla=" << G
-             << " | maxAbsEq_slsqp=" << slsqp_max_abs_eq
-             << " | maxAbsEq_cobyla=" << cobyla_max_abs_eq
-             << " | status_cobyla=" << fallback_status << "\n";
-        }
-        else
-        {
-          var = slsqp_var;
-          assign_solution();
-          diagnostics.algorithm_name = opt.get_algorithm_name();
-          diagnostics.nlopt_status = -4;
-          diagnostics.nlopt_numevals = cobyla_start_numevals + fallback_opt.get_numevals();
-          res.converged = slsqp_feasible;
-          res.equation_norm = slsqp_G;
-          os << "[WARN] SLSQP retornou roundoff-limited; mantendo ponto recuperado do SLSQP"
-             << " | G_slsqp=" << slsqp_G
-             << " | G_cobyla=" << G
-             << " | maxAbsEq_slsqp=" << slsqp_max_abs_eq
-             << " | maxAbsEq_cobyla=" << cobyla_max_abs_eq
-             << " | status_cobyla=" << fallback_status << "\n";
-        }
-      }
-      catch (const std::exception& fallback_error)
-      {
-        var = slsqp_var;
-        assign_solution();
-        diagnostics.algorithm_name = opt.get_algorithm_name();
-        diagnostics.nlopt_status = -4;
-        diagnostics.nlopt_numevals = opt.get_numevals();
-        res.equation_norm = slsqp_G;
-        res.converged = std::isfinite(slsqp_G) && (slsqp_max_abs_eq <= 1e-6);
-        os << "[WARN] Minimizacao de Gibbs falhou no SLSQP: " << error_message << "\n";
-        os << "[WARN] Fallback COBYLA tambem falhou: " << fallback_error.what() << "\n";
-      }
-    }
-    else
-    {
-      assign_solution();
-      os << "[WARN] Minimizacao de Gibbs falhou: " << error_message << "\n";
-      res.equation_norm = gibbs_objective_Ions_salt(var, dummy_grad, &ctx);
-      diagnostics.nlopt_numevals = opt.get_numevals();
-      res.converged = false;
-    }
+    diagnostics.nlopt_status = opt.last_optimize_result();
   }
+  catch (const std::runtime_error& error)
+  {
+    // Record the actual NLopt error so the driver can reject this case.
+    diagnostics.nlopt_status = opt.last_optimize_result();
+    os << "[WARN] SLSQP: " << error.what() << "\n";
+  }
+  diagnostics.nlopt_numevals = opt.get_numevals();
+
+  // Only roundoff-limited termination can be recovered by physical polishing.
+  if (diagnostics.nlopt_status <= 0 && diagnostics.nlopt_status != nlopt::ROUNDOFF_LIMITED)
+  {
+    os << "[ERRO] SLSQP status " << diagnostics.nlopt_status << "\n";
+    return res;
+  }
+
+  // Re-evaluate the returned point and accept only a stationary, balanced Gibbs state.
+  std::copy(var.begin(), var.end(), initial.begin());
+  const auto polished = polish_salted_reactive_gibbs(polish_problem, initial);
+  os << std::scientific << std::setprecision(16);
+  os << "[REACTIVE_POLISH] nlopt_status=" << diagnostics.nlopt_status
+     << " evaluations=" << diagnostics.nlopt_numevals << " status=" << polished.status
+     << " iterations=" << polished.iterations << " interior_seed=" << polished.interior_seed
+     << " density_failures=" << polished.density_failures << "\n";
+
+  // Record physical residuals, roots, energy and all species bounds before and after Newton.
+  const std::array<std::string_view, 9> labels{"H2O(L)", "CO2(L)", "H+(L)", "OH-(L)",
+    "HCO3-(L)", "CO3--(L)", "Na+(L)", "H2O(V)", "CO2(V)"};
+  os << "[REACTIVE_POLISH] feed (C,H,O,Na)=" << " " << Ctot << " " << Htot << " " << Otot
+     << " " << sodium_target << "\n";
+  const auto report_state = [&](std::string_view tag, const SaltedReactiveGibbsState& state)
+  {
+    os << "[REACTIVE_POLISH " << tag << "] G/RT=" << state.gibbs
+       << " reaction_max=" << state.reaction_norm << " phase_max=" << state.phase_norm
+       << " G/RT_raw=" << state.gibbs_raw << " gibbs_scale=" << state.gibbs_scale << "\n";
+    os << "[REACTIVE_POLISH " << tag << "] balances (C,H,O,charge,Na)=";
+    for (double value : state.balance) os << " " << value;
+    os << "\n[REACTIVE_POLISH " << tag << "] roots (rho,Pcalc/P-1,dP/drho)=";
+    for (const auto& root : state.roots)
+      os << " " << root.density << " " << root.pressure_error << " " << root.pd;
+    os << "\n";
+    // Include each amount and its original bounds for independent conservation checks.
+    for (std::size_t i = 0; i < state.moles.size(); ++i)
+      os << "[REACTIVE_POLISH " << tag << "] " << labels[i] << " moles=" << state.moles[i]
+         << " lower=" << lower[i] << " upper=" << upper[i]
+         << " active=" << (state.moles[i] <= lower[i] ? "lower" :
+                          state.moles[i] >= upper[i] ? "upper" : "none") << "\n";
+  };
+  report_state("before", polished.before);
+  report_state("energy_reference", polished.energy_reference);
+  report_state("after", polished.accepted ? polished.after : polished.attempted);
+  if (!polished.accepted) return res;
+
+  // Publish only the accepted amounts and complete Gibbs energy in J.
+  std::copy(polished.after.moles.begin(), polished.after.moles.end(), var.begin());
+  std::copy_n(var.begin(), n_liq.size(), n_liq.begin());
+  std::copy(var.begin() + n_liq.size(), var.end(), n_vap.begin());
+  res.converged = true;
+  res.equation_norm = R * T * polished.after.gibbs_raw;
   diagnostics.runtime_s = (std::clock() - start_clock) / static_cast<double>(CLOCKS_PER_SEC);
   diagnostics.objective_value = res.equation_norm;
 
-  if (!active_balance_rows.empty())
+  // Check every original physical balance, including the implied oxygen and fixed sodium.
+  cdata.active_balance_rows = {0, 1, 2, 3, 4};
   {
-    std::vector<double> eq_resid(active_balance_rows.size(), 0.0);
+    std::vector<double> eq_resid(cdata.active_balance_rows.size(), 0.0);
     balance_and_charge_constraints_salt(static_cast<unsigned>(eq_resid.size()), eq_resid.data(),
       static_cast<unsigned>(var.size()), var.data(), nullptr, &cdata);
     diagnostics.max_abs_constraint = 0.0;
@@ -2316,10 +2179,6 @@ static auto solve_water_co2_nahco3_phase_equilibrium_minG(
     {
       diagnostics.max_abs_constraint = std::max(diagnostics.max_abs_constraint, std::abs(value));
     }
-  }
-  else
-  {
-    diagnostics.max_abs_constraint = 0.0;
   }
 
   auto nliq_total = 0.0, nvap_total = 0.0;
@@ -2469,6 +2328,8 @@ int main() {
   param parameters_Liq_rxn;                         // <<< pack #2
   parameters_Liq_rxn.set_elements_size_ion(ncomp_Liq_rxn);
   parameters_Liq_rxn.ionic_model = IonicModel::DebyeHuckelBorn;
+  // Both bicarbonate drivers use the same reactive ionic model.
+  out << "Ionic model: DebyeHuckelBorn\n";
   Vec<String> pcsaft_type_Liq_rxn(ncomp_Liq_rxn);
   read_pcsaft_database(ncomp_Liq_rxn, species_names_Liq_rxn,
       databasePath, types_Liq_all, pcsaft_type_Liq_rxn, parameters_Liq_rxn);
@@ -3093,40 +2954,12 @@ int main() {
       double final_pH{std::numeric_limits<double>::quiet_NaN()};
     };
 
+    // Select a centered-difference comparison for diagnostics only.
+    const bool check_polish_jacobian = read_env_bool("CHECK_POLISH_JACOBIAN", false);
     const auto nliq_initial = nliq;
     const auto nvap_initial = nvap;
     const auto reaction_coordinates_initial = reaction_coordinates;
 
-    // Monta as restrições lineares do problema em base elementar e de carga.
-    std::vector<Vec<double>> constraint_rows;
-    constraint_rows.reserve(5);
-    const auto nvar_constraints = nliq_initial.size() + nvap_initial.size();
-    Vec<double> row_C(nvar_constraints, 0.0), row_H(nvar_constraints, 0.0),
-      row_O(nvar_constraints, 0.0), row_charge(nvar_constraints, 0.0), row_Na(nvar_constraints, 0.0);
-    const auto offset_vap = nliq_initial.size();
-    const auto add_contribution = [&](std::size_t idx, double C, double H, double O, double charge)
-    {
-      row_C[idx] = C;
-      row_H[idx] = H;
-      row_O[idx] = O;
-      row_charge[idx] = charge;
-    };
-    add_contribution(0, 0.0, 2.0, 1.0, 0.0);
-    add_contribution(1, 1.0, 0.0, 2.0, 0.0);
-    add_contribution(2, 0.0, 1.0, 0.0, 1.0);
-    add_contribution(3, 0.0, 1.0, 1.0, -1.0);
-    add_contribution(4, 1.0, 1.0, 3.0, -1.0);
-    add_contribution(5, 1.0, 0.0, 3.0, -2.0);
-    add_contribution(6, 0.0, 0.0, 0.0, 1.0);
-    row_Na[6] = 1.0;
-    add_contribution(offset_vap + 0, 0.0, 2.0, 1.0, 0.0);
-    add_contribution(offset_vap + 1, 1.0, 0.0, 2.0, 0.0);
-    constraint_rows.push_back(row_C);
-    constraint_rows.push_back(row_H);
-    constraint_rows.push_back(row_O);
-    constraint_rows.push_back(row_charge);
-    constraint_rows.push_back(row_Na);
-    const auto active_balance_rows = select_independent_rows_salt(constraint_rows, 1e-12);
     const CarbonateElementTotals totals_target_system{C_total, H_total, O_total};
 
     const auto compute_final_pH_for_state = [&](const DVec& nliq_state, double& out_pH,
@@ -3180,16 +3013,19 @@ int main() {
       out.flush();
 
       run.solver_result = solve_water_co2_nahco3_phase_equilibrium_minG(T, P, lnK,
-        rs, stoich, run.nliq, run.nvap, totals_target_system, active_balance_rows,
+        rs, stoich, run.nliq, run.nvap, totals_target_system,
         nNa_fixed_case, parameters_Liq_rxn, parameters_Vap, SigmaComponents_Liq_rxn, SigmaComponents_Vap,
         sigma_function_of_T, kij_function_of_T, species_names_Liq_rxn, species_names_Vap,
         infinite_dilution_ln_fugacities, pure_water_ln_fugacity, co2Idx, waterIdx, NaIdx,
-        run.min_g_diagnostics, out, filename);
+        run.min_g_diagnostics, out, filename, stoich_matrix_solver_order, check_polish_jacobian);
 
       if (!run.solver_result.converged)
       {
         throw std::runtime_error("solver minG nao convergiu no modo " + run.label);
       }
+
+      // Diagnostic mode stops after the Jacobian comparison, without fallbacks or pH evaluation.
+      if (check_polish_jacobian) return run;
 
       auto nliq_total_local = 0.0;
       auto nvap_total_local = 0.0;
@@ -3222,6 +3058,9 @@ int main() {
       out.close();
       return 1;
     }
+
+    // Diagnostic mode checks the selected points without publishing equilibrium reports.
+    if (check_polish_jacobian) continue;
 
     auto& solverResult = primary_run.solver_result;
     auto& xliqFinal = primary_run.xliq;
@@ -3399,6 +3238,9 @@ int main() {
     out << "==========================================================\n\n";
 
   }
+
+  // Diagnostic mode has no pH results to tabulate.
+  if (read_env_bool("CHECK_POLISH_JACOBIAN", false)) return 0;
 
   // Comparação final de todos os pH's
   out << "==================== COMPARAÇÃO FINAL DE TODOS OS pH's ====================\n";

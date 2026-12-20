@@ -15,14 +15,14 @@ Atualização: 2026-12-20 (validação cruzada minG, entrega `v1.0` em 2026-12-0
 | Item | Situação |
 |---|---|
 | Manifesto de origem | 133/133 arquivos presentes e registrados (127 originais + 6 dos casos importados) |
-| Registro SHA-256 | 177 entradas verificadas por `tests/check_diagnostic.py --check-sources` |
+| Registro SHA-256 | 180 entradas verificadas por `tests/check_diagnostic.py --check-sources` |
 | NLopt | 162/162 blobs idênticos ao commit `09b3c2a6da71cabcb98d2c8facc6b83d2321ed71` (v2.7.1) |
 | Exemplos | 37 fontes C++ originais mais 3 alvos de smoke |
-| Testes | 52 no CTest (5 engenharia, 5 regressão, 42 investigação) |
+| Testes | 53 no CTest (5 engenharia, 5 regressão, 43 investigação) |
 
 ## Resultado da validação final (commit `9798d6e`)
 
-32/49 aprovados (linha de base: 24/47). Engenharia 5/5, regressões consolidadas 5/5, investigações 22/39. Evidência em [docs/evidence/final-2026-12-06/](docs/evidence/final-2026-12-06/). Em 2026-12-20, após o polimento de Newton pós-SLSQP, a regeneração das referências e a validação cruzada do minG, a suíte completa no HEAD (52 testes, incluindo os 3 novos de polimento) passou 52/52 ([log](docs/evidence/phase10/ctest-full-head.txt)).
+32/49 aprovados (linha de base: 24/47). Engenharia 5/5, regressões consolidadas 5/5, investigações 22/39. Evidência em [docs/evidence/final-2026-12-06/](docs/evidence/final-2026-12-06/). Em 2026-12-20, após o polimento de Newton pós-SLSQP, a regeneração das referências e a validação cruzada do minG, a suíte completa no commit `b64a33f` (52 testes, incluindo os 3 de polimento) passou 52/52 ([log](docs/evidence/phase10/ctest-full-head.txt)).
 
 ## Correções aplicadas em 2026-12-05
 
@@ -42,9 +42,10 @@ O polimento de Newton pós-SLSQP levou os 422 pontos das séries integradas e hi
 
 O polimento reativo aprovou os 37 pontos de `water_co2_minG` para ambos os modelos iônicos. A validação cruzada com `water_co2` registrou máximo |ΔpH| de 1,004e-8 em DebyeHuckelOnly e 2,048e-9 em DebyeHuckelBorn. A referência de pH minG foi regenerada com os pontos polidos do modelo padrão DebyeHuckelOnly, preservando `legacy_metrics` e as tolerâncias originais. O modelo padrão de Newton continua DebyeHuckelBorn. Os dois CTests sem sal e os três CTests de polimento passaram. [Evidência por ponto e reprodução](docs/evidence/phase10/water-co2-minG-crossval.md).
 
+Em `water_co2_NaHCO3_minG`, a inclusão do termo de Na+ no Gibbs e o polimento reativo analítico com Na fixo resolveram os resíduos nos 29 pontos. Os máximos finais de |lnQ − lnK| e |ln(fL/fV)| foram 9,682e-10 e 9,662e-10. Todos os códigos NLopt foram positivos (25 com status 3, 4 com status 4). A validação cruzada DebyeHuckelBorn com `water_co2_NaHCO3` obteve máximo |ΔpH| = 9,120e-10 e máxima diferença de fração molar = 9,467e-11. A referência minG foi regenerada após essa aprovação, preservando `legacy_metrics` e as tolerâncias originais. O verificador do CTest exige que o resumo final (mols, frações, molalidades, pH e G = R·T·G/RT_raw) corresponda ao estado polido reportado, e a regeneração da referência recusa G divergente; `tests/check_water_co2_NaHCO3_minG_tamper.py` confirmou a rejeição de mols trocados, G adulterado, alimentação duplicada e status NLopt −1, 0 e −4 sem polimento validado. Os 41 CTests do filtro `water_co2|polish|gibbs|pabsch` passaram (41/41) no build Release `-O3`, com zero novos warnings nas unidades verificadas. [Log](docs/evidence/phase10/ctest-water-co2-NaHCO3-minG.txt). [Evidência por ponto e reprodução](docs/evidence/phase10/water-co2-NaHCO3-minG-crossval.md).
+
 ## Limitações remanescentes
 
-* Resíduos de equilíbrio químico na minimização de Gibbs com NaHCO3 (até 9,6): exigem reformular as variáveis do minimizador.
 * Sem análise de estabilidade global (TPD).
 
 ## Acesso
