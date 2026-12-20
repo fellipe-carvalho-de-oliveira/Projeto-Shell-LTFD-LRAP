@@ -1,6 +1,6 @@
 # Estado canônico — Projeto Shell LTFD LRAP
 
-Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
+Atualização: 2026-12-20 (validação cruzada minG, entrega `v1.0` em 2026-12-06). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
 
 ## Regras vigentes
 
@@ -15,10 +15,10 @@ Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs
 | Item | Situação |
 |---|---|
 | Manifesto de origem | 133/133 arquivos presentes e registrados (127 originais + 6 dos casos importados) |
-| Registro SHA-256 | 166 entradas verificadas por `tests/check_diagnostic.py --check-sources` |
+| Registro SHA-256 | 177 entradas verificadas por `tests/check_diagnostic.py --check-sources` |
 | NLopt | 162/162 blobs idênticos ao commit `09b3c2a6da71cabcb98d2c8facc6b83d2321ed71` (v2.7.1) |
 | Exemplos | 37 fontes C++ originais mais 3 alvos de smoke |
-| Testes | 49 no CTest: 5 engenharia, 5 regressão, 39 investigação |
+| Testes | 52 no CTest (5 engenharia, 5 regressão, 42 investigação) |
 
 ## Resultado da validação final (commit `9798d6e`)
 
@@ -38,9 +38,12 @@ Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs
 
 O polimento de Newton pós-SLSQP levou os 422 pontos das séries integradas e históricas ao limite de isofugacidade de `1e-6`. A maior parte das 25 divergências históricas em `beta` e `max_abs_delta` é compatível com a parada do SLSQP antes da isofugacidade; três pontos (NaCl caso 17, NaNO3 caso 1, Mg(NO3)2 caso 3) já atendiam ao critério de 1e-6 antes do polimento e continuaram divergindo em `max_abs_delta`, de modo que a causa não está estabelecida para todos os pontos. As cinco referências afetadas foram regeneradas, com as métricas originais preservadas em `legacy_metrics`. [Evidência por ponto](docs/evidence/phase10/gibbs-historical-regeneration.md).
 
+## Água–CO₂ em 2026-12-20
+
+O polimento reativo aprovou os 37 pontos de `water_co2_minG` para ambos os modelos iônicos. A validação cruzada com `water_co2` registrou máximo |ΔpH| de 1,004e-8 em DebyeHuckelOnly e 2,048e-9 em DebyeHuckelBorn. A referência de pH minG foi regenerada com os pontos polidos do modelo padrão DebyeHuckelOnly, preservando `legacy_metrics` e as tolerâncias originais. O modelo padrão de Newton continua DebyeHuckelBorn. Os dois CTests sem sal e os três CTests de polimento passaram. [Evidência por ponto e reprodução](docs/evidence/phase10/water-co2-minG-crossval.md).
+
 ## Limitações remanescentes
 
-* `water_co2_minG` segue reprovado na validação de 2026-12-06 (pH até 0,0188 contra a referência e `max |lnQ−lnK|` = 41,7).
 * Resíduos de equilíbrio químico na minimização de Gibbs com NaHCO3 (até 9,6): exigem reformular as variáveis do minimizador.
 * Sem análise de estabilidade global (TPD).
 

@@ -10,7 +10,7 @@
       "./main"
     ]
   },
-  "metrics": {
+  "legacy_metrics": {
     "case_count": 37,
     "cases": {
       "1": {
@@ -237,8 +237,250 @@
       }
     }
   },
+  "metrics": {
+    "case_count": 37,
+    "cases": {
+      "1": {
+        "ph_final": 3.712938575613,
+        "pressure_Pa": 380000.0,
+        "pressure_bar": 3.8,
+        "temperature_K": 308.3
+      },
+      "10": {
+        "ph_final": 3.541761156171,
+        "pressure_Pa": 980000.0,
+        "pressure_bar": 9.8,
+        "temperature_K": 323.0
+      },
+      "11": {
+        "ph_final": 3.350846285224,
+        "pressure_Pa": 2430000.0,
+        "pressure_bar": 24.3,
+        "temperature_K": 323.0
+      },
+      "12": {
+        "ph_final": 3.172270403622,
+        "pressure_Pa": 6230000.0,
+        "pressure_bar": 62.3,
+        "temperature_K": 323.0
+      },
+      "13": {
+        "ph_final": 3.116241900225,
+        "pressure_Pa": 9280000.0,
+        "pressure_bar": 92.8,
+        "temperature_K": 323.0
+      },
+      "14": {
+        "ph_final": 3.079640354359,
+        "pressure_Pa": 15360000.0,
+        "pressure_bar": 153.6,
+        "temperature_K": 323.0
+      },
+      "15": {
+        "ph_final": 3.818705144425,
+        "pressure_Pa": 380000.0,
+        "pressure_bar": 3.8,
+        "temperature_K": 343.0
+      },
+      "16": {
+        "ph_final": 3.709843812079,
+        "pressure_Pa": 610000.0,
+        "pressure_bar": 6.1,
+        "temperature_K": 343.0
+      },
+      "17": {
+        "ph_final": 3.602039134105,
+        "pressure_Pa": 990000.0,
+        "pressure_bar": 9.9,
+        "temperature_K": 343.0
+      },
+      "18": {
+        "ph_final": 3.409866371998,
+        "pressure_Pa": 2430000.0,
+        "pressure_bar": 24.3,
+        "temperature_K": 343.0
+      },
+      "19": {
+        "ph_final": 3.225663687598,
+        "pressure_Pa": 6220000.0,
+        "pressure_bar": 62.2,
+        "temperature_K": 343.0
+      },
+      "2": {
+        "ph_final": 3.610060717625,
+        "pressure_Pa": 610000.0,
+        "pressure_bar": 6.1,
+        "temperature_K": 308.3
+      },
+      "20": {
+        "ph_final": 3.160157625318,
+        "pressure_Pa": 9280000.0,
+        "pressure_bar": 92.8,
+        "temperature_K": 343.0
+      },
+      "21": {
+        "ph_final": 3.101743752363,
+        "pressure_Pa": 15390000.0,
+        "pressure_bar": 153.9,
+        "temperature_K": 343.0
+      },
+      "22": {
+        "ph_final": 3.827712460015,
+        "pressure_Pa": 600000.0,
+        "pressure_bar": 6.0,
+        "temperature_K": 368.1
+      },
+      "23": {
+        "ph_final": 3.7044337441,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 368.1
+      },
+      "24": {
+        "ph_final": 3.506461793998,
+        "pressure_Pa": 2420000.0,
+        "pressure_bar": 24.2,
+        "temperature_K": 368.1
+      },
+      "25": {
+        "ph_final": 3.308763981846,
+        "pressure_Pa": 6360000.0,
+        "pressure_bar": 63.6,
+        "temperature_K": 368.1
+      },
+      "26": {
+        "ph_final": 3.239929783974,
+        "pressure_Pa": 9300000.0,
+        "pressure_bar": 93.0,
+        "temperature_K": 368.1
+      },
+      "27": {
+        "ph_final": 3.163504505394,
+        "pressure_Pa": 15410000.0,
+        "pressure_bar": 154.1,
+        "temperature_K": 368.1
+      },
+      "28": {
+        "ph_final": 3.875893016869,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 398.3
+      },
+      "29": {
+        "ph_final": 3.649510995484,
+        "pressure_Pa": 2440000.0,
+        "pressure_bar": 24.4,
+        "temperature_K": 398.3
+      },
+      "3": {
+        "ph_final": 3.510434303239,
+        "pressure_Pa": 970000.0,
+        "pressure_bar": 9.7,
+        "temperature_K": 308.3
+      },
+      "30": {
+        "ph_final": 3.440953334231,
+        "pressure_Pa": 6290000.0,
+        "pressure_bar": 62.9,
+        "temperature_K": 398.3
+      },
+      "31": {
+        "ph_final": 3.361498792284,
+        "pressure_Pa": 9360000.0,
+        "pressure_bar": 93.6,
+        "temperature_K": 398.3
+      },
+      "32": {
+        "ph_final": 3.272101789491,
+        "pressure_Pa": 15360000.0,
+        "pressure_bar": 153.6,
+        "temperature_K": 398.3
+      },
+      "33": {
+        "ph_final": 4.083799089962,
+        "pressure_Pa": 1000000.0,
+        "pressure_bar": 10.0,
+        "temperature_K": 423.2
+      },
+      "34": {
+        "ph_final": 3.795824111807,
+        "pressure_Pa": 2440000.0,
+        "pressure_bar": 24.4,
+        "temperature_K": 423.2
+      },
+      "35": {
+        "ph_final": 3.566104060495,
+        "pressure_Pa": 6290000.0,
+        "pressure_bar": 62.9,
+        "temperature_K": 423.2
+      },
+      "36": {
+        "ph_final": 3.479894116412,
+        "pressure_Pa": 9360000.0,
+        "pressure_bar": 93.6,
+        "temperature_K": 423.2
+      },
+      "37": {
+        "ph_final": 3.380127648963,
+        "pressure_Pa": 15370000.0,
+        "pressure_bar": 153.7,
+        "temperature_K": 423.2
+      },
+      "4": {
+        "ph_final": 3.318531816424,
+        "pressure_Pa": 2430000.0,
+        "pressure_bar": 24.3,
+        "temperature_K": 308.3
+      },
+      "5": {
+        "ph_final": 3.144419199245,
+        "pressure_Pa": 6230000.0,
+        "pressure_bar": 62.3,
+        "temperature_K": 308.3
+      },
+      "6": {
+        "ph_final": 3.108914585208,
+        "pressure_Pa": 9280000.0,
+        "pressure_bar": 92.8,
+        "temperature_K": 308.3
+      },
+      "7": {
+        "ph_final": 3.081917763554,
+        "pressure_Pa": 15380000.0,
+        "pressure_bar": 153.8,
+        "temperature_K": 308.3
+      },
+      "8": {
+        "ph_final": 3.74885435001,
+        "pressure_Pa": 380000.0,
+        "pressure_bar": 3.8,
+        "temperature_K": 323.0
+      },
+      "9": {
+        "ph_final": 3.644516065757,
+        "pressure_Pa": 610000.0,
+        "pressure_bar": 6.1,
+        "temperature_K": 323.0
+      }
+    }
+  },
   "normalized_log_sha256": "a05ee3b090e2413fe5f2e97e54d0f2fc305313811f3b366754de13beba8cf12f",
   "parser": "optimization_report",
+  "regenerated": {
+    "base_commit": "50e23f6701af0af30afcd20a84001bdd60a3d489",
+    "command": [
+      "<BUILD>/water_co2_minG"
+    ],
+    "date": "2026-12-20",
+    "ionic_model": "DebyeHuckelOnly",
+    "max_abs_ph_difference_by_model": {
+      "DebyeHuckelBorn": 2.047999991816596e-09,
+      "DebyeHuckelOnly": 1.0038999853634323e-08
+    },
+    "normalized_log_sha256": "e26d88ffbd04f3fbeba7733ff6c2d11c68df6eb1d565f177a8a01dcf1a0927d9",
+    "reason": "Use physically accepted post-SLSQP Newton-polished pH after same-model cross-validation.",
+    "source": "otimizacao_2026-12-20_01-21-17.txt"
+  },
   "return_code": 0,
   "schema_version": 1,
   "source": "otimizacao_2026-03-20_16-02-17.txt",

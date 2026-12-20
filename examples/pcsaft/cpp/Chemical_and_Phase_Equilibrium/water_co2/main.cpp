@@ -2,6 +2,7 @@
 #include "../../../../../databases/pcsaft/reading.hpp"
 #include "../../../../../Utilities/equilibrium/equilibrium.hpp"
 #include "../../../../../Utilities/equilibrium/reaction.hpp"
+#include <string_view>
 
 /* Falta  implementar:
  - resolver sistema de equações lineares para equilíbrio químico e de fases dos artigos duan2008 
@@ -1166,7 +1167,14 @@ static void run_robustness_tests(std::ostream& os,
     os << "===========================================================================================\n\n";
 }
 
-int main() {
+int main(int argc, char **argv) {
+
+  // Select the reactive liquid EOS for cross-validation; keep the original default.
+  auto ionic_model = IonicModel::DebyeHuckelBorn;
+  if (argc == 2 && std::string_view(argv[1]) == "--ionic-model=DebyeHuckelOnly")
+    ionic_model = IonicModel::DebyeHuckelOnly;
+  else if (argc != 1 && !(argc == 2 && std::string_view(argv[1]) == "--ionic-model=DebyeHuckelBorn"))
+    return 2;
 
   //verify_water_psat(); // verificar se a função de pressão de saturação da água está correta
   //verify_water_density(); // verificar se a função de densidade da água está correta
@@ -1231,10 +1239,14 @@ int main() {
 
   param parameters_Liq_rxn;                         // <<< pack #2
   parameters_Liq_rxn.set_elements_size_ion(ncomp_Liq_rxn);
-  parameters_Liq_rxn.ionic_model = IonicModel::DebyeHuckelBorn;
+  parameters_Liq_rxn.ionic_model = ionic_model;
   Vec<String> pcsaft_type_Liq_rxn(ncomp_Liq_rxn);
   read_pcsaft_database(ncomp_Liq_rxn, species_names_Liq_rxn,
       databasePath, types_Liq_all, pcsaft_type_Liq_rxn, parameters_Liq_rxn);
+
+  // Record the effective reactive liquid model in the report.
+  out << "Ionic model: " << (parameters_Liq_rxn.ionic_model == IonicModel::DebyeHuckelBorn
+    ? "DebyeHuckelBorn" : "DebyeHuckelOnly") << "\n";
 
   // ---- VAP ----
   Vec<String> species_names_Vap{"H2O", "CO2"};

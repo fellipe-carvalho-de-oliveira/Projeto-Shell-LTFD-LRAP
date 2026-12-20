@@ -127,12 +127,21 @@
     "original": "d159eec91eb0b17e4b39bbf5cc71bca384eaa035873613a917db3c01d9e036ef",
     "transferred": "dcc16a11bd628d032762d357c754e52af382b82ddd2fa99e0e43e962f4ce7174"
   },
+  "PROJECT_STATE.md": {
+    "edits": [
+      "Record the current salt-free Gibbs cross-validation and reference regeneration."
+    ],
+    "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
+    "transferred": "5a27f30a6b707cec4af758c88fcff43965e19a842057cb28d101c012e105358f"
+  },
   "README.md": {
     "edits": [
-      "Document reactive Gibbs polishing, input validation, feasible seeding, and the Jacobian diagnostic option."
+      "Document reactive Gibbs polishing, input validation, feasible seeding, and the Jacobian diagnostic option.",
+      "Document the selectable ionic model and unchanged default for each salt-free solver.",
+      "Record same-model cross-validation and regenerated salt-free minG pH baseline."
     ],
     "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
-    "transferred": "1291065910c7462b093c86633ca1f10294089757daf7e25d77143b163854ef81"
+    "transferred": "0859a495258cdf039429c2d2f386e79fdf7399a3161caef04a6e6d5f6d62cdb1"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],
@@ -453,6 +462,13 @@
     "original": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877",
     "transferred": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877"
   },
+  "docs/evidence/phase10/water-co2-minG-crossval.md": {
+    "edits": [
+      "Record both same-model comparisons, physical checks, regeneration and reproduction commands."
+    ],
+    "original": null,
+    "transferred": "59fd402f923326291966d7857dad8b0a380725ba3eaa15b6c8aa0d75f59470ea"
+  },
   "docs/evidence/phase10/water-co2-minG-polish.md": {
     "edits": [
       "Record reactive polishing review, conservation checks, EOS allocation evidence and regression results.",
@@ -532,9 +548,11 @@
     "transferred": "38dc97eb3a559d73fefe92a166e28ee32511bf62f8c45c88ce751e03b60a8a5f"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2/main.cpp": {
-    "edits": [],
+    "edits": [
+      "Expose ionic model selection for cross-validation while retaining DebyeHuckelBorn by default."
+    ],
     "original": "53d4c264791506e4077ae57511395974516e71be9977c2c09ad6257ea61c81cc",
-    "transferred": "53d4c264791506e4077ae57511395974516e71be9977c2c09ad6257ea61c81cc"
+    "transferred": "96987c9a07fda17014a5f2293baef4e955b0eae546af73737d4655a0c9596b06"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_KCl/main.cpp": {
     "edits": [],
@@ -591,10 +609,11 @@
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp": {
     "edits": [
       "Integrate reactive Gibbs polishing, per-point reporting, and Jacobian investigation.",
-      "Skip thermodynamic diagnostics on rejected polish and report density failures and Gibbs scales."
+      "Skip thermodynamic diagnostics on rejected polish and report density failures and Gibbs scales.",
+      "Expose ionic model selection for cross-validation while retaining DebyeHuckelOnly by default."
     ],
     "original": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed",
-    "transferred": "095486c16bd5fd7447ac774e00cbea1d32b11ce545186fa1a5933a27190a4dfd"
+    "transferred": "fff5803a557b3126be71e991ddced91e6f55f053edab3ada96715f1bd66ad543"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/WaterTolueneAceticAcidEquilibrium.json": {
     "edits": [],
@@ -1005,8 +1024,17 @@
     "transferred": "bbe412e302f6786371cd681772899859ea7b57ddc012b7f01085f9a15a0f21ce"
   },
   "tests/references/water_co2_minG.current.json": {
-    "edits": [],
+    "edits": [
+      "Regenerate only the 37 physically accepted DebyeHuckelOnly pH metrics after same-model Newton cross-validation; preserve legacy metrics, original metadata and tolerances."
+    ],
     "original": "7df6538d53697da995b38e6e5e0881074cc970eb1fe233a03c73802f34df4b02",
-    "transferred": "7df6538d53697da995b38e6e5e0881074cc970eb1fe233a03c73802f34df4b02"
+    "transferred": "1151dd7622b59d9e39e000b634963d503bc635420b5812a08d8e1c83b1ce0345"
+  },
+  "tests/regenerate_water_co2_minG.py": {
+    "edits": [
+      "Add a same-model cross-validation gate and preserve legacy pH metrics when regenerating the reference."
+    ],
+    "original": null,
+    "transferred": "9613addb0d95b65a9c3ff8a29b6cd0ac4c1de73e3d152af42ef25355623a24da"
   }
 }

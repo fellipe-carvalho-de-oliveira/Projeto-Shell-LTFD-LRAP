@@ -2,6 +2,7 @@
 #include "../../../../../databases/pcsaft/reading.hpp"
 #include "../../../../../Utilities/equilibrium/equilibrium.hpp"
 #include "../../../../../Utilities/equilibrium/reaction.hpp"
+#include <string_view>
 #include "../../../../../Utilities/equilibrium/reactive_gibbs_polish.hpp"
 
 #include <numeric>
@@ -2321,7 +2322,13 @@ int main(int argc, char **argv) {
 
   // The investigation mode checks representative temperature/pressure states.
   const bool check_polish_jacobian = argc == 2 && std::string_view(argv[1]) == "--check-polish-jacobian";
-  if (argc != 1 && !check_polish_jacobian) return 2;
+  // Select the reactive liquid EOS for cross-validation; keep the original default.
+  auto ionic_model = IonicModel::DebyeHuckelOnly;
+  if (argc == 2 && std::string_view(argv[1]) == "--ionic-model=DebyeHuckelBorn")
+    ionic_model = IonicModel::DebyeHuckelBorn;
+  else if (argc != 1 && !check_polish_jacobian &&
+           !(argc == 2 && std::string_view(argv[1]) == "--ionic-model=DebyeHuckelOnly"))
+    return 2;
   bool jacobian_ok = true;
   bool all_polished = true;
 
@@ -2388,9 +2395,14 @@ int main(int argc, char **argv) {
 
   param parameters_Liq_rxn;                         // <<< pack #2
   parameters_Liq_rxn.set_elements_size_ion(ncomp_Liq_rxn);
+  parameters_Liq_rxn.ionic_model = ionic_model;
   Vec<String> pcsaft_type_Liq_rxn(ncomp_Liq_rxn);
   read_pcsaft_database(ncomp_Liq_rxn, species_names_Liq_rxn,
       databasePath, types_Liq_all, pcsaft_type_Liq_rxn, parameters_Liq_rxn);
+
+  // Record the effective reactive liquid model in the report.
+  out << "Ionic model: " << (parameters_Liq_rxn.ionic_model == IonicModel::DebyeHuckelBorn
+    ? "DebyeHuckelBorn" : "DebyeHuckelOnly") << "\n";
 
   // ---- VAP ----
   Vec<String> species_names_Vap{"H2O", "CO2"};
