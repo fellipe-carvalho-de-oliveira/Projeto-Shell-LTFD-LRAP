@@ -4,9 +4,15 @@ A C++ implementation of the PC-SAFT and electrolyte PC-SAFT equations of state d
 
 The repository contains the thermodynamic core, parameter readers, numerical libraries, diagnostics and reactive equilibrium examples. Version 1.0 was handed over on 2026-12-06; see [the final report](docs/relatorio-final.md) (Portuguese) and [the final audit](docs/audit-final.md). Remaining scientific limitations are documented there.
 
+## Documentation
+
+- [User guide](docs/USAGE.md) — installation, reproducible examples, testing and troubleshooting.
+- [API reference](docs/API.md) — library interfaces.
+- [Contributing](CONTRIBUTING.md) — bug reports, support and contribution guidelines.
+
 ## Build and run
 
-Install C, C++20 and Fortran compilers, CMake 3.22+ and Python 3.9+. Use an out-of-source build. On Ubuntu, the relevant packages are gcc, g++, gfortran, cmake, and python3.
+Install C, C++20 and Fortran compilers, CMake 3.26–3.31 and Python 3.9+ (see `docs/USAGE.md` for CMake 4.x). Use an out-of-source build. On Ubuntu, the relevant packages are gcc, g++, gfortran, cmake, and python3.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
