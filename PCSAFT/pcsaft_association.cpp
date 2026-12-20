@@ -938,6 +938,9 @@ auto pcsaft_T_rho(pcsaftProp &Results, double T, double rho,
   //Results.mu = assoc.mu;
   //return;
 
+  // Density bracketing also evaluates spinodal states, where implicit pressure derivatives can be undefined.
+  const bool valid_pd = std::isfinite(Results.PD) && Results.PD != 0.0;
+  const double undefined_derivative = std::numeric_limits<double>::quiet_NaN();
   for (auto i = 0; i < ncomp; i++) 
   { 
     Results.mu[i] = hc.mu[i] + disp.mu[i] + assoc.mu[i] + ion.mu[i]; // Chemical Potential of component i in the phase (dimensionless)
@@ -946,7 +949,8 @@ auto pcsaft_T_rho(pcsaftProp &Results, double T, double rho,
     Results.ln_fugacity_coefficients[i] = Results.mu[i] - log(Results.Z); // EQ. A32 , ln(phi) of component i in the phase (dimensionless)
     Results.D_ln_fugacity_coefficients_Drho[i] = Dmu_Drho[i] - 1./Results.Z*Results.ZD;
     Results.D_ln_fugacity_coefficients_DT[i] = Dmu_DT[i] - 1./Results.Z*Results.ZT;
-    Results.D_ln_fugacity_coefficients_DP[i] = Results.D_ln_fugacity_coefficients_Drho[i]/Results.PD;
+    Results.D_ln_fugacity_coefficients_DP[i] = valid_pd ?
+      Results.D_ln_fugacity_coefficients_Drho[i]/Results.PD : undefined_derivative;
     for (auto j = 0; j < ncomp; j++)  Results.D_ln_fugacity_coefficients_Dxj[j+ncomp*i] = mu_hcDxj(i,j)+mu_dispDxj(i,j)+mu_assocDxj(i,j)+mu_ionDxj(i,j)-Results.Zxj[j]/Results.Z;
     Results.ln_fugacity[i] = Results.ln_fugacity_coefficients[i]+std::log(Results.P)+std::log(x[i]);
     for (auto j = 0; j < ncomp; j++) Results.D_ln_fugacity_Dxj[j+ncomp*i] = Results.D_ln_fugacity_coefficients_Dxj[j+ncomp*i] + ((i==j)?1.:0.)/x[i] + 
@@ -968,9 +972,11 @@ auto pcsaft_T_rho(pcsaftProp &Results, double T, double rho,
   Results.AresTT = hc.aTT + disp.aTT + assoc.aTT + ion.aTT; // second derivative of Ares wrt Temperature (1/K/K)
   Results.Hres  = (-T*Results.AresT + Results.Z - 1)*kb*n_av*T; // EQ. A46 , Residual Enthalpy (J/mol)
   Results.Cvres = (-2*Results.AresT-T*Results.AresTT)*kb*n_av*T; // Isochoric heat capacity (J/mol/K)
-  Results.kappaT = 1./rho/Results.PD; // Isothermal compressibility (m²/N)
-  Results.alpha = 1./rho*(Results.PT/Results.PD); // Isobaric expansivity (1/K)
-  Results.Cpres = Results.Cvres - kb*n_av + T*Results.alpha*Results.alpha/Results.kappaT/rho; // Isobaric heat capacity (J/mol/K) 
+  // Leave pressure-dependent properties undefined when the pressure derivative is singular.
+  Results.kappaT = valid_pd ? 1./rho/Results.PD : undefined_derivative; // Isothermal compressibility (m²/N)
+  Results.alpha = valid_pd ? 1./rho*(Results.PT/Results.PD) : undefined_derivative; // Isobaric expansivity (1/K)
+  Results.Cpres = valid_pd ?
+    Results.Cvres - kb*n_av + T*Results.alpha*Results.alpha/Results.kappaT/rho : undefined_derivative; // Isobaric heat capacity (J/mol/K)
   Results.Gres = (Results.Ares + (Results.Z - 1.) - log(Results.Z))*kb*n_av*T; // EQ. A50, Residual Gibbs Free energy (J/mol)  
   Results.GresD = (Results.AresD + Results.ZD - Results.ZD/Results.Z)*kb*n_av*T; // Derivative of Residual Gibbs Free energy wrt density (J*m³/mol²)  
 

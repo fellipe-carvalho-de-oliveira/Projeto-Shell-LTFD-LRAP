@@ -19,6 +19,8 @@ struct PhaseRootControl
 {
   double pressure_tolerance = phase_root_pressure_tolerance;
   double density_seed = 0.0;
+  bool require_valid_root = false; // reject unstable or inaccurate roots before implicit derivatives
+  bool log_density_failures = true; // quiet callers report status after returning from the solver
 };
 
 // Apply the Pabsch pressure and mechanical stability checks to the returned root.

@@ -4636,7 +4636,14 @@ auto evaluate_phase_fugacity(int flagPhase, Vec<double> &lnFug, Vec<double> &Dln
   auto rho = root_control.density_seed;
   if (rho == 0.0)
   {
-    pcsaft_T_P(propsTP, T, P, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+    // Reserve the bounded root-dependent results before the first evaluation at this dimension.
+    propsTP.rho.reserve(zbrak_max_pressure_roots);
+    propsTP.mu.reserve(dim * zbrak_max_pressure_roots);
+    propsTP.ln_fugacity_coefficients.reserve(dim * zbrak_max_pressure_roots);
+    propsTP.Ares.reserve(zbrak_max_pressure_roots);
+    propsTP.Gres.reserve(zbrak_max_pressure_roots);
+    pcsaft_T_P(propsTP, T, P, x, parameters, sigma_function_of_T, SigmaComponents,
+      kij_function_of_T, components, root_control.log_density_failures);
     if (propsTP.rho.empty())
     {
       convergeDensity = false;
@@ -4644,6 +4651,12 @@ auto evaluate_phase_fugacity(int flagPhase, Vec<double> &lnFug, Vec<double> &Dln
     }
     rho = flagPhase == 0 ? *std::max_element(propsTP.rho.begin(), propsTP.rho.end())
                          : *std::min_element(propsTP.rho.begin(), propsTP.rho.end());
+  }
+  // A strict caller requires a positive finite density before evaluating fugacity.
+  if (root_control.require_valid_root && (!std::isfinite(rho) || rho <= 0.0))
+  {
+    convergeDensity = false;
+    return;
   }
   pcsaft_T_rho(propsTrho, T, rho, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
 
@@ -4678,13 +4691,14 @@ auto evaluate_phase_fugacity(int flagPhase, Vec<double> &lnFug, Vec<double> &Dln
     rho = best_rho;
   }
 
-  // Report the quality of the root used for the fugacities below.
-  if (out_root != nullptr)
+  // Validate the selected root before any implicit constant-pressure derivative.
+  const PhaseRootQuality root{true, propsTrho.P / P - 1.0, propsTrho.PD, rho};
+  if (out_root != nullptr) *out_root = root;
+  if ((root_control.require_valid_root && !phase_root_is_valid(root)) ||
+      (calc_DlnFug && (!std::isfinite(root.pd) || root.pd == 0.0)))
   {
-    out_root->ok = true;
-    out_root->pressure_error = propsTrho.P / P - 1.0;
-    out_root->pd = propsTrho.PD;
-    out_root->density = rho;
+    convergeDensity = false;
+    return;
   }
 
   if (calc_lnFug)

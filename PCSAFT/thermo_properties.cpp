@@ -1,11 +1,13 @@
 #include "thermo_properties.hpp"
+// The pressure-based property implementation evaluates the EOS at each root.
+#include "pcsaft_association.hpp"
 
 auto pcsaft_T_P(result_T_P &res, double T, double P, Vec<double> &x,
     param &parameters, 
     pcsaft_par_as_func_of_T sigma_function_of_T,
     const Vec<Pair<String, int>> &SigmaComponents,
     kij_as_func_of_T kij_function_of_T,
-    const Vec<String> &components) -> void
+    const Vec<String> &components, bool log_density_failures) -> void
 {
   // Input
   //     T: Temperature (K)
@@ -28,7 +30,8 @@ auto pcsaft_T_P(result_T_P &res, double T, double P, Vec<double> &x,
   // Calculating density
   static int n_rootsP;
   // calculating_density_topliss(res.rho,n_rootsP,T,P,x,parameters);
-  calculating_density_zbrak(thermoProps, res.rho, n_rootsP, T, P, x, parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+  calculating_density_zbrak(thermoProps, res.rho, n_rootsP, T, P, x, parameters,
+    sigma_function_of_T, SigmaComponents, kij_function_of_T, components, log_density_failures);
   if (n_rootsP == 0) 
   {
     res.rho.clear();

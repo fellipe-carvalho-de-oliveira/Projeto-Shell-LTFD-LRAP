@@ -2,7 +2,6 @@
 
 #include "includes.hpp"
 #include "definitions.hpp"
-#include "pcsaft_association.hpp"
 
 auto density_log_stream() -> std::ostream&;
 
@@ -16,7 +15,7 @@ auto newton_bissection(pcsaftProp &thermoProps, double &rho_c, double rho_a, dou
   pcsaft_par_as_func_of_T sigma_function_of_T = nullptr,
   const Vec<Pair<String, int>> &SigmaComponents = Vec<Pair<String, int>>{},
   kij_as_func_of_T kij_function_of_T = nullptr,
-  const Vec<String> &components = Vec<String> {}) -> void;
+  const Vec<String> &components = Vec<String> {}, bool log_density_failures = true) -> void;
 
 // newton_bissectionD calculates the density root of PD (Pressure Derivative) between rho_a and rho_b
 auto newton_bissectionD(pcsaftProp &thermoProps, double &rho_c, double rho_a, double rho_b, double T, 
@@ -24,7 +23,7 @@ auto newton_bissectionD(pcsaftProp &thermoProps, double &rho_c, double rho_a, do
   pcsaft_par_as_func_of_T sigma_function_of_T = nullptr,
   const Vec<Pair<String, int>> &SigmaComponents = Vec<Pair<String, int>>{},
   kij_as_func_of_T kij_function_of_T = nullptr,
-  const Vec<String> &components = Vec<String> {}) -> void;
+  const Vec<String> &components = Vec<String> {}, bool log_density_failures = true) -> void;
 
 // newton_bissectionDD calculates the density root of PDD (Pressure Second Derivative) between rho_a and rho_b
 auto newton_bissectionDD(pcsaftProp &thermoProps, double &rho_c, double rho_a, double rho_b, double T, 

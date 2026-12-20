@@ -1,4 +1,6 @@
 #include "density.hpp"
+// Density solvers use the EOS evaluation and parameter accessors locally.
+#include "pcsaft_association.hpp"
 #include "density_parameter_derivatives.hpp"
 #include "pressure_parameter_derivatives.hpp"
 
@@ -145,7 +147,7 @@ auto calculating_density_zbrak(pcsaftProp &thermoProps, Vec<double> &rho,int &n_
   pcsaft_par_as_func_of_T sigma_function_of_T,
   const Vec<Pair<String, int>> &SigmaComponents,
   kij_as_func_of_T kij_function_of_T,
-  const Vec<String> &components) -> void
+  const Vec<String> &components, bool log_density_failures) -> void
 {
   // Keep the existing empty-composition guard but avoid noisy terminal tracing in production runs.
   if (x.size() == 0)
@@ -198,20 +200,22 @@ auto calculating_density_zbrak(pcsaftProp &thermoProps, Vec<double> &rho,int &n_
   // Zbrak method for determining the nº of roots of PD (Pressure derivative wrt density) 
   // within the reduced density range 1.e-10 - 0.7405
   auto n_intervals = 15;
-  auto max_roots = 8;  // 6 roots + P(0) + P(inf)
+  constexpr int max_roots = zbrak_max_pressure_roots - 1;  // maximum number of derivative roots
   int n_rootsPD; // nº of roots of the Pressure derivative wrt density 
   
-  // The PD (pressure derivative) density roots will be between rhob1[0] and rhob2[0], rhob1[1] and rhob2[1] ... and so on 
-  static Vec<double> rhob1(max_roots);  // the nº of elements of this vector is the max number of roots to be found which should be the number of phases
-  static Vec<double> rhob2(max_roots);
-  std::fill(rhob1.begin(),rhob1.end(),0.);
-  std::fill(rhob2.begin(),rhob2.end(),0.);
+  // Keep separate fixed-capacity brackets for derivative roots and pressure roots.
+  static Vec<double> rhob1PD(max_roots), rhob2PD(max_roots);
+  static Vec<double> rhob1(zbrak_max_pressure_roots), rhob2(zbrak_max_pressure_roots);
+  std::fill(rhob1PD.begin(),rhob1PD.end(),0.);
+  std::fill(rhob2PD.begin(),rhob2PD.end(),0.);
 
-  zbrakPD(thermoProps,rho_range[0],rho_range[1],n_intervals,rhob1,rhob2,n_rootsPD,T,x,parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+  zbrakPD(thermoProps,rho_range[0],rho_range[1],n_intervals,rhob1PD,rhob2PD,n_rootsPD,T,x,parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
 
   n_rootsP = 0; // nº of roots of the Pressure , must be initialized as 0
-  static Vec<double> rho_extr; // Vector that contains density for extreme values
-  rho_extr.resize(n_rootsPD+2);
+  // Reuse the full bounded storage for the extrema and the two endpoints.
+  static Vec<double> rho_extr(max_roots + 2);
+  std::fill(rhob1.begin(),rhob1.end(),0.);
+  std::fill(rhob2.begin(),rhob2.end(),0.);
   if (n_rootsPD > 0)
   {
     // In this case the pressure curve has some extreme values
@@ -219,8 +223,10 @@ auto calculating_density_zbrak(pcsaftProp &thermoProps, Vec<double> &rho,int &n_
     // system pressure and temperature
 
     std::fill(rho_extr.begin(),rho_extr.end(),0.);
+    // Refine pressure extrema using the caller's diagnostics policy.
     for (int i = 0; i < n_rootsPD; i++)
-      newton_bissectionD(thermoProps,rho_extr[i],rhob1[i],rhob2[i],T,x,parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);
+      newton_bissectionD(thermoProps, rho_extr[i], rhob1PD[i], rhob2PD[i], T, x, parameters,
+        sigma_function_of_T, SigmaComponents, kij_function_of_T, components, log_density_failures);
       
     
     // Finding rho for which P is infinity (1e9 Pa)
@@ -244,10 +250,6 @@ auto calculating_density_zbrak(pcsaftProp &thermoProps, Vec<double> &rho,int &n_
     }
     rho_extr[0] = 1.e-40;
   
-    // rhob1 and rhob2 should be reinitialized as 0 
-    std::fill(rhob1.begin(),rhob1.end(),0.);
-    std::fill(rhob2.begin(),rhob2.end(),0.);
-    
     // Obtaining rhob1, rhob2, and the number of roots for Pressure
     // Now, the Pressure density roots will be between rhob1[0] and rhob2[0], rhob1[1] and rhob2[1] ... and so on    
     double P1,P2;
@@ -278,15 +280,19 @@ auto calculating_density_zbrak(pcsaftProp &thermoProps, Vec<double> &rho,int &n_
   
   if (n_rootsP == 0)
   {
-    std::cout << "ERROR: NO DENSITY ROOTS HAVE BEEN DETECTED AT " << T 
-      << " K, AND " << P << " Pa" << std::endl;
+    // Let quiet callers report the missing bracket at the case level.
+    if (log_density_failures)
+      std::cout << "ERROR: NO DENSITY ROOTS HAVE BEEN DETECTED AT " << T
+        << " K, AND " << P << " Pa" << '\n' << std::flush;
     return;  
   }
 
   auto old_size = rho.size();
   if (n_rootsP != old_size) rho.resize(n_rootsP);
-  for (int i = 0; i < n_rootsP; i++) 
-    newton_bissection(thermoProps,rho[i],rhob1[i],rhob2[i],P,T,x,parameters,sigma_function_of_T,SigmaComponents,kij_function_of_T,components);   
+  // Refine pressure roots using the same diagnostics policy.
+  for (int i = 0; i < n_rootsP; i++)
+    newton_bissection(thermoProps, rho[i], rhob1[i], rhob2[i], P, T, x, parameters,
+      sigma_function_of_T, SigmaComponents, kij_function_of_T, components, log_density_failures);
 }  
 
 // Reuse the legacy liquid-root selection and stage-06 pressure derivatives to expose drho/dtheta.

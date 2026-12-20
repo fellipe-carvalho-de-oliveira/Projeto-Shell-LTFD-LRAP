@@ -4,6 +4,13 @@
     "original": "7ee2a2961f795648aade73ec9c9a56452176e24bc6d9dc5ab68158481630c4ed",
     "transferred": "7ee2a2961f795648aade73ec9c9a56452176e24bc6d9dc5ab68158481630c4ed"
   },
+  "CMakeLists.txt": {
+    "edits": [
+      "Register the reactive Gibbs polisher and investigation Jacobian and allocation tests."
+    ],
+    "original": "5af92ff3145e47f319d821a71be397e07408c6e70dc22caad1654afef429d942",
+    "transferred": "103132738ce99e362755838115601fe8aec5fcb1d733b22d9b9d016cf05a3f4a"
+  },
   "PCSAFT/PCSAFT.hpp": {
     "edits": [
       "removed one commented local include"
@@ -19,14 +26,19 @@
     "transferred": "4582a0aff5f0fe8827ffb591c88b5be06ee2eabcca928b9a0dc85aaf1a3733aa"
   },
   "PCSAFT/density.cpp": {
-    "edits": [],
+    "edits": [
+      "Preallocate bounded zbrak extrema and pressure-bracket storage.",
+      "Allow zbrak callers to suppress density failure diagnostics and include the EOS implementation directly."
+    ],
     "original": "d7f4c62458015af413fccefc005fe6d0d8a65245799f17e211d3bc0797b566be",
-    "transferred": "d7f4c62458015af413fccefc005fe6d0d8a65245799f17e211d3bc0797b566be"
+    "transferred": "7f165b8f67143c89449740530ae50f0c202fc63fe3a882fe98287288f6d03419"
   },
   "PCSAFT/density.hpp": {
-    "edits": [],
+    "edits": [
+      "Expose the maximum pressure-root count and zbrak density diagnostics control."
+    ],
     "original": "f9d298a13a4125b22f96bafcf4a652588afd62332ec558e66dc993b627bee4ba",
-    "transferred": "f9d298a13a4125b22f96bafcf4a652588afd62332ec558e66dc993b627bee4ba"
+    "transferred": "ccc30c71dd90862e79259f70069a36cd4482ff0d8f01759974b60fd1270165a5"
   },
   "PCSAFT/density_parameter_derivatives.cpp": {
     "edits": [],
@@ -55,15 +67,18 @@
   },
   "PCSAFT/math_algorithms.cpp": {
     "edits": [
-      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change"
+      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change",
+      "Skip lazy density log initialization on the quiet route and include the EOS implementation directly."
     ],
     "original": "8d27a679a4fff39cd89c2d6399d05221269bac8d95e451606a3d2d5e347bf7e7",
-    "transferred": "30b43f7786b4598fdf952a258808eb86312459f58968a59e4cb3705930f4be80"
+    "transferred": "05e6ebc92104c744d4c21cf19493b7e4fce5873605d53f6d96e099b330e4b275"
   },
   "PCSAFT/math_algorithms.hpp": {
-    "edits": [],
+    "edits": [
+      "Expose the pressure and pressure-derivative root diagnostics control without the association implementation header."
+    ],
     "original": "61c114c321248c58db18fb45897ef77ce5794c26038cf17d98aca4c27409611e",
-    "transferred": "61c114c321248c58db18fb45897ef77ce5794c26038cf17d98aca4c27409611e"
+    "transferred": "7b0e248eddc258a465918395b9f9c942f51e57ff5c34ba97d27e109c5001b31f"
   },
   "PCSAFT/parameter_gradients.cpp": {
     "edits": [],
@@ -77,10 +92,11 @@
   },
   "PCSAFT/pcsaft_association.cpp": {
     "edits": [
-      "Reuse pre-sized ionic diameter conversion buffers during EOS evaluation for allocation-free Gibbs polishing."
+      "Reuse pre-sized ionic diameter conversion buffers during EOS evaluation for allocation-free Gibbs polishing.",
+      "Guard singular implicit pressure derivatives during density evaluation."
     ],
     "original": "b5e14ecaf38d6cbd96497248a48899188bdf583b1c4c0b719b315260a792acf0",
-    "transferred": "2db12433099e06ebf00d6b9bc179854f2ab4c972da6eea11722f8a48734a3c98"
+    "transferred": "5969a708ef7a7ebb7cc66b370a3c97791871dad64a514192844aeaa410840560"
   },
   "PCSAFT/pcsaft_association.hpp": {
     "edits": [],
@@ -98,14 +114,25 @@
     "transferred": "aece138b31a12e8f157aaaab53d2dd923bd37f7b045cfcb4af733daee0b43f98"
   },
   "PCSAFT/thermo_properties.cpp": {
-    "edits": [],
+    "edits": [
+      "Pass the density diagnostics control through the TP evaluation and include the EOS implementation directly."
+    ],
     "original": "f5caeba0468c6353a07b426dc998beb5d3a47170650e6c4aaf80623f98122d36",
-    "transferred": "f5caeba0468c6353a07b426dc998beb5d3a47170650e6c4aaf80623f98122d36"
+    "transferred": "e3e2f99b583583566a4d93507eeea225758af23ff5b8d8461bf8754440576524"
   },
   "PCSAFT/thermo_properties.hpp": {
-    "edits": [],
+    "edits": [
+      "Expose the TP density diagnostics control."
+    ],
     "original": "d159eec91eb0b17e4b39bbf5cc71bca384eaa035873613a917db3c01d9e036ef",
-    "transferred": "d159eec91eb0b17e4b39bbf5cc71bca384eaa035873613a917db3c01d9e036ef"
+    "transferred": "dcc16a11bd628d032762d357c754e52af382b82ddd2fa99e0e43e962f4ce7174"
+  },
+  "README.md": {
+    "edits": [
+      "Document reactive Gibbs polishing, input validation, feasible seeding, and the Jacobian diagnostic option."
+    ],
+    "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
+    "transferred": "1291065910c7462b093c86633ca1f10294089757daf7e25d77143b163854ef81"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],
@@ -188,10 +215,12 @@
       "electroneutrality added to the reactive Newton convergence criteria (finalization plan phase 2.2, 2026-12-05)",
       "physical stopping policy, root-quality output and local density polish ported from the research overlays (finalization plan phase 3, 2026-12-05)",
       "Recompute the phase mole total for chemical-potential derivatives and share density-root refinement with Gibbs polishing.",
-      "Use the fixed feed basis for the binary Gibbs\u2013Duhem contraction to preserve the legacy SLSQP trajectory."
+      "Use the fixed feed basis for the binary Gibbs\u2013Duhem contraction to preserve the legacy SLSQP trajectory.",
+      "Reserve root-dependent phase evaluation buffers and validate strict roots before implicit differentiation.",
+      "Apply the phase root diagnostics control during density bracketing."
     ],
     "original": "1cc8ec59e750b63be5fec7fd089b032393a3a9ff38068b78d2018d884c78c15e",
-    "transferred": "78b394fec05d791d80d31bc40bcf695ad896d50ffec05bb72909410fe38e4be1"
+    "transferred": "6748579914a137d73304945b2175163454e5f5a6a81043b472fdf72552af2941"
   },
   "Utilities/equilibrium/equilibrium.hpp": {
     "edits": [
@@ -211,6 +240,14 @@
     "original": "a3f457f84aa0d16f414eb1fb351ee11bb8e82e5e597b874fc839b57ef038e0ec",
     "transferred": "a3f457f84aa0d16f414eb1fb351ee11bb8e82e5e597b874fc839b57ef038e0ec"
   },
+  "Utilities/equilibrium/phase_root.hpp": {
+    "edits": [
+      "Add opt-in strict root validation before extracting constant-pressure derivatives.",
+      "Add opt-out density diagnostics control."
+    ],
+    "original": "f77e85d849f290b51eaf40c5ec9ca705f45483af6b62e275b2ed2d0b6e984f79",
+    "transferred": "23c33a53b2dff9a7e05c1febf212ccc4d3b5d7256576038bd8b6e122b6d5ebb7"
+  },
   "Utilities/equilibrium/reaction.cpp": {
     "edits": [
       "SVD rank cutoff made relative (1e-14 of largest eigenvalue of A^T A) and numerical rank reported (finalization plan phase 2.1, 2026-12-05)"
@@ -222,6 +259,23 @@
     "edits": [],
     "original": "adaaf9b7a22c7fe119d6190250945c22f7aa1fffffe30c88a356c7446279ac33",
     "transferred": "adaaf9b7a22c7fe119d6190250945c22f7aa1fffffe30c88a356c7446279ac33"
+  },
+  "Utilities/equilibrium/reactive_gibbs_polish.cpp": {
+    "edits": [
+      "Add the analytical feasible-coordinate reactive Gibbs Newton polisher, corrected Gibbs energy, per-balance acceptance and quiet density failures.",
+      "Validate all EOS parameter dimensions and phase compositions, preserve converged states, and damp the trace seed within the original bounds.",
+      "Compare the explicit Gibbs energy difference against the scaled tolerance.",
+      "require feed balances before accepting an already stationary state"
+    ],
+    "original": null,
+    "transferred": "0acf5470fc22804984ae43962cd47e75c398504575ce2750f52a527466811051"
+  },
+  "Utilities/equilibrium/reactive_gibbs_polish.hpp": {
+    "edits": [
+      "Add the carbonate polisher interface, diagnostic state, and rejected phase evaluation count."
+    ],
+    "original": null,
+    "transferred": "c70c1492e40fe65ff23b317f9b66bcd5b852bbb0e0ec240cdfb9e32972c7fc4a"
   },
   "Utilities/odrpack/d_lpkbls.f": {
     "edits": [],
@@ -399,6 +453,14 @@
     "original": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877",
     "transferred": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877"
   },
+  "docs/evidence/phase10/water-co2-minG-polish.md": {
+    "edits": [
+      "Record reactive polishing review, conservation checks, EOS allocation evidence and regression results.",
+      "Correct the warning report and document third-round validation."
+    ],
+    "original": null,
+    "transferred": "454cabd29be25c304e1f15f8865c2a5d6a1f99efec8206bede37cb8d0b3e4929"
+  },
   "documentation/Chemical and Phase Equilibria - One salt/chapters/01_contexto_escopo.tex": {
     "edits": [],
     "original": "e346c92986522dd6366c2fa6ceef9f239103e89746f8280834cebc0487a53abe",
@@ -527,9 +589,12 @@
     "transferred": "255c81817b154ff1e00562c2fecf6008ed423b460a87e91de8cdd00a40e6cd3b"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp": {
-    "edits": [],
+    "edits": [
+      "Integrate reactive Gibbs polishing, per-point reporting, and Jacobian investigation.",
+      "Skip thermodynamic diagnostics on rejected polish and report density failures and Gibbs scales."
+    ],
     "original": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed",
-    "transferred": "7512aa94ed085aeea403a0f81c41d8d38e453bbabeefc555a6d5287963c52aed"
+    "transferred": "095486c16bd5fd7447ac774e00cbea1d32b11ce545186fa1a5933a27190a4dfd"
   },
   "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_toluene_acetic_acid/WaterTolueneAceticAcidEquilibrium.json": {
     "edits": [],
@@ -756,6 +821,13 @@
     "original": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6",
     "transferred": "e7c8ece9d226a6d85c8bc10671965c069186733021e5efa6300b6ffb23790ff6"
   },
+  "tests/check_water_co2_minG_polish.py": {
+    "edits": [
+      "Independently verify mole balances and check the reported Gibbs energy change."
+    ],
+    "original": null,
+    "transferred": "8363fa81839386adbe3e61605ee8e23fc25a3349e6d46d57909551c37c4c3f45"
+  },
   "tests/fixtures/gibbs/ca_cl2/molFracEquilibrium.dat": {
     "edits": [],
     "original": "5684f41c840d2e1a766105fbdd796c0aea59721413bce2091bd0a7255c1a1bbd",
@@ -795,6 +867,15 @@
     "edits": [],
     "original": "76a23486e8307caf9d313d8e691a04007218eebaf5ea424820385226d47eee63",
     "transferred": "76a23486e8307caf9d313d8e691a04007218eebaf5ea424820385226d47eee63"
+  },
+  "tests/reactive_gibbs_polish_allocations.cpp": {
+    "edits": [
+      "Check input dimensions, feed compatibility, composition normalization and feasible trace seeding.",
+      "Check allocation-free missing brackets and failed refinements through the phase evaluation route with quiet and legacy logging.",
+      "require feed balances before accepting an already stationary state"
+    ],
+    "original": null,
+    "transferred": "cabbbe7af998ef3cce8e3c4ce7f3260b675e7d4d77cc4f27971749d54703d513"
   },
   "tests/references/gibbs_ca_cl2.historical.json": {
     "edits": [],

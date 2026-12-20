@@ -93,6 +93,7 @@ endif()
 add_library(equilibrium STATIC
     Utilities/equilibrium/equilibrium.cpp
     Utilities/equilibrium/gibbs_polish.cpp
+    Utilities/equilibrium/reactive_gibbs_polish.cpp
     Utilities/equilibrium/bubble_parameter_derivatives.cpp
     Utilities/equilibrium/flash_parameter_derivatives.cpp
     Utilities/equilibrium/reaction.cpp
@@ -214,6 +215,22 @@ if(BUILD_TESTING)
     set_tests_properties(water_co2_minG PROPERTIES
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
         TIMEOUT 1800 LABELS investigation)
+
+    # Compare the reactive Gibbs Jacobian with centered differences on four carbonate states.
+    add_test(NAME reactive_gibbs_polish_jacobian COMMAND "${Python3_EXECUTABLE}"
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp" --
+        "$<TARGET_FILE:water_co2_minG>" --check-polish-jacobian)
+    set_tests_properties(reactive_gibbs_polish_jacobian PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 300 LABELS investigation)
+
+    # Check quiet density failures in an isolated directory before density.log has been opened.
+    add_executable(reactive_gibbs_polish_allocations tests/reactive_gibbs_polish_allocations.cpp)
+    target_link_libraries(reactive_gibbs_polish_allocations PRIVATE equilibrium)
+    add_test(NAME reactive_gibbs_polish_allocations COMMAND "${Python3_EXECUTABLE}"
+        "${staged_test}" "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_minG/main.cpp" --
+        "$<TARGET_FILE:reactive_gibbs_polish_allocations>")
+    set_tests_properties(reactive_gibbs_polish_allocations PROPERTIES
+        WORKING_DIRECTORY "${PROJECT_BINARY_DIR}" TIMEOUT 30 LABELS investigation)
 
     # Preserve the salted Gibbs variant and its own strict local reference.
     add_executable(water_co2_NaHCO3_minG "examples/pcsaft/cpp/Chemical_and_Phase_Equilibrium/water_co2_NaHCO3_minG/main.cpp")

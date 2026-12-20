@@ -2,6 +2,9 @@
 #include "../../../../../databases/pcsaft/reading.hpp"
 #include "../../../../../Utilities/equilibrium/equilibrium.hpp"
 #include "../../../../../Utilities/equilibrium/reaction.hpp"
+#include "../../../../../Utilities/equilibrium/reactive_gibbs_polish.hpp"
+
+#include <numeric>
 
 /* Falta  implementar:
  - resolver sistema de equações lineares para equilíbrio químico e de fases dos artigos duan2008 
@@ -1386,7 +1389,9 @@ auto solve_water_co2_phase_chemical_equilibrium_minG(
   int co2_index,
   int water_index,
   std::ostream& os,
-  const String& out_filename = {}
+  const String& out_filename,
+  const Vec<Vec<double>>& stoich_matrix_solver_order,
+  bool check_polish_jacobian
 ) -> PhaseChemicalEquilibriumResult
 {
   PhaseChemicalEquilibriumResult res{};
@@ -1574,6 +1579,29 @@ auto solve_water_co2_phase_chemical_equilibrium_minG(
   for (size_t i=0;i<nvar;++i)
     var[i] = std::min(std::max(var[i], lb[i]), ub[i]);  
 
+  // Share the SLSQP feed, bounds, reaction order and standard states with the polisher.
+  ReactiveMoles lower{}, upper{}, initial{};
+  std::copy(lb.begin(), lb.end(), lower.begin());
+  std::copy(ub.begin(), ub.end(), upper.begin());
+  std::copy(var.begin(), var.end(), initial.begin());
+  const ReactiveGibbsProblem polish_problem{
+    T, P, {Ctot, Htot, Otot},
+    {parameters_Liq, SigmaComponents_Liq, components_Liq},
+    {parameters_Vap, SigmaComponents_Vap, components_Vap},
+    stoich_matrix_solver_order, lnK, mu_std_liq, mu_std_vap,
+    infinite_dilution_ln_fugacity, lnphi_pure_water, Pref, lower, upper,
+    sigma_function_of_T, kij_function_of_T};
+
+  // Diagnostic mode exercises the production Jacobian at the feasible initial state.
+  if (check_polish_jacobian)
+  {
+    const double error = check_reactive_gibbs_jacobian(polish_problem, initial);
+    os << "[POLISH_JACOBIAN] scaled_max_error=" << std::scientific
+       << std::setprecision(16) << error << "\n";
+    res.converged = error <= 5.e-6;
+    return res;
+  }
+
   // ===== Configuração do otimizador =====
   /*nlopt::opt inner(nlopt::GN_ORIG_DIRECT_L, nvar); // otimizador interno (desigualdade/equalidade via AL)
   inner.set_lower_bounds(lb);
@@ -1642,6 +1670,56 @@ auto solve_water_co2_phase_chemical_equilibrium_minG(
     os << ctx.algo_name << ": Falha na minimizacao de Gibbs: " << e.what()
        << " | ponto_recuperado=" << (recovered_feasible ? "sim" : "nao")
        << " | maxAbsEq=" << max_abs_eq << "\n";
+  }
+  // Re-evaluate the SLSQP state and publish only an accepted physical solution.
+  ctx.print_log = false;
+  std::copy(var.begin(), var.end(), initial.begin());
+  const auto polished = polish_reactive_gibbs(polish_problem, initial);
+  // Report solver status and rejected density evaluations after Newton returns.
+  os << std::scientific << std::setprecision(16);
+  os << "[REACTIVE_POLISH] nlopt_status=" << opt.last_optimize_result()
+     << " evaluations=" << opt.get_numevals() << " status=" << polished.status
+     << " iterations=" << polished.iterations << " interior_seed=" << polished.interior_seed
+     << " density_failures=" << polished.density_failures << "\n";
+
+  // Record each phase amount, active optimizer bounds, signed residual and feed balance.
+  const std::array<std::string_view, 8> labels{"H2O(L)", "CO2(L)", "H+(L)", "OH-(L)",
+    "HCO3-(L)", "CO3--(L)", "H2O(V)", "CO2(V)"};
+  const auto report_state = [&](std::string_view tag, const ReactiveGibbsState &state)
+  {
+    os << "[REACTIVE_POLISH " << tag << "] G/RT=" << state.gibbs
+       << " reaction_max=" << state.reaction_norm << " phase_max=" << state.phase_norm
+       << " G/RT_raw=" << state.gibbs_raw << " gibbs_scale=" << state.gibbs_scale << "\n";
+    os << "[REACTIVE_POLISH " << tag << "] residuals (lnQ-lnK 1,2,3; ln(fL/fV) H2O,CO2)=";
+    for (double value : state.residual) os << " " << value;
+    os << "\n[REACTIVE_POLISH " << tag << "] balances (C,H,O,charge)=";
+    for (double value : state.balance) os << " " << value;
+    os << "\n[REACTIVE_POLISH " << tag << "] roots (rho,Pcalc/P-1,dP/drho)=";
+    for (const auto &root : state.roots) os << " " << root.density << " " << root.pressure_error << " " << root.pd;
+    os << "\n";
+    // Record original bounds alongside each mole amount for independent checks.
+    for (std::size_t i = 0; i < state.moles.size(); ++i)
+    {
+      const double value = state.moles[i];
+      const double tolerance = 32.0 * (std::numeric_limits<double>::epsilon)() * std::abs(value);
+      os << "[REACTIVE_POLISH " << tag << "] " << labels[i] << " moles=" << value
+         << " lower=" << lower[i] << " upper=" << upper[i]
+         << " active=" << (value <= lower[i] + tolerance ? "lower" :
+                            value >= upper[i] - tolerance ? "upper" : "none") << "\n";
+    }
+    const double water_slack = state.moles[0] - std::accumulate(state.moles.begin() + 1, state.moles.begin() + 6, 0.0);
+    os << "[REACTIVE_POLISH " << tag << "] water_rich_slack=" << water_slack << "\n";
+  };
+  report_state("before", polished.before);
+  report_state("after", polished.after);
+  if (!polished.accepted) report_state("attempted", polished.attempted);
+  res.converged = polished.accepted;
+  // Publish accepted moles and their energy through the original solver outputs.
+  if (polished.accepted)
+  {
+    std::copy(polished.after.moles.begin(), polished.after.moles.end(), var.begin());
+    assign_solution_from_var();
+    res.equation_norm = polished.after.gibbs * R * T;
   }
   ctx.constraint_data = nullptr;
   return res;
@@ -2239,7 +2317,13 @@ static void run_robustness_tests(std::ostream& os,
     os << "===========================================================================================\n\n";
 }
 
-int main() {
+int main(int argc, char **argv) {
+
+  // The investigation mode checks representative temperature/pressure states.
+  const bool check_polish_jacobian = argc == 2 && std::string_view(argv[1]) == "--check-polish-jacobian";
+  if (argc != 1 && !check_polish_jacobian) return 2;
+  bool jacobian_ok = true;
+  bool all_polished = true;
 
   //verify_water_psat(); // verificar se a função de pressão de saturação da água está correta
   //verify_water_density(); // verificar se a função de densidade da água está correta
@@ -2366,6 +2450,9 @@ int main() {
   //nCases = 5;
   for (auto k = 0; k < nCases; ++k) 
   {
+    // Sample low pressure, high pressure and higher temperature carbonate states.
+    if (check_polish_jacobian && k != 0 && k != 13 && k != 22 && k != 36) continue;
+
 
     // ===== Info gerais / Cabeçalho do caso =====
     auto T  = TP_exp[k].first;
@@ -2825,7 +2912,25 @@ int main() {
       rs, stoich, nliq, nvap, totals_target_system, active_balance_rows, parameters_Liq_rxn, parameters_Vap,
       SigmaComponents_Liq_rxn, SigmaComponents_Vap, sigma_function_of_T,
       kij_function_of_T, species_names_Liq_rxn, species_names_Vap,
-      infinite_dilution_ln_fugacities, pure_water_ln_fugacity, co2Idx, waterIdx, out, filename);
+      infinite_dilution_ln_fugacities, pure_water_ln_fugacity, co2Idx, waterIdx, out, filename,
+      stoich_matrix_solver_order, check_polish_jacobian);
+
+    // Finish every sampled Jacobian comparison before returning its aggregate status.
+    if (check_polish_jacobian)
+    {
+      jacobian_ok &= solverResult.converged;
+      continue;
+    }
+
+    // Preserve the case index and skip thermodynamic diagnostics for a rejected candidate.
+    if (!solverResult.converged)
+    {
+      all_polished = false;
+      pH_revi.push_back(std::numeric_limits<double>::quiet_NaN());
+      out << "[ERRO] Polimento reativo rejeitado (status em REACTIVE_POLISH).\n"
+          << "Convergencia: Nao\n";
+      continue;
+    }
 
     Vec<double> xliqNewton(ncomp_Liq_rxn, 0.0), xvapNewton(ncomp_Vap, 0.0);
     double n_liq_total_final = 0.0, n_vap_total_final = 0.0;
@@ -2992,6 +3097,9 @@ int main() {
 
   }
 
+  // In diagnostic mode the report contains only the selected Jacobian comparisons.
+  if (check_polish_jacobian) return jacobian_ok ? 0 : 1;
+
   // Comparação final de todos os pH's
   out << "==================== COMPARAÇÃO FINAL DE TODOS OS pH's ====================\n";
   out << std::fixed << std::setprecision(6);
@@ -3006,5 +3114,5 @@ int main() {
   out << "==========================================================================\n";
 
   out.close();
-  return 0;  
+  return all_polished ? 0 : 1;
 }

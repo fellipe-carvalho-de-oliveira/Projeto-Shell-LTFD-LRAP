@@ -1,4 +1,6 @@
 #include "math_algorithms.hpp"
+// Keep EOS implementation details out of the algorithms interface.
+#include "pcsaft_association.hpp"
 
 namespace
 {
@@ -201,7 +203,7 @@ auto newton_bissection(pcsaftProp &thermoProps, double &rho_c, double rho_a, dou
   pcsaft_par_as_func_of_T sigma_function_of_T,
   const Vec<Pair<String, int>> &SigmaComponents,
   kij_as_func_of_T kij_function_of_T,
-  const Vec<String> &components) -> void
+  const Vec<String> &components, bool log_density_failures) -> void
 {
   bool testP_equals_0, testP_infty; 
   auto count = 0, max_ite = 50;
@@ -248,7 +250,8 @@ auto newton_bissection(pcsaftProp &thermoProps, double &rho_c, double rho_a, dou
   //while ((count < max_ite) && (abs(fc) > tol_new_bissec) && (abs(drho/rho_c) > tol));
   while ((!testP_infty) && (!testP_equals_0) && (count < max_ite) && (abs(fc) > tol_new_bissec) && (abs(drho/rho_c) > tol));
 
-  if (abs(fc) < tol_new_bissec) return;
+  // Keep quiet callers off the lazy log stream on every failure path.
+  if (!log_density_failures || abs(fc) < tol_new_bissec) return;
   if ((abs(drho/rho_c) < tol) || (testP_equals_0) || (testP_infty))
   {
     auto& log = density_log_stream();
@@ -285,7 +288,7 @@ auto newton_bissectionD(pcsaftProp &thermoProps, double &rho_c, double rho_a, do
   pcsaft_par_as_func_of_T sigma_function_of_T,
   const Vec<Pair<String, int>> &SigmaComponents,
   kij_as_func_of_T kij_function_of_T,
-  const Vec<String> &components) -> void
+  const Vec<String> &components, bool log_density_failures) -> void
 {
   auto count = 0, max_ite = 50;
   auto tol = dbl_epsilon*dbl_epsilon*1000; // max tolerance reaching the machine precision
@@ -327,7 +330,8 @@ auto newton_bissectionD(pcsaftProp &thermoProps, double &rho_c, double rho_a, do
   } 
   while ((count < max_ite) && (abs(fc) > tol_new_bissec) && (abs(drho/rho_c) > tol));
 
-  if (abs(fc) < tol_new_bissec) return;
+  // Keep quiet callers off the lazy log stream on every failure path.
+  if (!log_density_failures || abs(fc) < tol_new_bissec) return;
   if (abs(drho/rho_c) < tol) 
   {
     auto& log = density_log_stream();
