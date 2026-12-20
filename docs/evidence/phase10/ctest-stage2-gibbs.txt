@@ -1,0 +1,334 @@
+Test project <BUILD>
+      Start 23: gibbs_k_no3_integrated
+      Start 24: gibbs_na_cl_integrated
+      Start 25: gibbs_k_cl_integrated
+      Start 27: gibbs_ca_cl2_integrated
+      Start 28: gibbs_na_no3_integrated
+      Start 29: gibbs_mg_no3_integrated
+      Start 30: gibbs_na_hco3_integrated
+      Start 38: gibbs_k_no3_historical
+ 1/17 Test #38: gibbs_k_no3_historical ...........***Failed  104.95 sec
+Historical input SHA-256: 4efc1bfb8b61c7448a88001f57980ac81357ce35257e45466b6bd98e80a8b821
+Legacy criterion diagnostic: case 1: local vs flash difference 7.3399032674e-07 exceeds 1e-12
+case 1: G global=-1.3966979864, G local=-1.3966979861, beta=0.4911542751, max |delta x,y|=7.3399032674e-07, max |muL-muV|=1.000000082740371e-10, max |delta molality|=7.911e-07
+Legacy criterion diagnostic: case 2: local vs flash difference 1.3513347802e-06 exceeds 1e-12
+case 2: G global=-1.3279882221, G local=-1.3279882218, beta=0.4826162322, max |delta x,y|=1.3513347802e-06, max |muL-muV|=2.2009999933736424e-09, max |delta molality|=2.9079e-06
+Legacy criterion diagnostic: case 3: local vs flash difference 1.8484127063e-06 exceeds 1e-12
+case 3: G global=-1.2542887232, G local=-1.2542887229, beta=0.4743701014, max |delta x,y|=1.8484127063e-06, max |muL-muV|=5.2999993283009417e-11, max |delta molality|=5.9584e-06
+Maximum metric differences: {"beta": 6.515000000040239e-07, "delta_count": 0.0, "g_global": 1.000000082740371e-10, "g_local": 2.000000165480742e-10, "max_abs_delta": 4.0962e-06, "pressure_Pa": 0.0, "pressure_bar": 0.0, "temperature_K": 0.0}
+Same-input numeric regression: FAIL
+Original scientific criteria: PASS
+REGRESSION: case 3: max_abs_delta: actual=5.9584e-06 historical=1.00546e-05 difference=4.0962e-06
+
+      Start 39: gibbs_na_cl_historical
+ 2/17 Test #23: gibbs_k_no3_integrated ...........   Passed  108.33 sec
+      Start 40: gibbs_k_cl_historical
+ 3/17 Test #27: gibbs_ca_cl2_integrated ..........   Passed  173.01 sec
+      Start 42: gibbs_ca_cl2_historical
+ 4/17 Test #29: gibbs_mg_no3_integrated ..........   Passed  307.22 sec
+      Start 43: gibbs_na_no3_historical
+ 5/17 Test #42: gibbs_ca_cl2_historical ..........   Passed  171.08 sec
+      Start 44: gibbs_mg_no3_historical
+ 6/17 Test #28: gibbs_na_no3_integrated ..........   Passed  624.61 sec
+      Start 45: gibbs_na_hco3_historical
+ 7/17 Test #44: gibbs_mg_no3_historical ..........***Failed  306.70 sec
+Historical input SHA-256: c438990b122dd7c336f4fa77c2f02342e93da1c87440e45f6291ed3b099feb0f
+Legacy criterion diagnostic: case 1: local vs flash difference 1.4319594116e-07 exceeds 1e-12
+case 1: G global=-1.9339542138, G local=-1.9339542136, beta=0.4933369107, max |delta x,y|=1.4319594116e-07, max |muL-muV|=1.5073000000920267e-08, max |delta molality|=1.479e-07
+Legacy criterion diagnostic: case 2: local vs flash difference 2.5766137768e-07 exceeds 1e-12
+case 2: G global=-2.041983242, G local=-2.0419832418, beta=0.4868487813, max |delta x,y|=2.5766137768e-07, max |muL-muV|=1.5368000004511995e-08, max |delta molality|=5.317e-07
+Legacy criterion diagnostic: case 3: local vs flash difference 4.0398973367e-07 exceeds 1e-12
+case 3: G global=-2.2278695878, G local=-2.2278695877, beta=0.4743712274, max |delta x,y|=4.0398973367e-07, max |muL-muV|=2.7556800000216874e-07, max |delta molality|=1.6625e-06
+Legacy criterion diagnostic: case 4: local vs flash difference 4.7160274765e-07 exceeds 1e-12
+case 4: G global=-2.3837550538, G local=-2.3837550537, beta=0.4625178024, max |delta x,y|=4.7160274765e-07, max |muL-muV|=4.3799999738247664e-10, max |delta molality|=2.9015e-06
+Legacy criterion diagnostic: case 5: local vs flash difference 1.1702000174e-06 exceeds 1e-12
+case 5: G global=-1.5640148778, G local=-1.5640148776, beta=0.4933356689, max |delta x,y|=1.1702000174e-06, max |muL-muV|=3.1600000394149674e-10, max |delta molality|=1.2614e-06
+Legacy criterion diagnostic: case 6: local vs flash difference 2.0998171972e-06 exceeds 1e-12
+case 6: G global=-1.6613452365, G local=-1.6613452363, beta=0.4868465091, max |delta x,y|=2.0998171972e-06, max |muL-muV|=4.2499999353129425e-10, max |delta molality|=4.5149e-06
+Legacy criterion diagnostic: case 7: local vs flash difference 3.2805614581e-06 exceeds 1e-12
+case 7: G global=-1.8259604111, G local=-1.8259604109, beta=0.4743672993, max |delta x,y|=3.2805614581e-06, max |muL-muV|=4.36870000036782e-08, max |delta molality|=1.40119e-05
+Legacy criterion diagnostic: case 8: local vs flash difference 3.8284392534e-06 exceeds 1e-12
+case 8: G global=-1.9609541184, G local=-1.9609541183, beta=0.4625123935, max |delta x,y|=3.8284392534e-06, max |muL-muV|=2.629999967806995e-10, max |delta molality|=2.43399e-05
+Maximum metric differences: {"beta": 8.441000000081189e-07, "delta_count": 0.0, "g_global": 5.000000413701855e-10, "g_local": 5.999998275996177e-10, "max_abs_delta": 1.0571900000000001e-05, "pressure_Pa": 0.0, "pressure_bar": 0.0, "temperature_K": 0.0}
+Same-input numeric regression: FAIL
+Original scientific criteria: PASS
+REGRESSION: case 3: max_abs_delta: actual=1.6625e-06 historical=1.224e-07 difference=1.5400999999999999e-06
+REGRESSION: case 4: max_abs_delta: actual=2.9015e-06 historical=1.6381e-06 difference=1.2634e-06
+REGRESSION: case 7: max_abs_delta: actual=1.40119e-05 historical=9.7812e-06 difference=4.2307e-06
+REGRESSION: case 8: max_abs_delta: actual=2.43399e-05 historical=1.3768e-05 difference=1.0571900000000001e-05
+
+      Start 26: gibbs_mg_cl2_integrated
+ 8/17 Test #26: gibbs_mg_cl2_integrated ..........   Passed   92.16 sec
+      Start 41: gibbs_mg_cl2_historical
+ 9/17 Test #41: gibbs_mg_cl2_historical ..........   Passed   93.61 sec
+      Start 31: gibbs_polish_jacobian
+10/17 Test #31: gibbs_polish_jacobian ............   Passed    0.81 sec
+11/17 Test #43: gibbs_na_no3_historical ..........***Failed  601.87 sec
+Historical input SHA-256: 76a23486e8307caf9d313d8e691a04007218eebaf5ea424820385226d47eee63
+Legacy criterion diagnostic: case 1: local vs flash difference 7.4426900998e-07 exceeds 1e-12
+case 1: G global=-2.0234662214, G local=-2.0234662214, beta=0.4238137428, max |delta x,y|=7.4426900998e-07, max |muL-muV|=6.60000040730857e-11, max |delta molality|=7.5482e-06
+Legacy criterion diagnostic: case 2: local vs flash difference 3.6308460138e-07 exceeds 1e-12
+case 2: G global=-2.5429424195, G local=-2.5429424195, beta=0.4239142035, max |delta x,y|=3.6308460138e-07, max |muL-muV|=0.0, max |delta molality|=3.6809e-06
+Legacy criterion diagnostic: case 3: local vs flash difference 7.1264982184e-07 exceeds 1e-12
+case 3: G global=-3.0595117821, G local=-3.0595117821, beta=0.4241076364, max |delta x,y|=7.1264982184e-07, max |muL-muV|=0.0, max |delta molality|=1.9767e-06
+Legacy criterion diagnostic: case 4: local vs flash difference 1.2057299315e-06 exceeds 1e-12
+case 4: G global=-3.4597480423, G local=-3.4597480423, beta=0.4243455438, max |delta x,y|=1.2057299315e-06, max |muL-muV|=2.000000165480742e-11, max |delta molality|=1.3883e-06
+Legacy criterion diagnostic: case 5: local vs flash difference 1.6364962447e-06 exceeds 1e-12
+case 5: G global=-3.7368654338, G local=-3.7368654338, beta=0.4245383084, max |delta x,y|=1.6364962447e-06, max |muL-muV|=0.0, max |delta molality|=1.2587e-06
+Legacy criterion diagnostic: case 6: local vs flash difference 1.7918495818e-06 exceeds 1e-12
+case 6: G global=-3.840256254, G local=-3.840256254, beta=0.4246047482, max |delta x,y|=1.7918495818e-06, max |muL-muV|=1.119999981646913e-09, max |delta molality|=1.3012e-06
+Legacy criterion diagnostic: case 7: local vs flash difference 3.9781682941e-07 exceeds 1e-12
+case 7: G global=-1.5261981796, G local=-1.5261981795, beta=0.4237610905, max |delta x,y|=3.9781682941e-07, max |muL-muV|=6.460000034902436e-10, max |delta molality|=4.1799e-06
+Legacy criterion diagnostic: case 8: local vs flash difference 2.1751081558e-07 exceeds 1e-12
+case 8: G global=-1.9419620081, G local=-1.9419620081, beta=0.4238417918, max |delta x,y|=2.1751081558e-07, max |muL-muV|=1.9999973899231804e-12, max |delta molality|=2.2473e-06
+Legacy criterion diagnostic: case 9: local vs flash difference 1.1149611678e-07 exceeds 1e-12
+case 9: G global=-2.4595968167, G local=-2.4595968167, beta=0.4240268723, max |delta x,y|=1.1149611678e-07, max |muL-muV|=3.000000248221113e-11, max |delta molality|=1.1492e-06
+Legacy criterion diagnostic: case 10: local vs flash difference 1.7539989528e-07 exceeds 1e-12
+case 10: G global=-3.0024433304, G local=-3.0024433304, beta=0.424358518, max |delta x,y|=1.7539989528e-07, max |muL-muV|=0.0, max |delta molality|=7.014e-07
+Legacy criterion diagnostic: case 11: local vs flash difference 2.2565931903e-07 exceeds 1e-12
+case 11: G global=-3.239057751, G local=-3.2390577511, beta=0.4245302961, max |delta x,y|=2.2565931903e-07, max |muL-muV|=0.0, max |delta molality|=6.515e-07
+Legacy criterion diagnostic: case 12: local vs flash difference 7.8882289229e-07 exceeds 1e-12
+case 12: G global=-1.9843714652, G local=-1.9843714651, beta=0.4514345705, max |delta x,y|=7.8882289229e-07, max |muL-muV|=1.525999999973937e-09, max |delta molality|=4.8045e-06
+Legacy criterion diagnostic: case 13: local vs flash difference 7.2648213528e-07 exceeds 1e-12
+case 13: G global=-2.0343119986, G local=-2.0343119986, beta=0.4514388355, max |delta x,y|=7.2648213528e-07, max |muL-muV|=5.240000031103698e-10, max |delta molality|=4.4207e-06
+Legacy criterion diagnostic: case 14: local vs flash difference 3.5627348904e-07 exceeds 1e-12
+case 14: G global=-2.4838353425, G local=-2.4838353424, beta=0.451496461, max |delta x,y|=3.5627348904e-07, max |muL-muV|=2.9999960848847707e-12, max |delta molality|=2.1611e-06
+Legacy criterion diagnostic: case 15: local vs flash difference 4.6569267646e-07 exceeds 1e-12
+case 15: G global=-2.9335834257, G local=-2.9335834257, beta=0.4516080535, max |delta x,y|=4.6569267646e-07, max |muL-muV|=2.2599999649486335e-10, max |delta molality|=1.1433e-06
+Legacy criterion diagnostic: case 16: local vs flash difference 8.6252054135e-07 exceeds 1e-12
+case 16: G global=-3.3397015644, G local=-3.3397015644, beta=0.4517787467, max |delta x,y|=8.6252054135e-07, max |muL-muV|=3.000000248221113e-11, max |delta molality|=7.304e-07
+Legacy criterion diagnostic: case 17: local vs flash difference 1.0643929702e-06 exceeds 1e-12
+case 17: G global=-3.4935175682, G local=-3.4935175682, beta=0.451860171, max |delta x,y|=1.0643929702e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=6.536e-07
+Legacy criterion diagnostic: case 18: local vs flash difference 1.3223840935e-06 exceeds 1e-12
+case 18: G global=-3.6753521753, G local=-3.6753521753, beta=0.4519595137, max |delta x,y|=1.3223840935e-06, max |muL-muV|=0.0, max |delta molality|=6.198e-07
+Legacy criterion diagnostic: case 19: local vs flash difference 3.778087766e-07 exceeds 1e-12
+case 19: G global=-1.5149833781, G local=-1.514983378, beta=0.4514360147, max |delta x,y|=3.778087766e-07, max |muL-muV|=8.852600000275324e-08, max |delta molality|=2.409e-06
+Legacy criterion diagnostic: case 20: local vs flash difference 2.0322896408e-07 exceeds 1e-12
+case 20: G global=-1.8891105109, G local=-1.8891105109, beta=0.4514838639, max |delta x,y|=2.0322896408e-07, max |muL-muV|=5.899999933056677e-11, max |delta molality|=1.2628e-06
+Legacy criterion diagnostic: case 21: local vs flash difference 1.0964756165e-07 exceeds 1e-12
+case 21: G global=-2.2994810357, G local=-2.2994810356, beta=0.4515776956, max |delta x,y|=1.0964756165e-07, max |muL-muV|=1.0999992583471396e-11, max |delta molality|=6.759e-07
+Legacy criterion diagnostic: case 22: local vs flash difference 1.0998747773e-07 exceeds 1e-12
+case 22: G global=-2.8017916319, G local=-2.8017916319, beta=0.4517765371, max |delta x,y|=1.0998747773e-07, max |muL-muV|=0.0, max |delta molality|=3.821e-07
+Legacy criterion diagnostic: case 23: local vs flash difference 1.4030172393e-07 exceeds 1e-12
+case 23: G global=-2.9922586039, G local=-2.9922586039, beta=0.4518724467, max |delta x,y|=1.4030172393e-07, max |muL-muV|=1.000000082740371e-10, max |delta molality|=3.402e-07
+Legacy criterion diagnostic: case 24: local vs flash difference 1.5614582803e-07 exceeds 1e-12
+case 24: G global=-3.0873535272, G local=-3.0873535272, beta=0.4519207448, max |delta x,y|=1.5614582803e-07, max |muL-muV|=0.0, max |delta molality|=3.33e-07
+Maximum metric differences: {"beta": 1.2719999997745646e-07, "delta_count": 0.0, "g_global": 6.000000496442226e-10, "g_local": 6.000000496442226e-10, "max_abs_delta": 2.0137e-06, "pressure_Pa": 0.0, "pressure_bar": 0.0, "temperature_K": 0.0}
+Same-input numeric regression: FAIL
+Original scientific criteria: PASS
+REGRESSION: case 1: max_abs_delta: actual=7.5482e-06 historical=5.5345e-06 difference=2.0137e-06
+
+12/17 Test #25: gibbs_k_cl_integrated ............   Passed  986.60 sec
+13/17 Test #40: gibbs_k_cl_historical ............***Failed  939.19 sec
+Historical input SHA-256: 6e026e83f4c37ffc0a6e28c992d70d0a93349e43434df5cd9a9d12943d0e5b89
+Legacy criterion diagnostic: case 1: local vs flash difference 3.4786903892e-06 exceeds 1e-12
+case 1: G global=-2.9743921318, G local=-2.9743921317, beta=0.4668104582, max |delta x,y|=3.4786903892e-06, max |muL-muV|=0.0, max |delta molality|=9.2054e-06
+Legacy criterion diagnostic: case 2: local vs flash difference 1.6167947249e-06 exceeds 1e-12
+case 2: G global=-4.1318924708, G local=-4.1318924707, beta=0.4668996269, max |delta x,y|=1.6167947249e-06, max |muL-muV|=4.169999989755979e-08, max |delta molality|=2.5698e-06
+Legacy criterion diagnostic: case 3: local vs flash difference 4.6723593544e-05 exceeds 1e-12
+case 3: G global=-2.2319158386, G local=-2.2319158386, beta=0.4667759827, max |delta x,y|=4.6723593544e-05, max |muL-muV|=0.0, max |delta molality|=0.0002043461
+Legacy criterion diagnostic: case 4: local vs flash difference 1.2616039521e-06 exceeds 1e-12
+case 4: G global=-4.0532518498, G local=-4.0532518498, beta=0.4788159142, max |delta x,y|=1.2616039521e-06, max |muL-muV|=2.33500000001996e-07, max |delta molality|=1.201e-06
+Legacy criterion diagnostic: case 5: local vs flash difference 2.7006912247e-06 exceeds 1e-12
+case 5: G global=-2.8869284462, G local=-2.886928446, beta=0.4787515397, max |delta x,y|=2.7006912247e-06, max |muL-muV|=0.0, max |delta molality|=4.2731e-06
+Legacy criterion diagnostic: case 6: local vs flash difference 3.4985512526e-05 exceeds 1e-12
+case 6: G global=-2.1379395471, G local=-2.1379395468, beta=0.4787282921, max |delta x,y|=3.4985512526e-05, max |muL-muV|=5.918000001159385e-07, max |delta molality|=9.62771e-05
+Legacy criterion diagnostic: case 7: local vs flash difference 2.4518317738e-06 exceeds 1e-12
+case 7: G global=-2.630683852, G local=-2.630683852, beta=0.466713247, max |delta x,y|=2.4518317738e-06, max |muL-muV|=0.0, max |delta molality|=8.6351e-06
+Legacy criterion diagnostic: case 8: local vs flash difference 2.3612490392e-06 exceeds 1e-12
+case 8: G global=-2.4414688362, G local=-2.4414688362, beta=0.4666488374, max |delta x,y|=2.3612490392e-06, max |muL-muV|=0.0, max |delta molality|=9.8608e-06
+Legacy criterion diagnostic: case 9: local vs flash difference 1.7985322331e-06 exceeds 1e-12
+case 9: G global=-2.5195393528, G local=-2.5195393527, beta=0.4786602724, max |delta x,y|=1.7985322331e-06, max |muL-muV|=0.0, max |delta molality|=4.0553e-06
+Legacy criterion diagnostic: case 10: local vs flash difference 8.0533332725e-07 exceeds 1e-12
+case 10: G global=-1.4435951448, G local=-1.4435951445, beta=0.4911539487, max |delta x,y|=8.0533332725e-07, max |muL-muV|=8.717999988583358e-09, max |delta molality|=8.676e-07
+Legacy criterion diagnostic: case 11: local vs flash difference 7.0974731509e-09 exceeds 1e-12
+case 11: G global=-1.8097136581, G local=-1.8097136884, beta=0.4991012432, max |delta x,y|=7.0974731509e-09, max |muL-muV|=9.549800000091535e-08, max |delta molality|=7e-10
+Legacy criterion diagnostic: case 12: local vs flash difference 9.8535711712e-08 exceeds 1e-12
+case 12: G global=-1.8012288193, G local=-1.801228819, beta=0.4911552143, max |delta x,y|=9.8535711712e-08, max |muL-muV|=2.8199999974054535e-10, max |delta molality|=1.018e-07
+Legacy criterion diagnostic: case 13: local vs flash difference 1.8405951985e-07 exceeds 1e-12
+case 13: G global=-1.7733468192, G local=-1.773346819, beta=0.4826174449, max |delta x,y|=1.8405951985e-07, max |muL-muV|=2.2352500000238917e-07, max |delta molality|=3.798e-07
+Legacy criterion diagnostic: case 14: local vs flash difference 3.0459435744e-07 exceeds 1e-12
+case 14: G global=-1.6930604828, G local=-1.6930604826, beta=0.4664017864, max |delta x,y|=3.0459435744e-07, max |muL-muV|=4.1730000011064305e-09, max |delta molality|=1.2541e-06
+Legacy criterion diagnostic: case 15: local vs flash difference 7.9357499694e-07 exceeds 1e-12
+case 15: G global=-1.2503509436, G local=-1.2503509436, beta=0.495537079, max |delta x,y|=7.9357499694e-07, max |muL-muV|=7.800000090263381e-10, max |delta molality|=4.515e-07
+Legacy criterion diagnostic: case 16: local vs flash difference 6.9406450048e-07 exceeds 1e-12
+case 16: G global=-0.83223828401, G local=-0.83223828402, beta=0.4955364412, max |delta x,y|=6.9406450048e-07, max |muL-muV|=9.950000046110574e-09, max |delta molality|=5.567e-07
+Legacy criterion diagnostic: case 17: local vs flash difference 1.6141751317e-06 exceeds 1e-12
+case 17: G global=-1.2433014153, G local=-1.243301415, beta=0.4911530105, max |delta x,y|=1.6141751317e-06, max |muL-muV|=7.135999999241527e-08, max |delta molality|=1.8324e-06
+Legacy criterion diagnostic: case 18: local vs flash difference 1.3960991131e-06 exceeds 1e-12
+case 18: G global=-0.82759672639, G local=-0.82759672603, beta=0.4911518233, max |delta x,y|=1.3960991131e-06, max |muL-muV|=1.6079999998197536e-08, max |delta molality|=2.2174e-06
+Legacy criterion diagnostic: case 19: local vs flash difference 3.5605917764e-06 exceeds 1e-12
+case 19: G global=-1.200428014, G local=-1.2004280137, beta=0.4784540997, max |delta x,y|=3.5605917764e-06, max |muL-muV|=4.999999025923074e-11, max |delta molality|=1.00336e-05
+Legacy criterion diagnostic: case 20: local vs flash difference 2.9917146118e-06 exceeds 1e-12
+case 20: G global=-0.79110651677, G local=-0.79110652244, beta=0.4784517254, max |delta x,y|=2.9917146118e-06, max |muL-muV|=9.731000000234857e-08, max |delta molality|=1.15145e-05
+Legacy criterion diagnostic: case 21: local vs flash difference 4.8799039941e-06 exceeds 1e-12
+case 21: G global=-1.1392395819, G local=-1.1392395816, beta=0.4663953411, max |delta x,y|=4.8799039941e-06, max |muL-muV|=1.220000003798738e-09, max |delta molality|=2.18429e-05
+Legacy criterion diagnostic: case 22: local vs flash difference 3.993367216e-06 exceeds 1e-12
+case 22: G global=-0.73487685515, G local=-0.73487685483, beta=0.4663922191, max |delta x,y|=3.993367216e-06, max |muL-muV|=2.050000003084307e-09, max |delta molality|=2.38209e-05
+Legacy criterion diagnostic: case 23: local vs flash difference 8.5349265652e-07 exceeds 1e-12
+case 23: G global=-4.1360348572, G local=-4.1360348572, beta=0.4870934051, max |delta x,y|=8.5349265652e-07, max |muL-muV|=0.0, max |delta molality|=4.796e-07
+Legacy criterion diagnostic: case 24: local vs flash difference 5.3153802044e-07 exceeds 1e-12
+case 24: G global=-2.8183864614, G local=-2.8183864614, beta=0.4665909298, max |delta x,y|=5.3153802044e-07, max |muL-muV|=0.0, max |delta molality|=1.1397e-06
+Legacy criterion diagnostic: case 25: local vs flash difference 7.326258619e-07 exceeds 1e-12
+case 25: G global=-3.030789707, G local=-3.030789707, beta=0.4666600564, max |delta x,y|=7.326258619e-07, max |muL-muV|=9.999973071828094e-12, max |delta molality|=9.186e-07
+Legacy criterion diagnostic: case 26: local vs flash difference 9.0493100097e-07 exceeds 1e-12
+case 26: G global=-3.1870137478, G local=-3.1870137478, beta=0.4667167198, max |delta x,y|=9.0493100097e-07, max |muL-muV|=0.0, max |delta molality|=8.288e-07
+Legacy criterion diagnostic: case 27: local vs flash difference 1.0224882251e-06 exceeds 1e-12
+case 27: G global=-3.2893595706, G local=-3.2893595706, beta=0.4667541045, max |delta x,y|=1.0224882251e-06, max |muL-muV|=0.0, max |delta molality|=8.056e-07
+Legacy criterion diagnostic: case 28: local vs flash difference 1.1899527121e-06 exceeds 1e-12
+case 28: G global=-3.4441585053, G local=-3.4441585054, beta=0.4668057012, max |delta x,y|=1.1899527121e-06, max |muL-muV|=0.0, max |delta molality|=8.534e-07
+Legacy criterion diagnostic: case 29: local vs flash difference 6.2984050087e-08 exceeds 1e-12
+case 29: G global=-2.4762699396, G local=-2.4762699396, beta=0.4665699716, max |delta x,y|=6.2984050087e-08, max |muL-muV|=1.000000082740371e-11, max |delta molality|=2.6e-07
+Legacy criterion diagnostic: case 30: local vs flash difference 7.0185473243e-08 exceeds 1e-12
+case 30: G global=-2.672251031, G local=-2.672251031, beta=0.4666284453, max |delta x,y|=7.0185473243e-08, max |muL-muV|=0.0, max |delta molality|=2.094e-07
+Legacy criterion diagnostic: case 31: local vs flash difference 8.6124815498e-08 exceeds 1e-12
+case 31: G global=-2.8181135578, G local=-2.8181135578, beta=0.4666774536, max |delta x,y|=8.6124815498e-08, max |muL-muV|=0.0, max |delta molality|=1.863e-07
+Legacy criterion diagnostic: case 32: local vs flash difference 1.0636438602e-07 exceeds 1e-12
+case 32: G global=-2.9911247005, G local=-2.9911247005, beta=0.4667374951, max |delta x,y|=1.0636438602e-07, max |muL-muV|=1.000000082740371e-11, max |delta molality|=1.743e-07
+Legacy criterion diagnostic: case 33: local vs flash difference 3.0663464151e-06 exceeds 1e-12
+case 33: G global=-2.2121382267, G local=-2.2121382267, beta=0.4665648056, max |delta x,y|=3.0663464151e-06, max |muL-muV|=2.000000165480742e-11, max |delta molality|=1.27941e-05
+Legacy criterion diagnostic: case 34: local vs flash difference 2.3735373366e-06 exceeds 1e-12
+case 34: G global=-2.440717877, G local=-2.440717877, beta=0.466633171, max |delta x,y|=2.3735373366e-06, max |muL-muV|=0.0, max |delta molality|=9.9172e-06
+Legacy criterion diagnostic: case 35: local vs flash difference 2.353468023e-06 exceeds 1e-12
+case 35: G global=-2.449909641, G local=-2.4499096411, beta=0.4666361808, max |delta x,y|=2.353468023e-06, max |muL-muV|=0.0, max |delta molality|=9.8348e-06
+Legacy criterion diagnostic: case 36: local vs flash difference 2.2630118314e-06 exceeds 1e-12
+case 36: G global=-2.565678521, G local=-2.565678521, beta=0.4666752813, max |delta x,y|=2.2630118314e-06, max |muL-muV|=1.000000082740371e-10, max |delta molality|=8.9942e-06
+Legacy criterion diagnostic: case 37: local vs flash difference 2.4575109484e-06 exceeds 1e-12
+case 37: G global=-2.6299203903, G local=-2.6299203903, beta=0.4666975851, max |delta x,y|=2.4575109484e-06, max |muL-muV|=6.758000008488807e-07, max |delta molality|=8.6368e-06
+Maximum metric differences: {"beta": 1.098600000026817e-06, "delta_count": 0.0, "g_global": 1.7999999268880629e-09, "g_local": 1.7999999268880629e-09, "max_abs_delta": 9.4692e-06, "pressure_Pa": 0.0, "pressure_bar": 0.0, "temperature_K": 0.0}
+Same-input numeric regression: FAIL
+Original scientific criteria: PASS
+REGRESSION: case 10: max_abs_delta: actual=8.676e-07 historical=2.3579e-06 difference=1.4903e-06
+REGRESSION: case 17: max_abs_delta: actual=1.8324e-06 historical=1.543e-07 difference=1.6781e-06
+REGRESSION: case 18: beta: actual=0.4911518233 historical=0.4911528471 difference=1.023799999999575e-06
+REGRESSION: case 18: max_abs_delta: actual=2.2174e-06 historical=6.85e-08 difference=2.1489000000000003e-06
+REGRESSION: case 21: max_abs_delta: actual=2.18429e-05 historical=1.83025e-05 difference=3.540400000000001e-06
+REGRESSION: case 22: beta: actual=0.4663922191 historical=0.4663911205 difference=1.098600000026817e-06
+REGRESSION: case 22: max_abs_delta: actual=2.38209e-05 historical=3.32901e-05 difference=9.4692e-06
+
+14/17 Test #24: gibbs_na_cl_integrated ...........   Passed  1077.36 sec
+15/17 Test #39: gibbs_na_cl_historical ...........***Failed  1003.03 sec
+Historical input SHA-256: 1bdf972d74f779f697d3e63259dd2ffe57ec0a0fb2c20c5c56187cb053d02f8a
+Legacy criterion diagnostic: case 1: local vs flash difference 1.2517465986e-06 exceeds 1e-12
+case 1: G global=-4.2889891288, G local=-4.2889891288, beta=0.4667566117, max |delta x,y|=1.2517465986e-06, max |muL-muV|=0.0, max |delta molality|=2.7867e-06
+Legacy criterion diagnostic: case 2: local vs flash difference 3.1638955282e-06 exceeds 1e-12
+case 2: G global=-3.15077322, G local=-3.15077322, beta=0.4667390294, max |delta x,y|=3.1638955282e-06, max |muL-muV|=0.0, max |delta molality|=1.02602e-05
+Legacy criterion diagnostic: case 3: local vs flash difference 5.263601764e-05 exceeds 1e-12
+case 3: G global=-2.4267552208, G local=-2.4267552209, beta=0.4667435711, max |delta x,y|=5.263601764e-05, max |muL-muV|=0.0, max |delta molality|=0.0002287825
+Legacy criterion diagnostic: case 4: local vs flash difference 8.3330524654e-07 exceeds 1e-12
+case 4: G global=-3.5436571608, G local=-3.5436571608, beta=0.4666463677, max |delta x,y|=8.3330524654e-07, max |muL-muV|=2.000000165480742e-11, max |delta molality|=6.637e-07
+Legacy criterion diagnostic: case 5: local vs flash difference 6.334410894e-07 exceeds 1e-12
+case 5: G global=-3.3440926269, G local=-3.344092627, beta=0.478633674, max |delta x,y|=6.334410894e-07, max |muL-muV|=6.000000496442226e-11, max |delta molality|=3.151e-07
+Legacy criterion diagnostic: case 6: local vs flash difference 5.355104415e-07 exceeds 1e-12
+case 6: G global=-3.3971270197, G local=-3.3971270198, beta=0.4836110836, max |delta x,y|=5.355104415e-07, max |muL-muV|=0.0, max |delta molality|=1.467e-07
+Legacy criterion diagnostic: case 7: local vs flash difference 5.7354531689e-07 exceeds 1e-12
+case 7: G global=-3.4464776003, G local=-3.4464776003, beta=0.4836212021, max |delta x,y|=5.7354531689e-07, max |muL-muV|=2.000000165480742e-11, max |delta molality|=1.427e-07
+Legacy criterion diagnostic: case 8: local vs flash difference 1.7545840177e-06 exceeds 1e-12
+case 8: G global=-1.2830007212, G local=-1.2830007209, beta=0.4911527658, max |delta x,y|=1.7545840177e-06, max |muL-muV|=4.59900000027158e-08, max |delta molality|=1.9913e-06
+Legacy criterion diagnostic: case 9: local vs flash difference 3.3021198939e-06 exceeds 1e-12
+case 9: G global=-1.2949971954, G local=-1.2949971951, beta=0.4826127523, max |delta x,y|=3.3021198939e-06, max |muL-muV|=1.0299999880780675e-09, max |delta molality|=7.4559e-06
+Legacy criterion diagnostic: case 10: local vs flash difference 4.5023282651e-06 exceeds 1e-12
+case 10: G global=-1.2955323591, G local=-1.2955323589, beta=0.4743645051, max |delta x,y|=4.5023282651e-06, max |muL-muV|=5.999999108663445e-11, max |delta molality|=1.51617e-05
+Legacy criterion diagnostic: case 11: local vs flash difference 2.0052362409e-06 exceeds 1e-12
+case 11: G global=-1.4883164408, G local=-1.4883164405, beta=0.478454893, max |delta x,y|=2.0052362409e-06, max |muL-muV|=2.671999996262109e-09, max |delta molality|=5.3779e-06
+Legacy criterion diagnostic: case 12: local vs flash difference 8.4891338674e-07 exceeds 1e-12
+case 12: G global=-1.2703956912, G local=-1.2703956912, beta=0.495537002, max |delta x,y|=8.4891338674e-07, max |muL-muV|=2.00499999936099e-08, max |delta molality|=4.829e-07
+Legacy criterion diagnostic: case 13: local vs flash difference 7.7483870453e-07 exceeds 1e-12
+case 13: G global=-0.85504472663, G local=-0.85504472663, beta=0.4953594925, max |delta x,y|=7.7483870453e-07, max |muL-muV|=1.0460000032797012e-08, max |delta molality|=6.46e-07
+Legacy criterion diagnostic: case 14: local vs flash difference 3.9425426107e-06 exceeds 1e-12
+case 14: G global=-1.2964569458, G local=-1.2964569455, beta=0.4784530926, max |delta x,y|=3.9425426107e-06, max |muL-muV|=1.1031000000938374e-07, max |delta molality|=1.10961e-05
+Legacy criterion diagnostic: case 15: local vs flash difference 3.2962724682e-06 exceeds 1e-12
+case 15: G global=-0.89682376965, G local=-0.89682376936, beta=0.478451176, max |delta x,y|=3.2962724682e-06, max |muL-muV|=8.000000661922968e-11, max |delta molality|=1.26236e-05
+Legacy criterion diagnostic: case 16: local vs flash difference 5.4071239799e-06 exceeds 1e-12
+case 16: G global=-1.2876083261, G local=-1.2876083259, beta=0.4663934216, max |delta x,y|=5.4071239799e-06, max |muL-muV|=7.000000024071085e-10, max |delta molality|=2.41328e-05
+Legacy criterion diagnostic: case 17: local vs flash difference 4.3715628739e-06 exceeds 1e-12
+case 17: G global=-0.89828963269, G local=-0.89828975494, beta=0.4663912894, max |delta x,y|=4.3715628739e-06, max |muL-muV|=7.505999999324331e-08, max |delta molality|=2.57722e-05
+Legacy criterion diagnostic: case 18: local vs flash difference 3.2148624642e-07 exceeds 1e-12
+case 18: G global=-3.1857098556, G local=-3.1857098556, beta=0.4785666875, max |delta x,y|=3.2148624642e-07, max |muL-muV|=3.000000248221113e-10, max |delta molality|=2.476e-07
+Legacy criterion diagnostic: case 19: local vs flash difference 4.5836325731e-07 exceeds 1e-12
+case 19: G global=-3.4070477733, G local=-3.4070477733, beta=0.4786118112, max |delta x,y|=4.5836325731e-07, max |muL-muV|=1.000000082740371e-11, max |delta molality|=1.934e-07
+Legacy criterion diagnostic: case 20: local vs flash difference 5.9143123042e-07 exceeds 1e-12
+case 20: G global=-3.5852640532, G local=-3.5852640532, beta=0.4786536279, max |delta x,y|=5.9143123042e-07, max |muL-muV|=1.000000082740371e-11, max |delta molality|=1.699e-07
+Legacy criterion diagnostic: case 21: local vs flash difference 7.0103694808e-07 exceeds 1e-12
+case 21: G global=-3.7257640595, G local=-3.7257640596, beta=0.478686668, max |delta x,y|=7.0103694808e-07, max |muL-muV|=1.000000082740371e-11, max |delta molality|=1.654e-07
+Legacy criterion diagnostic: case 22: local vs flash difference 7.9794756973e-07 exceeds 1e-12
+case 22: G global=-3.8680571411, G local=-3.8680571412, beta=0.4787148705, max |delta x,y|=7.9794756973e-07, max |muL-muV|=0.0, max |delta molality|=1.898e-07
+Legacy criterion diagnostic: case 23: local vs flash difference 8.4284047515e-07 exceeds 1e-12
+case 23: G global=-4.0112674564, G local=-4.0112674564, beta=0.4787269112, max |delta x,y|=8.4284047515e-07, max |muL-muV|=0.0, max |delta molality|=6.106e-07
+Legacy criterion diagnostic: case 24: local vs flash difference 3.5860071023e-07 exceeds 1e-12
+case 24: G global=-2.9763822171, G local=-2.9763822171, beta=0.4785587612, max |delta x,y|=3.5860071023e-07, max |muL-muV|=6.000000496442226e-11, max |delta molality|=4.6e-07
+Legacy criterion diagnostic: case 25: local vs flash difference 6.9022569372e-07 exceeds 1e-12
+case 25: G global=-3.4082851786, G local=-3.4082851786, beta=0.4786484051, max |delta x,y|=6.9022569372e-07, max |muL-muV|=1.000000082740371e-10, max |delta molality|=3.04e-07
+Legacy criterion diagnostic: case 26: local vs flash difference 9.2739092594e-07 exceeds 1e-12
+case 26: G global=-3.6933877615, G local=-3.6933877616, beta=0.4787074411, max |delta x,y|=9.2739092594e-07, max |muL-muV|=1.000000082740371e-11, max |delta molality|=3.373e-07
+Legacy criterion diagnostic: case 27: local vs flash difference 4.5807204062e-07 exceeds 1e-12
+case 27: G global=-3.1077858564, G local=-3.1077858564, beta=0.46653648, max |delta x,y|=4.5807204062e-07, max |muL-muV|=6.20129999989727e-07, max |delta molality|=9.589e-07
+Legacy criterion diagnostic: case 28: local vs flash difference 8.3330524654e-07 exceeds 1e-12
+case 28: G global=-3.5436571608, G local=-3.5436571608, beta=0.4666463677, max |delta x,y|=8.3330524654e-07, max |muL-muV|=2.000000165480742e-11, max |delta molality|=6.637e-07
+Legacy criterion diagnostic: case 29: local vs flash difference 1.0897583264e-06 exceeds 1e-12
+case 29: G global=-3.8364267089, G local=-3.8364267089, beta=0.4667160354, max |delta x,y|=1.0897583264e-06, max |muL-muV|=5.074000002380785e-07, max |delta molality|=7.781e-07
+Legacy criterion diagnostic: case 30: local vs flash difference 6.9022569372e-07 exceeds 1e-12
+case 30: G global=-3.4082851786, G local=-3.4082851786, beta=0.4786484051, max |delta x,y|=6.9022569372e-07, max |muL-muV|=1.000000082740371e-10, max |delta molality|=3.04e-07
+Legacy criterion diagnostic: case 31: local vs flash difference 8.3330524654e-07 exceeds 1e-12
+case 31: G global=-3.5436571608, G local=-3.5436571608, beta=0.4666463677, max |delta x,y|=8.3330524654e-07, max |muL-muV|=2.000000165480742e-11, max |delta molality|=6.637e-07
+Legacy criterion diagnostic: case 32: local vs flash difference 9.2739092594e-07 exceeds 1e-12
+case 32: G global=-3.6933877615, G local=-3.6933877616, beta=0.4787074411, max |delta x,y|=9.2739092594e-07, max |muL-muV|=1.000000082740371e-11, max |delta molality|=3.373e-07
+Legacy criterion diagnostic: case 33: local vs flash difference 1.0897583264e-06 exceeds 1e-12
+case 33: G global=-3.8364267089, G local=-3.8364267089, beta=0.4667160354, max |delta x,y|=1.0897583264e-06, max |muL-muV|=5.074000002380785e-07, max |delta molality|=7.781e-07
+Legacy criterion diagnostic: case 34: local vs flash difference 1.0307866229e-06 exceeds 1e-12
+case 34: G global=-3.946448732, G local=-3.9464487317, beta=0.4787311404, max |delta x,y|=1.0307866229e-06, max |muL-muV|=4.391000008041601e-08, max |delta molality|=8.957e-07
+Legacy criterion diagnostic: case 35: local vs flash difference 1.1977825827e-06 exceeds 1e-12
+case 35: G global=-4.0952078239, G local=-4.0952078239, beta=0.4667427984, max |delta x,y|=1.1977825827e-06, max |muL-muV|=3.8509999988889376e-07, max |delta molality|=2.0085e-06
+Legacy criterion diagnostic: case 36: local vs flash difference 2.1298571956e-06 exceeds 1e-12
+case 36: G global=-2.4052427471, G local=-2.4052427471, beta=0.478586542, max |delta x,y|=2.1298571956e-06, max |muL-muV|=0.0, max |delta molality|=5.5545e-06
+Legacy criterion diagnostic: case 37: local vs flash difference 2.811873636e-06 exceeds 1e-12
+case 37: G global=-2.5644531557, G local=-2.5644531557, beta=0.4665793216, max |delta x,y|=2.811873636e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=1.16846e-05
+Legacy criterion diagnostic: case 38: local vs flash difference 1.7947061839e-06 exceeds 1e-12
+case 38: G global=-2.6542107341, G local=-2.654210734, beta=0.4786409171, max |delta x,y|=1.7947061839e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=4.4913e-06
+Legacy criterion diagnostic: case 39: local vs flash difference 2.3362912305e-06 exceeds 1e-12
+case 39: G global=-2.8018067072, G local=-2.8018067072, beta=0.4666448083, max |delta x,y|=2.3362912305e-06, max |muL-muV|=3.1650000043015325e-07, max |delta molality|=9.7379e-06
+Legacy criterion diagnostic: case 40: local vs flash difference 2.2488379734e-06 exceeds 1e-12
+case 40: G global=-2.8434622976, G local=-2.8434622976, beta=0.478683617, max |delta x,y|=2.2488379734e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=4.3444e-06
+Legacy criterion diagnostic: case 41: local vs flash difference 2.7685884156e-06 exceeds 1e-12
+case 41: G global=-2.9979215536, G local=-2.9979215536, beta=0.4666999298, max |delta x,y|=2.7685884156e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=9.42e-06
+Legacy criterion diagnostic: case 42: local vs flash difference 2.2664825604e-06 exceeds 1e-12
+case 42: G global=-2.8509317936, G local=-2.8509317936, beta=0.4786852386, max |delta x,y|=2.2664825604e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=4.3522e-06
+Legacy criterion diagnostic: case 43: local vs flash difference 2.7685884156e-06 exceeds 1e-12
+case 43: G global=-2.9979215536, G local=-2.9979215536, beta=0.4666999298, max |delta x,y|=2.7685884156e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=9.42e-06
+Legacy criterion diagnostic: case 44: local vs flash difference 2.2664825604e-06 exceeds 1e-12
+case 44: G global=-2.8509317936, G local=-2.8509317936, beta=0.4786852386, max |delta x,y|=2.2664825604e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=4.3522e-06
+Legacy criterion diagnostic: case 45: local vs flash difference 2.7685884156e-06 exceeds 1e-12
+case 45: G global=-2.9979215536, G local=-2.9979215536, beta=0.4666999298, max |delta x,y|=2.7685884156e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=9.42e-06
+Legacy criterion diagnostic: case 46: local vs flash difference 2.2664825604e-06 exceeds 1e-12
+case 46: G global=-2.8509317936, G local=-2.8509317936, beta=0.4786852386, max |delta x,y|=2.2664825604e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=4.3522e-06
+Legacy criterion diagnostic: case 47: local vs flash difference 2.7685884156e-06 exceeds 1e-12
+case 47: G global=-2.9979215536, G local=-2.9979215536, beta=0.4666999298, max |delta x,y|=2.7685884156e-06, max |muL-muV|=1.000000082740371e-11, max |delta molality|=9.42e-06
+Maximum metric differences: {"beta": 2.494500000005395e-06, "delta_count": 0.0, "g_global": 5.000000413701855e-10, "g_local": 5.000000413701855e-10, "max_abs_delta": 4.5033e-06, "pressure_Pa": 0.0, "pressure_bar": 0.0, "temperature_K": 0.0}
+Same-input numeric regression: FAIL
+Original scientific criteria: PASS
+REGRESSION: case 9: max_abs_delta: actual=7.4559e-06 historical=5.5581e-06 difference=1.8977999999999999e-06
+REGRESSION: case 11: max_abs_delta: actual=5.3779e-06 historical=3.4016e-06 difference=1.9762999999999996e-06
+REGRESSION: case 13: beta: actual=0.4953594925 historical=0.495356998 difference=2.494500000005395e-06
+REGRESSION: case 13: max_abs_delta: actual=6.46e-07 historical=3.2672e-06 difference=2.6211999999999996e-06
+REGRESSION: case 14: max_abs_delta: actual=1.10961e-05 historical=9.6339e-06 difference=1.462200000000001e-06
+REGRESSION: case 15: max_abs_delta: actual=1.26236e-05 historical=1.71269e-05 difference=4.5033e-06
+REGRESSION: case 16: max_abs_delta: actual=2.41328e-05 historical=2.68871e-05 difference=2.7542999999999983e-06
+REGRESSION: case 17: max_abs_delta: actual=2.57722e-05 historical=2.4086e-05 difference=1.686200000000001e-06
+
+16/17 Test #30: gibbs_na_hco3_integrated .........   Passed  1510.01 sec
+17/17 Test #45: gibbs_na_hco3_historical .........   Passed  1023.28 sec
+
+71% tests passed, 5 tests failed out of 17
+
+Label Time Summary:
+investigation    = 9123.82 sec*proc (17 tests)
+
+Total Test time (real) = 1647.91 sec
+
+The following tests FAILED:
+	 38 - gibbs_k_no3_historical (Failed)
+	 39 - gibbs_na_cl_historical (Failed)
+	 40 - gibbs_k_cl_historical (Failed)
+	 43 - gibbs_na_no3_historical (Failed)
+	 44 - gibbs_mg_no3_historical (Failed)
+Errors while running CTest

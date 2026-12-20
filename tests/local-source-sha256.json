@@ -129,19 +129,21 @@
   },
   "PROJECT_STATE.md": {
     "edits": [
-      "Record the current salt-free Gibbs cross-validation and reference regeneration."
+      "Record the current salt-free Gibbs cross-validation and reference regeneration.",
+      "recorded full ctest on HEAD (52/52) after Gibbs polish"
     ],
     "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
-    "transferred": "5a27f30a6b707cec4af758c88fcff43965e19a842057cb28d101c012e105358f"
+    "transferred": "8c5539b90364759603273878b84fe7b7b1747fce7139b79ca8b91570ab44216d"
   },
   "README.md": {
     "edits": [
       "Document reactive Gibbs polishing, input validation, feasible seeding, and the Jacobian diagnostic option.",
       "Document the selectable ionic model and unchanged default for each salt-free solver.",
-      "Record same-model cross-validation and regenerated salt-free minG pH baseline."
+      "Record same-model cross-validation and regenerated salt-free minG pH baseline.",
+      "recorded full ctest on HEAD (52/52) after Gibbs polish"
     ],
     "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
-    "transferred": "0859a495258cdf039429c2d2f386e79fdf7399a3161caef04a6e6d5f6d62cdb1"
+    "transferred": "e0a984bc347dda7180f854f624864ee49b2ca65cc9989971865165a83922d27b"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],

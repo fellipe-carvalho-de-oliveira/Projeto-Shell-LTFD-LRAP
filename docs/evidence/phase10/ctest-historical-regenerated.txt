@@ -1,0 +1,49 @@
+Test project <BUILD>
+    Start 38: gibbs_k_no3_historical
+    Start 39: gibbs_na_cl_historical
+    Start 40: gibbs_k_cl_historical
+    Start 43: gibbs_na_no3_historical
+    Start 44: gibbs_mg_no3_historical
+    Start 45: gibbs_na_hco3_historical
+    Start 42: gibbs_ca_cl2_historical
+    Start 41: gibbs_mg_cl2_historical
+1/8 Test #41: gibbs_mg_cl2_historical ..........   Passed  416.27 sec
+2/8 Test #38: gibbs_k_no3_historical ...........   Passed  448.37 sec
+3/8 Test #42: gibbs_ca_cl2_historical ..........   Passed  614.87 sec
+4/8 Test #44: gibbs_mg_no3_historical ..........   Passed  894.36 sec
+5/8 Test #43: gibbs_na_no3_historical ..........   Passed  1457.51 sec
+6/8 Test #40: gibbs_k_cl_historical ............***Failed  1901.09 sec
+Historical input SHA-256: 6e026e83f4c37ffc0a6e28c992d70d0a93349e43434df5cd9a9d12943d0e5b89
+Command '['<BUILD>/gibbs_k_cl']' timed out after 1900 seconds
+
+7/8 Test #39: gibbs_na_cl_historical ...........***Failed  2200.69 sec
+Historical input SHA-256: 1bdf972d74f779f697d3e63259dd2ffe57ec0a0fb2c20c5c56187cb053d02f8a
+Command '['<BUILD>/gibbs_na_cl']' timed out after 2200 seconds
+
+8/8 Test #45: gibbs_na_hco3_historical .........   Passed  3765.87 sec
+
+75% tests passed, 2 tests failed out of 8
+
+Label Time Summary:
+investigation    = 11699.03 sec*proc (8 tests)
+
+Total Test time (real) = 3765.98 sec
+
+The following tests FAILED:
+	 39 - gibbs_na_cl_historical (Failed)
+	 40 - gibbs_k_cl_historical (Failed)
+Errors while running CTest
+
+# Rerun of the two timed-out tests alone (no concurrent load)
+Test project <BUILD>
+    Start 39: gibbs_na_cl_historical
+    Start 40: gibbs_k_cl_historical
+1/2 Test #40: gibbs_k_cl_historical ............   Passed  1272.48 sec
+2/2 Test #39: gibbs_na_cl_historical ...........   Passed  1337.34 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+investigation    = 2609.82 sec*proc (2 tests)
+
+Total Test time (real) = 1337.34 sec
