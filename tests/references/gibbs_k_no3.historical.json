@@ -10,7 +10,7 @@
       "./main"
     ]
   },
-  "metrics": {
+  "legacy_metrics": {
     "case_count": 3,
     "cases": {
       "1": {
@@ -45,8 +45,48 @@
       }
     }
   },
+  "metrics": {
+    "case_count": 3,
+    "cases": {
+      "1": {
+        "beta": 0.4911542751,
+        "delta_count": 2,
+        "g_global": -1.3966979864,
+        "g_local": -1.3966979861,
+        "max_abs_delta": 7.911e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "2": {
+        "beta": 0.4826162322,
+        "delta_count": 2,
+        "g_global": -1.3279882221,
+        "g_local": -1.3279882218,
+        "max_abs_delta": 2.9079e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "3": {
+        "beta": 0.4743701014,
+        "delta_count": 2,
+        "g_global": -1.2542887232,
+        "g_local": -1.2542887229,
+        "max_abs_delta": 5.9584e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      }
+    }
+  },
   "normalized_log_sha256": "0eb822f91100dc44bd70e12a4e83de653774d4fabcec679779c1ee28065dd728",
   "parser": "optimization_report",
+  "regenerated": {
+    "base_commit": "0f66048e9f46c333bf32dd346b56f47238bedf90",
+    "date": "2026-12-19",
+    "reason": "Use the post-SLSQP Newton-polished points that satisfy isofugacity."
+  },
   "return_code": 0,
   "schema_version": 1,
   "source": "otimizacao_2026-03-20_16-51-16.txt",

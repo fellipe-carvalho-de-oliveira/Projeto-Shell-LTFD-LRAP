@@ -10,7 +10,7 @@
       "./main"
     ]
   },
-  "metrics": {
+  "legacy_metrics": {
     "case_count": 8,
     "cases": {
       "1": {
@@ -95,8 +95,98 @@
       }
     }
   },
+  "metrics": {
+    "case_count": 8,
+    "cases": {
+      "1": {
+        "beta": 0.4933369107,
+        "delta_count": 2,
+        "g_global": -1.9339542138,
+        "g_local": -1.9339542136,
+        "max_abs_delta": 1.479e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "2": {
+        "beta": 0.4868487813,
+        "delta_count": 2,
+        "g_global": -2.041983242,
+        "g_local": -2.0419832418,
+        "max_abs_delta": 5.317e-07,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "3": {
+        "beta": 0.4743712274,
+        "delta_count": 2,
+        "g_global": -2.2278695878,
+        "g_local": -2.2278695877,
+        "max_abs_delta": 1.6625e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "4": {
+        "beta": 0.4625178024,
+        "delta_count": 2,
+        "g_global": -2.3837550538,
+        "g_local": -2.3837550537,
+        "max_abs_delta": 2.9015e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 298.15
+      },
+      "5": {
+        "beta": 0.4933356689,
+        "delta_count": 2,
+        "g_global": -1.5640148778,
+        "g_local": -1.5640148776,
+        "max_abs_delta": 1.2614e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "6": {
+        "beta": 0.4868465091,
+        "delta_count": 2,
+        "g_global": -1.6613452365,
+        "g_local": -1.6613452363,
+        "max_abs_delta": 4.5149e-06,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "7": {
+        "beta": 0.4743672993,
+        "delta_count": 2,
+        "g_global": -1.8259604111,
+        "g_local": -1.8259604109,
+        "max_abs_delta": 1.40119e-05,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      },
+      "8": {
+        "beta": 0.4625123935,
+        "delta_count": 2,
+        "g_global": -1.9609541184,
+        "g_local": -1.9609541183,
+        "max_abs_delta": 2.43399e-05,
+        "pressure_Pa": 101315.0,
+        "pressure_bar": 1.01315,
+        "temperature_K": 313.15
+      }
+    }
+  },
   "normalized_log_sha256": "b9a336c822ad2494ada8180e0e0ccdb62206f49847e23528f7b622bccedfb915",
   "parser": "optimization_report",
+  "regenerated": {
+    "base_commit": "0f66048e9f46c333bf32dd346b56f47238bedf90",
+    "date": "2026-12-19",
+    "reason": "Use the post-SLSQP Newton-polished points that satisfy isofugacity."
+  },
   "return_code": 0,
   "schema_version": 1,
   "source": "otimizacao_2026-03-20_16-53-23.txt",

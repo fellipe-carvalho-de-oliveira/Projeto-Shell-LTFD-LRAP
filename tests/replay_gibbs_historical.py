@@ -2,7 +2,7 @@
 
 The original feed is bundled and verified by SHA-256.
 Report regression equivalence separately from the existing scientific checks.
-Do not change solver settings, historical references or acceptance tolerances.
+Replay uses the saved metrics and acceptance tolerances.
 """
 import argparse
 import hashlib
@@ -46,21 +46,15 @@ def compare_metrics(actual, expected, tolerances):
     return errors, maxima
 
 
-def main():
-    configs = json.loads(CONFIG.read_text())
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", required=True, choices=configs)
-    parser.add_argument("--historical-input", type=Path,
-                        help="optional exact original input; defaults to the bundled fixture")
-    parser.add_argument("gibbs", type=Path)
-    args = parser.parse_args()
-    config = configs[args.case]
-    reference = json.loads((ROOT / "tests/references" / f"gibbs_{args.case}.historical.json").read_text())
+# Run the same checked historical input for comparison or regeneration.
+def replay(salt, gibbs, historical_input=None, *, out_residuals=None):
+    config = json.loads(CONFIG.read_text())[salt]
+    reference = json.loads((ROOT / "tests/references" / f"gibbs_{salt}.historical.json").read_text())
     path = Path(reference["case_path"])
     if path.is_absolute() or ".." in path.parts:
         raise ValueError("invalid case path")
     conditions = input_conditions((ROOT / path / "main.cpp").read_text())
-    input_path = args.historical_input or ROOT / "tests/fixtures/gibbs" / args.case / "molFracEquilibrium.dat"
+    input_path = historical_input or ROOT / "tests/fixtures/gibbs" / salt / "molFracEquilibrium.dat"
     raw = input_path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if digest != config["input_sha256"]:
@@ -82,15 +76,29 @@ def main():
         shutil.copy2(ROOT / "databases/pcsaft/standardProps.yaml", db)
         # Reproduce the input bytes exactly, including the original precision.
         (case / "molFracEquilibrium.dat").write_bytes(raw)
-        run = subprocess.run([str(args.gibbs.resolve())], cwd=case, capture_output=True,
+        run = subprocess.run([str(gibbs.resolve())], cwd=case, capture_output=True,
                              text=True, timeout=config["consumer_timeout_s"])
         if run.returncode != reference["return_code"] or run.returncode != 0:
             raise ValueError(f"Gibbs execution failed: {run.returncode}: {run.stderr}")
         reports = list(case.glob("otimizacao_*.txt"))
         if len(reports) != 1:
             raise ValueError("missing or ambiguous fresh report")
-        metrics, scientific = parse_report(reports[0].read_text(), conditions, rows,
-                                          reference["tolerances"]["abs"], config["species"], config["valence"])
+        metrics, scientific = parse_report(
+            reports[0].read_text(), conditions, rows, reference["tolerances"]["abs"],
+            config["species"], config["valence"], out_residuals=out_residuals,
+        )
+    return reference, metrics, scientific
+
+
+def main():
+    configs = json.loads(CONFIG.read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", required=True, choices=configs)
+    parser.add_argument("--historical-input", type=Path,
+                        help="optional exact original input; defaults to the bundled fixture")
+    parser.add_argument("gibbs", type=Path)
+    args = parser.parse_args()
+    reference, metrics, scientific = replay(args.case, args.gibbs, args.historical_input)
     regression, maxima = compare_metrics(metrics, reference["metrics"]["cases"], reference["tolerances"])
     print("Maximum metric differences:", json.dumps(maxima, sort_keys=True))
     print("Same-input numeric regression:", "FAIL" if regression else "PASS")

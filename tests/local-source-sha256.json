@@ -802,14 +802,18 @@
     "transferred": "994829282b623e951dbc18dd067bae51ab0bebb2c09b8966152539e2033d4356"
   },
   "tests/references/gibbs_k_cl.historical.json": {
-    "edits": [],
+    "edits": [
+      "regenerated metrics from polished points; old values kept as legacy_metrics"
+    ],
     "original": "2516c4be09d55d4e1225378212e66848cf36bdc8f83eb4163e3d93b1af968fa4",
-    "transferred": "2516c4be09d55d4e1225378212e66848cf36bdc8f83eb4163e3d93b1af968fa4"
+    "transferred": "75e14446b3fca21d54acad6ddfc8e6065c3fcef120b35991999f6ed8f8d9bc58"
   },
   "tests/references/gibbs_k_no3.historical.json": {
-    "edits": [],
+    "edits": [
+      "regenerated metrics from polished points; old values kept as legacy_metrics"
+    ],
     "original": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb",
-    "transferred": "a0167405ddb8824d5b3b45876b03f424170a0c83eeab78c9cf6220a8f7cc97cb"
+    "transferred": "cf1f6f12aed99d23f45b3ba9e7da33ae24606869c4bdcdeccd9b7731c2ba5ed2"
   },
   "tests/references/gibbs_mg_cl2.historical.json": {
     "edits": [],
@@ -817,14 +821,18 @@
     "transferred": "e61617be26c617b0df78684e00b07819b08bea95d30f43e82e811ac434c5338d"
   },
   "tests/references/gibbs_mg_no3.historical.json": {
-    "edits": [],
+    "edits": [
+      "regenerated metrics from polished points; old values kept as legacy_metrics"
+    ],
     "original": "87effdc24e2a71553031c7600c7fefe10e84ff5b9be8352816ea84da0bab36cc",
-    "transferred": "87effdc24e2a71553031c7600c7fefe10e84ff5b9be8352816ea84da0bab36cc"
+    "transferred": "9689cc1b5c63f572d9d00f1f09c6d1921c3b0f5093b2028a3cdd7d8382139390"
   },
   "tests/references/gibbs_na_cl.historical.json": {
-    "edits": [],
+    "edits": [
+      "regenerated metrics from polished points; old values kept as legacy_metrics"
+    ],
     "original": "e46febaf29688f03eeef7bde00238d8b811dd886a120d1fa99821b45adfc38f0",
-    "transferred": "e46febaf29688f03eeef7bde00238d8b811dd886a120d1fa99821b45adfc38f0"
+    "transferred": "e43b43e8a7c475f7f78f714165fbf716e45e21da809b7ec522ad75ea353e8d5e"
   },
   "tests/references/gibbs_na_hco3.historical.json": {
     "edits": [],
@@ -832,9 +840,11 @@
     "transferred": "7cf8278ffaa01351ac20f913b027017b8ad8227764f3c0d5f8e6efb5c68b55ad"
   },
   "tests/references/gibbs_na_no3.historical.json": {
-    "edits": [],
+    "edits": [
+      "regenerated metrics from polished points; old values kept as legacy_metrics"
+    ],
     "original": "1c998f7f3c4ce1c58125843a374847fd2bf3f5054d16808d1904463b11fbe5cf",
-    "transferred": "1c998f7f3c4ce1c58125843a374847fd2bf3f5054d16808d1904463b11fbe5cf"
+    "transferred": "a10f432bcc92e88d6114a1af0194d9715f5e347683797609ec6d062ee5b353d9"
   },
   "tests/references/pabsch_co2_solubility.current.json": {
     "edits": [],

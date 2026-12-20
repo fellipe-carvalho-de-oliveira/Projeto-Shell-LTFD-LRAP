@@ -39,7 +39,7 @@ def scalar(pattern, block):
 
 
 # Read all case blocks and the exact reported isofugacity input row.
-def parse_report(report, conditions, input_rows, abs_tol, species, valence):
+def parse_report(report, conditions, input_rows, abs_tol, species, valence, *, out_residuals=None):
     parts = re.split(r"^Caso (\d+)[ \t]*$", report, flags=re.M)
     if (len(parts) != 1 + 2 * len(conditions) or
             parts[1::2] != [str(i) for i in range(1, len(conditions) + 1)]):
@@ -98,6 +98,9 @@ def parse_report(report, conditions, input_rows, abs_tol, species, valence):
             errors.append(f"case {n}: missing local convergence declaration")
         mu = table["Local"]
         mu_diff = max(abs(mu[6] - mu[7]), abs(mu[8] - mu[9]))
+        # Capture the per-point physical residual for regeneration evidence.
+        if out_residuals is not None:
+            out_residuals[n] = mu_diff
         # Acceptance: log-fugacity difference between phases of both volatiles at the local solution.
         if not math.isfinite(mu_diff) or mu_diff > LOG_FUGACITY_TOL:
             errors.append(f"case {n}: max |ln f^L - ln f^V| = {mu_diff} exceeds {LOG_FUGACITY_TOL}")
@@ -122,7 +125,7 @@ def audit_historical(report_path, input_path, reference, conditions, config):
     if len(rows) != len(conditions) or any(len(row) != 6 for row in rows):
         raise ValueError("invalid historical input table")
     metrics, errors = parse_report(report, conditions, rows, reference["tolerances"]["abs"], config["species"], config["valence"])
-    if metrics != reference["metrics"]["cases"]:
+    if metrics != reference.get("legacy_metrics", reference["metrics"])["cases"]:
         raise ValueError("historical summary differs from original report")
     print(f"Historical audit: {len(metrics) * 8} exact metrics; {len(rows) * 6} exact input values.")
     return errors

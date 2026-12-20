@@ -34,11 +34,14 @@ Atualização: 2026-12-06 (entrega `v1.0`). O histórico anterior está em [docs
 6. Casos importados: `water_toluene_acetic_acid` (crash ao encerrar corrigido) e `water_co2_NaHCO3_expe_data`.
 7. Sete baselines de não regressão (`tests/references/baseline_*.json`), não validação científica.
 
+## Gibbs em 2026-12-19
+
+O polimento de Newton pós-SLSQP levou os 422 pontos das séries integradas e históricas ao limite de isofugacidade de `1e-6`. A maior parte das 25 divergências históricas em `beta` e `max_abs_delta` é compatível com a parada do SLSQP antes da isofugacidade; três pontos (NaCl caso 17, NaNO3 caso 1, Mg(NO3)2 caso 3) já atendiam ao critério de 1e-6 antes do polimento e continuaram divergindo em `max_abs_delta`, de modo que a causa não está estabelecida para todos os pontos. As cinco referências afetadas foram regeneradas, com as métricas originais preservadas em `legacy_metrics`. [Evidência por ponto](docs/evidence/phase10/gibbs-historical-regeneration.md).
+
 ## Limitações remanescentes
 
-* 17 testes reprovados: `water_co2_minG` (pH até 0,0188 contra a referência; `max |lnQ−lnK|` = 41,7) e os 16 testes Gibbs com eletrólitos (isofugacidade entre 1e-6 e 4,7e-4).
+* `water_co2_minG` segue reprovado na validação de 2026-12-06 (pH até 0,0188 contra a referência e `max |lnQ−lnK|` = 41,7).
 * Resíduos de equilíbrio químico na minimização de Gibbs com NaHCO3 (até 9,6): exigem reformular as variáveis do minimizador.
-* 25 divergências históricas da reprodução de Gibbs: reproduzíveis, causa indeterminada ([evidência](docs/evidence/phase4/gibbs-criterion-and-divergences.md)).
 * Sem análise de estabilidade global (TPD).
 
 ## Acesso
