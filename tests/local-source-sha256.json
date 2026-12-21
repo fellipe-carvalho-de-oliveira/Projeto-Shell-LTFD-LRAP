@@ -143,10 +143,11 @@
       "Update commit hashes after removing standardProps.yaml from Git history.",
       "Point to the JOSS publication plan and record the 2026-12-21 history rewrite.",
       "Update commit hashes after removing third-party Fortran routines from Git history.",
-      "Record the second history rewrite and phase status."
+      "Record the second history rewrite and phase status.",
+      "Record the public release v1.1.0 and the JOSS timeline."
     ],
     "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
-    "transferred": "631b85fd40ac66114437702edf5e425238f5f6d40b9f84f52179d83e8eb07ce6"
+    "transferred": "6d114e99e0c20e6a375254df65ecf5553c09214494c40923b9f23ba04964d6f3"
   },
   "README.md": {
     "edits": [

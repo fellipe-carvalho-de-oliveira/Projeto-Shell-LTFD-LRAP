@@ -52,7 +52,7 @@ Remover de todos os commits os seis arquivos Fortran da Fase A, com o mesmo proc
 
 Backups da primeira reescrita: `~/GoogleDrive/Downloads/ltfd-private-data/` (`pre-rewrite-2026-12-21.bundle`, `commit-map-2026-12-21.txt`, `standardProps.yaml`).
 
-### Fase D — Tornar público (só com ordem explícita do pesquisador)
+### Fase D — Tornar público — CONCLUÍDA 2026-12-21 (repositório público, release `v1.1.0`, issues #1 TPD e #2 validação dos casos estruturais). **Prazo JOSS de seis meses conta a partir de 2026-12-21: submissão possível a partir de 2027-06-22.**
 
 1. Confirmar Fases A–C concluídas e `git log --all` sem material restrito.
 2. Tornar o repositório público; avisar colaboradores para clonar de novo.
@@ -66,7 +66,7 @@ Backups da primeira reescrita: `~/GoogleDrive/Downloads/ltfd-private-data/` (`pr
 
 ### Fase F — Submissão ao JOSS
 
-- A partir de seis meses após a data da Fase D (estimativa: meados de 2027).
+- A partir de 2027-06-22 (seis meses após a Fase D, concluída em 2026-12-21).
 - Atualizar `paper.md` (impacto, histórico, declaração de IA), gerar o PDF com o Inara ou pela GitHub Action do JOSS e submeter.
 
 ## 4. Regras
