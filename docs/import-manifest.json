@@ -2,7 +2,7 @@
   "source_root": "Programas_posdoc",
   "candidate_status": "Recorte inicial aprovado sob condição de verificar proveniência, redistribuição, dependências e referências de validação de cada caso.",
   "selection_rule": "Arquivos candidatos e casos adiados ficam sujeitos aos critérios do plano. O conteúdo publicado é identificado pelo Git e pelos hashes verificados em tests/local-source-sha256.json.",
-  "candidate_file_count": 132,
+  "candidate_file_count": 126,
   "source_files_by_group": {
     "PCSAFT": [
       "PCSAFT/PCSAFT.hpp",
@@ -73,7 +73,6 @@
       "Utilities/odrpack/odrpack_user_jacobian.hpp"
     ],
     "Quadratura": [
-      "Utilities/ortho_poly_routines/ErrMsg.f",
       "Utilities/ortho_poly_routines/Gauss-Christoffel.c",
       "Utilities/ortho_poly_routines/Gauss-Christoffel.h",
       "Utilities/ortho_poly_routines/KDFs.c",
@@ -81,11 +80,6 @@
       "Utilities/ortho_poly_routines/autoquad.c",
       "Utilities/ortho_poly_routines/autoquad.h",
       "Utilities/ortho_poly_routines/autoquadWrapperC++.hpp",
-      "Utilities/ortho_poly_routines/d1mach.f",
-      "Utilities/ortho_poly_routines/dcheb.f",
-      "Utilities/ortho_poly_routines/dgauss.f",
-      "Utilities/ortho_poly_routines/drecur.f",
-      "Utilities/ortho_poly_routines/imtql2.for",
       "Utilities/ortho_poly_routines/quad.c"
     ],
     "Químico/fases": [

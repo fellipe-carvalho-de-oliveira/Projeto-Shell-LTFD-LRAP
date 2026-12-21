@@ -20,7 +20,7 @@ Criado em 2026-12-21. Decisões do pesquisador registradas nesta data. Este plan
 
 ## 3. Fases
 
-### Fase A — Substituir ORTHPOL e remover Fortran de terceiros (delegar)
+### Fase A — Substituir ORTHPOL e remover Fortran de terceiros (delegar) — CONCLUÍDA 2026-12-21 (ctest 54/54)
 
 Executar via skill `delegar`, nível `dificil` (algoritmo numérico), com revisão delegada antes de aplicar. Tarefa:
 

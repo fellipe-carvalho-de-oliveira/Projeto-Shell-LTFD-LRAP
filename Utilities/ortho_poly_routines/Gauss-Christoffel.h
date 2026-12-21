@@ -44,6 +44,10 @@ extern "C" {
     
     int zetaChebyshev(int nMom, moment_set *ms, double eps, double *scratch);
     
+    /* Use eps for moment realizability and 10 * eps for eigenvalue deflation.
+     * Returns 0 on success, a negative input error, or the one-based index
+     * of the eigenvalue where the solve failed, before sorting.
+     */
     int GaussChristoffel(int nMom, moment_set *ms, double *w, double *xi, double eps, double *scratch);
     
     void orthoPolEval(int N, double *alpha, double *beta, double x, double *p);
@@ -52,17 +56,6 @@ extern "C" {
     
     int fac(int n);
     
-// FORTRAN routines  prototypes
-    
-    void dcheb_ (int *Nrecur, double *a, double *b, double *modifiedMoments, double *alpha, double *beta, double *norms, int *error, double *s0, double *s1, double *s2);
-
-    void dgauss_ (int *Npoints, double *alpha, double *beta, double *reltol, double *abscissas, double *weights, int *error, double *scratch);
-
-    void drecur_ (int *Nrecur, int *ipoly, double *al, double *be, double *a, double *b, int *error);
-
-    double d1mach_ (int *); 
-
-
 #ifdef __cplusplus
 }
 #endif

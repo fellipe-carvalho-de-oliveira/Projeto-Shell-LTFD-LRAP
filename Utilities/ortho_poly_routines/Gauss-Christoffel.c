@@ -12,6 +12,7 @@
 #include <math.h>
 #include <string.h>
 #include "Gauss-Christoffel.h"
+#include "golub_welsch.h"
 
 /*  Allocation routine for moment set
  */
@@ -209,8 +210,7 @@ int zetaChebyshev(int nMom, moment_set *ms, double eps, double *scratch)
    
 
 
-/* Gauss-Christoffel quadrature using zeta-Chebyshev algorithm and Orthopol 
- * package functions (dgauss and imtql2)
+/* Gauss-Christoffel quadrature using zeta-Chebyshev and Golub–Welsch.
  * 
  *  Parameters:
  * 
@@ -218,7 +218,7 @@ int zetaChebyshev(int nMom, moment_set *ms, double eps, double *scratch)
  *  Return value:
  * 
  *       0      : normal termination
- *       1      : lack of convergence in the QR algorithm in dgauss
+ *      >0      : one-based index of the eigenvalue where the solve failed
  *      <0      : parameter value error
  * 
  *  Log:
@@ -227,22 +227,16 @@ int zetaChebyshev(int nMom, moment_set *ms, double eps, double *scratch)
 
 int GaussChristoffel(int nMom, moment_set *m, double *w, double *xi, double eps, double *scratch)
 {
-    int ret, Nq;
-    double eps10=eps*10;
-    
-    
-    ret=zetaChebyshev(nMom, m, eps, scratch);
-    if(ret<0) return(ret);
-   
-    Nq=m->Nrealizable/2;
-    dgauss_(&Nq,m->alpha,m->beta,&eps10,xi,w,&ret,scratch);
-    if(ret!=0) return(ret); 
-    
-    return(0);
+    // Keep the moment realizability check and invert its realizable prefix.
+    const int ret = zetaChebyshev(nMom, m, eps, scratch);
+    if (ret < 0) return ret;
+
+    // Use the historical eigensolver tolerance and forward its status.
+    return golub_welsch(m->Nrealizable / 2, m->alpha, m->beta, 10.0 * eps, xi, w, scratch);
 }
 
 
-// 	Routine for evaluating values of orthogonal polynomials from drecur ou zetaChebyshev output
+// 	Routine for evaluating values of orthogonal polynomials from recurrence coefficients
 //
 // 	N               : no. of recursion coefficients
 // 	alpha, beta	: recursion coefficients for polinomials, dimension N: alpha(i), beta(i), i=0,..N-1

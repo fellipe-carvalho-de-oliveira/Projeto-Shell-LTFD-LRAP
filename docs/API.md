@@ -33,10 +33,21 @@ scientific entry points in the source-tree headers as the user-facing API.
 | `saturation` | Saturation utilities | `pcsaft`, `direct`, `odrpack` |
 | `statistical_analysis` | Statistical utilities | `pcsaft` |
 | `odrpack` | Orthogonal distance regression bridge | `pcsaft` |
-| `direct`, `quadrature` | Legacy optimization and integration libraries | C math library on non-MSVC builds |
+| `direct` | Global optimization | C math library on non-MSVC builds |
+| `quadrature` | AUTOQUAD integration and Golub–Welsch Gaussian rules | C math library on non-MSVC builds |
 
 Use C++20 and link the target corresponding to the calculation. The project requires C, C++ and Fortran compilers. NLopt is bundled by default.
 `PCSAFT_USE_SYSTEM_NLOPT=ON` selects the installed library instead. Examples use relative includes and are built as CMake targets with testing enabled.
+
+Call `golub_welsch(n, alpha, beta, tolerance, nodes, weights, scratch)` from C or C++ using
+[golub_welsch.h](../Utilities/ortho_poly_routines/golub_welsch.h). Pass the monic recurrence coefficients,
+with `beta[0]` equal to the measure's mass, and a finite, nonnegative relative deflation tolerance.
+Each array has `n` elements and must be disjoint.
+Success returns `0` and yields nodes in ascending order with corresponding weights. Invalid
+size, pointers, diagonal coefficients, or tolerance return `-1`. Invalid mass or off-diagonal
+coefficients return `-2`. Eigensolver failure returns the one-based index before sorting.
+The `GaussChristoffel` entry point uses `eps` for moment realizability, passes `10 * eps` to the
+eigensolver, and returns its status.
 
 | Quantity | Convention |
 | --- | --- |
