@@ -1,6 +1,6 @@
 {
   "audit_date": "2026-12-04",
-  "base_commit": "e4437794debd0a78e5b0e96d19e50dd8fe5de60e",
+  "base_commit": "69e1fe1b6ebd531e93be5f197aa35a5ae9260c1d",
   "environment": {
     "os": "Ubuntu 24.04 x86_64",
     "compilers": "GCC/G++/GFortran 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
@@ -45,11 +45,11 @@
     "migration_defects_identified": 0,
     "cause_of_25_historical_divergences": "undetermined"
   },
-  "artifact_preservation_note": "bundled-o3, bundled-o2, and restored-bundled-o2 entries below are preserved verbatim from session read of build/gibbs-reconciliation/summary.json. Raw build/gibbs-reconciliation-system/summary.json, CMakeCache.txt, configure.log, build.log, and remaining per-case linkage/log files were deleted during b73a264 cleanup; for system-o2 and restored-system-o2 only observed stdout statuses and the verified equality check against bundled-o3 are recorded without artificial reconstruction.",
+  "artifact_preservation_note": "bundled-o3, bundled-o2, and restored-bundled-o2 entries below are preserved verbatim from session read of build/gibbs-reconciliation/summary.json. Raw build/gibbs-reconciliation-system/summary.json, CMakeCache.txt, configure.log, build.log, and remaining per-case linkage/log files were deleted during e66d810 cleanup; for system-o2 and restored-system-o2 only observed stdout statuses and the verified equality check against bundled-o3 are recorded without artificial reconstruction.",
   "bundled_variants_verbatim": [
     {
       "variant": "bundled-o3",
-      "commit": "e4437794debd0a78e5b0e96d19e50dd8fe5de60e",
+      "commit": "69e1fe1b6ebd531e93be5f197aa35a5ae9260c1d",
       "cases": {
         "na_cl": {
           "numeric_regression": "FAIL",
@@ -167,7 +167,7 @@
     },
     {
       "variant": "bundled-o2",
-      "commit": "e4437794debd0a78e5b0e96d19e50dd8fe5de60e",
+      "commit": "69e1fe1b6ebd531e93be5f197aa35a5ae9260c1d",
       "cases": {
         "na_cl": {
           "numeric_regression": "FAIL",
@@ -285,7 +285,7 @@
     },
     {
       "variant": "restored-bundled-o2",
-      "commit": "e4437794debd0a78e5b0e96d19e50dd8fe5de60e",
+      "commit": "69e1fe1b6ebd531e93be5f197aa35a5ae9260c1d",
       "cases": {
         "na_cl": {
           "numeric_regression": "FAIL",

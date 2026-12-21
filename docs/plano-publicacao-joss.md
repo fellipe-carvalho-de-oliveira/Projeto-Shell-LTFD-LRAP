@@ -4,7 +4,7 @@ Criado em 2026-12-21. Decisões do pesquisador registradas nesta data. Este plan
 
 ## 1. Situação em 2026-12-21
 
-- Repositório **privado**; `main` em `c4e5ffc`; `ctest` 53/53 (Release).
+- Repositório **privado**; `main` em `49ebed1`; `ctest` 53/53 (Release).
 - Licença BSD 3-Clause; avisos de terceiros em [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 - `paper.md` e `paper.bib` redigidos no formato JOSS (Markdown obrigatório; PDF gerado pelo Inara/ConTeXt, não por LaTeX). Declaração de IA cita Claude Opus 5.5 (Claude Code), GPT-6.2-sol (OpenAI Codex) e Claude Sonnet 5.5 (GitHub Copilot).
 - `databases/pcsaft/standardProps.yaml` (dados CC BY-NC-ND de Leal et al. 2024) deixou de ser distribuído; o usuário prepara o arquivo localmente ([USAGE](USAGE.md#external-standard-state-data)). Testes dependentes viram SKIPPED sem o arquivo.
@@ -40,7 +40,7 @@ Critério de aceite: build Release sem novos warnings; diferença nova × antiga
 - Guardar o comprovante da autorização de Paulo Lage fora do repositório.
 - Conferir a lista de ferramentas de IA da declaração (incluir qualquer uso fora do `llm-run` antes de 2026-12-19).
 
-### Fase C — Segunda reescrita do histórico (autorizada; executar só logo antes da Fase D)
+### Fase C — Segunda reescrita do histórico — CONCLUÍDA 2026-12-21 (seis Fortran removidos de todos os commits; e-mails trocados pelo noreply do GitHub; backups `pre-rewrite-2-2026-12-21.bundle` e `commit-map-2-2026-12-21.txt`)
 
 Remover de todos os commits os seis arquivos Fortran da Fase A, com o mesmo procedimento de 2026-12-21:
 

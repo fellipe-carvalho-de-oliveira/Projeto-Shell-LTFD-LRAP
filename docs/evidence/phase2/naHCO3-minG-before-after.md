@@ -4,7 +4,7 @@ Data: 2026-12-05. Mudança: restaurado `ftol_abs=1e-12` e, quando o SLSQP termin
 
 ## Por que a primeira tentativa foi substituída
 
-A troca global para `ftol_rel=1e-12` (commit 2d884af) eliminou o status -4, mas no clone limpo do commit 2d884af piorou pontos que antes convergiam (por exemplo, caso 22: pH 6,18 → 28,3; caso 3: pH 5,92 → 10,4) e elevou `max|lnQ-lnK|` de 9,6 para 51,3. Isso viola a Seção 3 (critérios físicos não podem piorar), então a tolerância original foi restaurada e a correção ficou restrita ao ramo de falha por arredondamento.
+A troca global para `ftol_rel=1e-12` (commit 9ee7d7c) eliminou o status -4, mas no clone limpo do commit 9ee7d7c piorou pontos que antes convergiam (por exemplo, caso 22: pH 6,18 → 28,3; caso 3: pH 5,92 → 10,4) e elevou `max|lnQ-lnK|` de 9,6 para 51,3. Isso viola a Seção 3 (critérios físicos não podem piorar), então a tolerância original foi restaurada e a correção ficou restrita ao ramo de falha por arredondamento.
 
 ## Resultado
 

@@ -1,6 +1,6 @@
 # NaHCO3_minG: status NLopt (Fase 2.3, 2026-12-05)
 
-Antes (78186b5): ftol_abs=1e-12 com G ~ -1.9e4 J (relativo 5e-17, abaixo do épsilon). SLSQP retornava roundoff-limited e o ponto era reportado com Status NLopt -4 (pontos 9 e 20).
+Antes (d2e4e7f): ftol_abs=1e-12 com G ~ -1.9e4 J (relativo 5e-17, abaixo do épsilon). SLSQP retornava roundoff-limited e o ponto era reportado com Status NLopt -4 (pontos 9 e 20).
 Depois: ftol_rel=1e-12 (mesmo SLSQP, mesmos limites e restrições).
 
 ```

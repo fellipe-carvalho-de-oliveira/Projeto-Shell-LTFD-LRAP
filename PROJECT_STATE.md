@@ -1,10 +1,10 @@
 # Estado canônico — Projeto Shell LTFD LRAP
 
-Atualização: 2026-12-21 (preparação para publicação aberta e JOSS; entrega `v1.0` em 2026-12-06). **Plano vigente: [docs/plano-publicacao-joss.md](docs/plano-publicacao-joss.md)** — próximo passo é a Fase A (substituir ORTHPOL por Golub–Welsch próprio e remover as rotinas Fortran de terceiros). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
+Atualização: 2026-12-21 (preparação para publicação aberta e JOSS; entrega `v1.0` em 2026-12-06). **Plano vigente: [docs/plano-publicacao-joss.md](docs/plano-publicacao-joss.md)** — Fases A e C concluídas em 2026-12-21; próximo passo é a Fase D (tornar público e release `v1.1.0`). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
 
 ## Regras vigentes
 
-- Repositório privado `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP`, branch `main`, commits diretos, sem proteção de branch (decisão do pesquisador). Tornar público só com ordem explícita do pesquisador, após as Fases A–C do [plano de publicação](docs/plano-publicacao-joss.md). Histórico reescrito em 2026-12-21 para remover `databases/pcsaft/standardProps.yaml` (dados CC BY-NC-ND, agora fornecidos pelo usuário); clones anteriores devem ser refeitos.
+- Repositório privado `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP`, branch `main`, commits diretos, sem proteção de branch (decisão do pesquisador). Tornar público só com ordem explícita do pesquisador, após as Fases A–C do [plano de publicação](docs/plano-publicacao-joss.md). Histórico reescrito duas vezes em 2026-12-21: para remover `databases/pcsaft/standardProps.yaml` (dados CC BY-NC-ND, agora fornecidos pelo usuário) e as seis rotinas Fortran de terceiros substituídas por Golub–Welsch próprio, trocando também os e-mails dos commits pelo `noreply` do GitHub; clones anteriores devem ser refeitos.
 - Licença BSD 3-Clause ([LICENSE](LICENSE)), decidida em 2026-12-19 após autorização da Shell para tornar o repositório público; avisos de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Validação local (sem GitHub Actions): clone limpo com espaços nos caminhos, `cmake` Release e `ctest` completo. Sem caminhos absolutos/pessoais em arquivos versionados.
 - Mudança de cálculo: commit próprio, evidência antes/depois em `docs/evidence/` e critérios físicos (isofugacidade, balanços, carga, pressão) sem piora.
@@ -20,9 +20,9 @@ Atualização: 2026-12-21 (preparação para publicação aberta e JOSS; entrega
 | Exemplos | 37 fontes C++ originais mais 3 alvos de smoke |
 | Testes | 53 no CTest (5 engenharia, 5 regressão, 43 investigação) |
 
-## Resultado da validação final (commit `c74ca5b`)
+## Resultado da validação final (commit `53eb927`)
 
-32/49 aprovados (linha de base: 24/47). Engenharia 5/5, regressões consolidadas 5/5, investigações 22/39. Evidência em [docs/evidence/final-2026-12-06/](docs/evidence/final-2026-12-06/). Em 2026-12-20, após o polimento de Newton pós-SLSQP, a regeneração das referências e a validação cruzada do minG, a suíte completa no commit `6518af2` (52 testes, incluindo os 3 de polimento) passou 52/52 ([log](docs/evidence/phase10/ctest-full-head.txt)).
+32/49 aprovados (linha de base: 24/47). Engenharia 5/5, regressões consolidadas 5/5, investigações 22/39. Evidência em [docs/evidence/final-2026-12-06/](docs/evidence/final-2026-12-06/). Em 2026-12-20, após o polimento de Newton pós-SLSQP, a regeneração das referências e a validação cruzada do minG, a suíte completa no commit `1b1377e` (52 testes, incluindo os 3 de polimento) passou 52/52 ([log](docs/evidence/phase10/ctest-full-head.txt)).
 
 ## Correções aplicadas em 2026-12-05
 

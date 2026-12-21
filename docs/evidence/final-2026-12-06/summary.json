@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-12-06",
-  "base_commit": "c74ca5b",
-  "note": "Final validation of HEAD c74ca5b: clean clone with spaces in source and build paths, Release, GCC 13.3.0, ctest -j3. 17 failures are documented limitations (water_co2_minG, 16 Gibbs under the 1e-6 criterion).",
+  "base_commit": "53eb927",
+  "note": "Final validation of HEAD 53eb927: clean clone with spaces in source and build paths, Release, GCC 13.3.0, ctest -j3. 17 failures are documented limitations (water_co2_minG, 16 Gibbs under the 1e-6 criterion).",
   "summary": {
     "total": 49,
     "passed": 32,

@@ -141,10 +141,12 @@
       "Record the 41 passing review CTests including all integrated and historical Gibbs series.",
       "Record the bicarbonate minG checker binding, tamper tests and 41/41 CTest run.",
       "Update commit hashes after removing standardProps.yaml from Git history.",
-      "Point to the JOSS publication plan and record the 2026-12-21 history rewrite."
+      "Point to the JOSS publication plan and record the 2026-12-21 history rewrite.",
+      "Update commit hashes after removing third-party Fortran routines from Git history.",
+      "Record the second history rewrite and phase status."
     ],
     "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
-    "transferred": "79b925932aafe359e02ab1f8417484a32978ab6b6321a808724cd3772e59b781"
+    "transferred": "631b85fd40ac66114437702edf5e425238f5f6d40b9f84f52179d83e8eb07ce6"
   },
   "README.md": {
     "edits": [
@@ -156,10 +158,11 @@
       "Document roundoff-only optimizer recovery and the feed-based regression checks.",
       "Document the summary-to-state binding and the bicarbonate minG tamper script.",
       "Document external standard-state data setup.",
-      "Update commit hashes after removing standardProps.yaml from Git history."
+      "Update commit hashes after removing standardProps.yaml from Git history.",
+      "Update commit hashes after removing third-party Fortran routines from Git history."
     ],
     "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
-    "transferred": "271122b6f717ea782b547b9656d8d75e578bc2a242b4cbd05a65c4e1a74de76b"
+    "transferred": "b5a89096890d0889e5c1bbd48ecc750f97dd77f40c9092fccca237094ef7a248"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],
@@ -461,10 +464,11 @@
   "docs/evidence/phase10/water-co2-minG-crossval.md": {
     "edits": [
       "Record both same-model comparisons, physical checks, regeneration and reproduction commands.",
-      "Update commit hashes after removing standardProps.yaml from Git history."
+      "Update commit hashes after removing standardProps.yaml from Git history.",
+      "Update commit hashes after removing third-party Fortran routines from Git history."
     ],
     "original": null,
-    "transferred": "63b45d3715f90ca0ecc7914ad6c1c65629b4cae3e692f777ef04076c4ca7bccb"
+    "transferred": "88210076a97364166157f6b0ad75d936fcdbe0a9a56281e8118ef701898245e9"
   },
   "docs/evidence/phase10/water-co2-minG-polish.md": {
     "edits": [
@@ -1044,11 +1048,12 @@
       "reference refreshed to the local post-retry output as a non-regression baseline (finalization plan phase 2.3, 2026-12-05; previous reference in Git history)",
       "Regenerate from all 29 polished points after same-model Newton cross-validation; preserve legacy_metrics and tolerances.",
       "Record the reviewed 29-point report hash and keep the legacy report metadata.",
-      "Record base commit 6518af2, which exists in the repository history.",
-      "Update commit hashes after removing standardProps.yaml from Git history."
+      "Record base commit 1b1377e, which exists in the repository history.",
+      "Update commit hashes after removing standardProps.yaml from Git history.",
+      "Update commit hashes after removing third-party Fortran routines from Git history."
     ],
     "original": "90ea9c48fffbf7331db3f88fc7415272c501710c361c251f22e42aac93c3fd8a",
-    "transferred": "12f8679d686164a42f0ad81bfaa5a332a57470694934cf33dd9e0f43a62953c6"
+    "transferred": "719d28378d7927c5c5837a4412fdeb503daa38fc3769ad6f9400612315e03dfa"
   },
   "tests/references/water_co2_minG.current.json": {
     "edits": [

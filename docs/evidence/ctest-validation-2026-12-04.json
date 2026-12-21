@@ -1,6 +1,6 @@
 {
   "audit_date": "2026-12-04",
-  "base_commit": "e4437794debd0a78e5b0e96d19e50dd8fe5de60e",
+  "base_commit": "69e1fe1b6ebd531e93be5f197aa35a5ae9260c1d",
   "environment": {
     "os": "Ubuntu 24.04 x86_64",
     "compilers": "GCC/G++/GFortran 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
@@ -50,7 +50,7 @@
       }
     }
   },
-  "artifact_preservation_note": "Test statuses and durations extracted directly from preserved CTest stdout logs (task-29.log, task-34.log, task-82.log). Temporary CTest LastTest.log and build directory were removed during b73a264 cleanup.",
+  "artifact_preservation_note": "Test statuses and durations extracted directly from preserved CTest stdout logs (task-29.log, task-34.log, task-82.log). Temporary CTest LastTest.log and build directory were removed during e66d810 cleanup.",
   "tests": [
     {
       "id": 1,

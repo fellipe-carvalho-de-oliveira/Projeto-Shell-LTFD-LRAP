@@ -1,6 +1,6 @@
 # NaHCO3 caso 23 (eletroneutralidade): antes/depois (Fase 2.2, 2026-12-05)
 
-Antes (78186b5): solver encerrava com ‖eqs‖<1e-8; carga final -4.356630126101e-10 > tol 3.2427509e-10 (FALHOU); pH final 7.000756529555; ‖eqs‖ 5.36e-9.
+Antes (d2e4e7f): solver encerrava com ‖eqs‖<1e-8; carga final -4.356630126101e-10 > tol 3.2427509e-10 (FALHOU); pH final 7.000756529555; ‖eqs‖ 5.36e-9.
 
 Depois: convergência exige também |q| <= max(1e-10, 1e-8*sum|q_i| n_i).
 ```

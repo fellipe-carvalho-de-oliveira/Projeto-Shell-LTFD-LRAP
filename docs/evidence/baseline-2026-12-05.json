@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-12-05",
-  "base_commit": "78186b5",
-  "note": "Baseline of base commit 78186b5, clean clone with spaces in source and build paths, Release, GCC 13.3.0. Full ctest -j4 run plus an isolated rerun of water_co2. Matches docs/evidence/ctest-validation-2026-12-04.json (24/47).",
+  "base_commit": "d2e4e7f",
+  "note": "Baseline of base commit d2e4e7f, clean clone with spaces in source and build paths, Release, GCC 13.3.0. Full ctest -j4 run plus an isolated rerun of water_co2. Matches docs/evidence/ctest-validation-2026-12-04.json (24/47).",
   "summary": {
     "total": 47,
     "passed": 24,

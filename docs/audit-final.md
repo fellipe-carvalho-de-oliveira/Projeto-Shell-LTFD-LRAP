@@ -1,6 +1,6 @@
 # Auditoria final — v1.0 (2026-12-06)
 
-Validação do commit `c74ca5b` em clone limpo, com espaços nos caminhos de código e de compilação, compilação Release, Ubuntu 24.04 x86_64, GCC/G++/GFortran 13.3.0, CMake 3.28.3, NLopt 2.7.1 empacotado, sem acesso ao Drive. Registros brutos sanitizados (`<SRC>`/`<BUILD>`) em [docs/evidence/final-2026-12-06/](evidence/final-2026-12-06/): `CMakeCache.txt`, `configure.log`, `build.log`, `LastTest.log`, `ctest.log`, `summary.json` (um registro por teste), `ldd.txt` e a segunda passada dos baselines de não regressão.
+Validação do commit `53eb927` em clone limpo, com espaços nos caminhos de código e de compilação, compilação Release, Ubuntu 24.04 x86_64, GCC/G++/GFortran 13.3.0, CMake 3.28.3, NLopt 2.7.1 empacotado, sem acesso ao Drive. Registros brutos sanitizados (`<SRC>`/`<BUILD>`) em [docs/evidence/final-2026-12-06/](evidence/final-2026-12-06/): `CMakeCache.txt`, `configure.log`, `build.log`, `LastTest.log`, `ctest.log`, `summary.json` (um registro por teste), `ldd.txt` e a segunda passada dos baselines de não regressão.
 
 ## Integridade
 
@@ -43,4 +43,4 @@ Ver as seções 8 e 10 de [relatorio-final.md](relatorio-final.md).
 
 ## ctest completo no HEAD final
 
-O `ctest` completo foi repetido no commit `4354951` (HEAD da tag `v1.0`), em clone limpo com espaços nos caminhos: 32/49 aprovados, 17 reprovados, com o mesmo status por teste da validação de `c74ca5b` ([resumo](evidence/final-2026-12-06/summary-final-head.json)). Árvore de fontes limpa após os testes.
+O `ctest` completo foi repetido no commit `5f9f32e` (HEAD da tag `v1.0`), em clone limpo com espaços nos caminhos: 32/49 aprovados, 17 reprovados, com o mesmo status por teste da validação de `53eb927` ([resumo](evidence/final-2026-12-06/summary-final-head.json)). Árvore de fontes limpa após os testes.

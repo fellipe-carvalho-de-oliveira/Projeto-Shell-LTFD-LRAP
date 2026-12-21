@@ -1,6 +1,6 @@
 # logK: antes/depois (2026-12-05, Fase 2.1)
 
-Antes (base 78186b5): constantes log10 K usadas como ln K; 12 modos ativos (corte absoluto 1e-15) para 9 reações.
+Antes (base d2e4e7f): constantes log10 K usadas como ln K; 12 modos ativos (corte absoluto 1e-15) para 9 reações.
 Depois: log10 K convertido para ln K; corte relativo 1e-14 de A^T A; posto numérico reportado (9).
 
 ## Antes

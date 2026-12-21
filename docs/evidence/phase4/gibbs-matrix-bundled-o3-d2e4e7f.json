@@ -1,7 +1,7 @@
 [
  {
   "variant": "bundled-o3",
-  "commit": "78186b5386f9c4895af08b5b12d251b880111686",
+  "commit": "d2e4e7f38de124f2922159f286a9c90b1d9c1d1a",
   "cases": {
    "na_cl": {
     "numeric_regression": "FAIL",
