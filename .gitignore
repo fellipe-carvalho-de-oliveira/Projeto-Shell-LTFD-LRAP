@@ -26,3 +26,6 @@ nlopt_log_otimizacao_*.txt
 *.so.*
 *.dll
 *.pyc
+
+# Serena MCP local state
+.serena/
