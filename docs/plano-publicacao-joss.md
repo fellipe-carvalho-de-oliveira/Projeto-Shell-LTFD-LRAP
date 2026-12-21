@@ -45,7 +45,7 @@ Critério de aceite: build Release sem novos warnings; diferença nova × antiga
 Remover de todos os commits os seis arquivos Fortran da Fase A, com o mesmo procedimento de 2026-12-21:
 
 1. `git bundle create <fora do repo>/pre-rewrite-<data>.bundle --all` e verificar.
-2. Clone novo (`git clone --no-local`), buscar tags, `git filter-repo --invert-paths --path Utilities/ortho_poly_routines/dcheb.f ...` (os seis caminhos).
+2. Clone novo (`git clone --no-local`), buscar tags, `git filter-repo --invert-paths --path Utilities/ortho_poly_routines/dcheb.f ...` (os seis caminhos) e, no mesmo passo, `--mailmap <fora do repo>/mailmap-fase-c.txt` para trocar os e-mails pessoais de autor, committer e tagger pelo `noreply` do GitHub (decisão do pesquisador, 2026-12-21). Conferir depois com `git log --all --format='%ae %ce'` e `git for-each-ref refs/tags --format='%(taggeremail)'`.
 3. Conferir: nenhum commit contém os arquivos; árvore final idêntica à `main` antes da reescrita.
 4. Force push de `main` e das tags; sincronizar o repositório local (`fetch --force`, `reset --hard origin/main`, `reflog expire`, `gc --prune=now`).
 5. Atualizar hashes citados em documentos com o `commit-map` (guardar cópia fora do repo), renomear arquivos com hash no nome, atualizar `tests/local-source-sha256.json`, rodar `ctest` completo e registrar a evidência.
