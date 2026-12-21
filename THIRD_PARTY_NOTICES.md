@@ -9,7 +9,9 @@ The project-owned code is distributed under the BSD 3-Clause License ([LICENSE](
 | NLopt 2.7.1 (upstream commit `09b3c2a6da71cabcb98d2c8facc6b83d2321ed71`) | `third_party/nlopt/` | LGPL-2.1-or-later (combined library) | `third_party/nlopt/COPYING`, `LGPL-2.1.txt`, `IMPORT.md` |
 | DIRECT global optimizer | `Utilities/direct/` | MIT-style notice | `Utilities/direct/COPYING`, `AUTHORS`, `NLOPT-COPYRIGHT` |
 | ODRPACK 2.01 (NIST): `d_odr.f`, `d_lpkbls.f`, `d_mprec.f` | `Utilities/odrpack/` | Public-domain NIST software; original author notices | Files in the directory |
-| Orthogonal polynomial / quadrature routines | `Utilities/ortho_poly_routines/` | Original author notices | Files in the directory |
+| AUTOQUAD integrator and orthogonal polynomial routines by Paulo L. C. Lage: `autoquad.c`, `autoquad.h`, `quad.c`, `Gauss-Christoffel.c`, `Gauss-Christoffel.h`, `KDFs.c`, `KDFs.h` | `Utilities/ortho_poly_routines/` | BSD 3-Clause, by permission of the author (granted December 2026) | Files in the directory |
+| Double-precision orthogonal polynomial routines `dcheb.f`, `dgauss.f`, `drecur.f` (apparently from W. Gautschi's ORTHPOL, ACM TOMS Algorithm 726) | `Utilities/ortho_poly_routines/` | To be confirmed (ACM software license terms) | Files in the directory |
+| `d1mach.f`, `ErrMsg.f` (SBDART/Netlib) and `imtql2.for` (EISPACK-derived) | `Utilities/ortho_poly_routines/` | Original author notices; provenance to be confirmed | Files in the directory |
 
 The ODRPACK wrappers in the same directory (`odrfit.f`, `odrpack.cpp`, `odrpack.hpp`, `odrpack_user_jacobian.cpp`, `odrpack_user_jacobian.hpp`) were written by Fellipe Carvalho de Oliveira and are covered by the project's BSD 3-Clause License.
 
