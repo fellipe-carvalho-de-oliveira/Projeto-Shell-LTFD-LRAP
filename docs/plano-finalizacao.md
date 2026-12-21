@@ -1,6 +1,6 @@
 # Plano de finalização — Projeto Shell LTFD LRAP
 
-Data: 2026-12-05. Base: `a4d0d0c`. Este plano registra as decisões do pesquisador e a sequência de execução até a entrega. Prevalece sobre as restrições de `PROJECT_STATE.md` onde houver conflito (por exemplo, as mudanças de cálculo listadas abaixo passam a estar autorizadas).
+Data: 2026-12-05. Base: `78186b5`. Este plano registra as decisões do pesquisador e a sequência de execução até a entrega. Prevalece sobre as restrições de `PROJECT_STATE.md` onde houver conflito (por exemplo, as mudanças de cálculo listadas abaixo passam a estar autorizadas).
 
 ## 1. Objetivo e destinatário
 

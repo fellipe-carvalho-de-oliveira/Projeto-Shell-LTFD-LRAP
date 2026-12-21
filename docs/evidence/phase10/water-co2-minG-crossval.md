@@ -1,6 +1,6 @@
 # Validação cruzada de water_co2_minG com o mesmo modelo iônico
 
-Execução de 2026-12-20 sobre `50e23f6701af0af30afcd20a84001bdd60a3d489` (mesmo conteúdo de `3fe65b9`), com a seleção do modelo iônico adicionada aos dois drivers. Build Release (`-O3`, GCC, NLopt 2.7.1 bundled). Os 37 pares T/P coincidem nas duas implementações. Ambas usam 0,9 mol de H₂O e 0,1 mol de CO₂, equivalentes a 0,1 mol de C, 1,8 mol de H e 1,1 mol de O. Os JSONs das reações diferem apenas nos metadados. A EOS, os estados padrão e as relações de equilíbrio usam as mesmas entradas.
+Execução de 2026-12-20 sobre `50e23f6701af0af30afcd20a84001bdd60a3d489` (mesmo conteúdo de `fdb23d2`), com a seleção do modelo iônico adicionada aos dois drivers. Build Release (`-O3`, GCC, NLopt 2.7.1 bundled). Os 37 pares T/P coincidem nas duas implementações. Ambas usam 0,9 mol de H₂O e 0,1 mol de CO₂, equivalentes a 0,1 mol de C, 1,8 mol de H e 1,1 mol de O. Os JSONs das reações diferem apenas nos metadados. A EOS, os estados padrão e as relações de equilíbrio usam as mesmas entradas.
 
 O formato `--ionic-model=DebyeHuckelOnly` ou `--ionic-model=DebyeHuckelBorn` seleciona o modelo da fase líquida reativa. Os padrões são DebyeHuckelOnly para minG e DebyeHuckelBorn para Newton. O relatório identifica o modelo efetivo. A validação usou o solver de Newton das equações de equilíbrio e o solver minG com polimento reativo pós-SLSQP (Jacobiano analítico), com suas políticas de convergência existentes.
 

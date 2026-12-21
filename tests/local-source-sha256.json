@@ -138,10 +138,11 @@
       "Record the accepted bicarbonate minG cross-validation and resolve the residual limitation.",
       "Record the 21 successful selected water CO2 and polishing CTests.",
       "Record the 41 passing review CTests including all integrated and historical Gibbs series.",
-      "Record the bicarbonate minG checker binding, tamper tests and 41/41 CTest run."
+      "Record the bicarbonate minG checker binding, tamper tests and 41/41 CTest run.",
+      "Update commit hashes after removing standardProps.yaml from Git history."
     ],
     "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
-    "transferred": "4df7d00a699500654cd564b0f9b53fa6cc06a36d3ae31de694f581cc3f0f56b1"
+    "transferred": "acb9613f579ac57e6bd76d20924ef05a8f52062bbf9a5c2bf9dae1c94285baf7"
   },
   "README.md": {
     "edits": [
@@ -152,10 +153,11 @@
       "Document the fixed-sodium Gibbs objective and analytical reactive polish.",
       "Document roundoff-only optimizer recovery and the feed-based regression checks.",
       "Document the summary-to-state binding and the bicarbonate minG tamper script.",
-      "Document external standard-state data setup."
+      "Document external standard-state data setup.",
+      "Update commit hashes after removing standardProps.yaml from Git history."
     ],
     "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
-    "transferred": "2372f3b37ed9fe17e24a171efd7e0be9b623116a1c4500bf818f928ecb39a6aa"
+    "transferred": "271122b6f717ea782b547b9656d8d75e578bc2a242b4cbd05a65c4e1a74de76b"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],
@@ -484,10 +486,11 @@
   },
   "docs/evidence/phase10/water-co2-minG-crossval.md": {
     "edits": [
-      "Record both same-model comparisons, physical checks, regeneration and reproduction commands."
+      "Record both same-model comparisons, physical checks, regeneration and reproduction commands.",
+      "Update commit hashes after removing standardProps.yaml from Git history."
     ],
     "original": null,
-    "transferred": "59fd402f923326291966d7857dad8b0a380725ba3eaa15b6c8aa0d75f59470ea"
+    "transferred": "63b45d3715f90ca0ecc7914ad6c1c65629b4cae3e692f777ef04076c4ca7bccb"
   },
   "docs/evidence/phase10/water-co2-minG-polish.md": {
     "edits": [
@@ -1067,10 +1070,11 @@
       "reference refreshed to the local post-retry output as a non-regression baseline (finalization plan phase 2.3, 2026-12-05; previous reference in Git history)",
       "Regenerate from all 29 polished points after same-model Newton cross-validation; preserve legacy_metrics and tolerances.",
       "Record the reviewed 29-point report hash and keep the legacy report metadata.",
-      "Record base commit b64a33f, which exists in the repository history."
+      "Record base commit 6518af2, which exists in the repository history.",
+      "Update commit hashes after removing standardProps.yaml from Git history."
     ],
     "original": "90ea9c48fffbf7331db3f88fc7415272c501710c361c251f22e42aac93c3fd8a",
-    "transferred": "4d0b157e842233448ebc2fa9ab103edf093b17b4b0c26a43cf81196042d2d122"
+    "transferred": "12f8679d686164a42f0ad81bfaa5a332a57470694934cf33dd9e0f43a62953c6"
   },
   "tests/references/water_co2_minG.current.json": {
     "edits": [

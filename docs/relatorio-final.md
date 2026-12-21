@@ -82,7 +82,7 @@ Sete casos não tinham referência original ou tolerância: a expansão de compo
 
 ## 7. Resultados da validação final
 
-A validação final foi feita no commit 9798d6e, em clone limpo, com compilação Release (GCC 13.3.0, CMake 3.28.3) e NLopt 2.7.1 empacotado. A árvore de código ficou sem alterações depois dos testes.
+A validação final foi feita no commit c74ca5b, em clone limpo, com compilação Release (GCC 13.3.0, CMake 3.28.3) e NLopt 2.7.1 empacotado. A árvore de código ficou sem alterações depois dos testes.
 
 | categoria | total | aprovados | reprovados |
 |---|---:|---:|---:|

@@ -20,9 +20,9 @@ Atualização: 2026-12-20 (validação cruzada minG, entrega `v1.0` em 2026-12-0
 | Exemplos | 37 fontes C++ originais mais 3 alvos de smoke |
 | Testes | 53 no CTest (5 engenharia, 5 regressão, 43 investigação) |
 
-## Resultado da validação final (commit `9798d6e`)
+## Resultado da validação final (commit `c74ca5b`)
 
-32/49 aprovados (linha de base: 24/47). Engenharia 5/5, regressões consolidadas 5/5, investigações 22/39. Evidência em [docs/evidence/final-2026-12-06/](docs/evidence/final-2026-12-06/). Em 2026-12-20, após o polimento de Newton pós-SLSQP, a regeneração das referências e a validação cruzada do minG, a suíte completa no commit `b64a33f` (52 testes, incluindo os 3 de polimento) passou 52/52 ([log](docs/evidence/phase10/ctest-full-head.txt)).
+32/49 aprovados (linha de base: 24/47). Engenharia 5/5, regressões consolidadas 5/5, investigações 22/39. Evidência em [docs/evidence/final-2026-12-06/](docs/evidence/final-2026-12-06/). Em 2026-12-20, após o polimento de Newton pós-SLSQP, a regeneração das referências e a validação cruzada do minG, a suíte completa no commit `6518af2` (52 testes, incluindo os 3 de polimento) passou 52/52 ([log](docs/evidence/phase10/ctest-full-head.txt)).
 
 ## Correções aplicadas em 2026-12-05
 

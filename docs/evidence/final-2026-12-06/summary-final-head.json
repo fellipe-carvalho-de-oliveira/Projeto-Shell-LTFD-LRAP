@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-12-06",
-  "base_commit": "9695040",
-  "note": "Full ctest -j3 on the final HEAD 9695040 in a clean clone with spaces in the paths (Release, GCC 13.3.0). Same 32/49 result as the validation of 9798d6e.",
+  "base_commit": "4354951",
+  "note": "Full ctest -j3 on the final HEAD 4354951 in a clean clone with spaces in the paths (Release, GCC 13.3.0). Same 32/49 result as the validation of c74ca5b.",
   "summary": {
     "total": 49,
     "passed": 32,

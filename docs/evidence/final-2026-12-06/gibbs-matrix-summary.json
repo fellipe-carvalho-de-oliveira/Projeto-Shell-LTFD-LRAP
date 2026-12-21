@@ -1,7 +1,7 @@
 [
  {
   "variant": "bundled-o3",
-  "commit": "9798d6e22c142e7e5fdd26b577091a192d217934",
+  "commit": "c74ca5b0f04daffa0955edeb349dbd3fd7c7e26d",
   "cases": {
    "na_cl": {
     "numeric_regression": "FAIL",
@@ -119,7 +119,7 @@
  },
  {
   "variant": "bundled-o2",
-  "commit": "9798d6e22c142e7e5fdd26b577091a192d217934",
+  "commit": "c74ca5b0f04daffa0955edeb349dbd3fd7c7e26d",
   "cases": {
    "na_cl": {
     "numeric_regression": "FAIL",
@@ -237,7 +237,7 @@
  },
  {
   "variant": "restored-bundled-o2",
-  "commit": "9798d6e22c142e7e5fdd26b577091a192d217934",
+  "commit": "c74ca5b0f04daffa0955edeb349dbd3fd7c7e26d",
   "cases": {
    "na_cl": {
     "numeric_regression": "FAIL",

@@ -2,7 +2,7 @@
 
 ## Evidência verificável
 
-- Revisão executada: `c2c31eb81d7e2a6bf06451fdb8db33e57dad1c3e`.
+- Revisão executada: `682ba2e9a23e8012664b550196ededf0939581ac`.
 - [GitHub Actions 46903214661](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/actions/runs/46903214661), job 143538208145, concluído com falha de regressão de Born; hashes de 27 arquivos aprovados; kij(T) e derivadas eletrolíticas aprovados.
 - O relatório completo foi exposto pelo comparador. O programa executou e registrou 66 comparações no estado T=298 K, P=101325 Pa, x=(0,25;0,25;0,25;0,25), rho=40466,42055596 mol/m³.
 - As métricas agregadas reproduzem exatamente as duas execuções remotas anteriores. A referência local corrente permanece diferente no máximo absoluto e seu rótulo.

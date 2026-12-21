@@ -435,7 +435,7 @@
    ]
   },
   "normalized_log_sha256": "e4237a6d7fe5a7c4c77ef7ff420303619b1b8d100dd8ead2b3dbbbc5183d192c",
-  "note": "Frozen on 2026-12-05 after the SLSQP roundoff retry (finalization plan phase 2.3); the previous reference is in Git history (commit 2ad5bcf and earlier). Local non-regression baseline, not a scientific validation: Gibbs residuals are documented in docs/evidence/phase2/naHCO3-minG-before-after.md.",
+  "note": "Frozen on 2026-12-05 after the SLSQP roundoff retry (finalization plan phase 2.3); the previous reference is in Git history (commit 2d884af and earlier). Local non-regression baseline, not a scientific validation: Gibbs residuals are documented in docs/evidence/phase2/naHCO3-minG-before-after.md.",
   "source": "otimizacao_2026-12-05_18-03-15.txt"
  },
  "metrics": {
@@ -853,7 +853,7 @@
  "note": "Regenerated after physical acceptance and same-model Newton cross-validation.",
  "parser": "optimization_report",
  "regenerated": {
-  "base_commit": "b64a33f5e68d4a3226af6c0d7c001660223e5ae3",
+  "base_commit": "6518af2c617fddb2dd5055739148a21cc10eaf0f",
   "date": "2026-12-20",
   "ionic_model": "DebyeHuckelBorn",
   "max_abs_ph_difference": 9.120002530949023e-10,

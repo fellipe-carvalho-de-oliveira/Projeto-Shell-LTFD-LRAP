@@ -1,6 +1,6 @@
 # Promoção Pabsch: antes/depois (Fase 3, 2026-12-05)
 
-Antes (a4d0d0c, ctest baseline): pabsch_water_co2_na_cl e pabsch_water_co2_k_cl reprovados (critério de passo quadrado, 8/47 e 11/37 pontos); demais séries aprovadas apenas por status declarado, sem verificação independente de isofugacidade (113/249 pontos fora dos limites físicos, 18/18 binários).
+Antes (78186b5, ctest baseline): pabsch_water_co2_na_cl e pabsch_water_co2_k_cl reprovados (critério de passo quadrado, 8/47 e 11/37 pontos); demais séries aprovadas apenas por status declarado, sem verificação independente de isofugacidade (113/249 pontos fora dos limites físicos, 18/18 binários).
 
 Depois: parada física + local-polish no código de produção. Saída dos verificadores (tests/pabsch_policy.py):
 
