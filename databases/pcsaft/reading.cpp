@@ -1,4 +1,5 @@
 #include "reading.hpp"
+#include <cstdlib>
 
 
 auto split_string (const String &s) -> Vec<String>
@@ -183,10 +184,16 @@ auto getSigmaComponentsPair(int ncomp, int ncompChangindSigma, Vec<String> &spec
 auto read_standard_properties(const String& file_path,
                               const Vec<String>& component_names,
                               Vec<StandardProperties>& properties) -> void {
-    std::ifstream file(file_path);
+    // Resolve the user-supplied database at startup and stop if it is unavailable.
+    const char* override_path = std::getenv("LTFD_STANDARD_PROPS");
+    const String resolved_path = override_path && *override_path ? override_path : file_path;
+    std::ifstream file(resolved_path);
     if (!file.is_open()) {
-        std::cout << "Error opening standard properties file: " << file_path << std::endl;
-        return;
+        std::cerr << "Error opening standard properties file: " << resolved_path
+                  << "\nObtain Table 3 of Leal et al. (2024), doi:10.26434/chemrxiv-2024-b2hhb."
+                  << "\nSee docs/USAGE.md and databases/pcsaft/standardProps.example.yaml. "
+                  << "Set LTFD_STANDARD_PROPS or supply the default file.\n";
+        std::exit(EXIT_FAILURE);
     }
 
     std::unordered_set<String> wanted(component_names.begin(), component_names.end());

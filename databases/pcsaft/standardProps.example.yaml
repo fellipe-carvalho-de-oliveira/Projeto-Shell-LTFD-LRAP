@@ -1,0 +1,16 @@
+# Schema only. Replace the entire example with locally prepared Table 3 data.
+# Species identifier must match the model and include phase (l, aq, g, s).
+# a: heat-capacity coefficient (J/mol/K)
+# b: heat-capacity coefficient (J/mol/K^2)
+# c: heat-capacity coefficient (J/mol)
+# G_r: reference Gibbs energy of formation (J/mol)
+# H_r: reference enthalpy of formation (J/mol)
+# Cp_r: reference heat capacity (J/mol/K)
+# placeholder, not physical data
+- species: FictionalSpecies(aq)
+  a: 123.456789
+  b: 234.567891
+  c: 345.678912
+  G_r(J/mol): 456.789123
+  H_r(J/mol): 567.891234
+  Cp_r(J/mol/K): 678.912345

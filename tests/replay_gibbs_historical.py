@@ -72,8 +72,10 @@ def replay(salt, gibbs, historical_input=None, *, out_residuals=None):
         db = scratch / "databases/pcsaft"
         db.mkdir(parents=True)
         shutil.copy2(ROOT / "databases/pcsaft/pabsch_et_al.yml", db)
-        # The original consumer loaded standard properties even though its Gibbs terms stay zero.
-        shutil.copy2(ROOT / "databases/pcsaft/standardProps.yaml", db)
+        # Older consumers may still load the external standard-state data; provide it when available.
+        std_props = ROOT / "databases/pcsaft/standardProps.yaml"
+        if std_props.is_file():
+            shutil.copy2(std_props, db)
         # Reproduce the input bytes exactly, including the original precision.
         (case / "molFracEquilibrium.dat").write_bytes(raw)
         run = subprocess.run([str(gibbs.resolve())], cwd=case, capture_output=True,

@@ -1,0 +1,122 @@
+Internal ctest changing into directory: /home/fellipe/.cache/llm-tracking/work/20261221-100031-18318-a99d/repo/build
+Test project /home/fellipe/.cache/llm-tracking/work/20261221-100031-18318-a99d/repo/build
+      Start  1: quadrature_smoke
+      Start  2: direct_smoke
+      Start  3: odrpack_smoke
+      Start  4: water_co2
+ 1/53 Test  #1: quadrature_smoke ........................   Passed    0.01 sec
+      Start  5: water_co2_NaCl
+ 2/53 Test  #2: direct_smoke ............................   Passed    0.01 sec
+      Start  6: water_co2_KCl
+ 3/53 Test  #3: odrpack_smoke ...........................   Passed    0.01 sec
+      Start  7: water_co2_NaHCO3
+ 4/53 Test  #6: water_co2_KCl ...........................   Passed  210.28 sec
+      Start  8: water_co2_NaHCO3_expe_data
+ 5/53 Test  #7: water_co2_NaHCO3 ........................   Passed  346.24 sec
+      Start  9: water_toluene_acetic_acid
+ 6/53 Test  #5: water_co2_NaCl ..........................   Passed  395.41 sec
+      Start 10: water_co2_NaHCO3_reservoir
+ 7/53 Test #10: water_co2_NaHCO3_reservoir ..............   Passed  297.89 sec
+      Start 11: water_co2_minG
+ 8/53 Test  #9: water_toluene_acetic_acid ...............   Passed  707.23 sec
+      Start 12: reactive_gibbs_polish_jacobian
+ 9/53 Test #12: reactive_gibbs_polish_jacobian ..........   Passed   27.62 sec
+      Start 13: reactive_gibbs_polish_allocations
+10/53 Test #13: reactive_gibbs_polish_allocations .......   Passed    0.13 sec
+      Start 14: water_co2_NaHCO3_minG
+11/53 Test  #8: water_co2_NaHCO3_expe_data ..............   Passed  871.03 sec
+      Start 15: water_co2_NaHCO3_minG_polish_jacobian
+12/53 Test #15: water_co2_NaHCO3_minG_polish_jacobian ...   Passed   20.41 sec
+      Start 16: pabsch_water_co2_na_cl
+13/53 Test #16: pabsch_water_co2_na_cl ..................   Passed   12.11 sec
+      Start 17: pabsch_water_co2_k_cl
+14/53 Test #17: pabsch_water_co2_k_cl ...................   Passed    9.46 sec
+      Start 18: pabsch_water_co2_mg_cl2
+15/53 Test #18: pabsch_water_co2_mg_cl2 .................   Passed    1.20 sec
+      Start 19: pabsch_water_co2_ca_cl2
+16/53 Test #19: pabsch_water_co2_ca_cl2 .................   Passed    2.10 sec
+      Start 20: pabsch_water_co2_na_no3
+17/53 Test #20: pabsch_water_co2_na_no3 .................   Passed    9.60 sec
+      Start 21: pabsch_water_co2_k_no3
+18/53 Test #21: pabsch_water_co2_k_no3 ..................   Passed    1.01 sec
+      Start 22: pabsch_water_co2_mg_no3
+19/53 Test #22: pabsch_water_co2_mg_no3 .................   Passed    3.03 sec
+      Start 23: pabsch_water_co2_na_hco3
+20/53 Test #23: pabsch_water_co2_na_hco3 ................   Passed   20.32 sec
+      Start 24: pabsch_co2_solubility
+21/53 Test #24: pabsch_co2_solubility ...................   Passed    6.67 sec
+      Start 25: pabsch_water_co2
+22/53 Test #25: pabsch_water_co2 ........................   Passed    1.61 sec
+      Start 26: gibbs_k_no3_integrated
+23/53 Test #26: gibbs_k_no3_integrated ..................   Passed   53.70 sec
+      Start 27: gibbs_na_cl_integrated
+24/53 Test #11: water_co2_minG ..........................   Passed  536.23 sec
+      Start 28: gibbs_k_cl_integrated
+25/53 Test #14: water_co2_NaHCO3_minG ...................   Passed  346.31 sec
+      Start 29: gibbs_mg_cl2_integrated
+26/53 Test #29: gibbs_mg_cl2_integrated .................   Passed   46.63 sec
+      Start 30: gibbs_ca_cl2_integrated
+27/53 Test #30: gibbs_ca_cl2_integrated .................   Passed   84.93 sec
+      Start 31: gibbs_na_no3_integrated
+28/53 Test #28: gibbs_k_cl_integrated ...................   Passed  500.60 sec
+      Start 32: gibbs_mg_no3_integrated
+29/53 Test #27: gibbs_na_cl_integrated ..................   Passed  573.90 sec
+      Start 33: gibbs_na_hco3_integrated
+30/53 Test  #4: water_co2 ...............................   Passed  1846.63 sec
+      Start 34: gibbs_polish_jacobian
+31/53 Test #34: gibbs_polish_jacobian ...................   Passed    0.41 sec
+      Start 35: gibbs_total_derivatives
+32/53 Test #35: gibbs_total_derivatives .................   Passed    0.18 sec
+      Start 36: chemical_potential_derivatives
+33/53 Test #36: chemical_potential_derivatives ..........   Passed    0.11 sec
+      Start 37: cce_methanol_isobutane
+34/53 Test #37: cce_methanol_isobutane ..................   Passed    0.31 sec
+      Start 38: chemical_potential_from_logk
+35/53 Test #38: chemical_potential_from_logk ............   Passed    0.09 sec
+      Start 39: gibbs_standard_tp_bundled
+36/53 Test #39: gibbs_standard_tp_bundled ...............***Skipped   0.08 sec
+      Start 40: gibbs_binary_bundled
+37/53 Test #40: gibbs_binary_bundled ....................***Skipped   0.08 sec
+      Start 41: gibbs_k_no3_historical
+38/53 Test #31: gibbs_na_no3_integrated .................   Passed  304.44 sec
+      Start 42: gibbs_na_cl_historical
+39/53 Test #32: gibbs_mg_no3_integrated .................   Passed  150.51 sec
+      Start 43: gibbs_k_cl_historical
+40/53 Test #41: gibbs_k_no3_historical ..................   Passed   53.79 sec
+      Start 44: gibbs_mg_cl2_historical
+41/53 Test #44: gibbs_mg_cl2_historical .................   Passed   45.18 sec
+      Start 45: gibbs_ca_cl2_historical
+42/53 Test #45: gibbs_ca_cl2_historical .................   Passed   81.21 sec
+      Start 46: gibbs_na_no3_historical
+43/53 Test #46: gibbs_na_no3_historical .................   Passed  299.07 sec
+      Start 47: gibbs_mg_no3_historical
+44/53 Test #43: gibbs_k_cl_historical ...................   Passed  492.97 sec
+      Start 48: gibbs_na_hco3_historical
+45/53 Test #42: gibbs_na_cl_historical ..................   Passed  560.70 sec
+      Start 49: kij_temperature
+46/53 Test #49: kij_temperature .........................   Passed    0.16 sec
+      Start 50: electrolyte_derivatives
+47/53 Test #50: electrolyte_derivatives .................   Passed    0.16 sec
+      Start 51: born_term
+48/53 Test #51: born_term ...............................   Passed    0.34 sec
+      Start 52: sigma_temperature_smoke
+49/53 Test #52: sigma_temperature_smoke .................   Passed    0.10 sec
+      Start 53: bundled_example_inputs
+50/53 Test #53: bundled_example_inputs ..................   Passed    0.23 sec
+51/53 Test #47: gibbs_mg_no3_historical .................   Passed  135.71 sec
+52/53 Test #33: gibbs_na_hco3_integrated ................   Passed  1034.02 sec
+53/53 Test #48: gibbs_na_hco3_historical ................   Passed  759.57 sec
+
+100% tests passed, 0 tests failed out of 53
+
+Label Time Summary:
+engineering      =   0.35 sec*proc (5 tests)
+investigation    = 8398.73 sec*proc (43 tests)
+regression       = 2452.65 sec*proc (5 tests)
+smoke            =   0.35 sec*proc (5 tests)
+
+Total Test time (real) = 3133.18 sec
+
+The following tests did not run:
+	 39 - gibbs_standard_tp_bundled (Skipped)
+	 40 - gibbs_binary_bundled (Skipped)

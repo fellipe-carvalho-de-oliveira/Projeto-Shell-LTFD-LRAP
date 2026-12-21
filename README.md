@@ -51,7 +51,7 @@ The local DIRECT implementation is preserved in Utilities/direct/ with its origi
 
 The project also builds the authorized local quadrature and ODRPACK variants. A GNU Fortran compiler is tested in addition to C and C++20. The quadrature smoke test checks the integral of x² over [0,1]. The ODRPACK smoke test exercises the local C++/Fortran bridge and analytic Jacobians on an exact linear fit. These are functional tests, not thermodynamic regressions. Original author notices and local modifications are retained; private repository authorization is not a public license. Deferred dependencies and data still require provenance review as applicable.
 
-## Running individual examples without external data
+## Running individual examples
 
 After the normal build, list and run the original examples with the standard-library-only launcher:
 
@@ -61,7 +61,7 @@ python3 tools/run_example.py --build build gibbs_k_no3
 python3 tools/run_example.py --build build cce_methanol_isobutane
 ```
 
-Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. Before building, `python3 tests/check_diagnostic.py --check-sources` verifies the original inventory and hashes, and `python3 tools/run_example.py --check-inputs` stages all 37 sources without running the solver. The engineering test verifies that all original example executables are present and that their declared input files can be staged without external data. On Linux the check also confirms the actual dynamic NLopt provider and version. No claim of scientific approval follows from this structural check. The checked-in upstream blob and data hashes require original line endings; Git attributes disable checkout line-ending conversion.
+Each execution uses a fresh directory under the build tree with the original relative layout and the versioned inputs, plus the local standard-state file when required. The eight salted Gibbs examples use the original historical feed by default; the integrated CTests separately generate fresh feed. The full original calculated CCE input is versioned, not synthesized. For a multi-config generator select `--config Release`. Before building, `python3 tests/check_diagnostic.py --check-sources` verifies the original inventory and hashes, and `python3 tools/run_example.py --check-inputs` stages all 37 sources without running the solver. The engineering test verifies that all original example executables are present and that their bundled input files can be staged. The two standard-property examples require the external data described below. On Linux the check also confirms the actual dynamic NLopt provider and version. No claim of scientific approval follows from this structural check. The checked-in upstream blob and data hashes require original line endings; Git attributes disable checkout line-ending conversion.
 
 ## Portability
 
@@ -112,9 +112,9 @@ All eight salted Gibbs consumers reevaluate the SLSQP split with PC-SAFT and, wh
 
 The methanol/isobutane CCE example reads the first calculated bubble-point row from the complete original versioned input (Gross and Sadowski 2001/2002 parameters). Its six-point historical result is summarized, with no saved numerical threshold. The reaction-constant example reconstructs nine supplied constants for sixteen species. The inputs are decimal logarithms (log10 K) that the example now converts to natural logarithms, and the pseudoinverse reports a numerical rank of 9 ([the evidence](docs/evidence/phase2/logk-before-after.md)). Both tests are structural investigations, not scientific approvals.
 
-## Bundled standard-property database and historical replay
+## External standard-property database and historical replay
 
-The original database is included at `databases/pcsaft/standardProps.yaml` (SHA-256 checked against the historical reference). Both standard-property examples are registered by default; neither requires a file from another machine. Its coefficients come from Table 3 of Leal et al. (2024), the Extended UNIQUAC standard-state parameters (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). These tests are structural investigations, not scientific validation.
+The standard-state data from Table 3 of Leal et al. (2024), [ChemRxiv](https://doi.org/10.26434/chemrxiv-2024-b2hhb), are supplied locally by the user under the source's CC BY-NC-ND 4.0 terms. Prepare the file using [the placeholder schema](databases/pcsaft/standardProps.example.yaml) and the [conversion instructions](docs/USAGE.md#external-standard-state-data). Save it as `databases/pcsaft/standardProps.yaml` or set `LTFD_STANDARD_PROPS` to its absolute path. The repository excludes this data file. The two standard-property CTests skip when the file is absent. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ```sh
 ctest --test-dir build -R 'gibbs_(standard_tp|binary)_bundled' --output-on-failure

@@ -1,8 +1,9 @@
-"""Run the original standard-property examples using the bundled original database."""
+"""Run the original standard-property examples using a user-supplied database."""
 import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -21,13 +22,18 @@ REF = json.loads((ROOT / "tests/references/gibbs_binary.partial.json").read_text
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", choices=["standard", "binary"], required=True)
-    parser.add_argument("--database", type=Path, default=ROOT / "databases/pcsaft/standardProps.yaml")
+    parser.add_argument("--database", type=Path, default=Path(os.environ.get("LTFD_STANDARD_PROPS") or ROOT / "databases/pcsaft/standardProps.yaml"))
     parser.add_argument("executable", type=Path)
     args = parser.parse_args()
+    # Skip only when the external input is absent; retain numerical checks for supplied data.
+    if not args.database.is_file():
+        print("Missing standardProps.yaml. Obtain Leal et al. (2024), Table 3; see docs/USAGE.md.")
+        sys.exit(77)
     digest = hashlib.sha256(args.database.read_bytes()).hexdigest()
-    print("Bundled database SHA-256:", digest)
-    if digest != REF["database_original_sha256"]:
-        raise ValueError("standard-property database hash differs from original")
+    print("External database SHA-256:", digest)
+    # Use the staged copy, including when --database overrides the environment.
+    env = os.environ.copy()
+    env.pop("LTFD_STANDARD_PROPS", None)
     directory = "CO2_H2O_G_standard_at_T_and_P" if args.case == "standard" else "CO2_H2O_minimization"
     with tempfile.TemporaryDirectory(prefix="standard properties ") as tmp:
         root = Path(tmp)
@@ -37,7 +43,7 @@ def main():
         shutil.copy2(ROOT / DB, root / DB)
         shutil.copy2(args.database, (root / DB).parent / "standardProps.yaml")
         result = subprocess.run([str(args.executable.resolve())], cwd=case, capture_output=True,
-                                text=True, timeout=3500)
+                                text=True, timeout=3500, env=env)
         print(result.stdout)
         if result.returncode:
             raise ValueError(f"exit {result.returncode}: {result.stderr[-3000:]}")
@@ -68,7 +74,7 @@ def main():
             # Freeze the 18x8 output table as a local non-regression baseline.
             compare_or_freeze("gibbs_binary", flatten("output", rows))
             print("Source version of historical output and acceptance tolerances not established.")
-        print("Structural investigation only; no scientific validation of the bundled database.")
+        print("Structural investigation only; no scientific validation of the supplied database.")
 
 
 if __name__ == "__main__":

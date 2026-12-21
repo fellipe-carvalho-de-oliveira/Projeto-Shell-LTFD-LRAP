@@ -2,7 +2,7 @@
   "source_root": "Programas_posdoc",
   "candidate_status": "Recorte inicial aprovado sob condição de verificar proveniência, redistribuição, dependências e referências de validação de cada caso.",
   "selection_rule": "Arquivos candidatos e casos adiados ficam sujeitos aos critérios do plano. O conteúdo publicado é identificado pelo Git e pelos hashes verificados em tests/local-source-sha256.json.",
-  "candidate_file_count": 133,
+  "candidate_file_count": 132,
   "source_files_by_group": {
     "PCSAFT": [
       "PCSAFT/PCSAFT.hpp",
@@ -49,8 +49,7 @@
       "databases/pcsaft/pabsch_et_al.yml",
       "databases/pcsaft/params-pcsaft.yml",
       "databases/pcsaft/reading.cpp",
-      "databases/pcsaft/reading.hpp",
-      "databases/pcsaft/standardProps.yaml"
+      "databases/pcsaft/reading.hpp"
     ],
     "DIRECT": [
       "Utilities/direct/AUTHORS",

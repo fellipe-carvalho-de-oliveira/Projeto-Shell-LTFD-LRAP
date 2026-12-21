@@ -7,10 +7,11 @@
   "CMakeLists.txt": {
     "edits": [
       "Register the reactive Gibbs polisher and investigation Jacobian and allocation tests.",
-      "Register the bicarbonate analytical polish Jacobian diagnostic."
+      "Register the bicarbonate analytical polish Jacobian diagnostic.",
+      "Allow absent external standard-state data and skip dependent CTests."
     ],
     "original": "5af92ff3145e47f319d821a71be397e07408c6e70dc22caad1654afef429d942",
-    "transferred": "a0ba916a08d46cabe7ef3034f7648e49d044e71e283e08b70952fac384ea9bdd"
+    "transferred": "f6a9a7a1e80628be7460aa103f6ff5f0dd2ce1032b54e0aa5e2947ce7aa17bfc"
   },
   "PCSAFT/PCSAFT.hpp": {
     "edits": [
@@ -150,10 +151,11 @@
       "recorded full ctest on HEAD (52/52) after Gibbs polish",
       "Document the fixed-sodium Gibbs objective and analytical reactive polish.",
       "Document roundoff-only optimizer recovery and the feed-based regression checks.",
-      "Document the summary-to-state binding and the bicarbonate minG tamper script."
+      "Document the summary-to-state binding and the bicarbonate minG tamper script.",
+      "Document external standard-state data setup."
     ],
     "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
-    "transferred": "92b8578b322a440541801b6441bbe6521017f9b8ba7752fcb13ccb375fe3543a"
+    "transferred": "2372f3b37ed9fe17e24a171efd7e0be9b623116a1c4500bf818f928ecb39a6aa"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],
@@ -469,20 +471,16 @@
   },
   "databases/pcsaft/reading.cpp": {
     "edits": [
-      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change"
+      "initialized variables that were possibly read uninitialized (finalization plan phase 1, 2026-12-05); no numerical change",
+      "Resolve external standard-state data and report missing input."
     ],
     "original": "01f8445999fa3f48b73e2d115376dea8d359fd9d0a4ef74437df778161968398",
-    "transferred": "4e7a1646c516de17047188f7b4dfc36a24573aa0dc1aec88dbbe260984afe781"
+    "transferred": "8b4391e7e56a6b94415acee19c91c856af81473372c3b33d72ab4773ead70437"
   },
   "databases/pcsaft/reading.hpp": {
     "edits": [],
     "original": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7",
     "transferred": "ca3113e06c9d1fa35fbfb907edddc6f999f9bb3daa51eb6676fb0245202925c7"
-  },
-  "databases/pcsaft/standardProps.yaml": {
-    "edits": [],
-    "original": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877",
-    "transferred": "62be2687f383dcbb8893fe236511d9bd67f57e631943b4e62a073a61a0352877"
   },
   "docs/evidence/phase10/water-co2-minG-crossval.md": {
     "edits": [

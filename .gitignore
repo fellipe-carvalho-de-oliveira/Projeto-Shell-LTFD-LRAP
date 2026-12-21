@@ -29,3 +29,6 @@ nlopt_log_otimizacao_*.txt
 
 # Serena MCP local state
 .serena/
+
+# User-supplied standard-state data (Leal et al. 2024).
+/databases/pcsaft/standardProps.yaml

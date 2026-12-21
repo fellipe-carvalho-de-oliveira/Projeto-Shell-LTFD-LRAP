@@ -945,8 +945,8 @@ The bundled PC-SAFT parameter files use the repository's line-oriented YAML-like
 labels to PcsaftEOSModel, preallocated pcsaft_type and param vectors. The reader fills pure parameters in species order and reports missing species by printing a
 message. kij is supplied by the caller. The model-label vector is populated in database scan order. The reader returns void; an unopened file prints an error and
 calls exit(0). Numeric parse failures can throw from std::stod. getSigmaComponentsPair maps changingSigma names to species indices; size the output for the selected
-species count. read_standard_properties reads matching StandardProperties records from the bundled standardProps.yaml, appending records in file order. Missing file
-prints an error and returns. Check output species and count. split_string and get_param are internal parser functions.
+species count. read_standard_properties reads matching StandardProperties records from the user-supplied standardProps.yaml, appending records in file order. The LTFD_STANDARD_PROPS environment variable overrides the input path. A missing file
+prints acquisition instructions and exits with failure. Check output species and count. split_string and get_param are internal parser functions.
 
 ```cpp
 auto read_pcsaft_database(int nspecies, Vec<String> species, String file,

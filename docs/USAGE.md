@@ -117,7 +117,7 @@ Source: [`main.cpp`](../examples/pcsaft/cpp/electrolytes_pabsch_et_al/water_co2_
 ctest --test-dir build -V -R '^gibbs_k_no3_integrated$' --output-on-failure
 ```
 
-The producer is the flash example above; the consumer is [`6-KNO3_CO2_H2O_minimization/main.cpp`](../examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp). The checker stages `pabsch_et_al.yml` and `standardProps.yaml` and runs the producer, validates the fresh `output.dat`, then copies the exact bytes to the consumer as `molFracEquilibrium.dat`. The standard Gibbs terms in this consumer are zero. The consumer calculates the same three conditions and writes `otimizacao_*.txt` in the temporary runtime tree. The checker prints its per-case comparison, including global and local Gibbs objectives, vapor fraction (`beta`) and maximum log-fugacity difference, plus the generated and historical feed hashes. The scratch report is removed when the checker exits.
+The producer is the flash example above; the consumer is [`6-KNO3_CO2_H2O_minimization/main.cpp`](../examples/pcsaft/cpp/minimizationGibbsEnergyTest_Phase_Equilibrium/6-KNO3_CO2_H2O_minimization/main.cpp). The checker stages `pabsch_et_al.yml` and runs the producer, validates the fresh `output.dat`, then copies the exact bytes to the consumer as `molFracEquilibrium.dat`. The standard Gibbs terms in this consumer are zero. The consumer calculates the same three conditions and writes `otimizacao_*.txt` in the temporary runtime tree. The checker prints its per-case comparison, including global and local Gibbs objectives, vapor fraction (`beta`) and maximum log-fugacity difference, plus the generated and historical feed hashes. The scratch report is removed when the checker exits.
 
 The report's `GIBBS_POLISH` records NLopt status, polishing status, iteration count, residuals (`r_before`, `r_after`), Gibbs energies and phase fractions before and after polishing. An accepted local solution requires a maximum absolute liquid–vapor log-fugacity difference of at most `1e-6` with fixed liquid ion amounts and stable pressure roots. The original local-versus-flash composition difference is also printed as a diagnostic. In the local tutorial run, all three conditions passed, with a largest reported log-fugacity difference of about `1.45e-8`. For context on the integration and historical reference, see [the pairing audit](pabsch-gibbs-integration.md).
 
@@ -126,7 +126,7 @@ The report's `GIBBS_POLISH` records NLopt status, polishing status, iteration co
 These examples are C++ drivers linked to the thermodynamic libraries. Conditions are compiled into the drivers. Start from the closest example and use the API and its parameter setup as a template.
 
 1. Choose the appropriate model and the species in each phase. Use the exact database names, consistent phase indices, normalized initial mole fractions and consistent feed amounts. For electrolytes, specify the ionic charges, salt stoichiometry and molality (mol/kg water).
-2. Load the parameter table from `databases/pcsaft/`. `params-pcsaft.yml` contains conventional pure-component parameters, `pabsch_et_al.yml` the electrolyte flash set, `ascani2022.yaml` the Ascani parameter set, and `standardProps.yaml` the standard-state coefficients (Extended UNIQUAC data of Leal et al.). Preserve the source and units of any new parameter values.
+2. Load the parameter table from `databases/pcsaft/`. `params-pcsaft.yml` contains conventional pure-component parameters, `pabsch_et_al.yml` the electrolyte flash set, `ascani2022.yaml` the Ascani parameter set, and the optional local `standardProps.yaml` the standard-state coefficients (Extended UNIQUAC data of Leal et al.). Preserve the source and units of any new parameter values.
 3. Follow the existing table layout carefully. The `.yml` and `.yaml` tables use a custom line-oriented reader in [`reading.cpp`](../databases/pcsaft/reading.cpp). Each entry starts with `Name` and `PCSAFT_Type`, followed by ordered values. `PCSAFT` uses segment number `m`, segment diameter `sigma` (Å) and dispersion energy `epsilon` (K). `A_PCSAFT` adds `kappa`, `eassoc` (K) and donor/acceptor site counts. `E_PCSAFT` additionally includes charge and dielectric parameters. Preserve the two initial header lines, field names, order and formatting. `standardProps.yaml` has a different layout: each entry starts with `- species: <name>(<phase>)` (phase `l`, `aq`, `g` or `s`) followed by `a`, `b`, `c`, `G_r(J/mol)`, `H_r(J/mol)` and `Cp_r(J/mol/K)`. Binary interaction parameters and temperature-dependent corrections are supplied by the driver callbacks where required.
 4. Set temperatures in K and pressures in Pa in the driver. For reactive cases, also supply the reaction JSON with species, phase, charge, stoichiometric coefficients and elemental counts, and the corresponding equilibrium-constant relationships as in the reactive example. Verify element and charge conservation.
 5. For a custom C++ driver, use the matching existing CMake target definition as a template and link to `pcsaft` for EOS calculations or `equilibrium` for phase/reaction calculations. Reconfigure and rebuild with CMake. Run in a separate case directory with the database layout expected by the driver. The original example launcher validates the inventory of 37 versioned examples, so custom drivers should use their own runtime directory and input setup.
@@ -136,7 +136,7 @@ These examples are C++ drivers linked to the thermodynamic libraries. Conditions
 
 | Message or symptom | Action |
 | --- | --- |
-| `Error opening Pcsaft database file:` or `Error opening standard properties file:` | Preserve the expected relative layout or use the launcher. Check the versioned data files. |
+| `Error opening Pcsaft database file:` or `Error opening standard properties file:` | Preserve the expected relative layout or use the launcher. For standard properties, see [external standard-state data](#external-standard-state-data). |
 | `Component '…' not found in standard properties database.` | Check the exact component identifier and parameter source. |
 | `No binary interaction parameters could be calculated between the components:` | Check whether the driver's interaction callback covers the selected species pair and temperature. |
 | `build the selected executable first` | Configure with `BUILD_TESTING=ON` and complete the build before launching. |
@@ -145,3 +145,24 @@ These examples are C++ drivers linked to the thermodynamic libraries. Conditions
 | `[ERRO] Polimento de Gibbs sem estado local aceito.` | Inspect the `GIBBS_POLISH` status and residuals, input conditions and EOS parameter consistency. |
 
 For unresolved problems, open a [GitHub issue](https://github.com/fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP/issues) with the exact command, build configuration, relevant outputs and a minimal reproducible case. See [contributing guidelines](../CONTRIBUTING.md).
+
+## External standard-state data
+
+The repository does not distribute `databases/pcsaft/standardProps.yaml`.
+Obtain Table 3 of Leal et al. (2024), *Using Reaktoro for mineral and gas
+solubility calculations with the Extended UNIQUAC model*
+([ChemRxiv DOI](https://doi.org/10.26434/chemrxiv-2024-b2hhb), CC BY-NC-ND 4.0).
+Prepare a local file under the source's applicable terms using
+[`standardProps.example.yaml`](../databases/pcsaft/standardProps.example.yaml).
+Convert reference Gibbs energies and enthalpies from kJ/mol to J/mol, retain
+the heat-capacity coefficients and reference heat capacity in the schema's
+units, and omit pressure-correction coefficients α and β. Match the project's
+species names and phases (for example `Water2B(l)`, `Water2B(g)`,
+`CO2_induced(l)`, `CO2_induced(g)`), preserving the entry order expected by
+the examples. See [third-party notices](../THIRD_PARTY_NOTICES.md) for naming conventions.
+
+Place the file at `databases/pcsaft/standardProps.yaml` or set
+`LTFD_STANDARD_PROPS` to its absolute path before launching examples or CTest.
+The schema contains fictional values and must be replaced with sourced data.
+The tests `gibbs_standard_tp_bundled` and `gibbs_binary_bundled` are registered
+even without the file and skip at runtime if it is missing.

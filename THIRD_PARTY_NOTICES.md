@@ -25,7 +25,7 @@ The standard-state Gibbs energy and enthalpy of formation, the reference heat ca
 
 Those values are the Extended UNIQUAC standard-state parameters developed by K. Thomsen and co-workers (CERE, DTU). In the YAML file, `G_r` and `H_r` are converted from kJ/mol to J/mol, the pressure-correction parameters α and β of the table are omitted, and species are renamed to the project's conventions (`H2O` → `Water2B(l)`, `Ice` → `Water2B(s)`, `H2O(g)` → `Water2B(g)`, `CO2` → `CO2_induced(l)` and `CO2_induced(aq)`, `CO2(g)` → `CO2_induced(g)`, phase suffixes `(aq)`, `(s)`, `(g)`).
 
-Users of these data should cite Leal et al. (2024) and the original Extended UNIQUAC references therein.
+The preprint is licensed CC BY-NC-ND 4.0. The adapted YAML file is excluded from distribution. Obtain Table 3 from the original source and prepare a local file using the [placeholder schema](databases/pcsaft/standardProps.example.yaml) and [usage instructions](docs/USAGE.md#external-standard-state-data). Place it at `databases/pcsaft/standardProps.yaml` or set `LTFD_STANDARD_PROPS` to its absolute path. Users should cite Leal et al. (2024) and the original Extended UNIQUAC references therein.
 
 ### Experimental and reference data
 
