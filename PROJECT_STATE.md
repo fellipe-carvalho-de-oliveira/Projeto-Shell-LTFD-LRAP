@@ -1,10 +1,10 @@
 # Estado canônico — Projeto Shell LTFD LRAP
 
-Atualização: 2026-12-20 (validação cruzada minG, entrega `v1.0` em 2026-12-06). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
+Atualização: 2026-12-21 (preparação para publicação aberta e JOSS; entrega `v1.0` em 2026-12-06). **Plano vigente: [docs/plano-publicacao-joss.md](docs/plano-publicacao-joss.md)** — próximo passo é a Fase A (substituir ORTHPOL por Golub–Welsch próprio e remover as rotinas Fortran de terceiros). O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
 
 ## Regras vigentes
 
-- Repositório privado `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP`, branch `main`, commits diretos, sem proteção de branch (decisão do pesquisador). Visibilidade, licença definitiva, proteção de branch e retomada da CI remota ficam para o destinatário.
+- Repositório privado `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP`, branch `main`, commits diretos, sem proteção de branch (decisão do pesquisador). Tornar público só com ordem explícita do pesquisador, após as Fases A–C do [plano de publicação](docs/plano-publicacao-joss.md). Histórico reescrito em 2026-12-21 para remover `databases/pcsaft/standardProps.yaml` (dados CC BY-NC-ND, agora fornecidos pelo usuário); clones anteriores devem ser refeitos.
 - Licença BSD 3-Clause ([LICENSE](LICENSE)), decidida em 2026-12-19 após autorização da Shell para tornar o repositório público; avisos de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Validação local (sem GitHub Actions): clone limpo com espaços nos caminhos, `cmake` Release e `ctest` completo. Sem caminhos absolutos/pessoais em arquivos versionados.
 - Mudança de cálculo: commit próprio, evidência antes/depois em `docs/evidence/` e critérios físicos (isofugacidade, balanços, carga, pressão) sem piora.

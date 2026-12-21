@@ -139,10 +139,11 @@
       "Record the 21 successful selected water CO2 and polishing CTests.",
       "Record the 41 passing review CTests including all integrated and historical Gibbs series.",
       "Record the bicarbonate minG checker binding, tamper tests and 41/41 CTest run.",
-      "Update commit hashes after removing standardProps.yaml from Git history."
+      "Update commit hashes after removing standardProps.yaml from Git history.",
+      "Point to the JOSS publication plan and record the 2026-12-21 history rewrite."
     ],
     "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
-    "transferred": "acb9613f579ac57e6bd76d20924ef05a8f52062bbf9a5c2bf9dae1c94285baf7"
+    "transferred": "79b925932aafe359e02ab1f8417484a32978ab6b6321a808724cd3772e59b781"
   },
   "README.md": {
     "edits": [
