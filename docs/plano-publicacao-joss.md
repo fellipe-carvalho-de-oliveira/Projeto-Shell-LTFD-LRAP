@@ -2,11 +2,13 @@
 
 Criado em 2026-12-21. Decisões do pesquisador registradas nesta data. Este plano substitui, para a publicação, as restrições de visibilidade do [plano de finalização](plano-finalizacao.md).
 
-## 1. Situação em 2026-12-21
+## 1. Situação em 2026-12-21 (registro inicial, anterior às Fases A–D)
+
+Estado atual em [PROJECT_STATE.md](../PROJECT_STATE.md).
 
 - Repositório **privado**; `main` em `49ebed1`; `ctest` 53/53 (Release).
 - Licença BSD 3-Clause; avisos de terceiros em [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
-- `paper.md` e `paper.bib` redigidos no formato JOSS (Markdown obrigatório; PDF gerado pelo Inara/ConTeXt, não por LaTeX). Declaração de IA cita Claude Opus 5.5 (Claude Code), GPT-6.2-sol (OpenAI Codex) e Claude Sonnet 5.5 (GitHub Copilot).
+- `paper.md` e `paper.bib` redigidos no formato JOSS (Markdown obrigatório; PDF gerado pelo Inara/ConTeXt, não por LaTeX). Declaração de IA cita Claude Opus 5.5 e 5.6 (Claude Code), GPT-6.2-sol (OpenAI Codex) e Claude Sonnet 5.5 (GitHub Copilot).
 - `databases/pcsaft/standardProps.yaml` (dados CC BY-NC-ND de Leal et al. 2024) deixou de ser distribuído; o usuário prepara o arquivo localmente ([USAGE](USAGE.md#external-standard-state-data)). Testes dependentes viram SKIPPED sem o arquivo.
 - Histórico reescrito em 2026-12-21 (`git filter-repo`) para remover `standardProps.yaml` de todos os commits; force push de `main` e da tag `v1.0`; hashes citados nos documentos atualizados. Clones anteriores a essa data precisam ser refeitos.
 - Rotinas AUTOQUAD de Paulo L. C. Lage autorizadas sob BSD-3 pelo autor (2026-12-21).
@@ -33,12 +35,12 @@ Executar via skill `delegar`, nível `dificil` (algoritmo numérico), com revis�
 
 Critério de aceite: build Release sem novos warnings; diferença nova × antiga em nós/pesos no nível de arredondamento (registrar valor); `ctest` completo 53/53 + novo teste; `grep` sem referências aos seis arquivos.
 
-### Fase B — Pendências do autor (pesquisador)
+### Fase B — Pendências do autor (pesquisador) — CONCLUÍDA 2026-12-22
 
-- ORCID, ROR da afiliação, financiamento/identificador do projeto em `paper.md`.
-- DOI do relatório citado em `paper.bib:81` (ou confirmar que não existe).
-- Guardar o comprovante da autorização de Paulo Lage fora do repositório.
-- Conferir a lista de ferramentas de IA da declaração (incluir qualquer uso fora do `llm-run` antes de 2026-12-19).
+- [x] ORCID, ROR da afiliação, financiamento/identificador do projeto em `paper.md` (2026-12-22).
+- [x] DOI do relatório Kraft (1988) em `paper.bib`: nenhum encontrado em Crossref, DataCite ou catálogos (2026-12-22).
+- [x] Comprovante da autorização de Paulo Lage guardado fora do repositório (confirmado pelo pesquisador em 2026-12-22).
+- [x] Lista de ferramentas de IA da declaração conferida e fechada; correções feitas com IA revisadas (confirmado pelo pesquisador em 2026-12-22).
 
 ### Fase C — Segunda reescrita do histórico — CONCLUÍDA 2026-12-21 (seis Fortran removidos de todos os commits; e-mails trocados pelo noreply do GitHub; backups `pre-rewrite-2-2026-12-21.bundle` e `commit-map-2-2026-12-21.txt`)
 
