@@ -144,10 +144,11 @@
       "Point to the JOSS publication plan and record the 2026-12-21 history rewrite.",
       "Update commit hashes after removing third-party Fortran routines from Git history.",
       "Record the second history rewrite and phase status.",
-      "Record the public release v1.1.0 and the JOSS timeline."
+      "Record the public release v1.1.0 and the JOSS timeline.",
+      "Record phase B completion and reconcile the test, hash and CI status."
     ],
     "original": "3385e55b8494a98ad49859d5159bc615990577d71070644678b2b23f6f37ce6d",
-    "transferred": "6d114e99e0c20e6a375254df65ecf5553c09214494c40923b9f23ba04964d6f3"
+    "transferred": "51b5f8b54b21867e7408d1043331b03060f4a59862d4b624d43b2f7d9e11877a"
   },
   "README.md": {
     "edits": [
@@ -160,10 +161,11 @@
       "Document the summary-to-state binding and the bicarbonate minG tamper script.",
       "Document external standard-state data setup.",
       "Update commit hashes after removing standardProps.yaml from Git history.",
-      "Update commit hashes after removing third-party Fortran routines from Git history."
+      "Update commit hashes after removing third-party Fortran routines from Git history.",
+      "Describe the actual GitHub Actions scope."
     ],
     "original": "8142e00ddece7ebb363e4cea3c9709c1fb9662e6d314cbc40f20db6910482e56",
-    "transferred": "b5a89096890d0889e5c1bbd48ecc750f97dd77f40c9092fccca237094ef7a248"
+    "transferred": "67fa2071686fcd38419ea03ac841be504f37871203ce572f6e4483aa779c8223"
   },
   "Utilities/cce/cce.cpp": {
     "edits": [],

@@ -69,7 +69,7 @@ Every test belongs to one of the three categories below. The additional `smoke` 
 - `regression` compares consolidated reactive and derivative outputs with saved local reference values.
 - `investigation` checks scientific and structural cases, including Pabsch, Gibbs, Born and other diagnostics. Failures are reported normally. A passing structural test establishes the checked properties only.
 
-Run the whole suite with `ctest --test-dir build --output-on-failure`. The [recorded full-suite run](evidence/phase10/ctest-full-head.txt) passed 52 tests in about 51 minutes of wall time, with the engineering tests taking less than one second combined. The current CMake registry contains 53 tests (5 engineering, 5 regression and 43 investigation). Actual times depend on hardware and parallelism. CTest sets per-case timeouts and working directories. Use the [README validation history](../README.md#test-categories-and-validation) to understand the available scientific evidence.
+Run the whole suite with `ctest --test-dir build --output-on-failure`. The [recorded full-suite run](evidence/phase10/ctest-full-head.txt) passed 52 tests in about 51 minutes of wall time, with the engineering tests taking less than one second combined. The current CMake registry contains 54 tests (6 engineering, 5 regression and 43 investigation). Actual times depend on hardware and parallelism. CTest sets per-case timeouts and working directories. Use the [README validation history](../README.md#test-categories-and-validation) to understand the available scientific evidence.
 
 ## Tutorials
 

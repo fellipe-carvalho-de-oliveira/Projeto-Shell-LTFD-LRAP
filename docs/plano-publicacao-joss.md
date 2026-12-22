@@ -2,7 +2,9 @@
 
 Criado em 2026-12-21. Decisões do pesquisador registradas nesta data. Este plano substitui, para a publicação, as restrições de visibilidade do [plano de finalização](plano-finalizacao.md).
 
-## 1. Situação em 2026-12-21
+## 1. Situação em 2026-12-21 (registro inicial, anterior às Fases A–D)
+
+Estado atual em [PROJECT_STATE.md](../PROJECT_STATE.md).
 
 - Repositório **privado**; `main` em `49ebed1`; `ctest` 53/53 (Release).
 - Licença BSD 3-Clause; avisos de terceiros em [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
@@ -33,12 +35,12 @@ Executar via skill `delegar`, nível `dificil` (algoritmo numérico), com revis�
 
 Critério de aceite: build Release sem novos warnings; diferença nova × antiga em nós/pesos no nível de arredondamento (registrar valor); `ctest` completo 53/53 + novo teste; `grep` sem referências aos seis arquivos.
 
-### Fase B — Pendências do autor (pesquisador)
+### Fase B — Pendências do autor (pesquisador) — CONCLUÍDA 2026-12-22
 
 - [x] ORCID, ROR da afiliação, financiamento/identificador do projeto em `paper.md` (2026-12-22).
 - [x] DOI do relatório Kraft (1988) em `paper.bib`: nenhum encontrado em Crossref, DataCite ou catálogos (2026-12-22).
 - [x] Comprovante da autorização de Paulo Lage guardado fora do repositório (confirmado pelo pesquisador em 2026-12-22).
-- [ ] Conferir a lista de ferramentas de IA da declaração (incluir qualquer uso fora do `llm-run` antes de 2026-12-19).
+- [x] Lista de ferramentas de IA da declaração conferida e fechada; correções feitas com IA revisadas (confirmado pelo pesquisador em 2026-12-22).
 
 ### Fase C — Segunda reescrita do histórico — CONCLUÍDA 2026-12-21 (seis Fortran removidos de todos os commits; e-mails trocados pelo noreply do GitHub; backups `pre-rewrite-2-2026-12-21.bundle` e `commit-map-2-2026-12-21.txt`)
 

@@ -1,12 +1,12 @@
 # Estado canônico — Projeto Shell LTFD LRAP
 
-Atualização: 2026-12-21 (preparação para publicação aberta e JOSS; entrega `v1.0` em 2026-12-06). **Plano vigente: [docs/plano-publicacao-joss.md](docs/plano-publicacao-joss.md)** — Fases A, C e D concluídas em 2026-12-21: repositório **público**, release `v1.1.0`. Fase E (desenvolvimento aberto por PRs) em curso; submissão ao JOSS a partir de 2027-06-22. O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
+Atualização: 2026-12-22 (preparação para publicação aberta e JOSS; entrega `v1.0` em 2026-12-06). **Plano vigente: [docs/plano-publicacao-joss.md](docs/plano-publicacao-joss.md)** — Fases A, C e D concluídas em 2026-12-21 e Fase B em 2026-12-22: repositório **público**, release `v1.1.0`, metadados do artigo completos. Fase E (desenvolvimento aberto por PRs) em curso; submissão ao JOSS a partir de 2027-06-22. O histórico anterior está em [docs/archive/PROJECT_HISTORY.md](docs/archive/PROJECT_HISTORY.md). Relatório final (português): [docs/relatorio-final.md](docs/relatorio-final.md). Auditoria final: [docs/audit-final.md](docs/audit-final.md). Plano executado: [docs/plano-finalizacao.md](docs/plano-finalizacao.md). Auditorias anteriores: [2026-12-04](docs/audit-2026-12-04.md) e [2026-12-03](docs/audit-2026-12-03.md).
 
 ## Regras vigentes
 
 - Repositório público `fellipe-carvalho-de-oliveira/Projeto-Shell-LTFD-LRAP` desde 2026-12-21 (liberação da Shell), branch `main`. A partir de agora, mudanças por PR para formar o histórico aberto exigido pelo JOSS ([plano de publicação](docs/plano-publicacao-joss.md), Fase E). Histórico reescrito duas vezes em 2026-12-21: para remover `databases/pcsaft/standardProps.yaml` (dados CC BY-NC-ND, agora fornecidos pelo usuário) e as seis rotinas Fortran de terceiros substituídas por Golub–Welsch próprio, trocando também os e-mails dos commits pelo `noreply` do GitHub; clones anteriores devem ser refeitos.
 - Licença BSD 3-Clause ([LICENSE](LICENSE)), decidida em 2026-12-19 após autorização da Shell para tornar o repositório público; avisos de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- Validação local (sem GitHub Actions): clone limpo com espaços nos caminhos, `cmake` Release e `ctest` completo. Sem caminhos absolutos/pessoais em arquivos versionados.
+- Validação completa local: clone limpo com espaços nos caminhos, `cmake` Release e `ctest` completo. O GitHub Actions executa só os testes de engenharia em pushes na `main` que alterem código, dados ou testes; as regressões consolidadas são de disparo manual. Sem caminhos absolutos/pessoais em arquivos versionados.
 - Mudança de cálculo: commit próprio, evidência antes/depois em `docs/evidence/` e critérios físicos (isofugacidade, balanços, carga, pressão) sem piora.
 - Código novo segue `AGENTS.md`; os exemplos originais foram preservados.
 
@@ -14,11 +14,11 @@ Atualização: 2026-12-21 (preparação para publicação aberta e JOSS; entrega
 
 | Item | Situação |
 |---|---|
-| Manifesto de origem | 133/133 arquivos presentes e registrados (127 originais + 6 dos casos importados) |
-| Registro SHA-256 | 180 entradas verificadas por `tests/check_diagnostic.py --check-sources` |
+| Manifesto de origem | Cobertura dos 126 candidatos originais verificada por `tests/check_diagnostic.py --check-sources` |
+| Registro SHA-256 | 173 entradas verificadas por `tests/check_diagnostic.py --check-sources` |
 | NLopt | 162/162 blobs idênticos ao commit `09b3c2a6da71cabcb98d2c8facc6b83d2321ed71` (v2.7.1) |
 | Exemplos | 37 fontes C++ originais mais 3 alvos de smoke |
-| Testes | 53 no CTest (5 engenharia, 5 regressão, 43 investigação) |
+| Testes | 54 no CTest (6 engenharia, 5 regressão, 43 investigação) |
 
 ## Resultado da validação final (commit `53eb927`)
 
