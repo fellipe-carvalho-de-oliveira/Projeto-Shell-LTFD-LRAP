@@ -9,12 +9,12 @@ tags:
   - Gibbs energy minimization
 authors:
   - name: Fellipe Carvalho de Oliveira
-    orcid: 0000-0000-0000-0000 # TODO
+    orcid: 0000-0002-4707-7166
     affiliation: 1
 affiliations:
   - index: 1
     name: Laboratory for Advanced Oil Recovery (LRAP), Federal University of Rio de Janeiro, Brazil
-    # ror: TODO
+    ror: 03490as77
 date: 21 December 2026
 bibliography: paper.bib
 ---
@@ -63,6 +63,6 @@ Generative AI tools were used: Claude Code with Anthropic Claude Opus 5.5, OpenA
 
 # Acknowledgements
 
-The author acknowledges the Laboratory for Advanced Oil Recovery at the Federal University of Rio de Janeiro and Shell for the project context and authorization to release the repository. The author thanks Paulo Lage for the quadrature routines included in the repository. Funding acknowledgement and grant or project identifier: TODO.
+The author acknowledges the Laboratory for Advanced Oil Recovery at the Federal University of Rio de Janeiro and Shell for the project context and authorization to release the repository. The author thanks Paulo Lage for the quadrature routines included in the repository. This work was funded by the R&D projects registered as ANP 20.352-1, "Caracterização de Fluidos Complexos em Condições de Reservatório de Campos Brasileiros" (UFRJ/Shell Brasil/ANP); ANP 23209-0, "Caracterização de Fluidos Complexos em Condições de Reservatórios: Avaliação do Comportamento de Fases de Fluidos de Reservatórios sob a Presença de CO2"; ANP 23020-1, "Water Alternating Gas Experimental"; and ANP 22816-3, "Laboratório de Recuperação Avançada de Petróleo INFRA", sponsored by Shell Brasil under the ANP R&D levy as "Compromisso de Investimentos com Pesquisa e Desenvolvimento". The author received a postdoctoral fellowship from Fundação COPPETEC.
 
 # References
